@@ -1,10 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://so8obktqtaqc"]
-
-[ext_resource type="Texture2D" uid="uid://bu10c33otantb" path="res://assets/map/icon.svg" id="1_o5qli"]
+[gd_scene format=3 uid="uid://so8obktqtaqc"]
 
 [node name="main" type="Node2D"]
-
-[node name="Icon" type="Sprite2D" parent="."]
-position = Vector2(1931.0001, 1288)
-scale = Vector2(6.453125, 6.359375)
-texture = ExtResource("1_o5qli")
