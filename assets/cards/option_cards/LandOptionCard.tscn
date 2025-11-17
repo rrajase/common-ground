@@ -272,13 +272,15 @@ horizontal_alignment = 1
 
 [node name="Back" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -0.5
-offset_right = 0.5
-offset_bottom = -618.0
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -305,4 +307,5 @@ grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_cxy6e")
 text = "Flip"
 
+[connection signal="gui_input" from="Front/ImageRect" to="." method="_on_image_gui_input"]
 [connection signal="pressed" from="FlipButton" to="." method="_on_FlipButton_pressed"]

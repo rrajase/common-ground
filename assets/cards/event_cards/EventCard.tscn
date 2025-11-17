@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnbaae8vseftu"]
+
+[ext_resource type="Script" uid="uid://c6shq3y1hujqs" path="res://assets/cards/event_cards/EventCard.gd" id="1_6tbkg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tbkg"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.98039216, 0.94509804, 0.83137256, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88336295, 0.77021754, 0.39827967, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="EventCard" type="PanelContainer"]
+custom_minimum_size = Vector2(600, 400)
+offset_right = 600.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6tbkg")
+script = ExtResource("1_6tbkg")
+
+[node name="CardContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Header" type="VBoxContainer" parent="CardContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CardContainer/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+
+[node name="DescriptionLabel" type="Label" parent="CardContainer/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="ImageRect" type="TextureRect" parent="CardContainer"]
+layout_mode = 2
+stretch_mode = 5
+
+[node name="MetricsContainer" type="VBoxContainer" parent="CardContainer"]
+layout_mode = 2

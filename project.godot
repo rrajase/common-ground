@@ -15,6 +15,10 @@ run/main_scene="uid://dwcb56gg8dy76"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/map/icon.svg"
 
+[gui]
+
+theme/custom="uid://bhrurn3ykatp2"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
