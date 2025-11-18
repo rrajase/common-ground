@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://0glyvxsq1blk"]
+
+[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://assets/cards/option_cards/LandOptionCardData.gd" id="1_etyki"]
+[ext_resource type="Texture2D" uid="uid://csrsrwaf1lkis" path="res://assets/cards/option_cards/temp.svg" id="1_k3diy"]
+
+[resource]
+script = ExtResource("1_etyki")
+name = "Floodplain Restoration"
+description = "Restores natural river overflow zones to absorb flooding and improve ecological function."
+image = ExtResource("1_k3diy")
+env = 15
+comm = 8
+cost = 30
+protection = "flood"
+per_round_env = 2
+per_round_comm = 1
+per_round_econ = 1
+metadata/_custom_type_script = "uid://d25hvl5lso6sm"

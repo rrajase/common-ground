@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://ds4m0dmoe4rub"]
+
+[ext_resource type="Texture2D" uid="uid://csrsrwaf1lkis" path="res://assets/cards/option_cards/temp.svg" id="1_k3diy"]
+[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://assets/cards/option_cards/LandOptionCardData.gd" id="1_yna37"]
+
+[resource]
+script = ExtResource("1_yna37")
+name = "Solar Panels & Energy Storage"
+description = "Generates renewable energy and improves local grid reliability, especially during heat events."
+image = ExtResource("1_k3diy")
+env = 5
+comm = 5
+econ = 10
+land_value = 10
+cost = 10
+protection = "heatwave"
+per_round_env = 2
+per_round_comm = 1
+per_round_econ = 1
+metadata/_custom_type_script = "uid://d25hvl5lso6sm"

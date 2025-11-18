@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bshqrptk1dr0"]
+
+[ext_resource type="Texture2D" uid="uid://csrsrwaf1lkis" path="res://assets/cards/option_cards/temp.svg" id="1_k3diy"]
+[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://assets/cards/option_cards/LandOptionCardData.gd" id="1_v3xga"]
+
+[resource]
+script = ExtResource("1_v3xga")
+name = "Water Treatment Facility"
+description = "Processes and recycles water to support public health and industrial/commercial demand."
+image = ExtResource("1_k3diy")
+env = 8
+comm = 10
+econ = 15
+cost = 50
+per_round_env = 1
+per_round_comm = 1
+per_round_econ = 2
+metadata/_custom_type_script = "uid://d25hvl5lso6sm"

@@ -1,0 +1,311 @@
+[gd_scene load_steps=12 format=3 uid="uid://bim8oamu5knad"]
+
+[ext_resource type="Script" uid="uid://btqs0fhb1d3go" path="res://assets/cards/option_cards/LandOptionCard.gd" id="1_a7wti"]
+[ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="2_x0w7l"]
+[ext_resource type="Texture2D" uid="uid://bndk88otilt7t" path="res://assets/metric_icons/community-icon.svg.svg" id="3_cxy6e"]
+[ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="4_cqipg"]
+[ext_resource type="Texture2D" uid="uid://c7by2vilia4g1" path="res://assets/metric_icons/landvalue-icon.svg.svg" id="5_netq2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7wti"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.98039216, 0.94509804, 0.83137256, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4862745, 0.18431373, 0.13333334, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bphpc"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.9137255, 0.9607843, 0.85490197, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22745098, 0.54509807, 0.19607843, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqwsq"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.8509804, 0.91764706, 0.99607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23921569, 0.47843137, 0.7882353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wkw1"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.98039216, 0.9019608, 0.7490196, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84705883, 0.54901963, 0.23921569, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0w7l"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.96862745, 0.8627451, 0.8627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7882353, 0.34509805, 0.3137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxy6e"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="LandOptionCard" type="Panel"]
+custom_minimum_size = Vector2(380, 540)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a7wti")
+script = ExtResource("1_a7wti")
+
+[node name="Front" type="VBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Front"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="ImageRect" type="TextureRect" parent="Front"]
+custom_minimum_size = Vector2(220, 150)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Metrics" type="GridContainer" parent="Front"]
+clip_contents = true
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/h_separation = 11
+columns = 2
+
+[node name="EnvPanel" type="Panel" parent="Front/Metrics"]
+clip_contents = true
+custom_minimum_size = Vector2(138, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bphpc")
+
+[node name="EnvBox" type="HBoxContainer" parent="Front/Metrics/EnvPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EnvIcon" type="TextureRect" parent="Front/Metrics/EnvPanel/EnvBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("2_x0w7l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnvValue" type="Label" parent="Front/Metrics/EnvPanel/EnvBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="CommPanel" type="Panel" parent="Front/Metrics"]
+clip_contents = true
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqwsq")
+
+[node name="CommBox" type="HBoxContainer" parent="Front/Metrics/CommPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CommIcon" type="TextureRect" parent="Front/Metrics/CommPanel/CommBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_cxy6e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CommValue" type="Label" parent="Front/Metrics/CommPanel/CommBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="EconPanel" type="Panel" parent="Front/Metrics"]
+clip_contents = true
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2wkw1")
+
+[node name="EconBox" type="HBoxContainer" parent="Front/Metrics/EconPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EconIcon" type="TextureRect" parent="Front/Metrics/EconPanel/EconBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_cqipg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EconValue" type="Label" parent="Front/Metrics/EconPanel/EconBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="LVPanel" type="Panel" parent="Front/Metrics"]
+clip_contents = true
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_x0w7l")
+
+[node name="LVBox" type="HBoxContainer" parent="Front/Metrics/LVPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LVIcon" type="TextureRect" parent="Front/Metrics/LVPanel/LVBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("5_netq2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LVValue" type="Label" parent="Front/Metrics/LVPanel/LVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Front"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ProtectionLabel" type="Label" parent="Front"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Back" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Description" type="Label" parent="Back"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="FlipButton" type="Button" parent="."]
+custom_minimum_size = Vector2(60, 32)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+offset_right = 60.0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cxy6e")
+text = "Flip"
+
+[connection signal="gui_input" from="Front/ImageRect" to="." method="_on_image_gui_input"]
+[connection signal="pressed" from="FlipButton" to="." method="_on_FlipButton_pressed"]
