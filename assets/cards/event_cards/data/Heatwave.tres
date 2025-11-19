@@ -8,6 +8,7 @@ script = ExtResource("1_tc6tp")
 name = "Heatwave"
 description = "This is a heatwave"
 image = ExtResource("1_snmjy")
+icon_index = 2
 env0 = -4
 comm0 = -7
 land_value0 = -5
