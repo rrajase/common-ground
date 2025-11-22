@@ -4,6 +4,11 @@ extends Control
 @onready var back := $Back
 @onready var image_rect := $Front/ImageRect
 
+@onready var grid_scene = get_parent().get_parent().get_parent().get_node("GridScene")
+
+var card_scene = preload("res://scenes/Card.tscn")
+var has_spawned_board_card = false
+
 var showing_back := false
 
 func _ready():
@@ -42,31 +47,44 @@ func _on_FlipButton_pressed():
 	showing_back = !showing_back
 	front.visible = !showing_back
 	back.visible = showing_back
-	
-# -----------------------------
-# DRAG AND DROP HANDLING
-# -----------------------------
 
-func _get_drag_data(position: Vector2):
-	# Called automatically when the user starts dragging this Control
-	var mouse_pos = get_local_mouse_position()
-	if image_rect.get_rect().has_point(mouse_pos):
-		var drag_data := {"texture": image_rect.texture}
-		var preview := make_drag_preview(image_rect.texture)
-		set_drag_preview(preview)
-		return drag_data
-	return null
+func _gui_input(event: InputEvent):
+	if has_spawned_board_card:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			if not grid_scene:
+				push_error("No grid scene found")
+			else:
+				grid_scene.spawn_card(Vector2(-180, -60), preload("res://assets/map/tiles/Temp_SWBasin.png"))
+				has_spawned_board_card = true
 
-func make_drag_preview(tex: Texture2D) -> TextureRect:
-	var preview := TextureRect.new()
-	preview.texture = tex
-	preview.modulate = Color(1, 1, 1, 0.7)
-	preview.custom_minimum_size = Vector2(100, 100)
-	return preview
-
-func _can_drop_data(_pos: Vector2, data) -> bool:
-	return typeof(data) == TYPE_DICTIONARY and data.has("texture")
-
-func _drop_data(_pos: Vector2, data) -> void:
-	if data.has("texture"):
-		image_rect.texture = data.texture
+## -----------------------------
+## DRAG AND DROP HANDLING
+## -----------------------------
+#
+#func _get_drag_data(position: Vector2):
+	## Called automatically when the user starts dragging this Control
+	#print("hello")
+	#var mouse_pos = get_local_mouse_position()
+	#if image_rect.get_rect().has_point(mouse_pos):
+		#var drag_data := {"texture": image_rect.texture}
+		#var preview := make_drag_preview(image_rect.texture)
+		#set_drag_preview(preview)
+		#return drag_data
+	#return null
+#
+#func make_drag_preview(tex: Texture2D) -> TextureRect:
+	#var preview := TextureRect.new()
+	#preview.texture = tex
+	#preview.modulate = Color(1, 1, 1, 0.7)
+	#preview.z_index = 1000
+	#preview.custom_minimum_size = Vector2(100, 100)
+	#return preview
+#
+#func _can_drop_data(_pos: Vector2, data) -> bool:
+	#return typeof(data) == TYPE_DICTIONARY and data.has("texture")
+#
+#func _drop_data(_pos: Vector2, data) -> void:
+	#if data.has("texture"):
+		#image_rect.texture = data.texture
