@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu10c33otantb"
-path="res://.godot/imported/icon.svg-1adb25977e95a941c28319e600ff3e6d.ctex"
+uid="uid://cox8cawnhbcd2"
+path="res://.godot/imported/local_land.png-8d516af6ca0e5685b88bbd6958d42fc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/map/icon.svg"
-dest_files=["res://.godot/imported/icon.svg-1adb25977e95a941c28319e600ff3e6d.ctex"]
+source_file="res://assets/map/tiles/local_land.png"
+dest_files=["res://.godot/imported/local_land.png-8d516af6ca0e5685b88bbd6958d42fc3.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

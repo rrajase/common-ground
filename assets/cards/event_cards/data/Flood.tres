@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EventCardData" load_steps=3 format=3 uid="uid://dkwlu1psueq1r"]
+
+[ext_resource type="Texture2D" uid="uid://dope5cexwyn1b" path="res://assets/cards/event_cards/godoticon.svg" id="1_2py8l"]
+[ext_resource type="Script" uid="uid://wd8fvkyuyyor" path="res://assets/cards/event_cards/EventCardData.gd" id="1_6qlyq"]
+
+[resource]
+script = ExtResource("1_6qlyq")
+name = "Flood"
+description = "This is a flood"
+image = ExtResource("1_2py8l")
+comm0 = -4
+econ0 = -7
+land_value0 = -5
+money0 = -10
+comm1 = -2
+econ1 = -3
+land_value1 = -3
+money1 = -5
+comm2 = -1
+econ2 = -1
+land_value2 = -1
+money2 = -1
+metadata/_custom_type_script = "uid://wd8fvkyuyyor"

@@ -1,0 +1,126 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdgh8hmux0lni"]
+
+[ext_resource type="Script" uid="uid://damm8mpkleq5y" path="res://assets/cards/event_cards/EventScene.gd" id="1_e86ih"]
+[ext_resource type="StyleBox" uid="uid://d2qps2i3lk5pu" path="res://assets/cards/event_cards/event_box_style.tres" id="1_vtaix"]
+
+[node name="EventScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e86ih")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.99215686, 0.90588236, 0.6745098, 1)
+
+[node name="Content" type="VBoxContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -213.5
+offset_right = 450.0
+offset_bottom = 213.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Background/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "It’s Time for an Event!"
+horizontal_alignment = 1
+
+[node name="LoadingBox" type="Panel" parent="Background/Content"]
+custom_minimum_size = Vector2(900, 400)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_vtaix")
+
+[node name="VBox" type="VBoxContainer" parent="Background/Content/LoadingBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="LoadingLabel" type="Label" parent="Background/Content/LoadingBox/VBox"]
+layout_mode = 2
+text = "Deciding..."
+horizontal_alignment = 1
+
+[node name="ShuffleLabel" type="Label" parent="Background/Content/LoadingBox/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ChosenBox" type="Panel" parent="Background/Content"]
+visible = false
+custom_minimum_size = Vector2(900, 400)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_vtaix")
+
+[node name="VBox" type="VBoxContainer" parent="Background/Content/ChosenBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ChosenDesc" type="Label" parent="Background/Content/ChosenBox/VBox"]
+layout_mode = 2
+text = "Townsville has had a..."
+horizontal_alignment = 1
+
+[node name="EventNameLabel" type="Label" parent="Background/Content/ChosenBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="EffectsBox" type="Panel" parent="Background/Content"]
+visible = false
+custom_minimum_size = Vector2(900, 400)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_vtaix")
+
+[node name="VBox" type="VBoxContainer" parent="Background/Content/EffectsBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ProtectionLabel" type="Label" parent="Background/Content/EffectsBox/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="EffectLabel" type="Label" parent="Background/Content/EffectsBox/VBox"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MainTimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[node name="ShuffleTimer" type="Timer" parent="."]
+wait_time = 0.12
+
+[connection signal="timeout" from="MainTimer" to="." method="_on_MainTimer_timeout"]
+[connection signal="timeout" from="ShuffleTimer" to="." method="_on_ShuffleTimer_timeout"]
