@@ -4,6 +4,7 @@ class_name EventCardData
 @export var name : String
 @export var description : String
 @export var image : Texture2D
+@export var icon_index: int
 
 # Metrics
 @export var env0 : int

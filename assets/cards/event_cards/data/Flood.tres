@@ -8,6 +8,7 @@ script = ExtResource("1_6qlyq")
 name = "Flood"
 description = "This is a flood"
 image = ExtResource("1_2py8l")
+icon_index = 1
 comm0 = -4
 econ0 = -7
 land_value0 = -5

@@ -12,6 +12,7 @@ config_version=5
 
 config/name="CommonGround"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://assets/map/icon.svg"
 
 [display]
 
