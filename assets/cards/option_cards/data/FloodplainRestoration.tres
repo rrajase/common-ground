@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://0glyvxsq1blk"]
 
-[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://assets/cards/option_cards/LandOptionCardData.gd" id="1_etyki"]
+[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://scripts/LandOptionCardData.gd" id="1_etyki"]
 [ext_resource type="Texture2D" uid="uid://csrsrwaf1lkis" path="res://assets/cards/option_cards/temp.svg" id="1_k3diy"]
 
 [resource]

@@ -1,12 +1,12 @@
-[gd_scene load_steps=16 format=4 uid="uid://cmqaoa348w8m3"]
+[gd_scene load_steps=16 format=4 uid="uid://b6w5osr7cnfl"]
 
 [ext_resource type="Script" uid="uid://c54efbsa6njn6" path="res://scripts/GridScene.gd" id="1_8dqsq"]
-[ext_resource type="Script" uid="uid://b22pxip4mnjgy" path="res://scripts/GridManager.gd" id="1_vggu8"]
+[ext_resource type="Script" path="res://scripts/GridManager.gd" id="1_vggu8"]
 [ext_resource type="Texture2D" uid="uid://d15xwlo5bhmba" path="res://assets/map/tiles/Background.png" id="3_1krah"]
 [ext_resource type="Texture2D" uid="uid://dps3t1no8l3ec" path="res://assets/map/tiles/BigAgLand.png" id="4_1krah"]
 [ext_resource type="Texture2D" uid="uid://cprm7qr4g7vwg" path="res://assets/map/tiles/LocalLand.png" id="5_ffk87"]
 [ext_resource type="Texture2D" uid="uid://c3djlgd0qgiay" path="res://assets/map/tiles/AbandonedLand.png" id="6_ufa3s"]
-[ext_resource type="Script" uid="uid://cpdwoy1mca033" path="res://scripts/CardDragController.gd" id="7_1krah"]
+[ext_resource type="Script" path="res://scripts/CardDragController.gd" id="7_1krah"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ufa3s"]
 texture = ExtResource("3_1krah")

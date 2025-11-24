@@ -4,12 +4,11 @@ extends Control
 @onready var back := $Back
 @onready var image_rect := $Front/ImageRect
 
-@onready var grid_scene = get_parent().get_parent().get_parent().get_node("GridScene")
-
-var card_scene = preload("res://scenes/Card.tscn")
+var card_scene = preload("res://scenes/BoardIcon.tscn")
 var has_spawned_board_card = false
-
 var showing_back := false
+
+var grid_scene = null
 
 func _ready():
 	back.visible = false
@@ -17,7 +16,7 @@ func _ready():
 	
 	image_rect.mouse_filter = Control.MOUSE_FILTER_PASS
 
-func set_data(data: LandOptionCardData) -> void:
+func set_data(data: LandOptionCardData, gridscene = null) -> void:
 	$Front/NameLabel.text = data.name
 	$Front/ImageRect.texture = data.image
 
@@ -39,6 +38,11 @@ func set_data(data: LandOptionCardData) -> void:
 		$Front/ProtectionLabel.text = ""
 
 	$Back/Description.text = data.description
+	
+	if gridscene:
+		grid_scene = gridscene
+	else:
+		push_error("No grid scene. Check where set_data() is called")
 
 func metric_text(base: int, per: int) -> String:
 	return "+%d (+%d)" % [base, per]
@@ -56,7 +60,7 @@ func _gui_input(event: InputEvent):
 			if not grid_scene:
 				push_error("No grid scene found")
 			else:
-				grid_scene.spawn_card(Vector2(-180, -60), preload("res://assets/map/tiles/Temp_SWBasin.png"))
+				grid_scene.spawn_card(Vector2(-190, -60), preload("res://assets/map/tiles/Temp_SWBasin.png"))
 				has_spawned_board_card = true
 
 ## -----------------------------

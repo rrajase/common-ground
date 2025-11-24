@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dwcb56gg8dy76"]
+[gd_scene load_steps=2 format=3 uid="uid://cpb423ihbbih7"]
 
-[ext_resource type="Script" uid="uid://otphm4pr4bew" path="res://assets/cards/option_cards/test_land_option_card_scene.gd" id="1_h15gn"]
+[ext_resource type="Script" uid="uid://16yoxqjwsi70" path="res://scripts/test_land_option_card_scene.gd" id="1_h15gn"]
 
 [node name="TestLandOptionCardScene" type="Control"]
 layout_mode = 3

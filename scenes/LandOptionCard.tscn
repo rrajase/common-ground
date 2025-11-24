@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://bim8oamu5knad"]
 
-[ext_resource type="Script" uid="uid://btqs0fhb1d3go" path="res://assets/cards/option_cards/LandOptionCard.gd" id="1_a7wti"]
+[ext_resource type="Script" uid="uid://btqs0fhb1d3go" path="res://scripts/LandOptionCard.gd" id="1_a7wti"]
 [ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="2_x0w7l"]
 [ext_resource type="Texture2D" uid="uid://bndk88otilt7t" path="res://assets/metric_icons/community-icon.svg.svg" id="3_cxy6e"]
 [ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="4_cqipg"]

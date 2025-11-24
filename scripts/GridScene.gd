@@ -1,6 +1,6 @@
 extends Node2D
 
-var card_scene = preload("res://scenes/Card.tscn")
+var card_scene = preload("res://scenes/BoardIcon.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#spawn_card(Vector2(500,300))

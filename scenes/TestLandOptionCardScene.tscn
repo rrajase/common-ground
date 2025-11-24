@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cc5hcxvoy805a"]
+
+[ext_resource type="Script" path="res://scripts/test_land_option_card_scene.gd" id="1_h15gn"]
+
+[node name="TestLandOptionCardScene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_h15gn")
+
+[node name="CardHolder" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 4
