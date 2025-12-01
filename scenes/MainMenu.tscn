@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://15ex3ha241hh"]
 
-[ext_resource type="Script" uid="uid://b68gwhivb4lpt" path="res://scenes/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Script" uid="uid://b68gwhivb4lpt" path="res://scripts/MainMenu.gd" id="1_bqqt6"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_bqqt6"]
 
