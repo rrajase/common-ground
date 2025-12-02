@@ -1,0 +1,448 @@
+[gd_scene load_steps=15 format=3 uid="uid://g2uwh06qhtr3"]
+
+[ext_resource type="FontFile" uid="uid://cbyb1x4ws3sjr" path="res://assets/map/Tomorrow/Tomorrow-Bold.ttf" id="1_vu80a"]
+[ext_resource type="Script" uid="uid://dhy7ep7ferh5r" path="res://scripts/chosen.gd" id="2_wr20r"]
+[ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="3_ws4c1"]
+[ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_y2hrb"]
+
+[sub_resource type="Theme" id="Theme_mkmj3"]
+default_font = ExtResource("1_vu80a")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr20r"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk13j"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ws4c1"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqlv6"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_piawg"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0deyg"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7es2j"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4onq7"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nbhyg"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[node name="Chosen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_mkmj3")
+script = ExtResource("2_wr20r")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wr20r")
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+offset_right = 373.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
+text = "Roll again?"
+icon = ExtResource("3_ws4c1")
+alignment = 2
+expand_icon = true
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -435.5
+offset_right = 435.5
+offset_bottom = 97.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 24
+text = "Roles have been assigned!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -387.0
+offset_top = -229.75
+offset_right = 387.0
+offset_bottom = 229.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ws4c1")
+
+[node name="Panel" type="Panel" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.296
+anchor_bottom = 1.0
+offset_right = -0.104003906
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aqlv6")
+
+[node name="Panel" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_bottom = -0.092502594
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_piawg")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.772
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.015991211
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0deyg")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel3" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.53900003
+anchor_right = 0.99600005
+anchor_bottom = 0.78300005
+offset_top = 0.07948303
+offset_right = -0.08401489
+offset_bottom = -0.038513184
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0deyg")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel4" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.772
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -211.98401
+offset_right = -1.0
+offset_bottom = -207.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0deyg")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel5" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.104
+anchor_right = 1.0
+anchor_bottom = 0.33200002
+offset_left = 1.0
+offset_top = -0.038002014
+offset_right = 1.0
+offset_bottom = -0.054000854
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0deyg")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.29500002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.3300171
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7es2j")
+
+[node name="Panel" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_bottom = -0.092502594
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4onq7")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Role"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.77000004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.06503296
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel2"]
+position = Vector2(59.99997, 52.999992)
+scale = Vector2(0.47376758, 0.4867474)
+texture = ExtResource("3_y2hrb")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel2"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Panel3" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.75500005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -99.172516
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel3"]
+position = Vector2(59.99997, 52.999992)
+scale = Vector2(0.47376758, 0.4867474)
+texture = ExtResource("3_y2hrb")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel3"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Panel4" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.75500005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -206.17252
+offset_bottom = -206.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel4"]
+position = Vector2(59.99997, 52.999992)
+scale = Vector2(0.47376758, 0.4867474)
+texture = ExtResource("3_y2hrb")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel4"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Panel5" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.102000006
+anchor_right = 1.0
+anchor_bottom = 0.326
+offset_top = -0.119003296
+offset_bottom = -0.04699707
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel5"]
+position = Vector2(59.99997, 52.999992)
+scale = Vector2(0.47376758, 0.4867474)
+texture = ExtResource("3_y2hrb")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel5"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -322.0
+offset_top = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
+text = "Play Game!"
+alignment = 2
+expand_icon = true
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_roll_again"]
+[connection signal="pressed" from="Panel/Button2" to="." method="_on_play"]

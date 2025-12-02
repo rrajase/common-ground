@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://cxgdsx654dpiu"]
+[gd_scene load_steps=15 format=3 uid="uid://cxgdsx654dpiu"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://s1o57c5yktxl" path="res://scripts/main.gd" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_sugp2"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
@@ -88,6 +89,7 @@ offset_bottom = -0.19204712
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0wfyh")
+script = ExtResource("2_jyhfs")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -387,3 +389,5 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 position = Vector2(59.99997, 52.999992)
 scale = Vector2(0.47376758, 0.4867474)
 texture = ExtResource("3_sugp2")
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_roll"]
