@@ -78,6 +78,5 @@ func _process(delta: float) -> void:
 func _on_roll_again() -> void:
 	get_tree().change_scene_to_file("res://scenes/rolling.tscn")
 
-
-func _on_play() -> void:
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+func on_play() -> void:
+	get_tree().change_scene_to_file("res://scenes/description.tscn")

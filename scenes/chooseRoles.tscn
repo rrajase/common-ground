@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://s1o57c5yktxl" path="res://scripts/main.gd" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://ddnyggmt3rjbv" path="res://scripts/choseRoles.gd" id="2_vvjre"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_sugp2"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
@@ -89,7 +89,7 @@ offset_bottom = -0.19204712
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0wfyh")
-script = ExtResource("2_jyhfs")
+script = ExtResource("2_vvjre")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
