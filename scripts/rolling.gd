@@ -20,5 +20,5 @@ func _process(delta: float) -> void:
 	var player4 = get_node("Panel/Panel/Panel2/Panel2/player4")
 	player4.play("default")
 	
-	await get_tree().create_timer(3).timeout #wait 3 seconds
+	await get_tree().create_timer(3).timeout # wait 3 seconds
 	get_tree().change_scene_to_file("res://scenes/chosen.tscn")

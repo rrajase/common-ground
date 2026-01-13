@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx17lfe4hd14r"
-path="res://.godot/imported/mdi--environment.svg-f72879ddfed72a69ec98d8cd8267ac00.ctex"
+uid="uid://cvlgv4y0carot"
+path="res://.godot/imported/mdi_environment.svg-78055ef94b6175ae27247bf4de6f1de3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/map/mdi--environment.svg"
-dest_files=["res://.godot/imported/mdi--environment.svg-f72879ddfed72a69ec98d8cd8267ac00.ctex"]
+source_file="res://assets/map/mdi_environment.svg"
+dest_files=["res://.godot/imported/mdi_environment.svg-78055ef94b6175ae27247bf4de6f1de3.ctex"]
 
 [params]
 

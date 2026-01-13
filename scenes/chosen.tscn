@@ -1,12 +1,11 @@
 [gd_scene load_steps=15 format=3 uid="uid://g2uwh06qhtr3"]
 
-[ext_resource type="FontFile" uid="uid://cbyb1x4ws3sjr" path="res://assets/map/Tomorrow/Tomorrow-Bold.ttf" id="1_vu80a"]
 [ext_resource type="Script" uid="uid://dhy7ep7ferh5r" path="res://scripts/chosen.gd" id="2_wr20r"]
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_wr20r"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="3_ws4c1"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_y2hrb"]
 
 [sub_resource type="Theme" id="Theme_mkmj3"]
-default_font = ExtResource("1_vu80a")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr20r"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -166,6 +165,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_wr20r")
 theme_override_font_sizes/font_size = 24
 text = "Player"
 horizontal_alignment = 1
@@ -438,6 +438,7 @@ offset_top = -74.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_wr20r")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
 text = "Next!"
