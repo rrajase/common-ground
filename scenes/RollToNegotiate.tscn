@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://b1mn6vuhva7tl"]
 
-[ext_resource type="Script" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
+[ext_resource type="Script" uid="uid://br6q1xwp6uad0" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_rfud5"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_n1iao"]
 
