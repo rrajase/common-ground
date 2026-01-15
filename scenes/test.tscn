@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://drwujgk6spwj7"]
+
+[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="1_errlg"]
+
+[sub_resource type="Theme" id="Theme_bl13t"]
+
+[node name="Test" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -7.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 200.0
+offset_right = 706.0
+offset_bottom = 290.0
+theme = ExtResource("1_errlg")
+text = "test"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 368.0
+offset_right = 795.0
+offset_bottom = 539.0
+theme = SubResource("Theme_bl13t")
+text = "test
+"
