@@ -1,0 +1,56 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://biosgxm7iot0j"]
+
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_fh684"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n1iao"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1k5d"]
+bg_color = Color(0.90739053, 0.7142936, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oh58f"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fr1l"]
+bg_color = Color(0.65561295, 0.513033, 3.85046e-07, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+default_font = ExtResource("1_fh684")
+default_font_size = 48
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/constants/h_separation = 0
+Button/font_sizes/font_size = 48
+Button/fonts/font = ExtResource("1_fh684")
+Button/styles/focus = SubResource("StyleBoxEmpty_n1iao")
+Button/styles/hover = SubResource("StyleBoxFlat_w1k5d")
+Button/styles/normal = SubResource("StyleBoxFlat_oh58f")
+Button/styles/pressed = SubResource("StyleBoxFlat_1fr1l")
