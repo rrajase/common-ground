@@ -1,43 +1,43 @@
 extends Control
 
 const Farm = {
-	"name": "Local Farmer",
+	"name": "Local Farmer	",
 	"texture": "res://assets/cards/role_cards/farm.svg",
 	"goal": {
 		"label" : "res://assets/map/game-icons_farmer.svg",
-		"val": "60",
+		"val": "60	",
 	},
-	"ability": "Veto any project proposal on your land.",
+	"ability": "Veto any project\nproposal on your land.",
 }
 
 const Econ = {
-	"name": "Green Economist",
+	"name": "Green Economist	",
 	"texture": "res://assets/cards/role_cards/econ.svg",
 	"goal": {
 		"label" : "res://assets/map/Vector.svg",
-		"val": "60",
+		"val": "60	",
 	},
-	"ability": "Once per game, half the cost of an economy-centric project.",
+	"ability": "Once per game, half\nthe cost of a project.",
 }
 
 const Comm = {
-	"name": "Community Leader",
+	"name": "Community Leader	",
 	"texture": "res://assets/cards/role_cards/comm.svg",
 	"goal": {
 		"label" : "res://assets/map/gridicons_house.svg",
-		"val": "30",
+		"val": "30	",
 	},
-	"ability": "Once per game, use an extra vote.",
+	"ability": "Once per game, use an\nextra vote.",
 }
 
 const Env = {
-	"name": "Environmentalist",
+	"name": "Environmentalist	",
 	"texture": "res://assets/cards/role_cards/env.svg",
 	"goal": {
 		"label" : "res://assets/map/mdi_environment.svg",
-		"val": "30",
+		"val": "30	",
 	},
-	"ability": "Once per game, double a projects’s environmental score.",
+	"ability": "Once per game, double\na projects’s environmental\nscore.",
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -174,3 +174,47 @@ func _process(delta: float) -> void:
 
 func _on_play() -> void:
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
+
+
+func player1_click() -> void:
+	if Global.player1 == "Comm":
+		get_tree().change_scene_to_file("res://scenes/community.tscn")
+	elif Global.player1 == "Econ":
+		get_tree().change_scene_to_file("res://scenes/economist.tscn")
+	elif Global.player1 == "Env":
+		get_tree().change_scene_to_file("res://scenes/environmentalist.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/farmer.tscn")
+
+
+func player2_click() -> void:
+	if Global.player2 == "Comm":
+		get_tree().change_scene_to_file("res://scenes/community.tscn")
+	elif Global.player2 == "Econ":
+		get_tree().change_scene_to_file("res://scenes/economist.tscn")
+	elif Global.player2 == "Env":
+		get_tree().change_scene_to_file("res://scenes/environmentalist.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/farmer.tscn")
+
+
+func player3_click() -> void:
+	if Global.player3 == "Comm":
+		get_tree().change_scene_to_file("res://scenes/community.tscn")
+	elif Global.player3 == "Econ":
+		get_tree().change_scene_to_file("res://scenes/economist.tscn")
+	elif Global.player3 == "Env":
+		get_tree().change_scene_to_file("res://scenes/environmentalist.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/farmer.tscn")
+
+
+func player4_click() -> void:
+	if Global.player4 == "Comm":
+		get_tree().change_scene_to_file("res://scenes/community.tscn")
+	elif Global.player4 == "Econ":
+		get_tree().change_scene_to_file("res://scenes/economist.tscn")
+	elif Global.player4 == "Env":
+		get_tree().change_scene_to_file("res://scenes/environmentalist.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/farmer.tscn")
