@@ -11,12 +11,17 @@ config_version=5
 [application]
 
 config/name="CommonGround"
-run/main_scene="uid://cxgdsx654dpiu"
+run/main_scene="uid://15ex3ha241hh"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://assets/map/icon.svg"
 
-[autoload]
+[display]
 
-Global="*res://scripts/global.gd"
+window/vsync/vsync_mode=0
+
+[gui]
+
+theme/custom="uid://bhrurn3ykatp2"
 
 [rendering]
 
