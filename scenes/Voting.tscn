@@ -1,0 +1,380 @@
+[gd_scene load_steps=23 format=3 uid="uid://smn3xmf8ntj6"]
+
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
+[ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
+[ext_resource type="Texture2D" uid="uid://cpl3y77ciusfv" path="res://assets/sprout-lands-ui/Sprite sheet for Basic Pack.png" id="2_e6lpg"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_4larv"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="4_x06bf"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="5_7lprv"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="6_iyyfv"]
+[ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="8_4larv"]
+[ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="9_tbdvt"]
+[ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="10_ob2ku"]
+[ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="11_vag41"]
+[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="12_tbdvt"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="13_ob2ku"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
+atlas = ExtResource("1_d0vco")
+region = Rect2(33, 34, 14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
+atlas = ExtResource("1_d0vco")
+region = Rect2(65, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
+atlas = ExtResource("1_d0vco")
+region = Rect2(49, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5m38y"]
+atlas = ExtResource("2_e6lpg")
+region = Rect2(11, 59, 26, 28)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iyyfv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4larv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbdvt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ob2ku"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iyyfv"]
+load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168f5c5d.ctex"
+
+[node name="GameScreen" type="Node2D"]
+script = ExtResource("1_iyyfv")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 3.0
+offset_right = 1150.0
+offset_bottom = 649.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.890576, 0.744561, 0.553953, 1)
+
+[node name="gameboard-bg" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -188.0
+offset_right = 224.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.229983, 0.111487, 0.0563801, 1)
+
+[node name="menu-buttons" type="HBoxContainer" parent="Background"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 189.0
+offset_bottom = 75.0
+alignment = 1
+
+[node name="home_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+keep_pressed_outside = true
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/home_button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/home_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_i1jb3")
+expand_mode = 1
+
+[node name="help_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+keep_pressed_outside = true
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/help_button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/help_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_xpdqc")
+expand_mode = 1
+
+[node name="sound_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+keep_pressed_outside = true
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/sound_button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/sound_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_yxycf")
+expand_mode = 1
+
+[node name="textbox" type="NinePatchRect" parent="Background"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -342.0
+offset_right = 342.0
+offset_bottom = 119.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_5m38y")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="top_text" type="Label" parent="Background/textbox"]
+layout_mode = 0
+offset_left = 39.5
+offset_top = 17.0
+offset_right = 621.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("4_4larv")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="metricbox" type="NinePatchRect" parent="Background"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 389.0
+offset_right = 576.0
+offset_bottom = 326.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_5m38y")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="players" type="HBoxContainer" parent="Background"]
+visible = false
+layout_mode = 0
+offset_left = 861.0
+offset_top = 572.0
+offset_right = 1146.0
+offset_bottom = 640.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Envi" type="TextureRect" parent="Background/players"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_x06bf")
+expand_mode = 1
+
+[node name="Econ" type="TextureRect" parent="Background/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_7lprv")
+expand_mode = 1
+
+[node name="Farm" type="TextureRect" parent="Background/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_iyyfv")
+expand_mode = 1
+
+[node name="player_box" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Farm" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 1045.0
+offset_top = 527.0
+offset_right = 1143.0
+offset_bottom = 603.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iyyfv")
+icon = ExtResource("6_iyyfv")
+flat = true
+expand_icon = true
+
+[node name="Econ" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 962.0
+offset_top = 518.0
+offset_right = 1039.0
+offset_bottom = 607.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4larv")
+icon = ExtResource("5_7lprv")
+flat = true
+expand_icon = true
+
+[node name="Envi" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 885.0
+offset_top = 522.0
+offset_right = 958.0
+offset_bottom = 599.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tbdvt")
+icon = ExtResource("4_x06bf")
+flat = true
+expand_icon = true
+
+[node name="Comm" type="Button" parent="player_box"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 811.0
+offset_top = 522.0
+offset_right = 884.0
+offset_bottom = 597.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ob2ku")
+icon = SubResource("CompressedTexture2D_iyyfv")
+flat = true
+expand_icon = true
+
+[node name="option_buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 666.00006
+offset_top = 267.00003
+offset_right = 706.00006
+offset_bottom = 307.00003
+
+[node name="Wetland" type="Button" parent="option_buttons"]
+layout_mode = 0
+offset_left = -88.00006
+offset_top = -98.00003
+offset_right = 175.99994
+offset_bottom = 165.99997
+scale = Vector2(0.734375, 0.69921875)
+icon = ExtResource("11_vag41")
+
+[node name="Rangeland" type="Button" parent="option_buttons"]
+layout_mode = 0
+offset_left = -272.00006
+offset_top = 101.99998
+offset_right = -8.000061
+offset_bottom = 365.99997
+scale = Vector2(0.5625, 0.62109375)
+icon = ExtResource("10_ob2ku")
+
+[node name="Facility" type="Button" parent="option_buttons"]
+layout_mode = 0
+offset_left = -80.00006
+offset_top = 140.99997
+offset_right = 183.99994
+offset_bottom = 276.99997
+scale = Vector2(0.6562499, 0.6640628)
+icon = ExtResource("9_tbdvt")
+
+[node name="Basin" type="Button" parent="option_buttons"]
+layout_mode = 0
+offset_left = -271.0001
+offset_top = -85.00003
+offset_right = -131.48004
+offset_bottom = 58.359955
+scale = Vector2(0.78125, 0.78125)
+icon = ExtResource("8_4larv")
+
+[node name="cast_vote_text" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Use_Ability" type="Button" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 432.0
+offset_right = 941.0
+offset_bottom = 467.0
+theme = ExtResource("12_tbdvt")
+theme_override_font_sizes/font_size = 24
+text = "Use Ability"
+
+[node name="Cast_Vote" type="Button" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 965.0
+offset_top = 434.0
+offset_right = 1092.0
+offset_bottom = 469.0
+theme = ExtResource("12_tbdvt")
+theme_override_font_sizes/font_size = 24
+text = "Cast Vote"
+
+[node name="You_have_selected" type="Label" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 364.0
+offset_right = 1138.0
+offset_bottom = 416.0
+theme_override_fonts/font = ExtResource("13_ob2ku")
+theme_override_font_sizes/font_size = 24
+text = "You have selected: "
+
+[connection signal="pressed" from="cast_vote_text/Cast_Vote" to="." method="_on_cast_vote_pressed"]
