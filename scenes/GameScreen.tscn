@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://0b7ft4l4xx5k"]
+[gd_scene load_steps=12 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
 [ext_resource type="Texture2D" uid="uid://cpl3y77ciusfv" path="res://assets/sprout-lands-ui/Sprite sheet for Basic Pack.png" id="2_osnef"]
 [ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="5_nt2i5"]
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
+[ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
@@ -27,6 +28,7 @@ region = Rect2(11, 59, 26, 28)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
+offset = Vector2(0, 70)
 
 [node name="Background" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -37,21 +39,6 @@ offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.890576, 0.744561, 0.553953, 1)
-
-[node name="gameboard-bg" type="ColorRect" parent="Background"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -232.0
-offset_top = -188.0
-offset_right = 224.0
-offset_bottom = 268.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.229983, 0.111487, 0.0563801, 1)
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
 layout_mode = 0
@@ -238,3 +225,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("7_1iofb")
 expand_mode = 1
+
+[node name="GridAnchor" type="Node2D" parent="."]
+position = Vector2(570, 370)
+
+[node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
+scale = Vector2(0.6, 0.6)

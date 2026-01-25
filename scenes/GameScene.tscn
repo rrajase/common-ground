@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://daiei61uj31fv"]
+
+[ext_resource type="PackedScene" uid="uid://bvt3jvf1et4ef" path="res://scenes/GameScreen.tscn" id="1_vh257"]
+[ext_resource type="Script" uid="uid://7cps3qdtmrpl" path="res://GameManager.gd" id="2_cxv17"]
+[ext_resource type="Script" uid="uid://cyqvg0foi81bk" path="res://RoundManager.gd" id="3_18ig4"]
+[ext_resource type="Script" uid="uid://cqw8d73w5q44k" path="res://TurnManager.gd" id="4_18ig4"]
+[ext_resource type="PackedScene" uid="uid://dpr57kb12tb6h" path="res://scenes/RoundSummary.tscn" id="5_7s5hy"]
+
+[node name="GameScene" type="Node2D"]
+script = ExtResource("2_cxv17")
+
+[node name="GameScreen" parent="." instance=ExtResource("1_vh257")]
+
+[node name="RoundManager" type="Node" parent="."]
+script = ExtResource("3_18ig4")
+
+[node name="TurnManager" type="Node" parent="RoundManager"]
+script = ExtResource("4_18ig4")
+
+[node name="RoundSummaryUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RoundSummary" parent="RoundSummaryUI" instance=ExtResource("5_7s5hy")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.462
+anchor_bottom = 1.1650001
+offset_right = 1095.52
+offset_bottom = 609.4
