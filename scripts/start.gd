@@ -9,11 +9,11 @@ func _ready() -> void:
 	var econSum = get_node("Panel/Panel/Label10")
 	var fundSum = get_node("Panel/Panel/Label11")
 	
-	commSum.text = str(Global.comm) + "/25"
-	envSum.text = str(Global.env) + "/25"
-	landSum.text = str(Global.land) + "/60"
-	econSum.text = str(Global.econ) + "/25"
-	fundSum.text = str(Global.coins) + " coins"
+	commSum.text = str(Global.community) + "/25"
+	envSum.text = str(Global.environment) + "/25"
+	landSum.text = str(Global.landvalue) + "/60"
+	econSum.text = str(Global.economy) + "/25"
+	fundSum.text = str(Global.fund) + " coins"
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
