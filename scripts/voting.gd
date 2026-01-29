@@ -155,6 +155,7 @@ func all_voted() -> void:
 	for project in options:
 		if options[project] > votes:
 			winner = project
+			Global.winner = winner
 			votes = options[project]
 	
 	# check if there is a tie
@@ -185,6 +186,7 @@ func _on_next_button_pressed() -> String:
 		tiebreaker.randomize()
 		var project = tiebreaker.randi_range(0, ties.size()-1)
 		var winner = ties[project]
+		Global.winner = winner
 		$Background/textbox/top_text.text = "And the winner, is %s" % winner
 		$Background/textbox/next_button.disabled = true
 		return winner
