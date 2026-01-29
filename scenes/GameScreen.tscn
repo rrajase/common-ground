@@ -1,5 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=16 format=3 uid="uid://bvt3jvf1et4ef"]
 
+[ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
 [ext_resource type="Texture2D" uid="uid://cpl3y77ciusfv" path="res://assets/sprout-lands-ui/Sprite sheet for Basic Pack.png" id="2_osnef"]
 [ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
@@ -7,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
+[ext_resource type="PackedScene" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
 atlas = ExtResource("1_gj13t")
@@ -24,13 +27,27 @@ region = Rect2(49, 1, 14, 14)
 atlas = ExtResource("2_osnef")
 region = Rect2(11, 59, 26, 28)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_btn"]
+bg_color = Color(1, 0.867, 0.502, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="GameScreen" type="Node2D"]
+script = ExtResource("1_gamescreen")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
 offset = Vector2(0, 70)
 
 [node name="Background" type="ColorRect" parent="."]
+clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -180,6 +197,46 @@ patch_margin_left = 10
 patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
+
+[node name="MetricsTable" parent="Background/metricbox" instance=ExtResource("8_metrics")]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="MetricToggleButton" type="Button" parent="Background"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 355.0
+offset_top = 8.0
+offset_right = 389.0
+offset_bottom = 42.0
+grow_horizontal = 2
+pivot_offset = Vector2(17, 17)
+theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_colors/font_focus_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_colors/font_hover_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_toggle_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_toggle_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_toggle_btn")
+text = ">"
+
+[node name="DiscussionTimer" parent="Background" instance=ExtResource("9_discussion_timer")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 389.0
+offset_top = 334.0
+offset_right = 576.0
+offset_bottom = 434.0
+grow_horizontal = 2
 
 [node name="players" type="HBoxContainer" parent="Background"]
 layout_mode = 0
