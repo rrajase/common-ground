@@ -1,11 +1,15 @@
-[gd_scene load_steps=13 format=3 uid="uid://b1mn6vuhva7tl"]
+[gd_scene load_steps=12 format=3 uid="uid://b1mn6vuhva7tl"]
 
 [ext_resource type="Script" uid="uid://br6q1xwp6uad0" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_rfud5"]
+[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="3_7rb87"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_n1iao"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="4_uvqkm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mjef"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="Theme" id="Theme_7rb87"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1iao"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -51,44 +55,6 @@ shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7rb87"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rb87"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvqkm"]
-bg_color = Color(0.65561295, 0.513033, 3.85046e-07, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yun1k"]
-bg_color = Color(0.90739053, 0.7142936, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w1k5d"]
-
 [node name="RollToNegotiate" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -97,6 +63,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5mjef")
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -106,6 +73,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5mjef")
+metadata/_edit_lock_ = true
 
 [node name="GameText" type="Label" parent="."]
 layout_mode = 1
@@ -120,6 +88,7 @@ offset_right = 447.5
 offset_bottom = -119.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_7rb87")
 theme_override_fonts/font = ExtResource("1_rfud5")
 theme_override_font_sizes/font_size = 64
 text = "Roll to Negotiate with Big Farm Co."
@@ -127,10 +96,10 @@ horizontal_alignment = 1
 
 [node name="RollButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 427.0
-offset_top = 349.0
-offset_right = 711.0
-offset_bottom = 432.0
+anchor_left = 0.3706597
+anchor_top = 0.53858024
+anchor_right = 0.6171875
+anchor_bottom = 0.6666667
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -142,6 +111,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_rfud5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_43f8x")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7rb87")
 text = "Roll"
+metadata/_edit_use_anchors_ = true
 
 [node name="Result" type="Label" parent="."]
 layout_mode = 1
@@ -163,46 +133,31 @@ can build on the land!"
 horizontal_alignment = 1
 
 [node name="Build" type="Button" parent="."]
+visible = false
 layout_mode = 0
-offset_left = 429.0
-offset_top = 351.0
-offset_right = 713.0
-offset_bottom = 434.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_rfud5")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_n1iao")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_rfud5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_43f8x")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_7rb87")
+anchor_left = 0.3715278
+anchor_top = 0.54012346
+anchor_right = 0.6180556
+anchor_bottom = 0.66820985
+offset_bottom = 3.0517578e-05
+theme = ExtResource("3_7rb87")
 text = "Build Project"
+metadata/_edit_use_anchors_ = true
 
 [node name="NextRound" type="Button" parent="."]
+visible = false
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -116.0
-offset_top = -295.0
-offset_right = 109.0
-offset_bottom = -219.0
+anchors_preset = -1
+anchor_left = 0.3984375
+anchor_top = 0.54320985
+anchor_right = 0.59375
+anchor_bottom = 0.66049385
+offset_top = 3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme = ExtResource("4_uvqkm")
 theme_override_fonts/font = ExtResource("3_n1iao")
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_7rb87")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_uvqkm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_yun1k")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_w1k5d")
 text = "Next "
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="RollButton" to="." method="_on_button_pressed"]

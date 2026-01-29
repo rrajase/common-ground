@@ -1,7 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://cdgh8hmux0lni"]
+[gd_scene load_steps=22 format=3 uid="uid://cdgh8hmux0lni"]
 
-[ext_resource type="Script" uid="uid://damm8mpkleq5y" path="res://assets/cards/event_cards/EventScene.gd" id="1_e86ih"]
+[ext_resource type="Script" uid="uid://damm8mpkleq5y" path="res://scripts/events/EventScene.gd" id="1_e86ih"]
 [ext_resource type="StyleBox" uid="uid://d2qps2i3lk5pu" path="res://assets/cards/event_cards/event_box_style.tres" id="1_vtaix"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_fonts"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_fonts"]
 [ext_resource type="Texture2D" uid="uid://bsruyfumnba4h" path="res://assets/cards/event_cards/icons/drought.png" id="3_edhr0"]
 [ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="3_kk3b2"]
 [ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="4_4un6x"]
@@ -11,33 +13,99 @@
 [ext_resource type="Texture2D" uid="uid://c7by2vilia4g1" path="res://assets/metric_icons/landvalue-icon.svg.svg" id="6_h23d6"]
 [ext_resource type="Texture2D" uid="uid://2beyegvqxdp6" path="res://assets/metric_icons/fund.png" id="7_xmmbf"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3b2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.972549, 0.92941177, 0.6509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_shadow"]
+content_margin_left = 40.0
+content_margin_top = 30.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+bg_color = Color(0.99215686, 0.90588236, 0.6745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_effect_panel"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
 bg_color = Color(1, 0.95686275, 0.81960785, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
-corner_radius_top_left = 35
-corner_radius_top_right = 35
-corner_radius_bottom_right = 35
-corner_radius_bottom_left = 35
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_edhr0"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_ring"]
+bg_color = Color(1, 0.98, 0.94, 0.3)
 border_width_left = 8
 border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
-border_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+border_color = Color(0.8, 0.75, 0.65, 0.6)
 corner_radius_top_left = 90
 corner_radius_top_right = 90
 corner_radius_bottom_right = 90
 corner_radius_bottom_left = 90
+shadow_size = 3
+shadow_offset = Vector2(2, 2)
 
 [node name="EventScene" type="Control"]
 layout_mode = 3
@@ -53,6 +121,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = -295.0
+offset_right = -580.0
+offset_bottom = -295.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.99215686, 0.90588236, 0.6745098, 1)
@@ -70,15 +142,16 @@ offset_right = 410.0
 offset_bottom = 244.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="Background/Content"]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("3_fonts")
 theme_override_font_sizes/font_size = 60
-text = "It’s Time for an Event!"
+text = "It's Time for an Event!"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -95,16 +168,23 @@ alignment = 1
 custom_minimum_size = Vector2(260, 120)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = ExtResource("1_vtaix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Start"
 
 [node name="LoadingBox" type="Panel" parent="Background/Content"]
 visible = false
 custom_minimum_size = Vector2(1100, 200)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_vtaix")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="VBox" type="VBoxContainer" parent="Background/Content/LoadingBox"]
 layout_mode = 1
@@ -118,12 +198,16 @@ alignment = 1
 
 [node name="LoadingLabel" type="Label" parent="Background/Content/LoadingBox/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 35
 text = "Deciding..."
 horizontal_alignment = 1
 
 [node name="ShuffleLabel" type="Label" parent="Background/Content/LoadingBox/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
@@ -131,7 +215,7 @@ horizontal_alignment = 1
 visible = false
 custom_minimum_size = Vector2(1100, 520)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_vtaix")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="VBox" type="VBoxContainer" parent="Background/Content/ChosenBox"]
 layout_mode = 1
@@ -153,7 +237,7 @@ alignment = 1
 custom_minimum_size = Vector2(460, 240)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = ExtResource("1_vtaix")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="ChosenDesc" type="Label" parent="Background/Content/ChosenBox/VBox/EventCardPanel"]
 layout_mode = 1
@@ -165,6 +249,8 @@ offset_top = 50.0
 offset_right = 135.0
 offset_bottom = 85.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 40
 text = "Townsville has had a..."
 horizontal_alignment = 1
@@ -181,6 +267,8 @@ offset_top = -83.0
 offset_right = 0.5
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("3_fonts")
 theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 
@@ -191,16 +279,23 @@ layout_mode = 2
 [node name="NextButton" type="Button" parent="Background/Content/ChosenBox/VBox"]
 custom_minimum_size = Vector2(220, 80)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = ExtResource("1_vtaix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Next"
 
 [node name="EffectsBox" type="Panel" parent="Background/Content"]
 visible = false
 custom_minimum_size = Vector2(1100, 700)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_vtaix")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="VBox" type="VBoxContainer" parent="Background/Content/EffectsBox"]
 layout_mode = 1
@@ -209,14 +304,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Protection" type="Panel" parent="Background/Content/EffectsBox/VBox"]
 custom_minimum_size = Vector2(800, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = ExtResource("1_vtaix")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="ProtectionLabel" type="Label" parent="Background/Content/EffectsBox/VBox/Protection"]
 layout_mode = 1
@@ -231,7 +326,41 @@ offset_right = 0.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+
+[node name="HeadersRow" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Header0" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
+theme_override_font_sizes/font_size = 24
+text = "No Protection"
+horizontal_alignment = 1
+
+[node name="Header1" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
+theme_override_font_sizes/font_size = 24
+text = "1 Protection"
+horizontal_alignment = 1
+
+[node name="Header2" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
+theme_override_font_sizes/font_size = 24
+text = "2+ Protections"
 horizontal_alignment = 1
 
 [node name="EffectsRow" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox"]
@@ -242,7 +371,7 @@ alignment = 1
 [node name="Panel0" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kk3b2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0"]
 layout_mode = 1
@@ -273,6 +402,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Env"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -288,6 +418,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Econ"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -303,6 +434,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Comm"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -318,6 +450,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/LandValue"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -333,13 +466,14 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Money"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
 [node name="Panel1" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kk3b2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1"]
 layout_mode = 1
@@ -370,6 +504,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Env"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -385,6 +520,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Econ"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -400,6 +536,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Comm"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -415,6 +552,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/LandValue"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -430,13 +568,14 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Money"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
 [node name="Panel2" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kk3b2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2"]
 layout_mode = 1
@@ -467,6 +606,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Env"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -482,6 +622,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Econ"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -497,6 +638,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Comm"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -512,6 +654,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/LandValue"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -527,6 +670,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Money"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
@@ -538,9 +682,16 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fonts")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = ExtResource("1_vtaix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Next"
 
 [node name="IconsRow" type="HBoxContainer" parent="Background/Content"]
@@ -554,7 +705,7 @@ alignment = 1
 [node name="Icon0" type="Panel" parent="Background/Content/IconsRow"]
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_edhr0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
 [node name="Icon0Texture" type="TextureRect" parent="Background/Content/IconsRow/Icon0"]
 self_modulate = Color(0.8156863, 0.8156863, 0.8156863, 1)
@@ -578,7 +729,7 @@ stretch_mode = 5
 [node name="Icon1" type="Panel" parent="Background/Content/IconsRow"]
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_edhr0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
 [node name="Icon1Texture" type="TextureRect" parent="Background/Content/IconsRow/Icon1"]
 self_modulate = Color(0.8156863, 0.8156863, 0.8156863, 1)
@@ -602,7 +753,7 @@ stretch_mode = 5
 [node name="Icon2" type="Panel" parent="Background/Content/IconsRow"]
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_edhr0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
 [node name="Icon2Texture" type="TextureRect" parent="Background/Content/IconsRow/Icon2"]
 self_modulate = Color(0.8156863, 0.8156863, 0.8156863, 1)
@@ -622,11 +773,6 @@ grow_vertical = 2
 texture = ExtResource("5_edhr0")
 expand_mode = 4
 stretch_mode = 5
-
-[node name="Camera2D" type="Camera2D" parent="Background"]
-offset = Vector2(800, 500)
-anchor_mode = 0
-zoom = Vector2(1.8, 1.8)
 
 [node name="MainTimer" type="Timer" parent="."]
 wait_time = 4.0
