@@ -8,5 +8,8 @@
 script = ExtResource("1_gs6kc")
 
 [node name="TestLandOptionCardScene" parent="." instance=ExtResource("3_gs6kc")]
+metadata/_edit_use_anchors_ = true
 
 [node name="GridScene" parent="." instance=ExtResource("1_poq1w")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
