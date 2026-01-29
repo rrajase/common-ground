@@ -1,40 +1,40 @@
 [gd_scene load_steps=22 format=3 uid="uid://0b7ft4l4xx5k"]
 
-[ext_resource type="Script" uid="uid://dntfbcuukbkbx" path="res://scripts/main_screen.gd" id="1_1agfe"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_50uwr"]
-[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="3_50uwr"]
-[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
-[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="5_nt2i5"]
-[ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="5_omtq4"]
-[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
-[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
+[ext_resource type="Script" uid="uid://dntfbcuukbkbx" path="res://scripts/main_screen.gd" id="1_wx6og"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_1iofb"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="3_mfff6"]
+[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="4_itox2"]
+[ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="5_srnt6"]
+[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="6_hv6d7"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="7_hshbf"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="8_cjvrw"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="9_jtgoe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0kku"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q27m3"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(33, 34, 14, 13)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d0kku"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(160, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(65, 1, 14, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ms6rp"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ms6rp"]
@@ -62,7 +62,7 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_omtq4"]
-atlas = ExtResource("1_gj13t")
+atlas = ExtResource("3_mfff6")
 region = Rect2(48, 32, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g2uh"]
@@ -77,7 +77,7 @@ anti_aliasing = false
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_1agfe")
+script = ExtResource("1_wx6og")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 visible = false
@@ -122,7 +122,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("2_50uwr")
+theme = ExtResource("2_1iofb")
 theme_override_colors/icon_focus_color = Color(0.7019608, 0.078431375, 0.078431375, 1)
 theme_override_colors/icon_hover_color = Color(0.7019608, 0.078431375, 0.078431375, 1)
 keep_pressed_outside = true
@@ -155,7 +155,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("2_50uwr")
+theme = ExtResource("2_1iofb")
 keep_pressed_outside = true
 icon = SubResource("AtlasTexture_d0kku")
 clip_text = true
@@ -186,7 +186,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("2_50uwr")
+theme = ExtResource("2_1iofb")
 keep_pressed_outside = true
 icon = SubResource("AtlasTexture_ms6rp")
 clip_text = true
@@ -222,7 +222,7 @@ offset_left = -342.0
 offset_right = 342.0
 offset_bottom = 119.0
 grow_horizontal = 2
-theme = ExtResource("3_50uwr")
+theme = ExtResource("4_itox2")
 theme_override_styles/panel = SubResource("StyleBoxFlat_ms6rp")
 
 [node name="cardbox" type="Panel" parent="Background"]
@@ -238,7 +238,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_nkv16")
 
-[node name="NinePatchRect" type="Panel" parent="Background/cardbox"]
+[node name="tab" type="Panel" parent="Background/cardbox"]
 show_behind_parent = true
 clip_contents = true
 layout_mode = 0
@@ -248,7 +248,7 @@ offset_right = 116.0
 offset_bottom = 9.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lf8d6")
 
-[node name="cardBoxTab" type="Button" parent="Background/cardbox/NinePatchRect"]
+[node name="cardBoxTab" type="Button" parent="Background/cardbox/tab"]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -256,7 +256,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_50uwr")
+theme = ExtResource("2_1iofb")
 toggle_mode = true
 icon = SubResource("AtlasTexture_omtq4")
 flat = true
@@ -287,35 +287,35 @@ vertical_scroll_mode = 0
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="MiniProjectCard" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="MiniProjectCard2" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard2" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard3" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard3" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard4" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard4" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard5" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard5" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard6" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard6" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard7" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard7" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard8" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard8" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard9" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard9" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
-[node name="MiniProjectCard10" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_omtq4")]
+[node name="MiniProjectCard10" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_srnt6")]
 layout_mode = 2
 
 [node name="players" type="HBoxContainer" parent="Background/cardbox"]
@@ -333,7 +333,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("4_5m38y")
+texture = ExtResource("6_hv6d7")
 expand_mode = 1
 
 [node name="env_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -342,7 +342,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("5_nt2i5")
+texture = ExtResource("7_hshbf")
 expand_mode = 1
 
 [node name="econ_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -351,7 +351,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("6_wx6og")
+texture = ExtResource("8_cjvrw")
 expand_mode = 1
 
 [node name="farmer_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -360,7 +360,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("7_1iofb")
+texture = ExtResource("9_jtgoe")
 expand_mode = 1
 
 [node name="metricbox" type="Panel" parent="Background"]
@@ -375,4 +375,4 @@ offset_bottom = 326.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3g2uh")
 
-[connection signal="pressed" from="Background/cardbox/NinePatchRect/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
+[connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
