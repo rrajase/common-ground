@@ -1,7 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://bfqwrq6m5wwni"]
+[gd_scene load_steps=24 format=3 uid="uid://smn3xmf8ntj6"]
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
-[ext_resource type="Script" path="res://scripts/voting.gd" id="1_iyyfv"]
+[ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
 [ext_resource type="Texture2D" uid="uid://cpl3y77ciusfv" path="res://assets/sprout-lands-ui/Sprite sheet for Basic Pack.png" id="2_e6lpg"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_4larv"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="4_x06bf"]
