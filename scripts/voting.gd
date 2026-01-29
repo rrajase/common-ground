@@ -42,6 +42,7 @@ func _available_players() -> void:
 	$Background/textbox/top_text.text = "Click on a player to cast their vote."
 	$cast_vote_text.visible = false
 	$Background/textbox/next_button.visible = false
+	$Background/textbox/summary_button.visible = false
 	if voted["Community Leader"] == true:
 		$player_box/Comm.disabled = true
 	else:
@@ -188,9 +189,15 @@ func _on_next_button_pressed() -> String:
 		var winner = ties[project]
 		Global.winner = winner
 		$Background/textbox/top_text.text = "And the winner, is %s" % winner
-		$Background/textbox/next_button.disabled = true
+		$Background/textbox/next_button.visible = false
+		$Background/textbox/summary_button.visible = true
 		return winner
 	else:
-		$Background/textbox/next_button.disabled = true
+		$Background/textbox/next_button.visible = false
+		$Background/textbox/summary_button.visible = true
 		return ties[0]
 		
+
+
+func _on_summary_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/summary.tscn")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://smn3xmf8ntj6"]
+[gd_scene load_steps=24 format=3 uid="uid://st333ngj3vll"]
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
@@ -192,6 +192,16 @@ offset_bottom = 100.0
 theme_override_fonts/font = ExtResource("4_4larv")
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
+
+[node name="summary_button" type="Button" parent="Background/textbox"]
+layout_mode = 0
+offset_left = 597.5
+offset_top = 69.0
+offset_right = 672.5
+offset_bottom = 110.0
+theme = ExtResource("5_ob2ku")
+theme_override_font_sizes/font_size = 24
+text = "Next"
 
 [node name="next_button" type="Button" parent="Background/textbox"]
 layout_mode = 0
@@ -399,5 +409,6 @@ text = "Goal:
 
 Ability:"
 
+[connection signal="pressed" from="Background/textbox/summary_button" to="." method="_on_summary_button_pressed"]
 [connection signal="pressed" from="Background/textbox/next_button" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="cast_vote_text/Cast_Vote" to="." method="_on_cast_vote_pressed"]
