@@ -34,6 +34,11 @@ var protection_count: int = 1     # TODO: set from the main game
 @onready var panel1: Panel             = $Background/Content/EffectsBox/VBox/EffectsRow/Panel1
 @onready var panel2: Panel             = $Background/Content/EffectsBox/VBox/EffectsRow/Panel2
 
+# Header labels for effect panels
+@onready var header0: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header0
+@onready var header1: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header1
+@onready var header2: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header2
+
 @onready var main_timer: Timer         = $MainTimer
 @onready var shuffle_timer: Timer      = $ShuffleTimer
 
@@ -54,7 +59,7 @@ var protection_count: int = 1     # TODO: set from the main game
 # VISUAL CONSTANTS
 # -------------------------------------------------------------------
 
-const ICON_GRAY      := Color(0.45, 0.45, 0.45, 0.8)
+const ICON_GRAY      := Color(0.75, 0.75, 0.75, 1.0)  # lighter gray for inactive icons
 const ICON_NORMAL    := Color(1, 1, 1, 1)
 
 const ICON_RING_COLORS := [
@@ -65,8 +70,14 @@ const ICON_RING_COLORS := [
 
 const PANEL_BG_ACTIVE      := Color("#FFF3C4")  # yellow
 const PANEL_BG_INACTIVE    := Color("#E6E6E6")  # gray
-const PANEL_BORDER_ACTIVE  := Color("#C67A00")
+const PANEL_BORDER_ACTIVE  := Color("#DF5718")  # orange
 const PANEL_BORDER_INACTIVE:= Color("#BEBEBE")
+
+const PANEL_BORDER_WIDTH_ACTIVE   := 6
+const PANEL_BORDER_WIDTH_INACTIVE := 3
+
+const HEADER_COLOR_ACTIVE   := Color("#DF5718")  # orange
+const HEADER_COLOR_INACTIVE := Color(0.4, 0.4, 0.4, 1)  # gray
 
 const TEXT_ACTIVE   := Color(0.15, 0.15, 0.15)
 const TEXT_INACTIVE := Color(0.65, 0.65, 0.65)
@@ -142,14 +153,24 @@ func _extract_stats(stats_node: Node) -> Array:
 
 func _reset_icons() -> void:
 	for i in icon_panels.size():
-		icon_panels[i].modulate = ICON_GRAY
-		icon_textures[i].modulate = ICON_GRAY
+		# Reset ring border to light muted color
+		var sb := icon_panels[i].get("theme_override_styles/panel") as StyleBoxFlat
+		if sb != null:
+			sb = sb.duplicate() as StyleBoxFlat
+			sb.border_color = Color(0.8, 0.75, 0.65, 0.6)  # warm light beige
+			icon_panels[i].add_theme_stylebox_override("panel", sb)
+		icon_textures[i].self_modulate = ICON_GRAY
 
 func _highlight_icon(index: int) -> void:
 	_reset_icons()
 	if index >= 0 and index < icon_panels.size():
-		icon_panels[index].modulate   = ICON_RING_COLORS[index]
-		icon_textures[index].modulate = ICON_NORMAL
+		# Set ring border to event-specific accent color
+		var sb := icon_panels[index].get("theme_override_styles/panel") as StyleBoxFlat
+		if sb != null:
+			sb = sb.duplicate() as StyleBoxFlat
+			sb.border_color = ICON_RING_COLORS[index]
+			icon_panels[index].add_theme_stylebox_override("panel", sb)
+		icon_textures[index].self_modulate = ICON_NORMAL
 
 # -------------------------------------------------------------------
 # STATE 0: START
@@ -272,9 +293,17 @@ func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> 
 		if is_active:
 			sb.bg_color     = PANEL_BG_ACTIVE
 			sb.border_color = PANEL_BORDER_ACTIVE
+			sb.border_width_left   = PANEL_BORDER_WIDTH_ACTIVE
+			sb.border_width_top    = PANEL_BORDER_WIDTH_ACTIVE
+			sb.border_width_right  = PANEL_BORDER_WIDTH_ACTIVE
+			sb.border_width_bottom = PANEL_BORDER_WIDTH_ACTIVE
 		else:
 			sb.bg_color     = PANEL_BG_INACTIVE
 			sb.border_color = PANEL_BORDER_INACTIVE
+			sb.border_width_left   = PANEL_BORDER_WIDTH_INACTIVE
+			sb.border_width_top    = PANEL_BORDER_WIDTH_INACTIVE
+			sb.border_width_right  = PANEL_BORDER_WIDTH_INACTIVE
+			sb.border_width_bottom = PANEL_BORDER_WIDTH_INACTIVE
 		panel.add_theme_stylebox_override("panel", sb)
 
 	# Update icons + labels
@@ -290,6 +319,26 @@ func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> 
 			label.modulate = TEXT_INACTIVE
 			icon.modulate  = ICON_FADED
 
+func _update_header_labels() -> void:
+	var headers := [header0, header1, header2]
+	var base_texts := ["No Protection", "1 Protection", "2+ Protections"]
+
+	for i in headers.size():
+		var is_active: bool
+		if i == 0:
+			is_active = protection_count == 0
+		elif i == 1:
+			is_active = protection_count == 1
+		else:
+			is_active = protection_count >= 2
+
+		if is_active:
+			headers[i].text = base_texts[i] + " (You)"
+			headers[i].add_theme_color_override("font_color", HEADER_COLOR_ACTIVE)
+		else:
+			headers[i].text = base_texts[i]
+			headers[i].add_theme_color_override("font_color", HEADER_COLOR_INACTIVE)
+
 func _populate_effect_panels() -> void:
 	var values0 := _effects_for_level(0)
 	var values1 := _effects_for_level(1)
@@ -298,6 +347,8 @@ func _populate_effect_panels() -> void:
 	_fill_panel(effect_panels[0], panel_items[0], values0, protection_count == 0)
 	_fill_panel(effect_panels[1], panel_items[1], values1, protection_count == 1)
 	_fill_panel(effect_panels[2], panel_items[2], values2, protection_count >= 2)
+
+	_update_header_labels()
 
 func _populate_effects_screen() -> void:
 	var event_name_lower := chosen_event.name.to_lower()
