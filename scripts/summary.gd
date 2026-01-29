@@ -33,15 +33,15 @@ func _ready() -> void:
 			win = card
 		
 		# Update metrics		
-		Global.env += card.per_round_env
-		Global.comm += card.per_round_comm
-		Global.econ += card.per_round_econ
+		Global.environment += card.per_round_env
+		Global.community += card.per_round_comm
+		Global.economy += card.per_round_econ
 		
-	Global.env += win.env
-	Global.comm += win.comm
-	Global.econ += win.econ
-	Global.land += win.land_value
-	Global.coins -= win.cost
+	Global.environment += win.env
+	Global.community += win.comm
+	Global.economy += win.econ
+	Global.landvalue += win.land_value
+	Global.fund -= win.cost
 	
 	var commSum = get_node("Panel/Panel/Label7")
 	var envSum = get_node("Panel/Panel/Label8")
@@ -49,11 +49,11 @@ func _ready() -> void:
 	var econSum = get_node("Panel/Panel/Label10")
 	var fundSum = get_node("Panel/Panel/Label11")
 	
-	commSum.text = str(Global.comm) + "/25"
-	envSum.text = str(Global.env) + "/25"
-	landSum.text = str(Global.land) + "/60"
-	econSum.text = str(Global.econ) + "/25"
-	fundSum.text = str(Global.coins) + " coins"
+	commSum.text = str(Global.community) + "/25"
+	envSum.text = str(Global.environment) + "/25"
+	landSum.text = str(Global.landvalue) + "/60"
+	econSum.text = str(Global.economy) + "/25"
+	fundSum.text = str(Global.fund) + " coins"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
