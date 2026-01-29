@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://smn3xmf8ntj6"]
+[gd_scene load_steps=24 format=3 uid="uid://smn3xmf8ntj6"]
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_4larv"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="4_x06bf"]
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="5_7lprv"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_ob2ku"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="6_iyyfv"]
 [ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="8_4larv"]
 [ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="9_tbdvt"]
@@ -192,14 +193,24 @@ theme_override_fonts/font = ExtResource("4_4larv")
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
 
+[node name="next_button" type="Button" parent="Background/textbox"]
+layout_mode = 0
+offset_left = 597.5
+offset_top = 69.0
+offset_right = 672.5
+offset_bottom = 110.0
+theme = ExtResource("5_ob2ku")
+theme_override_font_sizes/font_size = 24
+text = "Next"
+
 [node name="metricbox" type="NinePatchRect" parent="Background"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 389.0
-offset_right = 576.0
+offset_left = 378.5
+offset_right = 565.5
 offset_bottom = 326.0
 grow_horizontal = 2
 texture = SubResource("AtlasTexture_5m38y")
@@ -219,7 +230,6 @@ theme_override_constants/separation = 15
 alignment = 1
 
 [node name="Envi" type="TextureRect" parent="Background/players"]
-visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -254,10 +264,10 @@ offset_bottom = 40.0
 
 [node name="Farm" type="Button" parent="player_box"]
 layout_mode = 0
-offset_left = 1045.0
-offset_top = 527.0
-offset_right = 1143.0
-offset_bottom = 603.0
+offset_left = 1042.0
+offset_top = 561.0
+offset_right = 1140.0
+offset_bottom = 637.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_iyyfv")
 icon = ExtResource("6_iyyfv")
 flat = true
@@ -265,10 +275,10 @@ expand_icon = true
 
 [node name="Econ" type="Button" parent="player_box"]
 layout_mode = 0
-offset_left = 962.0
-offset_top = 518.0
-offset_right = 1039.0
-offset_bottom = 607.0
+offset_left = 963.0
+offset_top = 552.0
+offset_right = 1040.0
+offset_bottom = 641.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_4larv")
 icon = ExtResource("5_7lprv")
 flat = true
@@ -276,10 +286,10 @@ expand_icon = true
 
 [node name="Envi" type="Button" parent="player_box"]
 layout_mode = 0
-offset_left = 885.0
-offset_top = 522.0
-offset_right = 958.0
-offset_bottom = 599.0
+offset_left = 886.0
+offset_top = 561.0
+offset_right = 959.0
+offset_bottom = 638.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_tbdvt")
 icon = ExtResource("4_x06bf")
 flat = true
@@ -289,9 +299,9 @@ expand_icon = true
 texture_filter = 1
 layout_mode = 0
 offset_left = 811.0
-offset_top = 522.0
+offset_top = 561.0
 offset_right = 884.0
-offset_bottom = 597.0
+offset_bottom = 636.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ob2ku")
 icon = SubResource("CompressedTexture2D_iyyfv")
 flat = true
@@ -347,34 +357,47 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Use_Ability" type="Button" parent="cast_vote_text"]
+[node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 814.0
-offset_top = 432.0
-offset_right = 941.0
-offset_bottom = 467.0
+offset_left = 816.0
+offset_top = 398.0
+offset_right = 959.0
+offset_bottom = 435.0
 theme = ExtResource("12_tbdvt")
 theme_override_font_sizes/font_size = 24
 text = "Use Ability"
 
 [node name="Cast_Vote" type="Button" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 965.0
-offset_top = 434.0
-offset_right = 1092.0
-offset_bottom = 469.0
+offset_left = 1003.0
+offset_top = 403.0
+offset_right = 1130.0
+offset_bottom = 438.0
 theme = ExtResource("12_tbdvt")
 theme_override_font_sizes/font_size = 24
 text = "Cast Vote"
 
 [node name="You_have_selected" type="Label" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 816.0
-offset_top = 364.0
-offset_right = 1138.0
-offset_bottom = 416.0
+offset_left = 814.0
+offset_top = 343.0
+offset_right = 1136.0
+offset_bottom = 395.0
 theme_override_fonts/font = ExtResource("13_ob2ku")
 theme_override_font_sizes/font_size = 24
 text = "You have selected: "
 
+[node name="goal_and_ability" type="Label" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 818.0
+offset_top = 455.0
+offset_right = 1064.0
+offset_bottom = 536.0
+theme_override_fonts/font = ExtResource("13_ob2ku")
+theme_override_font_sizes/font_size = 24
+text = "Goal:
+
+Ability:"
+
+[connection signal="pressed" from="Background/textbox/next_button" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="cast_vote_text/Cast_Vote" to="." method="_on_cast_vote_pressed"]
