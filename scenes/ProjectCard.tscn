@@ -1,9 +1,9 @@
 [gd_scene load_steps=22 format=3 uid="uid://s0628vbgufy1"]
 
-[ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_8o0bf"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_gh00t"]
-[ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="2_pffrh"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="3_pffrh"]
+[ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_v44ek"]
+[ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="3_b2ix5"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="4_c2skx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
 bg_color = Color(1, 0.9137255, 0.6901961, 1)
@@ -48,7 +48,7 @@ border_width_right = 4
 border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oxm08"]
-atlas = ExtResource("3_pffrh")
+atlas = ExtResource("4_c2skx")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wq61i"]
@@ -70,7 +70,7 @@ border_width_right = 4
 border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eoarx"]
-atlas = ExtResource("3_pffrh")
+atlas = ExtResource("4_c2skx")
 region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ipgx"]
@@ -89,7 +89,7 @@ border_width_right = 4
 border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k5ds3"]
-atlas = ExtResource("3_pffrh")
+atlas = ExtResource("4_c2skx")
 region = Rect2(16, 16, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpfok"]
@@ -108,7 +108,7 @@ border_width_right = 4
 border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e56yg"]
-atlas = ExtResource("3_pffrh")
+atlas = ExtResource("4_c2skx")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f077j"]
@@ -126,7 +126,7 @@ corner_radius_bottom_left = 50
 anti_aliasing = false
 
 [node name="ProjectCardScene" type="Node2D"]
-script = ExtResource("1_8o0bf")
+script = ExtResource("1_uhetf")
 
 [node name="cardBase" type="Panel" parent="."]
 offset_right = 320.0
@@ -142,7 +142,7 @@ offset_right = 297.0
 offset_bottom = 67.0
 tooltip_text = "project name"
 theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
-theme_override_fonts/font = ExtResource("1_gh00t")
+theme_override_fonts/font = ExtResource("2_v44ek")
 theme_override_font_sizes/font_size = 40
 text = "Stormwater Basin"
 horizontal_alignment = 1
@@ -161,7 +161,7 @@ offset_left = 12.0
 offset_top = 11.0
 offset_right = 132.0
 offset_bottom = 131.0
-texture = ExtResource("2_pffrh")
+texture = ExtResource("3_b2ix5")
 
 [node name="protectionBox" type="Panel" parent="cardBase"]
 layout_mode = 0
@@ -179,7 +179,7 @@ offset_top = 3.0
 offset_right = 273.0
 offset_bottom = 32.0
 theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
-theme_override_fonts/font = ExtResource("1_gh00t")
+theme_override_fonts/font = ExtResource("2_v44ek")
 theme_override_font_sizes/font_size = 28
 text = "flood protection"
 horizontal_alignment = 1
@@ -395,7 +395,7 @@ offset_top = 368.0
 offset_right = 294.0
 offset_bottom = 443.0
 theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
-theme_override_fonts/font = ExtResource("1_gh00t")
+theme_override_fonts/font = ExtResource("2_v44ek")
 theme_override_font_sizes/font_size = 22
 text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
 horizontal_alignment = 1

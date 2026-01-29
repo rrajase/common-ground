@@ -39,7 +39,6 @@ func _on_park_button_pressed() -> void:
 	land.text = str(resource.land_value)
 	desc.text = resource.description
 	cost.text = str(resource.cost)
-	print(link.text)
 
 
 func _on_basin_button_pressed() -> void:
