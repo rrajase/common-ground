@@ -36,3 +36,6 @@ var community_goal = 100
 var economy_goal = 100
 var environment_goal = 100
 var landvalue_goal = 100
+
+var winner = ""
+var chosen = []
