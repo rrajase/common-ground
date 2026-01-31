@@ -21,9 +21,6 @@ var ties = []
 var options = {'Basin' : 0, 'Facility': 0, 'Rangeland': 0, 'Wetland': 0}
 var voted = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 
-# TODO: I think this should be a global variable eventually, so this is a placeholder
-var used_ability = {"Community Leader": false, "Environmentalist": true, "Green Economist": false, "Local Farmer": false}
-
 func _ready() -> void:
 	# bind buttons to roles
 	for player in players:
@@ -102,7 +99,7 @@ func choose_player(role: Button) -> void:
 	$cast_vote_text/Use_Ability.button_pressed = false
 	
 	#if can't use ability (already used it or is local farmer)
-	if voter == "Local Farmer" or used_ability[voter] == true:
+	if voter == "Local Farmer" or Global.used_ability[voter] == true:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
@@ -126,7 +123,7 @@ func _on_cast_vote_pressed() -> void:
 
 	# if the community leader uses their ability
 	if voter == "Community Leader" and $cast_vote_text/Use_Ability.button_pressed == true:
-		used_ability["Community Leader"] = true
+		Global.used_ability["Community Leader"] = true
 		options[selected] += 2
 	else:
 		options[selected] += 1

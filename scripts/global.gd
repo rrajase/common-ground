@@ -37,5 +37,7 @@ var economy_goal = 100
 var environment_goal = 100
 var landvalue_goal = 100
 
+var used_ability = {"Community Leader": false, "Environmentalist": true, "Green Economist": false, "Local Farmer": false}
+
 var winner = ""
 var chosen = []
