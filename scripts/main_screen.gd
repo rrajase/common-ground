@@ -1,8 +1,8 @@
-extends Control
+extends Node2D
 
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_tab = get_node("Background/cardbox/NinePatchRect/cardBoxTab")
-@onready var gameboardBox = get_node("Background/gameboard-bg")
+@onready var gameboardBox = get_node("GridAnchor/GridScene")
 var cardbox_shown = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -13,3 +13,4 @@ metadata/_edit_use_anchors_ = true
 [node name="GridScene" parent="." instance=ExtResource("1_poq1w")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)
