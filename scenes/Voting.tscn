@@ -1,7 +1,4 @@
 [gd_scene load_steps=24 format=3 uid="uid://st333ngj3vll"]
-=======
-[gd_scene load_steps=25 format=3 uid="uid://smn3xmf8ntj6"]
->>>>>>> c0eb239f949c977f7ca7da24b3c55b8e6077ca46
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
