@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 [gd_scene load_steps=24 format=3 uid="uid://st333ngj3vll"]
+=======
+[gd_scene load_steps=25 format=3 uid="uid://smn3xmf8ntj6"]
+>>>>>>> c0eb239f949c977f7ca7da24b3c55b8e6077ca46
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
@@ -10,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="6_iyyfv"]
 [ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="8_4larv"]
 [ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="9_tbdvt"]
+[ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="9_vag41"]
 [ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="10_ob2ku"]
 [ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="11_vag41"]
 [ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="12_tbdvt"]
@@ -213,6 +218,43 @@ theme = ExtResource("5_ob2ku")
 theme_override_font_sizes/font_size = 24
 text = "Next"
 
+[node name="players" type="HBoxContainer" parent="Background/textbox/next_button"]
+visible = false
+layout_mode = 0
+offset_left = 28.0
+offset_top = 503.0
+offset_right = 313.0
+offset_bottom = 571.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Envi" type="TextureRect" parent="Background/textbox/next_button/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_x06bf")
+expand_mode = 1
+
+[node name="Econ" type="TextureRect" parent="Background/textbox/next_button/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_7lprv")
+expand_mode = 1
+
+[node name="Farm" type="TextureRect" parent="Background/textbox/next_button/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_iyyfv")
+expand_mode = 1
+
 [node name="metricbox" type="NinePatchRect" parent="Background"]
 texture_filter = 1
 layout_mode = 1
@@ -229,42 +271,12 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="players" type="HBoxContainer" parent="Background"]
-visible = false
-layout_mode = 0
-offset_left = 861.0
-offset_top = 572.0
-offset_right = 1146.0
-offset_bottom = 640.0
-theme_override_constants/separation = 15
-alignment = 1
+[node name="GridAnchor" type="Node2D" parent="Background"]
+position = Vector2(1393, 822)
 
-[node name="Envi" type="TextureRect" parent="Background/players"]
-texture_filter = 1
-custom_minimum_size = Vector2(60, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("4_x06bf")
-expand_mode = 1
-
-[node name="Econ" type="TextureRect" parent="Background/players"]
-texture_filter = 1
-custom_minimum_size = Vector2(60, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("5_7lprv")
-expand_mode = 1
-
-[node name="Farm" type="TextureRect" parent="Background/players"]
-texture_filter = 1
-custom_minimum_size = Vector2(60, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("6_iyyfv")
-expand_mode = 1
+[node name="GridScene" parent="Background/GridAnchor" instance=ExtResource("9_vag41")]
+position = Vector2(-819, -456)
+scale = Vector2(0.6, 0.6)
 
 [node name="player_box" type="Control" parent="."]
 layout_mode = 3
@@ -327,39 +339,43 @@ offset_bottom = 307.00003
 
 [node name="Wetland" type="Button" parent="option_buttons"]
 layout_mode = 0
-offset_left = -88.00006
-offset_top = -98.00003
-offset_right = 175.99994
-offset_bottom = 165.99997
+offset_left = -18.000061
+offset_top = -125.00006
+offset_right = 183.5318
+offset_bottom = 88.09497
 scale = Vector2(0.734375, 0.69921875)
 icon = ExtResource("11_vag41")
+expand_icon = true
 
 [node name="Rangeland" type="Button" parent="option_buttons"]
 layout_mode = 0
-offset_left = -272.00006
-offset_top = 101.99998
-offset_right = -8.000061
-offset_bottom = 365.99997
+offset_left = -317.00006
+offset_top = 181.99994
+offset_right = -62.777832
+offset_bottom = 421.84906
 scale = Vector2(0.5625, 0.62109375)
 icon = ExtResource("10_ob2ku")
+expand_icon = true
 
 [node name="Facility" type="Button" parent="option_buttons"]
 layout_mode = 0
-offset_left = -80.00006
-offset_top = 140.99997
-offset_right = 183.99994
-offset_bottom = 276.99997
+offset_left = -15.000061
+offset_top = 180.99994
+offset_right = 209.0
+offset_bottom = 294.41168
 scale = Vector2(0.6562499, 0.6640628)
 icon = ExtResource("9_tbdvt")
+expand_icon = true
 
 [node name="Basin" type="Button" parent="option_buttons"]
 layout_mode = 0
-offset_left = -271.0001
-offset_top = -85.00003
-offset_right = -131.48004
-offset_bottom = 58.359955
+offset_left = -249.00006
+offset_top = -50.000023
+offset_right = -157.80005
+offset_bottom = 42.15995
 scale = Vector2(0.78125, 0.78125)
 icon = ExtResource("8_4larv")
+expand_icon = true
 
 [node name="cast_vote_text" type="Control" parent="."]
 layout_mode = 3

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://b1hqwei40nhph"]
 
-[ext_resource type="Script" uid="uid://cpac568n0045l" path="res://scripts/TestCardAndDrag.gd" id="1_gs6kc"]
+[ext_resource type="Script" uid="uid://cklatrtcf2jvq" path="res://scripts/TestCardAndDrag.gd" id="1_gs6kc"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="1_poq1w"]
 [ext_resource type="PackedScene" uid="uid://cc5hcxvoy805a" path="res://scenes/TestLandOptionCardScene.tscn" id="3_gs6kc"]
 
