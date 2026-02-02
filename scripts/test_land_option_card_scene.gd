@@ -5,7 +5,7 @@ var card_ui_scene = preload("res://scenes/LandOptionCard.tscn")
 
 func _ready():
 	#display_cards("res://assets/cards/option_cards/data")
-	card_container.global_position = Vector2(-950, -500)
+	card_container.global_position = Vector2(0, 0)
 
 func display_cards(path):
 	var dir = DirAccess.open(path)
