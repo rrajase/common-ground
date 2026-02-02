@@ -2,7 +2,11 @@ extends Node2D
 
 @onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_toggle_button: Button = $Background/MetricToggleButton
+@onready var metrics_table: Control = $Background/metricbox/MetricsTable
 @onready var discussion_timer: Control = $Background/DiscussionTimer
+
+const COMPACT_WIDTH: float = 80.0  # Width showing icons + values in compact mode
+const COMPACT_HEIGHT: float = 220.0  # Height for compact mode (4 metrics + fund)
 
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
@@ -16,6 +20,8 @@ var current_metrics_tween: Tween
 # Store initial positions
 var metricbox_shown_left: float
 var metricbox_shown_right: float
+var metricbox_shown_top: float
+var metricbox_shown_bottom: float
 var metrics_button_shown_left: float
 var metrics_button_shown_right: float
 
@@ -23,6 +29,8 @@ func _ready() -> void:
 	# Store the metrics positions
 	metricbox_shown_left = metricbox.offset_left
 	metricbox_shown_right = metricbox.offset_right
+	metricbox_shown_top = metricbox.offset_top
+	metricbox_shown_bottom = metricbox.offset_bottom
 	metrics_button_shown_left = metrics_toggle_button.offset_left
 	metrics_button_shown_right = metrics_toggle_button.offset_right
 	slide_distance = (metricbox_shown_right - metricbox_shown_left)
@@ -32,10 +40,14 @@ func _ready() -> void:
 	# Hide timer initially
 	discussion_timer.visible = false
 
+	# Connect discussion timer signals to transition to voting
+	discussion_timer.timer_ended.connect(_on_discussion_timer_ended)
+	discussion_timer.timer_ended_early.connect(_on_discussion_timer_ended)
+
 	# TODO: Remove after implementing discussion timer - shows timer on load
-	# call_deferred("_test_show_timer")
-
-
+	#call_deferred("_test_show_timer")
+#
+#
 #func _test_show_timer() -> void:
 	#show_discussion_timer()
 	#discussion_timer.start_timer()
@@ -50,20 +62,32 @@ func _on_metrics_toggle_pressed() -> void:
 	current_metrics_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 
 	if is_metrics_visible:
-		# Hide the metrics - slide to the right
-		current_metrics_tween.tween_property(metricbox, "offset_left", metricbox_shown_left + slide_distance, 0.5)
-		current_metrics_tween.parallel().tween_property(metricbox, "offset_right", metricbox_shown_right + slide_distance, 0.5)
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_left", metrics_button_shown_left + slide_distance, 0.5)
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_right", metrics_button_shown_right + slide_distance, 0.5)
-		# Rotate arrow to point left (indicating "click to show")
+		# Collapse to compact mode - shrink width and height
+		var compact_left = metricbox_shown_right - COMPACT_WIDTH
+		var compact_bottom = metricbox_shown_top + COMPACT_HEIGHT
+		var button_offset = compact_left - metricbox_shown_left
+
+		# Set compact mode immediately (before tween starts)
+		metrics_table.set_compact_mode(true)
+
+		# Tween the metricbox size
+		current_metrics_tween.tween_property(metricbox, "offset_left", compact_left, 0.5)
+		current_metrics_tween.parallel().tween_property(metricbox, "offset_bottom", compact_bottom, 0.5)
+		# Move the toggle button with the metricbox
+		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_left", metrics_button_shown_left + button_offset, 0.5)
+		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_right", metrics_button_shown_right + button_offset, 0.5)
+		# Rotate arrow to point left (indicating "click to expand")
 		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "rotation_degrees", 180.0, 0.3)
 	else:
-		# Show the metrics - slide back
+		# Expand to full mode - restore full size
+		# Restore compact mode first
+		metrics_table.set_compact_mode(false)
+
 		current_metrics_tween.tween_property(metricbox, "offset_left", metricbox_shown_left, 0.5)
-		current_metrics_tween.parallel().tween_property(metricbox, "offset_right", metricbox_shown_right, 0.5)
+		current_metrics_tween.parallel().tween_property(metricbox, "offset_bottom", metricbox_shown_bottom, 0.5)
 		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_left", metrics_button_shown_left, 0.5)
 		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_right", metrics_button_shown_right, 0.5)
-		# Rotate arrow to point right (indicating "click to hide")
+		# Rotate arrow to point right (indicating "click to collapse")
 		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "rotation_degrees", 0.0, 0.3)
 
 	is_metrics_visible = !is_metrics_visible
@@ -75,6 +99,11 @@ func show_discussion_timer() -> void:
 
 func hide_discussion_timer() -> void:
 	discussion_timer.visible = false
+
+
+func _on_discussion_timer_ended() -> void:
+	get_tree().change_scene_to_file("res://scenes/Voting.tscn")
+
 
 # tweening to hide/show cardbox scroll
 func _on_card_box_tab_pressed() -> void:

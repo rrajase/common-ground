@@ -1,6 +1,6 @@
-[gd_scene load_steps=25 format=3 uid="uid://0b7ft4l4xx5k"]
+[gd_scene load_steps=25 format=3 uid="uid://bvt3jvf1et4ef"]
 
-[ext_resource type="Script" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
+[ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_1iofb"]
 [ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
-[ext_resource type="PackedScene" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
@@ -264,9 +264,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = 389.0
-offset_top = 334.0
+offset_top = 350.0
 offset_right = 576.0
-offset_bottom = 434.0
+offset_bottom = 450.0
 grow_horizontal = 2
 
 [node name="cardbox" type="Panel" parent="Background"]

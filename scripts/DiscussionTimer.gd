@@ -3,8 +3,8 @@ extends Control
 signal timer_ended
 signal timer_ended_early
 
-@onready var time_label: Label = $TimerPanel/VBoxContainer/TimeLabel
-@onready var end_early_button: Button = $TimerPanel/VBoxContainer/EndEarlyButton
+@onready var time_label: Label = $VBoxContainer/TimerPanel/TimeLabel
+@onready var end_early_button: Button = $VBoxContainer/EndEarlyButton
 
 var time_remaining: float = 120.0  # 2 minutes in seconds
 var is_running: bool = false
