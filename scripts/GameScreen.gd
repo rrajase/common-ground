@@ -1,8 +1,13 @@
 extends Node2D
 
-@onready var metricbox: NinePatchRect = $Background/metricbox
+@onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_toggle_button: Button = $Background/MetricToggleButton
 @onready var discussion_timer: Control = $Background/DiscussionTimer
+
+@onready var cardbox = get_node("Background/cardbox")
+@onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
+@onready var gameboardBox = get_node("GridAnchor")
+var cardbox_shown = false
 
 var is_metrics_visible: bool = true
 var slide_distance: float
@@ -70,3 +75,28 @@ func show_discussion_timer() -> void:
 
 func hide_discussion_timer() -> void:
 	discussion_timer.visible = false
+
+# tweening to hide/show cardbox scroll
+func _on_card_box_tab_pressed() -> void:
+	if cardbox_shown == false: # show card panel
+		var cardbox_tween = create_tween()
+		var game_pos_tween = create_tween()
+		var game_size_tween = create_tween()
+		cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 474.0), 0.5)
+		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
+		game_size_tween.tween_property(gameboardBox, "position", Vector2(570,300), 0.5)
+		cardbox_shown = true
+	else: # hide card panel
+		var cardbox_tween = create_tween()
+		var game_pos_tween = create_tween()
+		var game_size_tween = create_tween()
+		cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
+		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(1,1), 0.5)
+		game_size_tween.tween_property(gameboardBox, "position", Vector2(570.0,370.0), 0.5)
+		cardbox_shown = false
