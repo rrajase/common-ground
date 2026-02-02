@@ -10,7 +10,7 @@ func start_round(round_num):
 	round_number = round_num
 	current_player_index = 0
 	print("Starting round %d" % round_number)
-	start_next_turn()
+	#start_next_turn()
 
 func start_next_turn():
 	#if all players have gone, then we begin deliberations
@@ -27,16 +27,12 @@ func turn_finished():
 	start_next_turn()
 
 func start_deliberation():
-	print("Deliberation phase: 5s (temp)")
-	await get_tree().create_timer(5.0).timeout
-	print("Deliberation finished")
+	#get_tree().change_scene_to_file("res://scenes/GameScreen.tscn")
 	start_voting()
 
 func start_voting():
-	print("Voting phase: 3s (temp)")
-	await get_tree().create_timer(3.0).timeout
-	print("Voting finished")
+	#get_tree().change_scene_to_file("res://scenes/Voting.tscn")
 	start_resolution()
 
 func start_resolution():
-	get_parent().round_finished()
+	pass #get_parent().round_finished()

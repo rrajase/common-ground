@@ -1,0 +1,912 @@
+[gd_scene load_steps=44 format=3 uid="uid://c67el1e1tn6ef"]
+
+[ext_resource type="Script" uid="uid://bqojs12fm5oip" path="res://scripts/GameScreenRR.gd" id="1_d2jmr"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_5k4cb"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="3_52pqy"]
+[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="4_7hq4w"]
+[ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="5_d2jmr"]
+[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="6_dn5e8"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="7_im7pp"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="8_uxf71"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="9_1ds3i"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="10_5k4cb"]
+[ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="11_52pqy"]
+[ext_resource type="Script" uid="uid://cyqvg0foi81bk" path="res://scripts/RoundManager.gd" id="12_7hq4w"]
+[ext_resource type="Script" uid="uid://7cps3qdtmrpl" path="res://scripts/GameManager.gd" id="12_d2jmr"]
+[ext_resource type="Script" uid="uid://cqw8d73w5q44k" path="res://scripts/TurnManager.gd" id="13_d2jmr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0kku"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q27m3"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(33, 34, 14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0kku"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(65, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ms6rp"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(49, 1, 14, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ms6rp"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkv16"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_top = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lf8d6"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omtq4"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g2uh"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 4
+border_width_bottom = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+corner_radius_bottom_left = 10
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hq4w"]
+bg_color = Color(1, 0.9137255, 0.6901961, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 10
+shadow_offset = Vector2(-5, 5)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2jmr"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dn5e8"]
+bg_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_im7pp"]
+bg_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxf71"]
+bg_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxm08"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ds3i"]
+atlas = SubResource("AtlasTexture_oxm08")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dk268"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5svt"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh2th"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6yyh"]
+bg_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uukle"]
+bg_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_763ar"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0doma"]
+bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5sl0"]
+bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh0dd"]
+atlas = ExtResource("3_52pqy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iaglb"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+anti_aliasing = false
+
+[node name="GameScreen" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_d2jmr")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+visible = false
+position = Vector2(576, 324)
+
+[node name="Background" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0kku")
+
+[node name="gameboard-bg" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.5
+offset_top = -189.5
+offset_right = 237.5
+offset_bottom = 285.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[node name="menu-buttons" type="HBoxContainer" parent="Background"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 189.0
+offset_bottom = 75.0
+alignment = 1
+
+[node name="home_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme = ExtResource("2_5k4cb")
+theme_override_colors/icon_focus_color = Color(0.7019608, 0.078431375, 0.078431375, 1)
+theme_override_colors/icon_hover_color = Color(0.7019608, 0.078431375, 0.078431375, 1)
+keep_pressed_outside = true
+icon = SubResource("AtlasTexture_q27m3")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/home_button"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/home_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_i1jb3")
+expand_mode = 1
+
+[node name="help_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme = ExtResource("2_5k4cb")
+keep_pressed_outside = true
+icon = SubResource("AtlasTexture_d0kku")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/help_button"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/help_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_xpdqc")
+expand_mode = 1
+
+[node name="sound_button" type="Button" parent="Background/menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme = ExtResource("2_5k4cb")
+keep_pressed_outside = true
+icon = SubResource("AtlasTexture_ms6rp")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/menu-buttons/sound_button"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="Background/menu-buttons/sound_button/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_yxycf")
+expand_mode = 1
+
+[node name="textbox" type="Panel" parent="Background"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -342.0
+offset_right = 342.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme = ExtResource("4_7hq4w")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ms6rp")
+
+[node name="cardbox" type="Panel" parent="Background"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nkv16")
+
+[node name="tab" type="Panel" parent="Background/cardbox"]
+show_behind_parent = true
+clip_contents = true
+layout_mode = 0
+offset_left = 34.0
+offset_top = -62.0
+offset_right = 116.0
+offset_bottom = 9.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lf8d6")
+
+[node name="cardBoxTab" type="Button" parent="Background/cardbox/tab"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5k4cb")
+toggle_mode = true
+icon = SubResource("AtlasTexture_omtq4")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/cardbox"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 7.0
+offset_right = 768.0
+offset_bottom = 285.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/cardbox/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/cardbox/MarginContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MiniProjectCard" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_d2jmr")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Button" type="Button" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="MiniProjectCard2" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_d2jmr")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="MiniProjectCard3" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("5_d2jmr")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="players" type="HBoxContainer" parent="Background/cardbox"]
+layout_mode = 0
+offset_left = 867.0
+offset_top = -74.0
+offset_right = 1152.0
+offset_bottom = -6.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="comm_player" type="TextureRect" parent="Background/cardbox/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_dn5e8")
+expand_mode = 1
+
+[node name="env_player" type="TextureRect" parent="Background/cardbox/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_im7pp")
+expand_mode = 1
+
+[node name="econ_player" type="TextureRect" parent="Background/cardbox/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_uxf71")
+expand_mode = 1
+
+[node name="farmer_player" type="TextureRect" parent="Background/cardbox/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_1ds3i")
+expand_mode = 1
+
+[node name="metricbox" type="Panel" parent="Background"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 389.0
+offset_right = 576.0
+offset_bottom = 326.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3g2uh")
+
+[node name="cardBase2" type="Panel" parent="Background"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 42.0
+offset_top = -206.0
+offset_right = 306.0
+offset_bottom = 209.79999
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7hq4w")
+
+[node name="projectName" type="Label" parent="Background/cardBase2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 30.0
+grow_horizontal = 2
+tooltip_text = "project name"
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("10_5k4cb")
+theme_override_font_sizes/font_size = 30
+text = "Stormwater Basin"
+horizontal_alignment = 1
+
+[node name="pictureFrame" type="Panel" parent="Background/cardBase2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.5
+offset_top = -152.0
+offset_right = 72.5
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d2jmr")
+
+[node name="picture" type="TextureRect" parent="Background/cardBase2/pictureFrame"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_52pqy")
+
+[node name="protectionBox" type="Panel" parent="Background/cardBase2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.5
+offset_top = -17.5
+offset_right = 140.5
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dn5e8")
+
+[node name="protectionLabel" type="Label" parent="Background/cardBase2/protectionBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 273.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("10_5k4cb")
+theme_override_font_sizes/font_size = 28
+text = "flood protection"
+horizontal_alignment = 1
+
+[node name="metricsContainer" type="GridContainer" parent="Background/cardBase2"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = 31.999985
+offset_right = 140.0
+offset_bottom = 136.00003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 4
+columns = 2
+
+[node name="envBox" type="Panel" parent="Background/cardBase2/metricsContainer"]
+custom_minimum_size = Vector2(125, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_im7pp")
+
+[node name="Label" type="Label" parent="Background/cardBase2/metricsContainer/envBox"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_right = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Background/cardBase2/metricsContainer/envBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uxf71")
+
+[node name="TextureRect" type="TextureRect" parent="Background/cardBase2/metricsContainer/envBox/Panel"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_1ds3i")
+
+[node name="commBox" type="Panel" parent="Background/cardBase2/metricsContainer"]
+custom_minimum_size = Vector2(125, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dk268")
+
+[node name="Label" type="Label" parent="Background/cardBase2/metricsContainer/commBox"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_right = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Background/cardBase2/metricsContainer/commBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5svt")
+
+[node name="TextureRect" type="TextureRect" parent="Background/cardBase2/metricsContainer/commBox/Panel"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_gh2th")
+
+[node name="econBox" type="Panel" parent="Background/cardBase2/metricsContainer"]
+custom_minimum_size = Vector2(125, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_g6yyh")
+
+[node name="Label" type="Label" parent="Background/cardBase2/metricsContainer/econBox"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_right = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Background/cardBase2/metricsContainer/econBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uukle")
+
+[node name="TextureRect" type="TextureRect" parent="Background/cardBase2/metricsContainer/econBox/Panel"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_763ar")
+
+[node name="landBox" type="Panel" parent="Background/cardBase2/metricsContainer"]
+custom_minimum_size = Vector2(125, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_0doma")
+
+[node name="Label" type="Label" parent="Background/cardBase2/metricsContainer/landBox"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_right = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Background/cardBase2/metricsContainer/landBox"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y5sl0")
+
+[node name="TextureRect" type="TextureRect" parent="Background/cardBase2/metricsContainer/landBox/Panel"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_mh0dd")
+
+[node name="desc" type="Label" parent="Background/cardBase2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -133.5
+offset_top = -75.0
+offset_right = 133.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("10_5k4cb")
+theme_override_font_sizes/font_size = 12
+text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="costCircle" type="Panel" parent="Background/cardBase2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -53.0
+offset_right = 53.0
+offset_bottom = -13.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iaglb")
+
+[node name="costLabel" type="Label" parent="Background/cardBase2/costCircle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="Background/cardBase2"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -40.0
+offset_right = -17.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_colors/font_focus_color = Color(0.71455014, 0.065981984, 0.0654118, 1)
+theme_override_colors/font_pressed_color = Color(0.9907498, 0.37745833, 0.32132712, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.06666667, 0.06666667, 1)
+text = "read more"
+
+[node name="Button" type="Button" parent="Background"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = 40.0
+offset_right = -50.0
+offset_bottom = 99.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_5k4cb")
+theme_override_font_sizes/font_size = 32
+text = "Finalize Proposal"
+
+[node name="Button2" type="Button" parent="Background"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = 112.0
+offset_right = -50.0
+offset_bottom = 171.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_5k4cb")
+theme_override_font_sizes/font_size = 32
+text = "Cancel"
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("12_d2jmr")
+
+[node name="RoundManager" type="Node" parent="GameManager"]
+script = ExtResource("12_7hq4w")
+
+[node name="TurnManager" type="Node" parent="GameManager/RoundManager"]
+script = ExtResource("13_d2jmr")
+
+[connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
+[connection signal="pressed" from="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard/Button" to="." method="onPress"]
+[connection signal="pressed" from="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard2/Button" to="." method="onPress"]
+[connection signal="pressed" from="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer/MiniProjectCard3/Button" to="." method="onPress"]
+[connection signal="pressed" from="Background/Button" to="." method="onFinalize"]
+[connection signal="pressed" from="Background/Button2" to="." method="onCancel"]
