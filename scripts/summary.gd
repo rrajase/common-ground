@@ -19,11 +19,11 @@ func _ready() -> void:
 			card = preload("res://assets/cards/option_cards/data/Rangeland.tres")
 		elif project == "SolarPanelsEnergyStorage":
 			card = preload("res://assets/cards/option_cards/data/SolarPanelsEnergyStorage.tres")
-		elif project == "StormwaterBasin":
+		elif project == "Basin":
 			card = preload("res://assets/cards/option_cards/data/StormwaterBasin.tres")
-		elif project == "WaterTreatmentFacility":
+		elif project == "Facility":
 			card = preload("res://assets/cards/option_cards/data/WaterTreatmentFacility.tres")
-		elif project == "WetlandRestoration":
+		elif project == "Wetland":
 			card = preload("res://assets/cards/option_cards/data/WetlandRestoration.tres")
 		else:
 			print("No proposal chosen.")
@@ -49,10 +49,10 @@ func _ready() -> void:
 	var econSum = get_node("Panel/Panel/Label10")
 	var fundSum = get_node("Panel/Panel/Label11")
 	
-	commSum.text = str(Global.community) + "/25"
-	envSum.text = str(Global.environment) + "/25"
-	landSum.text = str(Global.landvalue) + "/60"
-	econSum.text = str(Global.economy) + "/25"
+	commSum.text = str(Global.community) + "/" + str(Global.community_goal)
+	envSum.text = str(Global.environment) + "/" + str(Global.environment_goal)
+	landSum.text = str(Global.landvalue) + "/" + str(Global.landvalue_goal)
+	econSum.text = str(Global.economy) + "/" + str(Global.economy_goal)
 	fundSum.text = str(Global.fund) + " coins"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

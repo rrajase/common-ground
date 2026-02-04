@@ -17,7 +17,7 @@ var economy: int = 20:
 		economy = value
 		metrics_changed.emit()
 
-var environment: int = 30:
+var environment: int = 10:
 	set(value):
 		environment = value
 		metrics_changed.emit()
@@ -32,10 +32,10 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-var community_goal = 100
-var economy_goal = 100
-var environment_goal = 100
-var landvalue_goal = 100
+var community_goal = 25
+var economy_goal = 25
+var environment_goal = 25
+var landvalue_goal = 60
 
 var used_ability = {"Community Leader": false, "Environmentalist": true, "Green Economist": false, "Local Farmer": false}
 

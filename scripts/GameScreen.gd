@@ -5,13 +5,21 @@ extends Node2D
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
 @onready var discussion_timer: Control = $Background/DiscussionTimer
 
+# Voting UI references
+@onready var voting_ui: Control = $VotingUI
+@onready var top_text: Label = $Background/textbox/top_text
+@onready var next_button_voting: Button = $Background/textbox/next_button
+@onready var summary_button: Button = $Background/textbox/summary_button
+
 const COMPACT_WIDTH: float = 80.0  # Width showing icons + values in compact mode
 const COMPACT_HEIGHT: float = 220.0  # Height for compact mode (4 metrics + fund)
 
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
+@onready var cardbox_players = get_node("Background/cardbox/players")
 @onready var gameboardBox = get_node("GridAnchor")
 var cardbox_shown = false
+var voting_active = false
 
 var is_metrics_visible: bool = true
 var slide_distance: float
@@ -44,13 +52,16 @@ func _ready() -> void:
 	discussion_timer.timer_ended.connect(_on_discussion_timer_ended)
 	discussion_timer.timer_ended_early.connect(_on_discussion_timer_ended)
 
+	# Connect voting completed signal
+	voting_ui.voting_completed.connect(_on_voting_completed)
+
 	# TODO: Remove after implementing discussion timer - shows timer on load
-	#call_deferred("_test_show_timer")
+	call_deferred("_test_show_timer")
 #
 #
-#func _test_show_timer() -> void:
-	#show_discussion_timer()
-	#discussion_timer.start_timer()
+func _test_show_timer() -> void:
+	show_discussion_timer()
+	discussion_timer.start_timer()
 
 func _on_metrics_toggle_pressed() -> void:
 	# Kill any existing tween
@@ -102,11 +113,48 @@ func hide_discussion_timer() -> void:
 
 
 func _on_discussion_timer_ended() -> void:
-	get_tree().change_scene_to_file("res://scenes/Voting.tscn")
+	voting_active = true
+	# Disable cardbox tab during voting
+	cardbox_tab.disabled = true
+
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+
+	# If cardbox is shown, slide it down offscreen
+	if cardbox_shown:
+		tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
+		tween.parallel().tween_property(gameboardBox, "scale", Vector2(1, 1), 0.5)
+		tween.parallel().tween_property(gameboardBox, "position", Vector2(570.0, 370.0), 0.5)
+		cardbox_shown = false
+
+	# Fade out discussion timer
+	tween.parallel().tween_property(discussion_timer, "modulate:a", 0.0, 0.5)
+
+	# After fade out: hide timer, set up voting UI
+	tween.tween_callback(func():
+		discussion_timer.visible = false
+		discussion_timer.modulate.a = 1.0
+		# Hide decorative cardbox player icons before voting buttons appear
+		cardbox_players.visible = false
+		# Initialize voting UI with shared textbox nodes
+		voting_ui.reset()
+		voting_ui.initialize(top_text, next_button_voting, summary_button)
+		voting_ui.visible = true
+		voting_ui.modulate.a = 0.0
+	)
+
+	# Fade/slide voting UI in
+	tween.tween_property(voting_ui, "modulate:a", 1.0, 0.5)
+
+
+func _on_voting_completed() -> void:
+	get_tree().change_scene_to_file("res://scenes/summary.tscn")
 
 
 # tweening to hide/show cardbox scroll
 func _on_card_box_tab_pressed() -> void:
+	if voting_active:
+		return
 	if cardbox_shown == false: # show card panel
 		var cardbox_tween = create_tween()
 		var game_pos_tween = create_tween()
