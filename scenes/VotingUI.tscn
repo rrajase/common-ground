@@ -1,13 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://voting_ui_scene"]
+[gd_scene load_steps=8 format=3 uid="uid://voting_ui_scene"]
 
 [ext_resource type="Script" uid="uid://voting_ui_script" path="res://scripts/voting_ui.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="3_econ"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="4_farm"]
-[ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="5_basin"]
-[ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="6_facility"]
-[ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="7_rangeland"]
-[ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="8_wetland"]
 [ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="9_button1"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
 
@@ -84,46 +80,6 @@ offset_top = 267.0
 offset_right = 706.0
 offset_bottom = 307.0
 
-[node name="Wetland" type="Button" parent="option_buttons"]
-layout_mode = 0
-offset_left = -18.0
-offset_top = -125.0
-offset_right = 183.5
-offset_bottom = 88.0
-scale = Vector2(0.734375, 0.69921875)
-icon = ExtResource("8_wetland")
-expand_icon = true
-
-[node name="Rangeland" type="Button" parent="option_buttons"]
-layout_mode = 0
-offset_left = -317.0
-offset_top = 182.0
-offset_right = -62.8
-offset_bottom = 421.8
-scale = Vector2(0.5625, 0.62109375)
-icon = ExtResource("7_rangeland")
-expand_icon = true
-
-[node name="Facility" type="Button" parent="option_buttons"]
-layout_mode = 0
-offset_left = -15.0
-offset_top = 181.0
-offset_right = 209.0
-offset_bottom = 294.4
-scale = Vector2(0.65625, 0.6640625)
-icon = ExtResource("6_facility")
-expand_icon = true
-
-[node name="Basin" type="Button" parent="option_buttons"]
-layout_mode = 0
-offset_left = -249.0
-offset_top = -50.0
-offset_right = -157.8
-offset_bottom = 42.2
-scale = Vector2(0.78125, 0.78125)
-icon = ExtResource("5_basin")
-expand_icon = true
-
 [node name="cast_vote_text" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
@@ -158,6 +114,7 @@ offset_right = 1136.0
 offset_bottom = 395.0
 theme_override_fonts/font = ExtResource("10_font")
 theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
 text = "You have selected: "
 
 [node name="goal_and_ability" type="Label" parent="cast_vote_text"]

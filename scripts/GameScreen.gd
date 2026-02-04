@@ -1,5 +1,7 @@
 extends Node2D
 
+signal proposal_finalized(card_data: LandOptionCardData)
+
 @onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_toggle_button: Button = $Background/MetricToggleButton
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
@@ -11,8 +13,14 @@ extends Node2D
 @onready var next_button_voting: Button = $Background/textbox/next_button
 @onready var summary_button: Button = $Background/textbox/summary_button
 
-const COMPACT_WIDTH: float = 80.0  # Width showing icons + values in compact mode
-const COMPACT_HEIGHT: float = 220.0  # Height for compact mode (4 metrics + fund)
+# Proposal detail card
+@onready var proposal_detail: Node2D = $Background/ProposalDetailCard
+@onready var finalize_button: Button = $Background/FinalizeButton
+@onready var cancel_button: Button = $Background/CancelButton
+@onready var grid_scene: Node2D = $GridAnchor/GridScene
+
+const COMPACT_WIDTH: float = 80.0
+const COMPACT_HEIGHT: float = 220.0
 
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
@@ -20,6 +28,7 @@ const COMPACT_HEIGHT: float = 220.0  # Height for compact mode (4 metrics + fund
 @onready var gameboardBox = get_node("GridAnchor")
 var cardbox_shown = false
 var voting_active = false
+var discussion_active: bool = false
 
 var is_metrics_visible: bool = true
 var slide_distance: float
@@ -32,6 +41,23 @@ var metricbox_shown_top: float
 var metricbox_shown_bottom: float
 var metrics_button_shown_left: float
 var metrics_button_shown_right: float
+
+# Proposal phase state
+var current_board_icon: Node2D = null
+var proposal_phase_active: bool = false
+var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
+
+# Card resources
+var card_resources: Array = [
+	preload("res://assets/cards/option_cards/data/Agroecology.tres"),
+	preload("res://assets/cards/option_cards/data/FloodplainRestoration.tres"),
+	preload("res://assets/cards/option_cards/data/GreenAreasParks.tres"),
+	preload("res://assets/cards/option_cards/data/Rangeland.tres"),
+	preload("res://assets/cards/option_cards/data/SolarPanelsEnergyStorage.tres"),
+	preload("res://assets/cards/option_cards/data/StormwaterBasin.tres"),
+	preload("res://assets/cards/option_cards/data/WaterTreatmentFacility.tres"),
+	preload("res://assets/cards/option_cards/data/WetlandRestoration.tres"),
+]
 
 func _ready() -> void:
 	# Store the metrics positions
@@ -55,13 +81,42 @@ func _ready() -> void:
 	# Connect voting completed signal
 	voting_ui.voting_completed.connect(_on_voting_completed)
 
-	# TODO: Remove after implementing discussion timer - shows timer on load
-	call_deferred("_test_show_timer")
-#
-#
-func _test_show_timer() -> void:
-	show_discussion_timer()
-	discussion_timer.start_timer()
+	# Hide proposal detail initially
+	proposal_detail.visible = false
+
+	# Connect Finalize/Cancel buttons
+	finalize_button.pressed.connect(_on_finalize_pressed)
+	cancel_button.pressed.connect(_on_cancel_pressed)
+
+	# Connect each MiniProjectCard button and populate from card_resources
+	var card_container = $Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer
+	var mini_cards = card_container.get_children()
+	for i in range(mini_cards.size()):
+		if i < card_resources.size():
+			var card = mini_cards[i]
+			var card_data: LandOptionCardData = card_resources[i]
+			# Populate the MiniProjectCard display
+			var name_label = card.get_node("cardBase/MarginContainer/projectName")
+			var cost_label = card.get_node("cardBase/MarginContainer/costCircle/cost")
+			var picture_rect = card.get_node("cardBase/MarginContainer/pictureBox/TextureRect")
+			if name_label:
+				name_label.text = card_data.name
+			if cost_label:
+				cost_label.text = str(card_data.cost)
+			if picture_rect and card_data.image:
+				picture_rect.texture = card_data.image
+			# Make child controls pass mouse events through to the Button
+			_set_mouse_passthrough(card)
+			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
+			card.pressed.connect(_on_mini_card_pressed.bind(i))
+
+
+func _set_mouse_passthrough(node: Control) -> void:
+	for child in node.get_children():
+		if child is Control:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_set_mouse_passthrough(child)
+
 
 func _on_metrics_toggle_pressed() -> void:
 	# Kill any existing tween
@@ -104,6 +159,122 @@ func _on_metrics_toggle_pressed() -> void:
 	is_metrics_visible = !is_metrics_visible
 
 
+# --- Proposal Phase ---
+
+const ROLE_NAMES := {
+	"Comm": "Community Leader",
+	"Econ": "Green Economist",
+	"Env": "Environmentalist",
+	"Farm": "Local Farmer",
+}
+
+func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
+	proposal_phase_active = true
+	var display_name = ROLE_NAMES.get(player_name, player_name)
+	if display_name != "":
+		top_text.text = "%s, select your proposal" % display_name
+	else:
+		top_text.text = "Select your proposal"
+	top_text.visible = true
+	# Highlight the current player's icon
+	_highlight_player_icon(player_index)
+	# Open cardbox if not already shown
+	if not cardbox_shown:
+		_on_card_box_tab_pressed()
+
+
+func _on_mini_card_pressed(card_index: int) -> void:
+	if not proposal_phase_active:
+		return
+	var card_data: LandOptionCardData = card_resources[card_index]
+	# Populate and show proposal detail card
+	proposal_detail.populate(card_data)
+	proposal_detail.visible = true
+	finalize_button.visible = true
+	cancel_button.visible = true
+	# Spawn BoardIcon on the grid at a center position
+	var center_pos = grid_scene.global_position
+	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
+	# Store reference to the last spawned card
+	var cards = grid_scene.get_node("CardContainer").get_children()
+	if cards.size() > 0:
+		current_board_icon = cards[-1]
+	# Close cardbox carousel
+	if cardbox_shown:
+		_on_card_box_tab_pressed()
+
+
+func _on_finalize_pressed() -> void:
+	# Block finalization if the card is not on a valid grid placement
+	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon):
+		return
+	var card_data = proposal_detail.current_card_data
+	# Store the board icon reference for this player's proposal
+	var turn_mgr = get_node("../RoundManager/TurnManager")
+	var role_key = turn_mgr.current_player
+	proposal_board_icons[role_key] = {
+		"node": current_board_icon,
+		"local_pos": grid_scene.to_local(current_board_icon.global_position),
+	}
+	# Reset player icon highlights
+	_reset_player_icons()
+	proposal_detail.visible = false
+	finalize_button.visible = false
+	cancel_button.visible = false
+	current_board_icon = null
+	proposal_phase_active = false
+	top_text.visible = false
+	proposal_finalized.emit(card_data)
+
+
+func _on_cancel_pressed() -> void:
+	proposal_detail.visible = false
+	finalize_button.visible = false
+	cancel_button.visible = false
+	# Remove the board icon from the grid
+	if current_board_icon:
+		grid_scene.remove_last_card()
+		current_board_icon = null
+	# Re-open cardbox carousel
+	if not cardbox_shown:
+		_on_card_box_tab_pressed()
+
+
+# --- Player Icon Highlighting ---
+
+func _highlight_player_icon(active_index: int) -> void:
+	# Wait one frame so Godot's layout pass has computed icon sizes
+	await get_tree().process_frame
+	var icons = cardbox_players.get_children()
+	for i in range(icons.size()):
+		if i == active_index:
+			# Pivot at bottom-center so the icon grows upward
+			icons[i].pivot_offset = Vector2(icons[i].size.x / 2.0, icons[i].size.y)
+			icons[i].scale = Vector2(1.3, 1.3)
+		else:
+			icons[i].pivot_offset = Vector2.ZERO
+			icons[i].scale = Vector2(1.0, 1.0)
+
+
+func _reset_player_icons() -> void:
+	for icon in cardbox_players.get_children():
+		icon.pivot_offset = Vector2.ZERO
+		icon.scale = Vector2(1.0, 1.0)
+
+
+# --- Deliberation Phase ---
+
+func start_deliberation() -> void:
+	# Close cardbox first (before locking)
+	if cardbox_shown:
+		_on_card_box_tab_pressed()
+	discussion_active = true
+	top_text.text = "It's time to discuss!"
+	top_text.visible = true
+	show_discussion_timer()
+	discussion_timer.start_timer()
+
+
 func show_discussion_timer() -> void:
 	discussion_timer.visible = true
 
@@ -136,9 +307,14 @@ func _on_discussion_timer_ended() -> void:
 		discussion_timer.modulate.a = 1.0
 		# Hide decorative cardbox player icons before voting buttons appear
 		cardbox_players.visible = false
+		# Hide proposal board icons so they don't duplicate the voting buttons
+		for role_key in proposal_board_icons:
+			var node = proposal_board_icons[role_key]["node"]
+			if is_instance_valid(node):
+				node.visible = false
 		# Initialize voting UI with shared textbox nodes
 		voting_ui.reset()
-		voting_ui.initialize(top_text, next_button_voting, summary_button)
+		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons)
 		voting_ui.visible = true
 		voting_ui.modulate.a = 0.0
 	)
@@ -148,12 +324,35 @@ func _on_discussion_timer_ended() -> void:
 
 
 func _on_voting_completed() -> void:
-	get_tree().change_scene_to_file("res://scenes/summary.tscn")
+	# Find winning role_key
+	var winning_role_key := ""
+	for proposal in Global.proposals:
+		if proposal["card_data"] == Global.winning_card_data:
+			winning_role_key = proposal["role_key"]
+			break
+
+	# Store winner's grid position for persistence
+	if proposal_board_icons.has(winning_role_key):
+		var info = proposal_board_icons[winning_role_key]
+		Global.placed_cards.append({
+			"card_data": Global.winning_card_data,
+			"local_position": info["local_pos"],
+		})
+
+	# Remove losing cards from grid
+	for role_key in proposal_board_icons:
+		if role_key != winning_role_key:
+			var node = proposal_board_icons[role_key]["node"]
+			if is_instance_valid(node):
+				node.queue_free()
+
+	proposal_board_icons = {}
+	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 
 # tweening to hide/show cardbox scroll
 func _on_card_box_tab_pressed() -> void:
-	if voting_active:
+	if voting_active or discussion_active:
 		return
 	if cardbox_shown == false: # show card panel
 		var cardbox_tween = create_tween()

@@ -22,4 +22,4 @@ func _process(delta: float) -> void:
 
 
 func start() -> void:
-	get_tree().change_scene_to_file("res://scenes/GameScreen.tscn")
+	get_tree().change_scene_to_file("res://scenes/GameScene.tscn")

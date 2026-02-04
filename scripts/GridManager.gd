@@ -9,45 +9,28 @@ func _ready() -> void:
 		if child is TileMapLayer and not layers.has(child):
 			layers.append(child)
 
-# Returns a list of TileMapLayers that are under the corners of the card
+# Returns a list of TileMapLayers that are under the card's footprint
 func get_layers_under_card(card: Node2D):
 	var layers_under_card: Array[TileMapLayer] = []
-	
-	# Get the CollisionShape2D for the Card
-	var area = card.area
-	if not area:
-		push_error("Card missing Area2D")
-		return layers_under_card
-	
-	var collision_shape = area.get_child(0)
-	if not collision_shape:
-		push_error("Area2D missing CollisionShape2D")
-		return layers_under_card
-	
-	var shape = collision_shape.shape
-	var half_size = shape.extents
-	
-	var corners = [
-		card.global_position + Vector2(-half_size.x, -half_size.y),
-		card.global_position + Vector2( half_size.x, -half_size.y),
-		card.global_position + Vector2(-half_size.x,  half_size.y),
-		card.global_position + Vector2( half_size.x,  half_size.y)]
-		
-	#See which layers the corners are over
-	for corner in corners:
-		for layer in layers:
-			var local_pos = layer.to_local(corner)
-			var cell = layer.local_to_map(local_pos)
-			if layer.get_cell_source_id(cell) != -1:
-				if not layers_under_card.has(layer):
-					layers_under_card.append(layer)
-					
+	var card_grid_size = card.grid_size if "grid_size" in card else Vector2i(1, 1)
+	var half_extent = Vector2(card_grid_size) * 128.0 / 2.0
+
+	# Check center of each cell the card occupies
+	for dx in range(card_grid_size.x):
+		for dy in range(card_grid_size.y):
+			var cell_center = card.global_position - half_extent + Vector2(dx * 128 + 64, dy * 128 + 64)
+			for layer in layers:
+				var local_pos = layer.to_local(cell_center)
+				var cell = layer.local_to_map(local_pos)
+				if layer.get_cell_source_id(cell) != -1:
+					if not layers_under_card.has(layer):
+						layers_under_card.append(layer)
+
 	return layers_under_card
 
 # Checks if the card placement is a valid placement
-func is_card_placement_valid(layers_under_card):
+func is_card_placement_valid(layers_under_card, card: Node2D = null):
 	if layers_under_card.size() != 1:
-		
 		return false		# not on any layer OR too many layers
 	else:
 		var layer = layers_under_card[0]
@@ -59,14 +42,34 @@ func is_card_placement_valid(layers_under_card):
 				return false
 		else:
 			push_error("No 'land_type' metadata on TileMapLayer", layer.name)
+	# For multi-cell cards, verify every cell in footprint is on this layer
+	if card and "grid_size" in card:
+		var gs = card.grid_size
+		if gs.x > 1 or gs.y > 1:
+			var target_layer = layers_under_card[0]
+			var half_extent = Vector2(gs) * 128.0 / 2.0
+			for dx in range(gs.x):
+				for dy in range(gs.y):
+					var cell_center = card.global_position - half_extent + Vector2(dx * 128 + 64, dy * 128 + 64)
+					var lp = target_layer.to_local(cell_center)
+					var mc = target_layer.local_to_map(lp)
+					if target_layer.get_cell_source_id(mc) == -1:
+						return false
 	#TODO: check for card collisions
 	return true
 
-func snap_to_layer_grid(layer: TileMapLayer, card: Node2D): 
+func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
+	var card_grid_size = card.grid_size if "grid_size" in card else Vector2i(1, 1)
 	var local_pos = layer.to_local(card.global_position)
 	var cell = layer.local_to_map(local_pos)
-	var snapped_global = layer.to_global(layer.map_to_local(cell))
-	card.global_position = snapped_global
+	var snapped_local = layer.map_to_local(cell)
+	# Offset for even dimensions so card covers full cells
+	var offset = Vector2.ZERO
+	if card_grid_size.x % 2 == 0:
+		offset.x = 64.0  # half of 128
+	if card_grid_size.y % 2 == 0:
+		offset.y = 64.0
+	card.global_position = layer.to_global(snapped_local + offset)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

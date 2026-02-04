@@ -3,11 +3,30 @@ extends Node2D
 @onready var area = $Area2D
 @onready var sprite = $CardImage
 
+var grid_size: Vector2i = Vector2i(1, 1)
+var locked: bool = false
+const TILE_SIZE: int = 128
+
+func set_card_for_grid(texture: Texture2D, p_grid_size: Vector2i = Vector2i(1, 1)) -> void:
+	grid_size = p_grid_size
+	if not texture:
+		return
+	sprite.texture = texture
+	# Scale sprite to fill exactly grid_size * TILE_SIZE pixels
+	var target_size = Vector2(grid_size.x * TILE_SIZE, grid_size.y * TILE_SIZE)
+	var tex_size = texture.get_size()
+	sprite.scale = target_size / tex_size
+	# Set collision shape to match (inset 2px to avoid boundary issues)
+	var collision_shape = area.get_child(0)
+	if collision_shape:
+		collision_shape.shape = RectangleShape2D.new()
+		collision_shape.shape.extents = (target_size / 2.0) - Vector2(2, 2)
+
 func set_card_texture_collshape(texture: Texture2D):
 	if not texture:
 		return
 	sprite.texture = texture
-	
+
 	var collision_shape = area.get_child(0)
 	if collision_shape:
 		collision_shape.shape = RectangleShape2D.new()

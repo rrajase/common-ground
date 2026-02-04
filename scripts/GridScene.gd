@@ -4,16 +4,31 @@ var card_scene = preload("res://scenes/BoardIcon.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	# Re-spawn winning cards from previous rounds
+	for placed in Global.placed_cards:
+		var card_data: LandOptionCardData = placed["card_data"]
+		var local_pos: Vector2 = placed["local_position"]
+		var card_instance = card_scene.instantiate()
+		$CardContainer.add_child(card_instance)
+		card_instance.position = local_pos
+		card_instance.z_index = 1000
+		card_instance.set_card_for_grid(card_data.image, card_data.grid_size)
+		card_instance.locked = true
 	
-func spawn_card(pos: Vector2, texture):
+func spawn_card(pos: Vector2, texture, grid_size: Vector2i = Vector2i(1, 1)):
 	var card_instance = card_scene.instantiate()
 	$CardDragController.grid_manager = $GridManager
 	$CardContainer.add_child(card_instance)
 	card_instance.global_position = pos
 	card_instance.z_index = 1000
-	card_instance.set_card_texture_collshape(texture)
+	card_instance.set_card_for_grid(texture, grid_size)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func is_card_placement_valid(card: Node2D) -> bool:
+	var gm = $GridManager
+	var layers = gm.get_layers_under_card(card)
+	return gm.is_card_placement_valid(layers, card)
+
+func remove_last_card() -> void:
+	var cards = $CardContainer.get_children()
+	if cards.size() > 0:
+		cards[-1].queue_free()
