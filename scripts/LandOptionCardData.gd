@@ -12,6 +12,7 @@ class_name LandOptionCardData
 @export var land_value : int
 
 # Extra game info
+@export var grid_size: Vector2i = Vector2i(1, 1)
 @export var cost : int = 0
 @export var protection : String = ""         # e.g. "flood", "drought", "heatwave", or ""
 @export var per_round_env : int = 0          # optional: passive tick effects

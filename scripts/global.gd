@@ -12,17 +12,17 @@ var community: int = 0:
 		community = value
 		metrics_changed.emit()
 
-var economy: int = 20:
+var economy: int = 0:
 	set(value):
 		economy = value
 		metrics_changed.emit()
 
-var environment: int = 30:
+var environment: int = 0:
 	set(value):
 		environment = value
 		metrics_changed.emit()
 
-var landvalue: int = 50:
+var landvalue: int = 0:
 	set(value):
 		landvalue = value
 		metrics_changed.emit()
@@ -32,12 +32,24 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-var community_goal = 100
-var economy_goal = 100
-var environment_goal = 100
-var landvalue_goal = 100
+var community_goal = 25
+var economy_goal = 25
+var environment_goal = 25
+var landvalue_goal = 60
 
 var used_ability = {"Community Leader": false, "Environmentalist": true, "Green Economist": false, "Local Farmer": false}
 
 var winner = ""
 var chosen = []
+
+const MAX_ROUNDS := 4
+var current_round: int = 1
+
+# Proposals for the current round: Array of { "card_data": LandOptionCardData, "role_key": String, "role_name": String }
+var proposals: Array = []
+
+# The winning LandOptionCardData for the current round
+var winning_card_data: LandOptionCardData = null
+
+# Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
+var placed_cards: Array = []

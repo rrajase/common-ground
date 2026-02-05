@@ -1,0 +1,130 @@
+[gd_scene load_steps=8 format=3 uid="uid://voting_ui_scene"]
+
+[ext_resource type="Script" uid="uid://voting_ui_script" path="res://scripts/voting_ui.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="3_econ"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="4_farm"]
+[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="9_button1"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_comm"]
+load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168f5c5d.ctex"
+
+[node name="VotingUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+visible = false
+script = ExtResource("1_script")
+
+[node name="player_box" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Farm" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 1092.0
+offset_top = 555.0
+offset_right = 1152.0
+offset_bottom = 615.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
+icon = ExtResource("4_farm")
+flat = true
+expand_icon = true
+
+[node name="Econ" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 555.0
+offset_right = 1077.0
+offset_bottom = 615.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
+icon = ExtResource("3_econ")
+flat = true
+expand_icon = true
+
+[node name="Envi" type="Button" parent="player_box"]
+layout_mode = 0
+offset_left = 942.0
+offset_top = 555.0
+offset_right = 1002.0
+offset_bottom = 615.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
+icon = ExtResource("2_envi")
+flat = true
+expand_icon = true
+
+[node name="Comm" type="Button" parent="player_box"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 867.0
+offset_top = 555.0
+offset_right = 927.0
+offset_bottom = 615.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
+icon = SubResource("CompressedTexture2D_comm")
+flat = true
+expand_icon = true
+
+[node name="option_buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 666.0
+offset_top = 267.0
+offset_right = 706.0
+offset_bottom = 307.0
+
+[node name="cast_vote_text" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 398.0
+offset_right = 959.0
+offset_bottom = 435.0
+theme = ExtResource("9_button1")
+theme_override_font_sizes/font_size = 24
+text = "Use Ability"
+
+[node name="Cast_Vote" type="Button" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 403.0
+offset_right = 1130.0
+offset_bottom = 438.0
+theme = ExtResource("9_button1")
+theme_override_font_sizes/font_size = 24
+text = "Cast Vote"
+
+[node name="You_have_selected" type="Label" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 343.0
+offset_right = 1136.0
+offset_bottom = 395.0
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+text = "You have selected: "
+
+[node name="goal_and_ability" type="Label" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 818.0
+offset_top = 455.0
+offset_right = 1064.0
+offset_bottom = 536.0
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 24
+text = "Goal:
+
+Ability:"

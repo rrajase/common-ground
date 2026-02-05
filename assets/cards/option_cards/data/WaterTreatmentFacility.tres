@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bshqrptk1dr0"]
 
-[ext_resource type="Texture2D" uid="uid://csrsrwaf1lkis" path="res://assets/cards/option_cards/temp.svg" id="1_k3diy"]
+[ext_resource type="Texture2D" path="res://assets/lv-art/facility.PNG" id="1_k3diy"]
 [ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://scripts/LandOptionCardData.gd" id="1_v3xga"]
 
 [resource]
@@ -8,6 +8,7 @@ script = ExtResource("1_v3xga")
 name = "Water Treatment Facility"
 description = "Processes and recycles water to support public health and industrial/commercial demand."
 image = ExtResource("1_k3diy")
+grid_size = Vector2i(2, 1)
 env = 8
 comm = 10
 econ = 15

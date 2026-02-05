@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 		current_layers_under_card = grid_manager.get_layers_under_card(dragged_card)
 		
 		# snap the card to the nearest grid cell if possible
-		if grid_manager.is_card_placement_valid(current_layers_under_card):
+		if grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
 			var layer = current_layers_under_card[0]
 			grid_manager.snap_to_layer_grid(layer, dragged_card)
 			
@@ -45,7 +45,7 @@ func try_drop_card():
 	if not grid_manager:
 		print("Grid Manager invalid")
 		return
-	if not grid_manager.is_card_placement_valid(current_layers_under_card):
+	if not grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
 		dragged_card.global_position = initial_pos
 		#reset color now that we're back at the original position
 		if dragged_card.sprite:
@@ -64,5 +64,8 @@ func raycast_check_for_card():
 	var result = space_state.intersect_point(parameters)
 	# result is a size-one array with dictionary, if collision detected
 	if result.size() > 0:
-		return result[0].collider.get_parent()
-	return null	
+		var card = result[0].collider.get_parent()
+		if card.locked:
+			return null
+		return card
+	return null

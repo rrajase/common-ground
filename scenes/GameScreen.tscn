@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=30 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -11,6 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
+[ext_resource type="PackedScene" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="11_vt323"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
+[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -85,7 +90,7 @@ corner_radius_top_right = 10
 atlas = ExtResource("1_gj13t")
 region = Rect2(48, 32, 16, 16)
 
-[node name="GameScreen" type="Node2D"]
+[node name="GameScreen2" type="Node2D"]
 script = ExtResource("1_gamescreen")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -216,6 +221,39 @@ offset_right = 342.0
 offset_bottom = 119.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hshbf")
+
+[node name="top_text" type="Label" parent="Background/textbox"]
+visible = false
+layout_mode = 0
+offset_left = 39.5
+offset_top = 17.0
+offset_right = 621.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("11_vt323")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="next_button" type="Button" parent="Background/textbox"]
+visible = false
+layout_mode = 0
+offset_left = 597.5
+offset_top = 69.0
+offset_right = 672.5
+offset_bottom = 110.0
+theme = ExtResource("12_button2")
+theme_override_font_sizes/font_size = 24
+text = "Next"
+
+[node name="summary_button" type="Button" parent="Background/textbox"]
+visible = false
+layout_mode = 0
+offset_left = 597.5
+offset_top = 69.0
+offset_right = 672.5
+offset_bottom = 110.0
+theme = ExtResource("12_button2")
+theme_override_font_sizes/font_size = 24
+text = "Next"
 
 [node name="metricbox" type="Panel" parent="Background"]
 texture_filter = 1
@@ -356,12 +394,6 @@ layout_mode = 2
 [node name="MiniProjectCard8" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("6_mfff6")]
 layout_mode = 2
 
-[node name="MiniProjectCard9" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("6_mfff6")]
-layout_mode = 2
-
-[node name="MiniProjectCard10" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("6_mfff6")]
-layout_mode = 2
-
 [node name="players" type="HBoxContainer" parent="Background/cardbox"]
 layout_mode = 0
 offset_left = 867.0
@@ -407,10 +439,76 @@ size_flags_vertical = 4
 texture = ExtResource("7_1iofb")
 expand_mode = 1
 
+[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
+visible = false
+position = Vector2(42, 130)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("14_proposal_script")
+
+[node name="picture" parent="Background/ProposalDetailCard/cardBase/pictureFrame" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = null
+expand_mode = 1
+stretch_mode = 5
+
+[node name="basinButton" parent="Background/ProposalDetailCard" index="1"]
+visible = false
+
+[node name="parkButton" parent="Background/ProposalDetailCard" index="2"]
+visible = false
+
+[node name="FinalizeButton" type="Button" parent="Background"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = 40.0
+offset_right = -50.0
+offset_bottom = 99.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_1iofb")
+theme_override_font_sizes/font_size = 32
+text = "Finalize Proposal"
+
+[node name="CancelButton" type="Button" parent="Background"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = 112.0
+offset_right = -50.0
+offset_bottom = 171.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_1iofb")
+theme_override_font_sizes/font_size = 32
+text = "Cancel"
+
 [node name="GridAnchor" type="Node2D" parent="."]
 position = Vector2(570, 370)
 
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
 scale = Vector2(0.6, 0.6)
+
+[node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
+mouse_filter = 2
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
