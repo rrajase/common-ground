@@ -19,7 +19,8 @@ var voter = ""
 var ties = []
 
 var options = {'Basin' : 0, 'Facility': 0, 'Rangeland': 0, 'Wetland': 0}
-var voted = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+var voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
+var using_ability = {"Green Economist": false, "Environmentalist": false}
 
 func _ready() -> void:
 	# bind buttons to roles
@@ -40,19 +41,19 @@ func _available_players() -> void:
 	$cast_vote_text.visible = false
 	$Background/textbox/next_button.visible = false
 	$Background/textbox/summary_button.visible = false
-	if voted["Community Leader"] == true:
+	if voted["Community Leader"] != "":
 		$player_box/Comm.disabled = true
 	else:
 		$player_box/Comm.disabled = false
-	if voted["Environmentalist"] == true:
+	if voted["Environmentalist"] != "":
 		$player_box/Envi.disabled = true
 	else:
 		$player_box/Envi.disabled = false
-	if voted["Green Economist"] == true:
+	if voted["Green Economist"] != "":
 		$player_box/Econ.disabled = true
 	else:
 		$player_box/Econ.disabled = false
-	if voted["Local Farmer"] == true:
+	if voted["Local Farmer"] != "":
 		$player_box/Farm.disabled = true
 	else:
 		$player_box/Farm.disabled = false
@@ -121,19 +122,28 @@ func _on_cast_vote_pressed() -> void:
 	Processes the vote
 	"""
 	$cast_vote_text.visible = false
-
+	
+	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["Green Economist"] = true
+		#Global.used_ability["Green Economist"] = true
+		#Global.winner[1] = "Green Economist"
+	if voter == "Environmentalist" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["Environmentalist"] = true
+		#Global.used_ability["Environmentalist"] = true
+		#Global.winner[1] = "Environmentalist"
 	# if the community leader uses their ability
 	if voter == "Community Leader" and $cast_vote_text/Use_Ability.button_pressed == true:
 		Global.used_ability["Community Leader"] = true
 		options[selected] += 2
 	else:
 		options[selected] += 1
-	voted[voter] = true
+	voted[voter] = String(selected)
+
 	
 	# check if all players have voted
 	var all_players_voted = true
 	for voted_status in voted.values():
-		if voted_status == false:
+		if voted_status == "":
 			all_players_voted = false
 	
 	if all_players_voted == false:
@@ -153,7 +163,7 @@ func all_voted() -> void:
 	for project in options:
 		if options[project] > votes:
 			winner = project
-			Global.winner = winner
+			Global.winner[0] = winner
 			votes = options[project]
 	
 	# check if there is a tie
@@ -184,7 +194,9 @@ func _on_next_button_pressed() -> String:
 		tiebreaker.randomize()
 		var project = tiebreaker.randi_range(0, ties.size()-1)
 		var winner = ties[project]
-		Global.winner = winner
+			
+		
+		Global.winner[0] = winner
 		$Background/textbox/top_text.text = "And the winner, is %s" % winner
 		$Background/textbox/next_button.visible = false
 		$Background/textbox/summary_button.visible = true
@@ -197,4 +209,16 @@ func _on_next_button_pressed() -> String:
 
 
 func _on_summary_button_pressed() -> void:
+	if using_ability["Green Economist"] == true and voted["Green Economist"] == Global.winner[0]:
+		Global.winner[1] = "Green Economist"
+		Global.used_ability["Green Economist"] = true
+	if using_ability["Environmentalist"] == true and voted["Environmentalist"] == Global.winner[0]:
+		if Global.winner[1] == "":
+			Global.winner[1] = "Environmentalist"
+		else: 
+			Global.winner[2] = "Environmentalist"
+		Global.used_ability["Environementalist"] = true
+	
+	print(Global.winner)
+	
 	get_tree().change_scene_to_file("res://scenes/summary.tscn")
