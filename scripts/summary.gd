@@ -43,7 +43,5 @@ func _process(delta: float) -> void:
 func next() -> void:
 	Global.current_round += 1
 	if Global.current_round > Global.MAX_ROUNDS:
-		# TODO: implement end screen
-		print("Game over! All %d rounds complete." % Global.MAX_ROUNDS)
-		return
+		get_tree().change_scene_to_file("res://scenes/End.tscn")
 	get_tree().change_scene_to_file("res://scenes/start.tscn")

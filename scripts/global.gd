@@ -22,7 +22,7 @@ var environment: int = 0:
 		environment = value
 		metrics_changed.emit()
 
-var landvalue: int = 0:
+var landvalue: int = 40:
 	set(value):
 		landvalue = value
 		metrics_changed.emit()
@@ -43,7 +43,7 @@ var winner = ""
 var chosen = []
 
 const MAX_ROUNDS := 4
-var current_round: int = 1
+var current_round: int = 4
 
 # Proposals for the current round: Array of { "card_data": LandOptionCardData, "role_key": String, "role_name": String }
 var proposals: Array = []
