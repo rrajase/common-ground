@@ -22,7 +22,7 @@ var environment: int = 0:
 		environment = value
 		metrics_changed.emit()
 
-var landvalue: int = 0:
+var landvalue: int = 40:
 	set(value):
 		landvalue = value
 		metrics_changed.emit()
