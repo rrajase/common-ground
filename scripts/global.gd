@@ -43,7 +43,7 @@ var winner = ""
 var chosen = []
 
 const MAX_ROUNDS := 4
-var current_round: int = 4
+var current_round: int = 1
 
 # Proposals for the current round: Array of { "card_data": LandOptionCardData, "role_key": String, "role_name": String }
 var proposals: Array = []

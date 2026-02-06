@@ -295,4 +295,23 @@ text = "Next Round"
 alignment = 2
 expand_icon = true
 
+[node name="Button3" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_tidej")
+text = "End Game"
+alignment = 2
+expand_icon = true
+
 [connection signal="pressed" from="Panel/Button2" to="." method="next"]
+[connection signal="pressed" from="Panel/Button3" to="." method="end"]
