@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://voting_ui_scene"]
+[gd_scene load_steps=9 format=3 uid="uid://ckakfenqtxc3v"]
 
-[ext_resource type="Script" uid="uid://voting_ui_script" path="res://scripts/voting_ui.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="3_econ"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="4_farm"]
@@ -13,16 +13,15 @@
 load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168f5c5d.ctex"
 
 [node name="VotingUI" type="Control"]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 2
-visible = false
 script = ExtResource("1_script")
 
 [node name="player_box" type="Control" parent="."]
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -73,7 +72,6 @@ flat = true
 expand_icon = true
 
 [node name="option_buttons" type="Control" parent="."]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 666.0
 offset_top = 267.0
@@ -81,7 +79,6 @@ offset_right = 706.0
 offset_bottom = 307.0
 
 [node name="cast_vote_text" type="Control" parent="."]
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -114,8 +111,8 @@ offset_right = 1136.0
 offset_bottom = 395.0
 theme_override_fonts/font = ExtResource("10_font")
 theme_override_font_sizes/font_size = 24
-autowrap_mode = 3
 text = "You have selected: "
+autowrap_mode = 3
 
 [node name="goal_and_ability" type="Label" parent="cast_vote_text"]
 layout_mode = 0

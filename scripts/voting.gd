@@ -219,6 +219,4 @@ func _on_summary_button_pressed() -> void:
 			Global.winner[2] = "Environmentalist"
 		Global.used_ability["Environementalist"] = true
 	
-	print(Global.winner)
-	
 	get_tree().change_scene_to_file("res://scenes/summary.tscn")

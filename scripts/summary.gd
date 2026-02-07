@@ -4,7 +4,6 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.chosen.append(Global.winner[0]) # add card to previous winners
-	print(Global.winner)
 	var win = Global.winning_card_data
 	
 	if win == null:
