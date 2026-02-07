@@ -225,6 +225,7 @@ func _on_finalize_pressed() -> void:
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
+	current_board_icon.locked
 	current_board_icon = null
 	proposal_phase_active = false
 	top_text.visible = false
