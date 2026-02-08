@@ -20,7 +20,11 @@ var ties = []
 var options: Dictionary = {}  # display_key -> vote count
 var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
-var voted = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+var voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
+var using_ability = {"Green Economist": false, "Environmentalist": false}
+
+var icon_positions = []
+
 
 func _ready() -> void:
 	# bind buttons to roles
@@ -90,7 +94,9 @@ func reset() -> void:
 	options = {}
 	button_display_keys = {}
 	option_buttons_list = []
-	voted = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+	voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
+	using_ability = {"Green Economist": false, "Environmentalist": false}
+	
 	# Disconnect shared button signals if connected
 	if next_button and next_button.pressed.is_connected(_on_next_button_pressed):
 		next_button.pressed.disconnect(_on_next_button_pressed)
@@ -103,19 +109,19 @@ func _available_players() -> void:
 	$cast_vote_text.visible = false
 	next_button.visible = false
 	summary_button.visible = false
-	if voted["Community Leader"] == true:
+	if voted["Community Leader"] != "":
 		$player_box/Comm.disabled = true
 	else:
 		$player_box/Comm.disabled = false
-	if voted["Environmentalist"] == true:
+	if voted["Environmentalist"] != "":
 		$player_box/Envi.disabled = true
 	else:
 		$player_box/Envi.disabled = false
-	if voted["Green Economist"] == true:
+	if voted["Green Economist"] != "":
 		$player_box/Econ.disabled = true
 	else:
 		$player_box/Econ.disabled = false
-	if voted["Local Farmer"] == true:
+	if voted["Local Farmer"] != "":
 		$player_box/Farm.disabled = true
 	else:
 		$player_box/Farm.disabled = false
@@ -169,21 +175,64 @@ func choose_option(project: Button) -> void:
 	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
 	$cast_vote_text/Cast_Vote.disabled = false
 
+func spawn_vote_icon() -> void:
+	var project_index = -1;
+	for i in range(0, button_display_keys.values().size()):
+		if button_display_keys.values()[i] == selected:
+			project_index = i
+			
+	var icon_position = $cast_vote_text.global_position
+	if project_index != -1:
+		icon_position =  option_buttons_list[project_index].global_position
+	
+
+	var vote_icon = TextureRect.new()
+	vote_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vote_icon.size =  Vector2(40, 40)
+	
+	# load texture based on who is voting
+	if voter == "Community Leader":
+		vote_icon.texture = load("res://assets/lv-art/player-leader.png")
+	elif voter == "Environmentalist":
+		vote_icon.texture = load("res://assets/lv-art/player-environmentalist.png")
+	elif voter == "Green Economist":
+		vote_icon.texture = load("res://assets/lv-art/player-economist.png")
+	else:
+		vote_icon.texture = load("res://assets/lv-art/player-farmer.png")
+
+
+	$vote_icons.add_child(vote_icon)
+	
+	# move over if someone already voted
+	vote_icon.global_position = icon_position
+	for pos in icon_positions:
+		if pos == vote_icon.position:
+			vote_icon.position.x += 40
+	icon_positions.append(vote_icon.global_position)
+
+
 func _on_cast_vote_pressed() -> void:
+	spawn_vote_icon()
+		
 	$cast_vote_text.visible = false
 
+	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["Green Economist"] = true
+	if voter == "Environmentalist" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["Environmentalist"] = true
 	# if the community leader uses their ability
 	if voter == "Community Leader" and $cast_vote_text/Use_Ability.button_pressed == true:
 		Global.used_ability["Community Leader"] = true
 		options[selected] += 2
+		spawn_vote_icon()
 	else:
 		options[selected] += 1
-	voted[voter] = true
+	voted[voter] = selected
 
 	# check if all players have voted
 	var all_players_voted = true
 	for voted_status in voted.values():
-		if voted_status == false:
+		if voted_status == "":
 			all_players_voted = false
 
 	if all_players_voted == false:
@@ -231,6 +280,7 @@ func all_voted() -> void:
 
 
 func _on_next_button_pressed() -> String:
+
 	if ties.size() > 1:
 		tiebreaker.randomize()
 		var project = tiebreaker.randi_range(0, ties.size()-1)
@@ -243,6 +293,7 @@ func _on_next_button_pressed() -> String:
 		$option_buttons.visible = false
 		$player_box.visible = false
 		$cast_vote_text.visible = false
+		$vote_icons.visible = false
 		summary_button.visible = true
 		return winner
 	else:
@@ -252,11 +303,22 @@ func _on_next_button_pressed() -> String:
 
 
 func _store_winning_card_data(winner_key: String) -> void:
+		
 	for proposal in Global.proposals:
 		var card_data: LandOptionCardData = proposal["card_data"]
+		
 		var role_name: String = proposal["role_name"]
 		var display_key = "%s (%s)" % [card_data.name, role_name]
 		if display_key == winner_key:
+			if using_ability['Environmentalist'] == true and voted["Environmentalist"] == winner_key:
+				print("Environmentalist using ability")
+				card_data.env = card_data.env * 2
+				Global.used_ability["Environmentalist"] = true
+			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
+				print("Green Economist using ability")
+				@warning_ignore("integer_division")
+				card_data.cost = card_data.cost / 2
+				Global.used_ability["Green Economist"] = true
 			Global.winning_card_data = card_data
 			return
 

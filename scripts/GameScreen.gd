@@ -426,7 +426,8 @@ func _on_voting_completed() -> void:
 				node.queue_free()
 
 	proposal_board_icons = {}
-	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
+	get_tree().change_scene_to_file("res://scenes/Won.tscn")
+	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 
 # tweening to hide/show cardbox scroll

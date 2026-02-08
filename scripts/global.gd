@@ -37,9 +37,9 @@ var economy_goal = 25
 var environment_goal = 25
 var landvalue_goal = 60
 
-var used_ability = {"Community Leader": false, "Environmentalist": true, "Green Economist": false, "Local Farmer": false}
+var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 
-var winner = ""
+var winner = ["", "", ""]
 var chosen = []
 
 const MAX_ROUNDS := 4
