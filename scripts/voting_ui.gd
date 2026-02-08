@@ -2,7 +2,6 @@ extends Control
 
 signal voting_completed
 
-@warning_ignore("integer_division")
 @onready var players = $player_box.get_children()
 
 # Injected references to shared textbox nodes (set via initialize())
@@ -23,6 +22,8 @@ var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
 var voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
 var using_ability = {"Green Economist": false, "Environmentalist": false}
+
+var icon_positions = []
 
 
 func _ready() -> void:
@@ -174,9 +175,47 @@ func choose_option(project: Button) -> void:
 	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
 	$cast_vote_text/Cast_Vote.disabled = false
 
-func _on_cast_vote_pressed() -> void:
-	$cast_vote_text.visible = false
+func spawn_vote_icon() -> void:
+	var project_index = -1;
+	for i in range(0, button_display_keys.values().size()):
+		if button_display_keys.values()[i] == selected:
+			project_index = i
+			
+	var icon_position = $cast_vote_text.global_position
+	if project_index != -1:
+		icon_position =  option_buttons_list[project_index].global_position
 	
+
+	var vote_icon = TextureRect.new()
+	vote_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vote_icon.size =  Vector2(40, 40)
+	
+	# load texture based on who is voting
+	if voter == "Community Leader":
+		vote_icon.texture = load("res://assets/lv-art/player-leader.png")
+	elif voter == "Environmentalist":
+		vote_icon.texture = load("res://assets/lv-art/player-environmentalist.png")
+	elif voter == "Green Economist":
+		vote_icon.texture = load("res://assets/lv-art/player-economist.png")
+	else:
+		vote_icon.texture = load("res://assets/lv-art/player-farmer.png")
+
+
+	$vote_icons.add_child(vote_icon)
+	
+	# move over if someone already voted
+	vote_icon.global_position = icon_position
+	for pos in icon_positions:
+		if pos == vote_icon.position:
+			vote_icon.position.x += 40
+	icon_positions.append(vote_icon.global_position)
+
+
+func _on_cast_vote_pressed() -> void:
+	spawn_vote_icon()
+		
+	$cast_vote_text.visible = false
+
 	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["Green Economist"] = true
 	if voter == "Environmentalist" and $cast_vote_text/Use_Ability.button_pressed == true:
@@ -185,6 +224,7 @@ func _on_cast_vote_pressed() -> void:
 	if voter == "Community Leader" and $cast_vote_text/Use_Ability.button_pressed == true:
 		Global.used_ability["Community Leader"] = true
 		options[selected] += 2
+		spawn_vote_icon()
 	else:
 		options[selected] += 1
 	voted[voter] = selected
@@ -192,7 +232,6 @@ func _on_cast_vote_pressed() -> void:
 	# check if all players have voted
 	var all_players_voted = true
 	for voted_status in voted.values():
-		print(voted.values())
 		if voted_status == "":
 			all_players_voted = false
 
@@ -241,15 +280,6 @@ func all_voted() -> void:
 
 
 func _on_next_button_pressed() -> String:
-	# if using_ability["Green Economist"] == true and voted["Green Economist"] == Global.winner[0]:
-	# 	Global.winner[1] = "Green Economist"
-	# 	Global.used_ability["Green Economist"] = true
-	# if using_ability["Environmentalist"] == true and voted["Environmentalist"] == Global.winner[0]:
-	# 	if Global.winner[1] == "":
-	# 		Global.winner[1] = "Environmentalist"
-	# 	else: 
-	# 		Global.winner[2] = "Environmentalist"
-	# 	Global.used_ability["Environementalist"] = true
 
 	if ties.size() > 1:
 		tiebreaker.randomize()
@@ -263,6 +293,7 @@ func _on_next_button_pressed() -> String:
 		$option_buttons.visible = false
 		$player_box.visible = false
 		$cast_vote_text.visible = false
+		$vote_icons.visible = false
 		summary_button.visible = true
 		return winner
 	else:
@@ -272,7 +303,6 @@ func _on_next_button_pressed() -> String:
 
 
 func _store_winning_card_data(winner_key: String) -> void:
-	print("winner key:" + winner_key)
 		
 	for proposal in Global.proposals:
 		var card_data: LandOptionCardData = proposal["card_data"]
@@ -286,6 +316,7 @@ func _store_winning_card_data(winner_key: String) -> void:
 				Global.used_ability["Environmentalist"] = true
 			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
 				print("Green Economist using ability")
+				@warning_ignore("integer_division")
 				card_data.cost = card_data.cost / 2
 				Global.used_ability["Green Economist"] = true
 			Global.winning_card_data = card_data
