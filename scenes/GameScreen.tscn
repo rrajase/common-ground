@@ -314,13 +314,14 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
-offset_bottom = 151.0
+offset_top = -14.0
+offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
 
 [node name="tab" type="Panel" parent="Background/cardbox"]
+visible = false
 show_behind_parent = true
 clip_contents = true
 layout_mode = 0
@@ -445,27 +446,6 @@ position = Vector2(42, 130)
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 
-[node name="picture" parent="Background/ProposalDetailCard/cardBase/pictureFrame" index="0"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = null
-expand_mode = 1
-stretch_mode = 5
-
-[node name="basinButton" parent="Background/ProposalDetailCard" index="1"]
-visible = false
-
-[node name="parkButton" parent="Background/ProposalDetailCard" index="2"]
-visible = false
-
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
 layout_mode = 1
@@ -509,6 +489,5 @@ position = Vector2(570, 370)
 scale = Vector2(0.6, 0.6)
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-mouse_filter = 2
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]

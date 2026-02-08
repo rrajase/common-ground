@@ -156,12 +156,19 @@ offset_bottom = 213.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
 
 [node name="picture" type="TextureRect" parent="cardBase/pictureFrame"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 11.0
-offset_right = 132.0
-offset_bottom = 131.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_b2ix5")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="protectionBox" type="Panel" parent="cardBase"]
 layout_mode = 0
@@ -446,6 +453,7 @@ theme_override_colors/font_hover_color = Color(0.7137255, 0.06666667, 0.06666667
 text = "read more"
 
 [node name="basinButton" type="Button" parent="."]
+visible = false
 offset_left = 405.0
 offset_top = 73.0
 offset_right = 570.0
@@ -453,6 +461,7 @@ offset_bottom = 121.0
 text = "Stormwater Basin"
 
 [node name="parkButton" type="Button" parent="."]
+visible = false
 offset_left = 409.0
 offset_top = 134.0
 offset_right = 563.0

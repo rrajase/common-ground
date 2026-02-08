@@ -23,7 +23,6 @@ const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
 
 @onready var cardbox = get_node("Background/cardbox")
-@onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
 @onready var cardbox_players = get_node("Background/cardbox/players")
 @onready var gameboardBox = get_node("GridAnchor")
 var cardbox_shown = false
@@ -367,8 +366,6 @@ func _on_discussion_timer_ended() -> void:
 	_remove_discussion_preview_buttons()
 	discussion_active = false
 	voting_active = true
-	# Disable cardbox tab during voting
-	cardbox_tab.disabled = true
 
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -454,7 +451,7 @@ func _on_card_box_tab_pressed() -> void:
 		cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
-		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
+		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 634), 0.5)
 		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(1,1), 0.5)
 		game_size_tween.tween_property(gameboardBox, "position", Vector2(570.0,370.0), 0.5)
 		cardbox_shown = false
