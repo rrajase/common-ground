@@ -170,10 +170,18 @@ const ROLE_NAMES := {
 	"Farm": "Local Farmer",
 }
 
+const ROLE_IDX := {
+	"Comm": 0,
+	"Econ": 1,
+	"Env": 2,
+	"Farm": 3,
+}
+
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
+	player_index = ROLE_IDX.get(player_name, player_name)
 	if display_name != "":
 		top_text.text = "%s, select your proposal" % display_name
 	else:
@@ -246,7 +254,8 @@ func _on_cancel_pressed() -> void:
 		_on_card_box_tab_pressed()
 		
 func _on_abstain_pressed() -> void:
-	_on_finalize_pressed()
+	var round_mgr = get_node("../RoundManager")
+	round_mgr.turn_finished()
 
 # --- Player Icon Highlighting ---
 
@@ -273,6 +282,7 @@ func _reset_player_icons() -> void:
 # --- Deliberation Phase ---
 
 func start_deliberation() -> void:
+	abstain_button.visible = false
 	# Close cardbox first (before locking)
 	if cardbox_shown:
 		_on_card_box_tab_pressed()
