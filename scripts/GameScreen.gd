@@ -17,6 +17,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var proposal_detail: Node2D = $Background/ProposalDetailCard
 @onready var finalize_button: Button = $Background/FinalizeButton
 @onready var cancel_button: Button = $Background/CancelButton
+@onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
 
 const COMPACT_WIDTH: float = 80.0
@@ -87,6 +88,7 @@ func _ready() -> void:
 	# Connect Finalize/Cancel buttons
 	finalize_button.pressed.connect(_on_finalize_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
+	abstain_button.pressed.connect(_on_abstain_pressed)
 
 	# Connect each MiniProjectCard button and populate from card_resources
 	var card_container = $Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer
@@ -170,6 +172,7 @@ const ROLE_NAMES := {
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
 	proposal_phase_active = true
+	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
 	if display_name != "":
 		top_text.text = "%s, select your proposal" % display_name
@@ -192,6 +195,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	proposal_detail.visible = true
 	finalize_button.visible = true
 	cancel_button.visible = true
+	abstain_button.visible = false
 	# Spawn BoardIcon on the grid at a center position
 	var center_pos = grid_scene.global_position
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
@@ -221,6 +225,7 @@ func _on_finalize_pressed() -> void:
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
+	abstain_button.visible = true
 	current_board_icon = null
 	proposal_phase_active = false
 	top_text.visible = false
@@ -231,6 +236,7 @@ func _on_cancel_pressed() -> void:
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
+	abstain_button.visible = true
 	# Remove the board icon from the grid
 	if current_board_icon:
 		grid_scene.remove_last_card()
@@ -238,7 +244,9 @@ func _on_cancel_pressed() -> void:
 	# Re-open cardbox carousel
 	if not cardbox_shown:
 		_on_card_box_tab_pressed()
-
+		
+func _on_abstain_pressed() -> void:
+	_on_finalize_pressed()
 
 # --- Player Icon Highlighting ---
 

@@ -445,27 +445,6 @@ position = Vector2(42, 130)
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 
-[node name="picture" parent="Background/ProposalDetailCard/cardBase/pictureFrame" index="0"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = null
-expand_mode = 1
-stretch_mode = 5
-
-[node name="basinButton" parent="Background/ProposalDetailCard" index="1"]
-visible = false
-
-[node name="parkButton" parent="Background/ProposalDetailCard" index="2"]
-visible = false
-
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
 layout_mode = 1
@@ -502,6 +481,24 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
+[node name="AbstainButton" type="Button" parent="Background"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1117.0
+offset_top = -9.0
+offset_right = -860.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_1iofb")
+theme_override_font_sizes/font_size = 32
+text = "Abstain"
+
 [node name="GridAnchor" type="Node2D" parent="."]
 position = Vector2(570, 370)
 
@@ -509,6 +506,5 @@ position = Vector2(570, 370)
 scale = Vector2(0.6, 0.6)
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-mouse_filter = 2
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
