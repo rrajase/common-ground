@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3 uid="uid://ds1wu4pk3t760"]
+
+[ext_resource type="Script" uid="uid://cr7et3g1w07wa" path="res://scripts/won.gd" id="1_p0dvq"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_0tvld"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="3_bw3rt"]
+[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="4_0q8hr"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_uvkmi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[node name="Won" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p0dvq")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
+
+[node name="Container" type="Container" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.0
+offset_top = -205.0
+offset_right = 117.06
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProposalDetailCard" parent="Container" instance=ExtResource("3_bw3rt")]
+position = Vector2(-11, 16.000008)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("4_0q8hr")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 39.0
+offset_right = 304.0
+offset_bottom = 186.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("2_0tvld")
+theme_override_font_sizes/font_size = 60
+text = "And the winner is...
+"
+
+[node name="Summary" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -271.0
+offset_top = -96.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("5_uvkmi")
+text = "Summary"
+
+[connection signal="pressed" from="Summary" to="." method="_on_summary_pressed"]

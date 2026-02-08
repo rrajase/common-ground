@@ -9,9 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
-[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
+[ext_resource type="PackedScene" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
-[ext_resource type="PackedScene" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
+[ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="11_vt323"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
@@ -445,27 +445,6 @@ position = Vector2(42, 130)
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 
-[node name="picture" parent="Background/ProposalDetailCard/cardBase/pictureFrame" index="0"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = null
-expand_mode = 1
-stretch_mode = 5
-
-[node name="basinButton" parent="Background/ProposalDetailCard" index="1"]
-visible = false
-
-[node name="parkButton" parent="Background/ProposalDetailCard" index="2"]
-visible = false
-
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
 layout_mode = 1
@@ -509,6 +488,5 @@ position = Vector2(570, 370)
 scale = Vector2(0.6, 0.6)
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-mouse_filter = 2
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
