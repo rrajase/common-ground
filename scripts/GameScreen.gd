@@ -47,6 +47,10 @@ var current_board_icon: Node2D = null
 var proposal_phase_active: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
 
+# Discussion preview state
+var discussion_preview_buttons: Array = []
+var discussion_detail_visible: bool = false
+
 # Card resources
 var card_resources: Array = [
 	preload("res://assets/cards/option_cards/data/Agroecology.tres"),
@@ -221,6 +225,7 @@ func _on_finalize_pressed() -> void:
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
+	current_board_icon.locked = true
 	current_board_icon = null
 	proposal_phase_active = false
 	top_text.visible = false
@@ -269,10 +274,16 @@ func start_deliberation() -> void:
 	if cardbox_shown:
 		_on_card_box_tab_pressed()
 	discussion_active = true
+	# Lock all board icons to prevent dragging during discussion
+	for role_key in proposal_board_icons:
+		var node = proposal_board_icons[role_key]["node"]
+		if is_instance_valid(node):
+			node.locked = true
 	top_text.text = "It's time to discuss!"
 	top_text.visible = true
 	show_discussion_timer()
 	discussion_timer.start_timer()
+	_create_discussion_preview_buttons()
 
 
 func show_discussion_timer() -> void:
@@ -283,7 +294,78 @@ func hide_discussion_timer() -> void:
 	discussion_timer.visible = false
 
 
+func _create_discussion_preview_buttons() -> void:
+	_remove_discussion_preview_buttons()
+	var bg = $Background
+	for proposal in Global.proposals:
+		var card_data: LandOptionCardData = proposal["card_data"]
+		var role_key: String = proposal["role_key"]
+		var icon_info = proposal_board_icons.get(role_key)
+		if not icon_info or not grid_scene:
+			continue
+
+		var btn = Button.new()
+		btn.flat = true
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+		# Style: transparent normal, semi-transparent white on hover
+		var normal_style = StyleBoxFlat.new()
+		normal_style.bg_color = Color(0, 0, 0, 0)
+		var hover_style = StyleBoxFlat.new()
+		hover_style.bg_color = Color(1, 1, 1, 0.2)
+
+		btn.add_theme_stylebox_override("normal", normal_style)
+		btn.add_theme_stylebox_override("hover", hover_style)
+		btn.add_theme_stylebox_override("pressed", hover_style)
+		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+		# Position over the board icon (same math as voting_ui.setup_options)
+		var world_pos = grid_scene.to_global(icon_info["local_pos"])
+		var effective_scale = grid_scene.get_global_transform().get_scale()
+		var visual_size = Vector2(card_data.grid_size) * 128.0 * effective_scale
+		var container_pos = bg.global_position
+		var relative = world_pos - container_pos
+		btn.offset_left = relative.x - visual_size.x / 2.0
+		btn.offset_top = relative.y - visual_size.y / 2.0
+		btn.offset_right = relative.x + visual_size.x / 2.0
+		btn.offset_bottom = relative.y + visual_size.y / 2.0
+
+		btn.pressed.connect(_on_discussion_preview_pressed.bind(card_data))
+		bg.add_child(btn)
+		discussion_preview_buttons.append(btn)
+
+
+func _remove_discussion_preview_buttons() -> void:
+	for btn in discussion_preview_buttons:
+		if is_instance_valid(btn):
+			btn.queue_free()
+	discussion_preview_buttons.clear()
+
+
+func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
+	proposal_detail.populate(card_data)
+	proposal_detail.visible = true
+	finalize_button.visible = false
+	cancel_button.visible = false
+	discussion_detail_visible = true
+
+
+func _dismiss_discussion_detail() -> void:
+	if discussion_detail_visible:
+		proposal_detail.visible = false
+		discussion_detail_visible = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if discussion_detail_visible and event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_dismiss_discussion_detail()
+
+
 func _on_discussion_timer_ended() -> void:
+	_dismiss_discussion_detail()
+	_remove_discussion_preview_buttons()
+	discussion_active = false
 	voting_active = true
 	# Disable cardbox tab during voting
 	cardbox_tab.disabled = true

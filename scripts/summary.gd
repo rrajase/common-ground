@@ -3,7 +3,11 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.chosen.append(Global.winner[0]) # add card to previous winners
+	get_node("Panel/Button3").visible = false
+	if Global.current_round == Global.MAX_ROUNDS:
+		get_node("Panel/Button2").visible = false
+		get_node("Panel/Button3").visible = true
+	Global.chosen.append(Global.winner) # add card to previous winners
 	var win = Global.winning_card_data
 	
 	if win == null:
@@ -42,8 +46,8 @@ func _process(delta: float) -> void:
 
 func next() -> void:
 	Global.current_round += 1
-	if Global.current_round > Global.MAX_ROUNDS:
-		# TODO: implement end screen
-		print("Game over! All %d rounds complete." % Global.MAX_ROUNDS)
-		return
 	get_tree().change_scene_to_file("res://scenes/start.tscn")
+
+
+func end() -> void:
+	get_tree().change_scene_to_file("res://scenes/End.tscn")
