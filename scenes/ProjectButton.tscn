@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c31x6l1chy35k"]
+
+[ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="1_5haqf"]
+
+[node name="ProjectButton" type="Node2D"]
+
+[node name="Button" type="Button" parent="."]
+offset_left = -71.0
+offset_top = -75.00001
+offset_right = 130.53186
+offset_bottom = 138.09503
+scale = Vector2(0.734375, 0.69921875)
+icon = ExtResource("1_5haqf")
+expand_icon = true

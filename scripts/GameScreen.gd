@@ -2,9 +2,11 @@ extends Node2D
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
+# metricbox references
 @onready var metricbox: Panel = $Background/metricbox
-@onready var metrics_toggle_button: Button = $Background/MetricToggleButton
+@onready var metrics_toggle_button: Button = $Background/metricbox/MetricToggleButton
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
+# timer reference
 @onready var discussion_timer: Control = $Background/DiscussionTimer
 
 # Voting UI references
@@ -14,7 +16,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var summary_button: Button = $Background/textbox/summary_button
 
 # Proposal detail card
-@onready var proposal_detail: Node2D = $Background/ProposalDetailCard
+@onready var proposal_detail: Control = $Background/ProposalDetailCard
 @onready var finalize_button: Button = $Background/FinalizeButton
 @onready var cancel_button: Button = $Background/CancelButton
 @onready var abstain_button: Button = $Background/AbstainButton
@@ -23,10 +25,12 @@ signal proposal_finalized(card_data: LandOptionCardData)
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
 
+# Cardbox nodes
 @onready var cardbox = get_node("Background/cardbox")
-@onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
 @onready var cardbox_players = get_node("Background/cardbox/players")
 @onready var gameboardBox = get_node("GridAnchor")
+@onready var extendedCardbox = get_node("extendedCardbox")
+@onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false
@@ -47,6 +51,10 @@ var metrics_button_shown_right: float
 var current_board_icon: Node2D = null
 var proposal_phase_active: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
+
+# Discussion preview state
+var discussion_preview_buttons: Array = []
+var discussion_detail_visible: bool = false
 
 # Card resources
 var card_resources: Array = [
@@ -98,9 +106,9 @@ func _ready() -> void:
 			var card = mini_cards[i]
 			var card_data: LandOptionCardData = card_resources[i]
 			# Populate the MiniProjectCard display
-			var name_label = card.get_node("cardBase/MarginContainer/projectName")
-			var cost_label = card.get_node("cardBase/MarginContainer/costCircle/cost")
-			var picture_rect = card.get_node("cardBase/MarginContainer/pictureBox/TextureRect")
+			var name_label = card.get_node("cardBase/projectName")
+			var cost_label = card.get_node("cardBase/costCircle/cost")
+			var picture_rect = card.get_node("cardBase/pictureBox/TextureRect")
 			if name_label:
 				name_label.text = card_data.name
 			if cost_label:
@@ -111,7 +119,38 @@ func _ready() -> void:
 			_set_mouse_passthrough(card)
 			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
 			card.pressed.connect(_on_mini_card_pressed.bind(i))
-
+			
+	# Populate ProjectCards in ExtendedCardbox from card_resources
+	var extended_card_container = $extendedCardbox/MarginContainer/ScrollContainer/GridContainer
+	var extended_cards = extended_card_container.get_children()
+	for i in range(extended_cards.size()):
+		if i < card_resources.size():
+			var card = extended_cards[i]
+			var card_data: LandOptionCardData = card_resources[i]
+			# get references to each part of card
+			var proj_name = card.get_node("cardBase/projectName")
+			var picture = card.get_node("cardBase/pictureFrame/picture")
+			var prot = card.get_node("cardBase/protectionBox/protectionLabel")
+			var env = card.get_node("cardBase/metricsContainer/envBox/Label")
+			var comm = card.get_node("cardBase/metricsContainer/commBox/Label")
+			var econ = card.get_node("cardBase/metricsContainer/econBox/Label")
+			var land = card.get_node("cardBase/metricsContainer/landBox/Label")
+			var desc = card.get_node("cardBase/desc")
+			var cost = card.get_node("cardBase/costCircle/costLabel")
+			#var link = card.get_node("cardBase/LinkButton")
+			# Populate the ProjectCard display
+			proj_name.text = card_data.name
+			picture.texture = card_data.image
+			if card_data.protection:
+				prot.text = card_data.protection + " protection"
+			else:
+				prot.text = "no protection"
+			env.text = str(card_data.env)
+			comm.text = str(card_data.comm)
+			econ.text = str(card_data.econ)
+			land.text = str(card_data.land_value)
+			desc.text = card_data.description
+			cost.text = str(card_data.cost)
 
 func _set_mouse_passthrough(node: Control) -> void:
 	for child in node.get_children():
@@ -191,7 +230,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	_highlight_player_icon(player_index)
 	# Open cardbox if not already shown
 	if not cardbox_shown:
-		_on_card_box_tab_pressed()
+		toggle_cardbox()
 
 
 func _on_mini_card_pressed(card_index: int) -> void:
@@ -213,7 +252,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 		current_board_icon = cards[-1]
 	# Close cardbox carousel
 	if cardbox_shown:
-		_on_card_box_tab_pressed()
+		toggle_cardbox()
 
 
 func _on_finalize_pressed() -> void:
@@ -249,9 +288,6 @@ func _on_cancel_pressed() -> void:
 	if current_board_icon:
 		grid_scene.remove_last_card()
 		current_board_icon = null
-	# Re-open cardbox carousel
-	if not cardbox_shown:
-		_on_card_box_tab_pressed()
 		
 func _on_abstain_pressed() -> void:
 	var round_mgr = get_node("../RoundManager")
@@ -285,12 +321,18 @@ func start_deliberation() -> void:
 	abstain_button.visible = false
 	# Close cardbox first (before locking)
 	if cardbox_shown:
-		_on_card_box_tab_pressed()
+		toggle_cardbox()
 	discussion_active = true
+	# Lock all board icons to prevent dragging during discussion
+	for role_key in proposal_board_icons:
+		var node = proposal_board_icons[role_key]["node"]
+		if is_instance_valid(node):
+			node.locked = true
 	top_text.text = "It's time to discuss!"
 	top_text.visible = true
 	show_discussion_timer()
 	discussion_timer.start_timer()
+	_create_discussion_preview_buttons()
 
 
 func show_discussion_timer() -> void:
@@ -301,20 +343,90 @@ func hide_discussion_timer() -> void:
 	discussion_timer.visible = false
 
 
+func _create_discussion_preview_buttons() -> void:
+	_remove_discussion_preview_buttons()
+	var bg = $Background
+	for proposal in Global.proposals:
+		var card_data: LandOptionCardData = proposal["card_data"]
+		var role_key: String = proposal["role_key"]
+		var icon_info = proposal_board_icons.get(role_key)
+		if not icon_info or not grid_scene:
+			continue
+
+		var btn = Button.new()
+		btn.flat = true
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+		# Style: transparent normal, semi-transparent white on hover
+		var normal_style = StyleBoxFlat.new()
+		normal_style.bg_color = Color(0, 0, 0, 0)
+		var hover_style = StyleBoxFlat.new()
+		hover_style.bg_color = Color(1, 1, 1, 0.2)
+
+		btn.add_theme_stylebox_override("normal", normal_style)
+		btn.add_theme_stylebox_override("hover", hover_style)
+		btn.add_theme_stylebox_override("pressed", hover_style)
+		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+		# Position over the board icon (same math as voting_ui.setup_options)
+		var world_pos = grid_scene.to_global(icon_info["local_pos"])
+		var effective_scale = grid_scene.get_global_transform().get_scale()
+		var visual_size = Vector2(card_data.grid_size) * 128.0 * effective_scale
+		var container_pos = bg.global_position
+		var relative = world_pos - container_pos
+		btn.offset_left = relative.x - visual_size.x / 2.0
+		btn.offset_top = relative.y - visual_size.y / 2.0
+		btn.offset_right = relative.x + visual_size.x / 2.0
+		btn.offset_bottom = relative.y + visual_size.y / 2.0
+
+		btn.pressed.connect(_on_discussion_preview_pressed.bind(card_data))
+		bg.add_child(btn)
+		discussion_preview_buttons.append(btn)
+
+
+func _remove_discussion_preview_buttons() -> void:
+	for btn in discussion_preview_buttons:
+		if is_instance_valid(btn):
+			btn.queue_free()
+	discussion_preview_buttons.clear()
+
+
+func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
+	proposal_detail.populate(card_data)
+	proposal_detail.visible = true
+	finalize_button.visible = false
+	cancel_button.visible = false
+	discussion_detail_visible = true
+
+
+func _dismiss_discussion_detail() -> void:
+	if discussion_detail_visible:
+		proposal_detail.visible = false
+		discussion_detail_visible = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if discussion_detail_visible and event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_dismiss_discussion_detail()
+
+
 func _on_discussion_timer_ended() -> void:
+	_dismiss_discussion_detail()
+	_remove_discussion_preview_buttons()
+	discussion_active = false
 	voting_active = true
-	# Disable cardbox tab during voting
-	cardbox_tab.disabled = true
 
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 
 	# If cardbox is shown, slide it down offscreen
 	if cardbox_shown:
-		tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
-		tween.parallel().tween_property(gameboardBox, "scale", Vector2(1, 1), 0.5)
-		tween.parallel().tween_property(gameboardBox, "position", Vector2(570.0, 370.0), 0.5)
-		cardbox_shown = false
+		toggle_cardbox()
+		#tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
+		#tween.parallel().tween_property(gameboardBox, "scale", Vector2(1, 1), 0.5)
+		#tween.parallel().tween_property(gameboardBox, "position", Vector2(570.0, 370.0), 0.5)
+		#cardbox_shown = false
 
 	# Fade out discussion timer
 	tween.parallel().tween_property(discussion_timer, "modulate:a", 0.0, 0.5)
@@ -365,13 +477,13 @@ func _on_voting_completed() -> void:
 				node.queue_free()
 
 	proposal_board_icons = {}
-	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
-
+	get_tree().change_scene_to_file("res://scenes/Won.tscn")
+	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 # tweening to hide/show cardbox scroll
-func _on_card_box_tab_pressed() -> void:
+func toggle_cardbox() -> void:
 	if voting_active or discussion_active:
-		return
+			return
 	if cardbox_shown == false: # show card panel
 		var cardbox_tween = create_tween()
 		var game_pos_tween = create_tween()
@@ -379,9 +491,9 @@ func _on_card_box_tab_pressed() -> void:
 		cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
-		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 474.0), 0.5)
-		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
-		game_size_tween.tween_property(gameboardBox, "position", Vector2(570,300), 0.5)
+		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 548.0), 0.5)
+		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.5,0.5), 0.5)
+		game_size_tween.tween_property(gameboardBox, "position", Vector2(640,330), 0.5)
 		cardbox_shown = true
 	else: # hide card panel
 		var cardbox_tween = create_tween()
@@ -390,7 +502,30 @@ func _on_card_box_tab_pressed() -> void:
 		cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
-		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
-		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(1,1), 0.5)
-		game_size_tween.tween_property(gameboardBox, "position", Vector2(570.0,370.0), 0.5)
+		cardbox_tween.tween_property(cardbox, "position", Vector2(0, 705), 0.5)
+		game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
+		game_size_tween.tween_property(gameboardBox, "position", Vector2(640,415), 0.5)
 		cardbox_shown = false
+
+# tweening to hide/show cardbox scroll
+# hide normal cardbox and show extended carbox display
+func _on_card_box_tab_pressed() -> void:
+	if not cardbox_shown or voting_active or discussion_active:
+		return
+	var cardbox_tween = create_tween()
+	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 800), 0.5)
+	var extended_cardbox_tween = create_tween()
+	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 60), 0.8)
+
+func _on_extended_card_box_tab_pressed() -> void:
+	# close extended cardbox
+	var extended_cardbox_tween = create_tween()
+	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 800), 0.8)
+	await get_tree().create_timer(0.3).timeout
+	# open mini cardbox
+	var cardbox_tween = create_tween()
+	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 548), 0.5)
