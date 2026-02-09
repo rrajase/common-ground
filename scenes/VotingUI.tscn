@@ -16,15 +16,17 @@ load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1280.0
+offset_bottom = 720.0
 mouse_filter = 2
 script = ExtResource("1_script")
 
 [node name="player_box" type="Control" parent="."]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 112.0
+offset_top = 80.0
+offset_right = 152.0
+offset_bottom = 120.0
 
 [node name="Farm" type="Button" parent="player_box"]
 layout_mode = 0
@@ -73,15 +75,17 @@ expand_icon = true
 
 [node name="option_buttons" type="Control" parent="."]
 anchors_preset = 0
-offset_left = 666.0
+offset_left = 754.0
 offset_top = 267.0
-offset_right = 706.0
+offset_right = 794.0
 offset_bottom = 307.0
 
 [node name="cast_vote_text" type="Control" parent="."]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 120.0
+offset_top = 40.0
+offset_right = 160.0
+offset_bottom = 80.0
 
 [node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
 layout_mode = 0
@@ -128,5 +132,6 @@ Ability:"
 
 [node name="vote_icons" type="Control" parent="."]
 anchors_preset = 0
-offset_right = 40.0
+offset_left = 72.0
+offset_right = 112.0
 offset_bottom = 40.0

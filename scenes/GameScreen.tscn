@@ -309,8 +309,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -180.0
-offset_bottom = 31.0
+offset_top = -15.0
+offset_bottom = 196.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
@@ -498,8 +498,8 @@ theme_override_font_sizes/font_size = 32
 text = "Abstain"
 
 [node name="GridAnchor" type="Node2D" parent="."]
-position = Vector2(640.00006, 330.00003)
-scale = Vector2(0.5, 0.5)
+position = Vector2(640, 415)
+scale = Vector2(0.7, 0.7)
 
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
 
