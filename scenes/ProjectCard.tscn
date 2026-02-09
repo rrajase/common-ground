@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://s0628vbgufy1"]
 
-[ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
+[ext_resource type="Script" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_v44ek"]
 [ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="3_b2ix5"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="4_c2skx"]
@@ -165,11 +165,16 @@ offset_bottom = 213.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
 
 [node name="picture" type="TextureRect" parent="cardBase/pictureFrame"]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 11.0
-offset_right = 132.0
-offset_bottom = 131.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_b2ix5")
 expand_mode = 1
 stretch_mode = 5

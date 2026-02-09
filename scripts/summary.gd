@@ -9,7 +9,7 @@ func _ready() -> void:
 		get_node("Panel/Button3").visible = true
 	Global.chosen.append(Global.winner) # add card to previous winners
 	var win = Global.winning_card_data
-
+	
 	if win == null:
 		print("No proposal chosen.")
 		return

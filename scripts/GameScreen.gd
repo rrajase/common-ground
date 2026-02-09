@@ -26,7 +26,6 @@ const COMPACT_HEIGHT: float = 220.0
 
 # Cardbox nodes
 @onready var cardbox = get_node("Background/cardbox")
-@onready var cardbox_tab = get_node("Background/cardbox/tab/cardBoxTab")
 @onready var cardbox_players = get_node("Background/cardbox/players")
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
@@ -261,6 +260,7 @@ func _on_finalize_pressed() -> void:
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
+	current_board_icon.locked = true
 	current_board_icon = null
 	proposal_phase_active = false
 	top_text.visible = false
@@ -402,8 +402,6 @@ func _on_discussion_timer_ended() -> void:
 	_remove_discussion_preview_buttons()
 	discussion_active = false
 	voting_active = true
-	# Disable cardbox tab during voting
-	cardbox_tab.disabled = true
 
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -465,7 +463,8 @@ func _on_voting_completed() -> void:
 				node.queue_free()
 
 	proposal_board_icons = {}
-	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
+	get_tree().change_scene_to_file("res://scenes/Won.tscn")
+	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 # tweening to hide/show cardbox scroll
 func toggle_cardbox() -> void:

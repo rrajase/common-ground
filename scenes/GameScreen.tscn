@@ -316,6 +316,7 @@ grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
 
 [node name="tab" type="Panel" parent="Background/cardbox"]
+visible = false
 show_behind_parent = true
 clip_contents = true
 layout_mode = 0
