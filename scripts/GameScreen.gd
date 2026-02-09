@@ -288,6 +288,7 @@ func _on_cancel_pressed() -> void:
 	if current_board_icon:
 		grid_scene.remove_last_card()
 		current_board_icon = null
+	toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
 	var round_mgr = get_node("../RoundManager")
