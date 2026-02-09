@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bk7xdiscussion_timer"]
+[gd_scene load_steps=6 format=3 uid="uid://bagx8mxtncv7l"]
 
 [ext_resource type="Script" uid="uid://cw8m3xdt2y4np" path="res://scripts/DiscussionTimer.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="3_cn01q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timer_panel"]
 content_margin_left = 20.0
@@ -9,36 +10,21 @@ content_margin_top = 16.0
 content_margin_right = 20.0
 content_margin_bottom = 16.0
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+anti_aliasing = false
 
 [sub_resource type="LabelSettings" id="LabelSettings_time"]
 font = ExtResource("2_font_bold")
 font_size = 48
-font_color = Color(0.15, 0.15, 0.15, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 
 [node name="DiscussionTimer" type="Control"]
 layout_mode = 3
@@ -61,6 +47,7 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_timer_panel")
 
 [node name="TimeLabel" type="Label" parent="VBoxContainer/TimerPanel"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,15 +60,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="EndEarlyButton" type="Button" parent="VBoxContainer"]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
-theme_override_colors/font_hover_color = Color(0.3, 0.3, 0.3, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0.15, 0.15, 0.15, 1)
+theme = ExtResource("3_cn01q")
 theme_override_fonts/font = ExtResource("2_font_bold")
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button")
 text = "End Early"

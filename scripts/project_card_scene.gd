@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 var park_resource = preload("res://assets/cards/option_cards/data/GreenAreasParks.tres")
 var basin_resource = preload("res://assets/cards/option_cards/data/StormwaterBasin.tres")
