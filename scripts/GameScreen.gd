@@ -291,6 +291,16 @@ func _on_cancel_pressed() -> void:
 	toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
+	# Reset proposal phase UI
+	_reset_player_icons()
+	proposal_detail.visible = false
+	finalize_button.visible = false
+	cancel_button.visible = false
+	abstain_button.visible = false
+	current_board_icon = null
+	proposal_phase_active = false
+	top_text.visible = false
+	# Advance to next turn (TurnManager's turn-ID guard handles the stale one-shot)
 	var round_mgr = get_node("../RoundManager")
 	round_mgr.turn_finished()
 
@@ -320,9 +330,12 @@ func _reset_player_icons() -> void:
 
 func start_deliberation() -> void:
 	abstain_button.visible = false
-	# Close cardbox first (before locking)
+	# Snap cardbox closed so preview buttons align with board icons
 	if cardbox_shown:
-		toggle_cardbox()
+		cardbox.position = Vector2(0, 705)
+		gameboardBox.scale = Vector2(0.7, 0.7)
+		gameboardBox.position = Vector2(640, 415)
+		cardbox_shown = false
 	discussion_active = true
 	# Lock all board icons to prevent dragging during discussion
 	for role_key in proposal_board_icons:

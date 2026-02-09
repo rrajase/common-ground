@@ -10,15 +10,16 @@ const ROLE_NAMES := {
 	"Farm": "Local Farmer",
 }
 
+var game_screen
+
 func _ready():
-	var game_screen = get_node("../../GameScreen")
-	game_screen.proposal_finalized.connect(_on_proposal_finalized, CONNECT_ONE_SHOT)
+	game_screen = get_node("../../GameScreen")
+	game_screen.proposal_finalized.connect(_on_proposal_finalized)
 
 func start_turn(player_name: String, player_index: int = 0) -> void:
 	current_player = player_name
 	current_player_index = player_index
 	print("%s is taking their turn" % player_name)
-	var game_screen = get_node("../../GameScreen")
 	game_screen.start_proposal_phase(player_name, player_index)
 
 func _on_proposal_finalized(card_data: LandOptionCardData) -> void:
