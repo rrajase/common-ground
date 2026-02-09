@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://e8m137dmx15w"]
 
-[ext_resource type="Texture2D" path="res://assets/lv-art/farm-veggies.PNG" id="1_k3diy"]
-[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://scripts/LandOptionCardData.gd" id="1_qtsgb"]
+[ext_resource type="Texture2D" uid="uid://mudbinpp6w6c" path="res://assets/lv-art/farm-veggies.PNG" id="1_k3diy"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_qtsgb"]
 
 [resource]
 script = ExtResource("1_qtsgb")

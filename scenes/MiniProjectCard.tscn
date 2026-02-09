@@ -1,14 +1,14 @@
-[gd_scene load_steps=6 format=3 uid="uid://c0ue3vpdsve3y"]
+[gd_scene load_steps=7 format=3 uid="uid://c0ue3vpdsve3y"]
 
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_16i5q"]
 [ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="2_qsfpi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dj4y"]
 bg_color = Color(1, 0.9137255, 0.6901961, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
@@ -16,12 +16,17 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 anti_aliasing = false
 
+[sub_resource type="LabelSettings" id="LabelSettings_16i5q"]
+line_spacing = -2.0
+font = ExtResource("1_16i5q")
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kj7p"]
 draw_center = false
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 30
 corner_radius_top_right = 30
@@ -33,31 +38,25 @@ anti_aliasing = false
 bg_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 
 [node name="MiniProjectCard" type="Button"]
-custom_minimum_size = Vector2(200, 250)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -125.0
-offset_right = 100.0
-offset_bottom = 125.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(120, 150)
+offset_right = 120.0
+offset_bottom = 150.0
 
 [node name="cardBase" type="Panel" parent="."]
 texture_filter = 1
 layout_mode = 0
-offset_right = 200.0
-offset_bottom = 250.0
+offset_right = 120.0
+offset_bottom = 150.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_6dj4y")
 
 [node name="MarginContainer" type="MarginContainer" parent="cardBase"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 9.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 10
@@ -65,24 +64,38 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="projectName" type="Label" parent="cardBase/MarginContainer"]
-layout_mode = 2
-size_flags_vertical = 0
+[node name="projectName" type="Label" parent="cardBase"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 8.5
+offset_top = 8.0
+offset_right = -8.5
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_vertical = 1
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("1_16i5q")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 16
 text = "Stormwater Basin"
+label_settings = SubResource("LabelSettings_16i5q")
 horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="costCircle" type="Panel" parent="cardBase/MarginContainer"]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
+[node name="costCircle" type="Panel" parent="cardBase"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_bottom = -5.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_4kj7p")
 
-[node name="cost" type="Label" parent="cardBase/MarginContainer/costCircle"]
+[node name="cost" type="Label" parent="cardBase/costCircle"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,27 +104,37 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("1_16i5q")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "10"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="pictureBox" type="Panel" parent="cardBase/MarginContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
+[node name="pictureBox" type="Panel" parent="cardBase"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_0e8ni")
 
-[node name="TextureRect" type="TextureRect" parent="cardBase/MarginContainer/pictureBox"]
+[node name="TextureRect" type="TextureRect" parent="cardBase/pictureBox"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_qsfpi")

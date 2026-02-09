@@ -9,9 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="6_wx6og"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="7_1iofb"]
-[ext_resource type="PackedScene" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
-[ext_resource type="PackedScene" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
-[ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
+[ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
+[ext_resource type="PackedScene" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="11_vt323"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
@@ -52,6 +52,7 @@ border_width_bottom = 4
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtgoe"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -59,6 +60,7 @@ border_width_left = 4
 border_width_bottom = 4
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_bottom_left = 10
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_btn"]
 bg_color = Color(1, 0.867, 0.502, 1)
@@ -94,27 +96,26 @@ region = Rect2(48, 32, 16, 16)
 script = ExtResource("1_gamescreen")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(576, 324)
-offset = Vector2(0, 70)
+anchor_mode = 0
 
 [node name="Background" type="Panel" parent="."]
+texture_filter = 1
 clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1280.0
+offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
 texture_filter = 1
-layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 189.0
-offset_bottom = 75.0
+layout_mode = 1
+anchors_preset = -1
+offset_left = 10.0
+offset_top = 10.0
 alignment = 1
 
 [node name="home_button" type="Button" parent="Background/menu-buttons"]
@@ -261,8 +262,8 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 389.0
-offset_right = 576.0
+offset_left = 452.0
+offset_right = 639.0
 offset_bottom = 326.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jtgoe")
@@ -274,26 +275,20 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 
-[node name="MetricToggleButton" type="Button" parent="Background"]
+[node name="MetricToggleButton" type="Button" parent="Background/metricbox"]
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 355.0
-offset_top = 8.0
-offset_right = 389.0
-offset_bottom = 42.0
+offset_left = -139.5
+offset_top = 4.0
+offset_right = -92.5
+offset_bottom = 51.0
 grow_horizontal = 2
 pivot_offset = Vector2(17, 17)
-theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
-theme_override_colors/font_focus_color = Color(0.15, 0.15, 0.15, 1)
-theme_override_colors/font_pressed_color = Color(0.15, 0.15, 0.15, 1)
-theme_override_colors/font_hover_color = Color(0.15, 0.15, 0.15, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_toggle_btn")
+theme = ExtResource("2_1iofb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_toggle_btn")
-theme_override_styles/focus = SubResource("StyleBoxFlat_toggle_btn")
 text = ">"
 
 [node name="DiscussionTimer" parent="Background" instance=ExtResource("9_discussion_timer")]
@@ -301,9 +296,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 389.0
+offset_left = 452.0
 offset_top = 350.0
-offset_right = 576.0
+offset_right = 639.0
 offset_bottom = 450.0
 grow_horizontal = 2
 
@@ -314,8 +309,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -14.0
-offset_bottom = 160.0
+offset_top = -180.0
+offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
@@ -326,9 +321,9 @@ show_behind_parent = true
 clip_contents = true
 layout_mode = 0
 offset_left = 34.0
-offset_top = -62.0
-offset_right = 116.0
-offset_bottom = 9.0
+offset_top = -36.0
+offset_right = 114.0
+offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
 
 [node name="cardBoxTab" type="Button" parent="Background/cardbox/tab"]
@@ -349,13 +344,12 @@ expand_icon = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Background/cardbox"]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_top = 7.0
-offset_right = 768.0
-offset_bottom = 285.0
+anchor_bottom = 1.0
+offset_bottom = -31.0
 grow_horizontal = 2
-scale = Vector2(0.6, 0.6)
+grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
@@ -397,9 +391,9 @@ layout_mode = 2
 
 [node name="players" type="HBoxContainer" parent="Background/cardbox"]
 layout_mode = 0
-offset_left = 867.0
+offset_left = 987.0
 offset_top = -74.0
-offset_right = 1152.0
+offset_right = 1272.0
 offset_bottom = -6.0
 theme_override_constants/separation = 15
 alignment = 1
@@ -442,7 +436,11 @@ expand_mode = 1
 
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
 visible = false
-position = Vector2(42, 130)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 130.0
+offset_right = 42.0
+offset_bottom = 130.0
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 
@@ -483,11 +481,150 @@ theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
 [node name="GridAnchor" type="Node2D" parent="."]
-position = Vector2(570, 370)
+position = Vector2(640.00006, 330.00003)
+scale = Vector2(0.5, 0.5)
 
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
-scale = Vector2(0.6, 0.6)
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
 
+[node name="extendedCardbox" type="Panel" parent="."]
+z_index = 1001
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 800.0
+offset_right = 1280.0
+offset_bottom = 1535.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
+
+[node name="extendedTab" type="Panel" parent="extendedCardbox"]
+show_behind_parent = true
+clip_contents = true
+layout_mode = 0
+offset_left = 34.0
+offset_top = -36.0
+offset_right = 114.0
+offset_bottom = 4.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
+
+[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_1iofb")
+toggle_mode = true
+icon = SubResource("AtlasTexture_hshbf")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="extendedCardbox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 549.5713
+offset_bottom = 207.85712
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="extendedCardbox/MarginContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="extendedCardbox/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 30
+columns = 5
+
+[node name="ProjectCardScene" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene2" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene3" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene4" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene5" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene6" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene7" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene8" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene9" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene10" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene11" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
+[node name="ProjectCardScene12" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(320, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
+[connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]
