@@ -510,7 +510,7 @@ func _on_extended_card_box_tab_pressed() -> void:
 	var extended_cardbox_tween = create_tween()
 	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 800), 0.8)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
 	# open mini cardbox
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
