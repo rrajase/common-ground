@@ -10,4 +10,4 @@ func _ready() -> void:
 
 
 func _on_summary_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
+	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")

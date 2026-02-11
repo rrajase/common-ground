@@ -1,317 +1,293 @@
-[gd_scene load_steps=8 format=3 uid="uid://ci8imcvyxlo1u"]
+[gd_scene load_steps=9 format=3 uid="uid://ci8imcvyxlo1u"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_qsl8c"]
 [ext_resource type="Script" uid="uid://ddw0awlctpdd8" path="res://scripts/summary.gd" id="2_7j0oo"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_sp5ps"]
 
-[sub_resource type="Theme" id="Theme_0wfyh"]
-default_font = ExtResource("1_qsl8c")
-default_font_size = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
-bg_color = Color(1, 0.9254902, 0.73333335, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_column_panel"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tidej"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_net_panel"]
+bg_color = Color(0.97, 0.94, 0.85, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 3
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.972549, 0.92941177, 0.6509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+shadow_offset = Vector2(3, 3)
 
-[node name="scenes" type="Control"]
+[node name="Summary" type="Control"]
 layout_mode = 3
-anchor_left = 0.031000001
-anchor_top = -0.42100003
-anchor_right = 1.031
-anchor_bottom = 0.57900006
-offset_left = 0.2879982
-offset_top = -0.19198608
-offset_right = 0.28796387
-offset_bottom = -0.19204712
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_0wfyh")
 script = ExtResource("2_7j0oo")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.027
-anchor_top = 0.42100003
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.4210001
-offset_left = 0.10400009
-offset_top = 0.19198608
-offset_right = -31.0
-offset_bottom = 0.19189453
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+color = Color(1, 0.9254902, 0.73333335, 1)
 
-[node name="Label" type="Label" parent="Panel"]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -273.0
-offset_bottom = -215.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-theme_override_font_sizes/font_size = 48
-text = "Round Summary"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Panel" type="Panel" parent="Panel"]
+[node name="Content" type="VBoxContainer" parent="Background"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -387.0
-offset_top = -169.75
-offset_right = 387.0
-offset_bottom = 252.0
+offset_left = -580.0
+offset_top = -335.0
+offset_right = 580.0
+offset_bottom = 335.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jyhfs")
+theme_override_constants/separation = 14
 
-[node name="Label" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 28.0
-offset_bottom = 77.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 48
-text = "Current Totals"
+[node name="TitleLabel" type="Label" parent="Background/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("1_qsl8c")
+theme_override_font_sizes/font_size = 44
+text = "Round Summary"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.20700002
-anchor_top = 0.5
-anchor_right = 0.20700002
-anchor_bottom = 0.5
-offset_left = -126.21802
-offset_top = -114.0
-offset_right = 193.78198
-offset_bottom = -74.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "Community Well-Being"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="ColumnsRow" type="HBoxContainer" parent="Background/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
 
-[node name="Label7" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.20700002
-anchor_top = 0.5
-anchor_right = 0.20700002
-anchor_bottom = 0.5
-offset_left = 277.78198
-offset_top = -114.0
-offset_right = 597.782
-offset_bottom = -74.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="CardPanel" type="Panel" parent="Background/Content/ColumnsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_column_panel")
 
-[node name="Label3" type="Label" parent="Panel/Panel"]
+[node name="PanelVBox" type="VBoxContainer" parent="Background/Content/ColumnsRow/CardPanel"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = -50.0
-offset_right = 354.0
-offset_bottom = -10.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "Environment"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label8" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 438.0
-offset_top = -50.0
-offset_right = 758.0
-offset_bottom = -10.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label4" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 11.0
-offset_right = 354.0
-offset_bottom = 51.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "Farmer's Land Value"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label9" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 438.0
-offset_top = 11.0
-offset_right = 758.0
-offset_bottom = 51.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label5" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 69.0
-offset_right = 354.0
-offset_bottom = 109.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "Economy"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label10" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 436.0
-offset_top = 69.0
-offset_right = 756.0
-offset_bottom = 109.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label6" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 127.0
-offset_right = 354.0
-offset_bottom = 167.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "Community Fund"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label11" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 437.0
-offset_top = 127.0
-offset_right = 757.0
-offset_bottom = 167.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Button2" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -142.0
-offset_top = -74.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CardHeader" type="Label" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("1_qsl8c")
+theme_override_font_sizes/font_size = 26
+text = "Card Effects"
+horizontal_alignment = 1
+
+[node name="CardDivider" type="ColorRect" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
+
+[node name="WinningCardTitle" type="Label" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="WinningCardMetrics" type="VBoxContainer" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PassivesSection" type="VBoxContainer" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PassivesDivider" type="ColorRect" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox/PassivesSection"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.54901963, 0.2509804, 0.1254902, 0.2)
+
+[node name="PassivesTitle" type="Label" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox/PassivesSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="PassivesMetrics" type="VBoxContainer" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox/PassivesSection"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="EventPanel" type="Panel" parent="Background/Content/ColumnsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_column_panel")
+
+[node name="PanelVBox" type="VBoxContainer" parent="Background/Content/ColumnsRow/EventPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="EventHeader" type="Label" parent="Background/Content/ColumnsRow/EventPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("1_qsl8c")
+theme_override_font_sizes/font_size = 26
+text = "Event Effects"
+horizontal_alignment = 1
+
+[node name="EventDivider" type="ColorRect" parent="Background/Content/ColumnsRow/EventPanel/PanelVBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
+
+[node name="EventTitle" type="Label" parent="Background/Content/ColumnsRow/EventPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="EventMetrics" type="VBoxContainer" parent="Background/Content/ColumnsRow/EventPanel/PanelVBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="NetChangeBar" type="Panel" parent="Background/Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_net_panel")
+
+[node name="NetHBox" type="HBoxContainer" parent="Background/Content/NetChangeBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NetLabel" type="Label" parent="Background/Content/NetChangeBar/NetHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("1_qsl8c")
+theme_override_font_sizes/font_size = 22
+text = "Net Round Change"
+
+[node name="NetMetrics" type="HBoxContainer" parent="Background/Content/NetChangeBar/NetHBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ButtonRow" type="HBoxContainer" parent="Background/Content"]
+layout_mode = 2
+alignment = 2
+
+[node name="NextRoundButton" type="Button" parent="Background/Content/ButtonRow"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_tidej")
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
 text = "Next Round"
-alignment = 2
-expand_icon = true
 
-[node name="Button3" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -142.0
-offset_top = -74.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="EndGameButton" type="Button" parent="Background/Content/ButtonRow"]
+visible = false
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_tidej")
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
 text = "End Game"
-alignment = 2
-expand_icon = true
 
-[connection signal="pressed" from="Panel/Button2" to="." method="next"]
-[connection signal="pressed" from="Panel/Button3" to="." method="end"]
+[connection signal="pressed" from="Background/Content/ButtonRow/NextRoundButton" to="." method="_on_next_round"]
+[connection signal="pressed" from="Background/Content/ButtonRow/EndGameButton" to="." method="_on_end_game"]
