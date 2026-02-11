@@ -3,12 +3,38 @@ extends Control
 const DATA_PATH := "res://assets/cards/event_cards/data/"
 
 # -------------------------------------------------------------------
+# METRIC DEFINITIONS (matches ProjectCard / LandOptionCard style)
+# -------------------------------------------------------------------
+
+const METRIC_DEFS := [
+	{ "key": "env",  "atlas_region": Rect2(80, 0, 16, 16),
+	  "bg": Color(0.914, 0.961, 0.855), "border": Color(0.078, 0.616, 0.165),
+	  "icon_color": Color(0.078, 0.616, 0.165) },
+	{ "key": "econ", "atlas_region": Rect2(16, 16, 16, 16),
+	  "bg": Color(0.980, 0.902, 0.749), "border": Color(0.890, 0.541, 0.086),
+	  "icon_color": Color(0.890, 0.541, 0.086) },
+	{ "key": "comm", "atlas_region": Rect2(32, 32, 16, 16),
+	  "bg": Color(0.851, 0.918, 0.996), "border": Color(0.204, 0.482, 0.902),
+	  "icon_color": Color(0.204, 0.482, 0.902) },
+	{ "key": "lv",   "atlas_region": Rect2(16, 0, 16, 16),
+	  "bg": Color(0.969, 0.863, 0.863), "border": Color(0.678, 0.153, 0.153),
+	  "icon_color": Color(0.678, 0.153, 0.153) },
+	{ "key": "fund", "atlas_region": Rect2(-1, -1, -1, -1),
+	  "bg": Color(0.941, 0.922, 0.871), "border": Color(0.522, 0.035, 0.035),
+	  "icon_color": Color(1, 1, 1, 1) },
+]
+
+const METRIC_BG_INACTIVE     := Color(0.93, 0.93, 0.93)
+const METRIC_BORDER_INACTIVE := Color(0.78, 0.78, 0.78)
+const METRIC_TEXT_INACTIVE   := Color(0.60, 0.60, 0.60)
+
+# -------------------------------------------------------------------
 # DATA
 # -------------------------------------------------------------------
 
 var all_events: Array = []        # Array[EventCardData]
 var chosen_event: EventCardData
-var protection_count: int = 1     # TODO: set from the main game
+var protection_count: int = 0
 
 # -------------------------------------------------------------------
 # NODES
@@ -43,6 +69,7 @@ var protection_count: int = 1     # TODO: set from the main game
 @onready var shuffle_timer: Timer      = $ShuffleTimer
 
 # Icon row (bottom)
+@onready var icons_row: HBoxContainer = $Background/Content/IconsRow
 @onready var icon_panels: Array = [
 	$Background/Content/IconsRow/Icon0,
 	$Background/Content/IconsRow/Icon1,
@@ -68,6 +95,16 @@ const ICON_RING_COLORS := [
 	Color("#E77A3A"),  # heatwave
 ]
 
+# Light tint fills for selected icon circles (colored fill + glow)
+const ICON_RING_FILLS := [
+	Color(0.55, 0.25, 0.12, 0.25),  # drought — warm brown tint
+	Color(0.25, 0.72, 1.0, 0.25),   # flood — soft blue tint
+	Color(0.91, 0.48, 0.23, 0.25),  # heatwave — soft orange tint
+]
+
+const ICON_RING_BG_DEFAULT    := Color(0.96, 0.93, 0.87, 1.0)
+const ICON_RING_BORDER_DEFAULT := Color(0.82, 0.76, 0.66, 1.0)
+
 const PANEL_BG_ACTIVE      := Color("#FFF3C4")  # yellow
 const PANEL_BG_INACTIVE    := Color("#E6E6E6")  # gray
 const PANEL_BORDER_ACTIVE  := Color("#DF5718")  # orange
@@ -83,11 +120,11 @@ const TEXT_ACTIVE   := Color(0.15, 0.15, 0.15)
 const TEXT_INACTIVE := Color(0.65, 0.65, 0.65)
 
 const ICON_FULL  := Color(1, 1, 1, 1)
-const ICON_FADED := Color(1, 1, 1, 0.25)
+const ICON_FADED := Color(1, 1, 1, 0.55)
 
 # -------------------------------------------------------------------
 # EFFECT PANEL STRUCTURE
-# panel_items[i] = Array of { "icon": TextureRect, "label": Label }
+# panel_items[i] = Array of { "icon", "label", "panel_container", "stylebox", "def" }
 # -------------------------------------------------------------------
 
 var effect_panels: Array = []
@@ -104,10 +141,10 @@ func _ready() -> void:
 	# Cache effect panels
 	effect_panels = [panel0, panel1, panel2]
 
-	# For each panel, collect its Env/Econ/Comm/LandValue/Money icon+label
+	# For each panel, build color-coded metric UI programmatically
 	for panel in effect_panels:
-		var stats_node: Node = panel.get_node("Stats")
-		panel_items.append(_extract_stats(stats_node))
+		var stats_node: GridContainer = panel.get_node("Stats")
+		panel_items.append(_build_panel_metrics(stats_node))
 
 	# Set up bottom icons array colors
 	_reset_icons()
@@ -137,38 +174,122 @@ func _load_events() -> void:
 	dir.list_dir_end()
 
 # -------------------------------------------------------------------
+# BUILD METRIC UI
+# -------------------------------------------------------------------
+
+func _build_panel_metrics(stats_grid: GridContainer) -> Array:
+	var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
+	var fund_tex = load("res://assets/metric_icons/fund.png")
+	var font = load("res://fonts/VT323-Regular.ttf")
+	var items: Array = []
+
+	for def in METRIC_DEFS:
+		# --- PanelContainer with StyleBoxFlat ---
+		var pc := PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = def["bg"]
+		sb.border_width_left = 2
+		sb.border_width_top = 2
+		sb.border_width_right = 2
+		sb.border_width_bottom = 2
+		sb.border_color = def["border"]
+		sb.corner_radius_top_left = 6
+		sb.corner_radius_top_right = 6
+		sb.corner_radius_bottom_right = 6
+		sb.corner_radius_bottom_left = 6
+		sb.content_margin_left = 6
+		sb.content_margin_top = 2
+		sb.content_margin_right = 6
+		sb.content_margin_bottom = 2
+		pc.add_theme_stylebox_override("panel", sb)
+		pc.size_flags_horizontal = Control.SIZE_FILL + Control.SIZE_EXPAND
+		pc.size_flags_vertical = Control.SIZE_FILL + Control.SIZE_EXPAND
+
+		# --- HBoxContainer ---
+		var hbox := HBoxContainer.new()
+		hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+		hbox.add_theme_constant_override("separation", 6)
+		pc.add_child(hbox)
+
+		# --- Icon TextureRect ---
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(30, 30)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+		var region: Rect2 = def["atlas_region"]
+		if region.position.x >= 0:
+			# Use atlas texture
+			var at := AtlasTexture.new()
+			at.atlas = atlas
+			at.region = region
+			icon.texture = at
+			icon.modulate = def["icon_color"]
+		else:
+			# Use fund.png
+			icon.texture = fund_tex
+			icon.modulate = def["icon_color"]
+
+		hbox.add_child(icon)
+
+		# --- Value Label ---
+		var lbl := Label.new()
+		lbl.add_theme_font_override("font", font)
+		lbl.add_theme_font_size_override("font_size", 28)
+		lbl.add_theme_color_override("font_color", def["border"])
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.size_flags_horizontal = Control.SIZE_FILL + Control.SIZE_EXPAND
+		hbox.add_child(lbl)
+
+		stats_grid.add_child(pc)
+
+		items.append({
+			"icon": icon,
+			"label": lbl,
+			"panel_container": pc,
+			"stylebox": sb,
+			"def": def,
+		})
+
+	return items
+
+# -------------------------------------------------------------------
 # HELPERS
 # -------------------------------------------------------------------
 
-func _extract_stats(stats_node: Node) -> Array:
-	# stats_node children: Env, Econ, Comm, LandValue, Money
-	var items: Array = []
-	for category in stats_node.get_children():
-		if category.has_node("Icon") and category.has_node("Label"):
-			items.append({
-				"icon": category.get_node("Icon"),
-				"label": category.get_node("Label")
-			})
-	return items
-
 func _reset_icons() -> void:
 	for i in icon_panels.size():
-		# Reset ring border to light muted color
 		var sb := icon_panels[i].get("theme_override_styles/panel") as StyleBoxFlat
 		if sb != null:
 			sb = sb.duplicate() as StyleBoxFlat
-			sb.border_color = Color(0.8, 0.75, 0.65, 0.6)  # warm light beige
+			sb.bg_color = ICON_RING_BG_DEFAULT
+			sb.border_color = ICON_RING_BORDER_DEFAULT
+			sb.border_width_left = 5
+			sb.border_width_top = 5
+			sb.border_width_right = 5
+			sb.border_width_bottom = 5
+			sb.shadow_size = 3
 			icon_panels[i].add_theme_stylebox_override("panel", sb)
 		icon_textures[i].self_modulate = ICON_GRAY
 
 func _highlight_icon(index: int) -> void:
 	_reset_icons()
 	if index >= 0 and index < icon_panels.size():
-		# Set ring border to event-specific accent color
 		var sb := icon_panels[index].get("theme_override_styles/panel") as StyleBoxFlat
 		if sb != null:
 			sb = sb.duplicate() as StyleBoxFlat
+			# Colored fill: blend event tint onto cream background
+			sb.bg_color = ICON_RING_BG_DEFAULT.blend(ICON_RING_FILLS[index])
+			# Thicker border in full event color
 			sb.border_color = ICON_RING_COLORS[index]
+			sb.border_width_left = 8
+			sb.border_width_top = 8
+			sb.border_width_right = 8
+			sb.border_width_bottom = 8
+			# Glow effect via larger shadow
+			sb.shadow_size = 10
+			sb.shadow_color = Color(ICON_RING_COLORS[index].r, ICON_RING_COLORS[index].g, ICON_RING_COLORS[index].b, 0.4)
 			icon_panels[index].add_theme_stylebox_override("panel", sb)
 		icon_textures[index].self_modulate = ICON_NORMAL
 
@@ -185,6 +306,7 @@ func _show_start_state() -> void:
 	main_timer.stop()
 	shuffle_timer.stop()
 
+	icons_row.visible = true
 	loading_label.text = "Deciding..."
 	shuffle_label.text = ""
 	_reset_icons()
@@ -234,6 +356,7 @@ func _on_MainTimer_timeout() -> void:
 		return
 
 	chosen_event = all_events[randi() % all_events.size()]
+	_calculate_protection()
 
 	_highlight_icon(chosen_event.icon_index)
 	_populate_chosen_screen()
@@ -258,7 +381,7 @@ func _on_ChosenNextButton_pressed() -> void:
 # -------------------------------------------------------------------
 
 func _effects_for_level(level: int) -> Array:
-	# Order must match your Stats grid order: Env, Econ, Comm, LandValue, Money
+	# Order must match METRIC_DEFS: Env, Econ, Comm, LandValue, Money
 	match level:
 		0:
 			return [
@@ -286,7 +409,7 @@ func _effects_for_level(level: int) -> Array:
 			]
 
 func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> void:
-	# Clone its StyleBoxFlat so we don't mutate the theme resource
+	# Clone outer panel StyleBoxFlat so we don't mutate the theme resource
 	var sb := panel.get("theme_override_styles/panel") as StyleBoxFlat
 	if sb != null:
 		sb = sb.duplicate() as StyleBoxFlat
@@ -306,18 +429,28 @@ func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> 
 			sb.border_width_bottom = PANEL_BORDER_WIDTH_INACTIVE
 		panel.add_theme_stylebox_override("panel", sb)
 
-	# Update icons + labels
+	# Update inner metric panels, icons + labels
 	for i in items.size():
-		var icon: CanvasItem  = items[i]["icon"]
-		var label: Label      = items[i]["label"]
+		var item: Dictionary = items[i]
+		var icon: CanvasItem = item["icon"]
+		var label: Label     = item["label"]
+		var metric_sb: StyleBoxFlat = item["stylebox"]
+		var def: Dictionary  = item["def"]
+
 		label.text = str(values[i])
 
+		var icon_color: Color = def["icon_color"]
 		if is_active:
-			label.modulate = TEXT_ACTIVE
-			icon.modulate  = ICON_FULL
+			metric_sb.bg_color = def["bg"]
+			metric_sb.border_color = def["border"]
+			label.add_theme_color_override("font_color", def["border"])
+			icon.modulate = icon_color
 		else:
-			label.modulate = TEXT_INACTIVE
-			icon.modulate  = ICON_FADED
+			# Keep a faint tint of original color so metrics are still distinguishable
+			metric_sb.bg_color = def["bg"].lerp(METRIC_BG_INACTIVE, 0.65)
+			metric_sb.border_color = def["border"].lerp(METRIC_BORDER_INACTIVE, 0.65)
+			label.add_theme_color_override("font_color", def["border"].lerp(METRIC_TEXT_INACTIVE, 0.55))
+			icon.modulate = Color(icon_color.r, icon_color.g, icon_color.b, 0.55)
 
 func _update_header_labels() -> void:
 	var headers := [header0, header1, header2]
@@ -351,6 +484,8 @@ func _populate_effect_panels() -> void:
 	_update_header_labels()
 
 func _populate_effects_screen() -> void:
+	icons_row.visible = false
+
 	var event_name_lower := chosen_event.name.to_lower()
 
 	protection_label.text = "Townsville has %d %s protection(s)." % [
@@ -360,11 +495,38 @@ func _populate_effects_screen() -> void:
 	protection_label.modulate = Color(0.1, 0.1, 0.1)
 
 	_populate_effect_panels()
-	_highlight_icon(chosen_event.icon_index)
 
 # Button signal: "Next" from effects screen
 func _on_EffectsNextButton_pressed() -> void:
-	_show_start_state()
+	var values := _effects_for_level(clampi(protection_count, 0, 2))
+	Global.last_event_name = chosen_event.name
+	Global.last_event_protection_count = protection_count
+	Global.last_event_effects = {
+		"env": values[0], "econ": values[1], "comm": values[2],
+		"lv": values[3], "fund": values[4],
+	}
+	_apply_event_effects()
+	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
+
+# -------------------------------------------------------------------
+# PROTECTION & EFFECTS
+# -------------------------------------------------------------------
+
+func _calculate_protection() -> void:
+	protection_count = 0
+	for entry in Global.placed_cards:
+		var card: LandOptionCardData = entry["card_data"]
+		if card.protection.to_lower() == chosen_event.name.to_lower():
+			protection_count += 1
+
+func _apply_event_effects() -> void:
+	var values := _effects_for_level(clampi(protection_count, 0, 2))
+	# Order: Env, Econ, Comm, LandValue, Money
+	Global.environment += values[0]
+	Global.economy += values[1]
+	Global.community += values[2]
+	Global.landvalue += values[3]
+	Global.fund += values[4]
 
 # -------------------------------------------------------------------
 # FADING HELPERS

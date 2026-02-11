@@ -267,6 +267,7 @@ func all_voted() -> void:
 
 	if tie == false:
 		_store_winning_card_data(winner)
+		_show_winning_board_icon()
 		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner
 		summary_button.visible = true
 	else:
@@ -287,6 +288,7 @@ func _on_next_button_pressed() -> String:
 		var winner = ties[project]
 		Global.winner = winner
 		_store_winning_card_data(winner)
+		_show_winning_board_icon()
 		top_text.text = "And the winner, is %s" % winner
 		next_button.visible = false
 		# Hide interactive elements so summary button is clickable
@@ -322,6 +324,18 @@ func _store_winning_card_data(winner_key: String) -> void:
 			Global.winning_card_data = card_data
 			return
 
+
+func _show_winning_board_icon() -> void:
+	for proposal in Global.proposals:
+		var card_data: LandOptionCardData = proposal["card_data"]
+		var role_name: String = proposal["role_name"]
+		var display_key = "%s (%s)" % [card_data.name, role_name]
+		if display_key == Global.winner:
+			var role_key: String = proposal["role_key"]
+			var icon_info = board_icons_ref.get(role_key)
+			if icon_info and is_instance_valid(icon_info["node"]):
+				icon_info["node"].visible = true
+			break
 
 func _on_summary_button_pressed() -> void:
 	voting_completed.emit()

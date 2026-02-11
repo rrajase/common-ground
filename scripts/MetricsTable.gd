@@ -28,7 +28,7 @@ extends Control
 		if is_node_ready():
 			land_value_goal_label.text = "/" + str(value)
 
-@export var fund_goal: int = 1000
+@export var fund_goal: int = 100
 
 # -------------------------------------------------------------------
 # NODE REFERENCES

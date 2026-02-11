@@ -53,3 +53,8 @@ var winning_card_data: LandOptionCardData = null
 
 # Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
 var placed_cards: Array = []
+
+# Event snapshot (set by EventScene before transitioning to Summary)
+var last_event_name: String = ""
+var last_event_protection_count: int = 0
+var last_event_effects: Dictionary = {}  # { "env": int, "econ": int, "comm": int, "lv": int, "fund": int }

@@ -1,17 +1,12 @@
-[gd_scene load_steps=22 format=3 uid="uid://cdgh8hmux0lni"]
+[gd_scene load_steps=17 format=3 uid="uid://cdgh8hmux0lni"]
 
 [ext_resource type="Script" uid="uid://damm8mpkleq5y" path="res://scripts/events/EventScene.gd" id="1_e86ih"]
 [ext_resource type="StyleBox" uid="uid://d2qps2i3lk5pu" path="res://assets/cards/event_cards/event_box_style.tres" id="1_vtaix"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_fonts"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_fonts"]
 [ext_resource type="Texture2D" uid="uid://bsruyfumnba4h" path="res://assets/cards/event_cards/icons/drought.png" id="3_edhr0"]
-[ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="3_kk3b2"]
-[ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="4_4un6x"]
-[ext_resource type="Texture2D" uid="uid://bndk88otilt7t" path="res://assets/metric_icons/community-icon.svg.svg" id="4_ai3qc"]
 [ext_resource type="Texture2D" uid="uid://btogchthip6hk" path="res://assets/cards/event_cards/icons/flood.png" id="4_kk3b2"]
 [ext_resource type="Texture2D" uid="uid://iu7lkhibhs22" path="res://assets/cards/event_cards/icons/heatwave.png" id="5_edhr0"]
-[ext_resource type="Texture2D" uid="uid://c7by2vilia4g1" path="res://assets/metric_icons/landvalue-icon.svg.svg" id="6_h23d6"]
-[ext_resource type="Texture2D" uid="uid://2beyegvqxdp6" path="res://assets/metric_icons/fund.png" id="7_xmmbf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -62,7 +57,7 @@ content_margin_left = 40.0
 content_margin_top = 30.0
 content_margin_right = 40.0
 content_margin_bottom = 30.0
-bg_color = Color(0.99215686, 0.90588236, 0.6745098, 1)
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -94,12 +89,12 @@ shadow_size = 4
 shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_ring"]
-bg_color = Color(1, 0.98, 0.94, 0.3)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.8, 0.75, 0.65, 0.6)
+bg_color = Color(0.96, 0.93, 0.87, 1.0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.82, 0.76, 0.66, 1.0)
 corner_radius_top_left = 90
 corner_radius_top_right = 90
 corner_radius_bottom_right = 90
@@ -121,13 +116,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -580.0
-offset_top = -295.0
-offset_right = -580.0
-offset_bottom = -295.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.99215686, 0.90588236, 0.6745098, 1)
+color = Color(1, 0.9254902, 0.73333335, 1)
 
 [node name="Content" type="VBoxContainer" parent="Background"]
 layout_mode = 1
@@ -142,7 +133,7 @@ offset_right = 410.0
 offset_bottom = 244.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="Background/Content"]
@@ -208,36 +199,30 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
 theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 
 [node name="ChosenBox" type="Panel" parent="Background/Content"]
 visible = false
-custom_minimum_size = Vector2(1100, 520)
+custom_minimum_size = Vector2(820, 340)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
 [node name="VBox" type="VBoxContainer" parent="Background/Content/ChosenBox"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -230.0
-offset_top = -193.5
-offset_right = 230.0
-offset_bottom = 193.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="EventCardPanel" type="Panel" parent="Background/Content/ChosenBox/VBox"]
-custom_minimum_size = Vector2(460, 240)
+custom_minimum_size = Vector2(400, 160)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_focus")
 
 [node name="ChosenDesc" type="Label" parent="Background/Content/ChosenBox/VBox/EventCardPanel"]
 layout_mode = 1
@@ -245,9 +230,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -135.0
-offset_top = 50.0
+offset_top = 25.0
 offset_right = 135.0
-offset_bottom = 85.0
+offset_bottom = 55.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
 theme_override_fonts/font = ExtResource("2_fonts")
@@ -263,7 +248,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -0.5
-offset_top = -83.0
+offset_top = -65.0
 offset_right = 0.5
 grow_horizontal = 2
 grow_vertical = 0
@@ -273,12 +258,13 @@ theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Background/Content/ChosenBox/VBox"]
-custom_minimum_size = Vector2(0, 16)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="NextButton" type="Button" parent="Background/Content/ChosenBox/VBox"]
-custom_minimum_size = Vector2(220, 80)
+custom_minimum_size = Vector2(220, 60)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -293,7 +279,7 @@ text = "Next"
 
 [node name="EffectsBox" type="Panel" parent="Background/Content"]
 visible = false
-custom_minimum_size = Vector2(1100, 700)
+custom_minimum_size = Vector2(820, 510)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
 
@@ -304,11 +290,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Protection" type="Panel" parent="Background/Content/EffectsBox/VBox"]
-custom_minimum_size = Vector2(800, 100)
+custom_minimum_size = Vector2(700, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_shadow")
@@ -333,349 +319,91 @@ horizontal_alignment = 1
 
 [node name="HeadersRow" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Header0" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "No Protection"
 horizontal_alignment = 1
 
 [node name="Header1" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "1 Protection"
 horizontal_alignment = 1
 
 [node name="Header2" type="Label" parent="Background/Content/EffectsBox/VBox/HeadersRow"]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 20
 text = "2+ Protections"
 horizontal_alignment = 1
 
 [node name="EffectsRow" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Panel0" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(220, 280)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -100.0
-offset_right = 71.0
-offset_bottom = 100.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 30
-theme_override_constants/v_separation = 20
-columns = 2
-
-[node name="Env" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Env"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_kk3b2")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Env"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Econ" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Econ"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_4un6x")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Econ"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Comm" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Comm"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_ai3qc")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Comm"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="LandValue" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/LandValue"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("6_h23d6")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/LandValue"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Money" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Money"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("7_xmmbf")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel0/Stats/Money"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 1
 
 [node name="Panel1" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(220, 280)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -100.0
-offset_right = 71.0
-offset_bottom = 100.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 30
-theme_override_constants/v_separation = 20
-columns = 2
-
-[node name="Env" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Env"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_kk3b2")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Env"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Econ" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Econ"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_4un6x")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Econ"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Comm" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Comm"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_ai3qc")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Comm"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="LandValue" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/LandValue"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("6_h23d6")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/LandValue"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Money" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Money"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("7_xmmbf")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel1/Stats/Money"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 1
 
 [node name="Panel2" type="Panel" parent="Background/Content/EffectsBox/VBox/EffectsRow"]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(220, 280)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_effect_panel")
 
 [node name="Stats" type="GridContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -71.0
-offset_top = -100.0
-offset_right = 71.0
-offset_bottom = 100.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 30
-theme_override_constants/v_separation = 20
-columns = 2
-
-[node name="Env" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Env"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_kk3b2")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Env"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Econ" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Econ"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_4un6x")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Econ"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Comm" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Comm"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("4_ai3qc")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Comm"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="LandValue" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/LandValue"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("6_h23d6")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/LandValue"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Money" type="HBoxContainer" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats"]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Money"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("7_xmmbf")
-expand_mode = 4
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Background/Content/EffectsBox/VBox/EffectsRow/Panel2/Stats/Money"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_fonts")
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 1
 
 [node name="Spacer" type="Control" parent="Background/Content/EffectsBox/VBox"]
-custom_minimum_size = Vector2(0, 16)
+custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
 [node name="NextButton" type="Button" parent="Background/Content/EffectsBox/VBox"]
@@ -695,7 +423,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Next"
 
 [node name="IconsRow" type="HBoxContainer" parent="Background/Content"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -703,7 +431,7 @@ theme_override_constants/separation = 80
 alignment = 1
 
 [node name="Icon0" type="Panel" parent="Background/Content/IconsRow"]
-custom_minimum_size = Vector2(220, 220)
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
@@ -716,10 +444,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -80.0
-offset_right = 80.0
-offset_bottom = 80.0
+offset_left = -55.0
+offset_top = -55.0
+offset_right = 55.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_edhr0")
@@ -727,7 +455,7 @@ expand_mode = 4
 stretch_mode = 5
 
 [node name="Icon1" type="Panel" parent="Background/Content/IconsRow"]
-custom_minimum_size = Vector2(220, 220)
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
@@ -740,10 +468,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -80.0
-offset_right = 80.0
-offset_bottom = 80.0
+offset_left = -55.0
+offset_top = -55.0
+offset_right = 55.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_kk3b2")
@@ -751,7 +479,7 @@ expand_mode = 4
 stretch_mode = 5
 
 [node name="Icon2" type="Panel" parent="Background/Content/IconsRow"]
-custom_minimum_size = Vector2(220, 220)
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_icon_ring")
 
@@ -764,10 +492,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -80.0
-offset_right = 80.0
-offset_bottom = 80.0
+offset_left = -55.0
+offset_top = -55.0
+offset_right = 55.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_edhr0")
