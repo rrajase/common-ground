@@ -37,6 +37,11 @@ var economy_goal = 25
 var environment_goal = 25
 var landvalue_goal = 60
 
+var communityLeader_goal = 30
+var greenEconomist_goal = 30
+var environmentalist_goal = 30
+var localFarmer_goal = 60
+
 var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 
 var winner = ["", "", ""]
