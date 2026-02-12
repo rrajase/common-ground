@@ -156,8 +156,7 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
-	top_text.text = "%s Vote.
-	Select a project, choose whether to use your ability, and cast your vote." % voter
+	top_text.text = "%s Vote. Select a project, choose whether to use your ability, and cast your vote." % voter
 	$cast_vote_text.visible = true
 	$cast_vote_text/Cast_Vote.disabled = true
 	$cast_vote_text/Use_Ability.button_pressed = false
