@@ -93,7 +93,7 @@ offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_uvkmi")
-text = "Summary"
+text = "Events"
 
 [node name="Story" type="Label" parent="."]
 layout_mode = 0
