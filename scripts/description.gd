@@ -173,7 +173,7 @@ func _process(delta: float) -> void:
 
 
 func _on_play() -> void:
-	get_tree().change_scene_to_file("res://scenes/start.tscn")
+	get_tree().change_scene_to_file("res://scenes/Objective.tscn")
 
 
 func player1_click() -> void:

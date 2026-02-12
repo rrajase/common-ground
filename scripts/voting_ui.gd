@@ -129,19 +129,19 @@ func _available_players() -> void:
 func choose_player(role: Button) -> void:
 	if role.name == "Comm":
 		voter = "Community Leader"
-		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \nAbility: Double Vote"
+		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
 	elif role.name == "Envi":
 		voter = "Environmentalist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \nAbility: Double an option's enviromental impact"
+		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
 	elif role.name == "Econ":
 		voter = "Green Economist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment and Economy to 60 \nAbility: Cut cost in half"
+		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
 	else:
 		voter = "Local Farmer"
-		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \nAbility: Veto on your land"
+		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
 
 	# disable clicking players
@@ -161,12 +161,14 @@ func choose_player(role: Button) -> void:
 	$cast_vote_text.visible = true
 	$cast_vote_text/Cast_Vote.disabled = true
 	$cast_vote_text/Use_Ability.button_pressed = false
+	$cast_vote_text/You_have_selected.text = "You have selected:"
 
 	#if can't use ability (already used it or is local farmer)
 	if voter == "Local Farmer" or Global.used_ability[voter] == true:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
+		
 
 
 func choose_option(project: Button) -> void:
@@ -184,7 +186,6 @@ func spawn_vote_icon() -> void:
 	var icon_position = $cast_vote_text.global_position
 	if project_index != -1:
 		icon_position =  option_buttons_list[project_index].global_position
-	
 
 	var vote_icon = TextureRect.new()
 	vote_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -206,8 +207,11 @@ func spawn_vote_icon() -> void:
 	# move over if someone already voted
 	vote_icon.global_position = icon_position
 	for pos in icon_positions:
-		if pos == vote_icon.position:
-			vote_icon.position.x += 40
+		if pos == vote_icon.global_position:
+			if icon_positions.size() >= 2:
+				vote_icon.position.y += 40
+			if icon_positions.size() % 2 == 1:
+				vote_icon.position.x += 40
 	icon_positions.append(vote_icon.global_position)
 
 
