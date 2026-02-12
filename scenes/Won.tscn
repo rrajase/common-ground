@@ -1,13 +1,31 @@
-[gd_scene load_steps=7 format=3 uid="uid://ds1wu4pk3t760"]
+[gd_scene load_steps=10 format=3 uid="uid://ds1wu4pk3t760"]
 
 [ext_resource type="Script" uid="uid://cr7et3g1w07wa" path="res://scripts/won.gd" id="1_p0dvq"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_0tvld"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="3_bw3rt"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="4_0q8hr"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_uvkmi"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="6_0tvld"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tvld"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_bw3rt"]
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 26
+Label/styles/normal = SubResource("StyleBoxFlat_0tvld")
 
 [node name="Won" type="Control"]
 layout_mode = 3
@@ -29,21 +47,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
 
 [node name="Container" type="Container" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
+anchors_preset = -1
+anchor_left = 0.314
+anchor_top = 0.467
+anchor_right = 0.43500003
 anchor_bottom = 0.5
-offset_left = -109.0
-offset_top = -205.0
-offset_right = 117.06
+offset_left = -40.920013
+offset_top = -213.23999
+offset_right = 127.19995
 offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ProposalDetailCard" parent="Container" instance=ExtResource("3_bw3rt")]
-position = Vector2(-11, 16.000008)
-scale = Vector2(0.75, 0.75)
+layout_mode = 2
 script = ExtResource("4_0q8hr")
 
 [node name="Label" type="Label" parent="."]
@@ -77,5 +94,19 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_uvkmi")
 text = "Events"
+
+[node name="Story" type="Label" parent="."]
+layout_mode = 0
+offset_left = 699.0
+offset_top = 168.0
+offset_right = 1064.0
+offset_bottom = 477.0
+theme = SubResource("Theme_bw3rt")
+theme_override_fonts/font = ExtResource("6_0tvld")
+theme_override_font_sizes/font_size = 26
+text = "Filler text"
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
 
 [connection signal="pressed" from="Summary" to="." method="_on_summary_pressed"]
