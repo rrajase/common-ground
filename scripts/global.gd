@@ -58,3 +58,6 @@ var placed_cards: Array = []
 var last_event_name: String = ""
 var last_event_protection_count: int = 0
 var last_event_effects: Dictionary = {}  # { "env": int, "econ": int, "comm": int, "lv": int, "fund": int }
+
+# Votes (for negotiating with Big Farm Co)
+var votes: int = 0

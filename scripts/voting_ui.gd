@@ -131,22 +131,25 @@ func choose_player(role: Button) -> void:
 		voter = "Community Leader"
 		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
+		highlight_player_icon(3)
 	elif role.name == "Envi":
 		voter = "Environmentalist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
+		highlight_player_icon(2)
 	elif role.name == "Econ":
 		voter = "Green Economist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
+		highlight_player_icon(1)
 	else:
 		voter = "Local Farmer"
 		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
-
+		highlight_player_icon(0)
 	# disable clicking players
-	for player in players:
-		player.disabled = true
+	#for player in players:
+		#player.disabled = true
 
 	for option_button in option_buttons_list:
 		option_button.focus_mode = 1
@@ -169,6 +172,20 @@ func choose_player(role: Button) -> void:
 		$cast_vote_text/Use_Ability.disabled = false
 		
 
+func highlight_player_icon(active_index: int) -> void:
+	# Wait one frame so Godot's layout pass has computed icon sizes
+	await get_tree().process_frame
+	var icons = $player_box.get_children()
+	for i in range(icons.size()):
+		if i == active_index:
+			# Pivot at bottom-center so the icon grows upward
+			icons[i].disabled = false
+			icons[i].pivot_offset = Vector2(icons[i].size.x / 2.0, icons[i].size.y)
+			icons[i].scale = Vector2(1.3, 1.3)
+		else:
+			icons[i].disabled = true
+			icons[i].pivot_offset = Vector2.ZERO
+			icons[i].scale = Vector2(1.0, 1.0)
 
 func choose_option(project: Button) -> void:
 	var display_key = button_display_keys.get(project.name, project.name)
@@ -218,6 +235,11 @@ func _on_cast_vote_pressed() -> void:
 	spawn_vote_icon()
 		
 	$cast_vote_text.visible = false
+	
+	var icons = $player_box.get_children()
+	for i in range(icons.size()):
+		icons[i].pivot_offset = Vector2.ZERO
+		icons[i].scale = Vector2(1.0, 1.0)
 
 	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["Green Economist"] = true
@@ -254,6 +276,7 @@ func all_voted() -> void:
 			winner = project
 			Global.winner = winner
 			votes = options[project]
+			Global.votes = votes
 
 	# check if there is a tie
 	for project in options:
@@ -267,6 +290,7 @@ func all_voted() -> void:
 	$option_buttons.visible = false
 	$player_box.visible = false
 	$cast_vote_text.visible = false
+	$vote_icons.visible = false
 
 	if tie == false:
 		_store_winning_card_data(winner)

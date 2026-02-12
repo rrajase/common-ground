@@ -474,14 +474,19 @@ func _on_voting_completed() -> void:
 		if proposal["card_data"] == Global.winning_card_data:
 			winning_role_key = proposal["role_key"]
 			break
-
+	
 	# Store winner's grid position for persistence
+	# print(proposal_board_icons)
+	var winning_node
 	if proposal_board_icons.has(winning_role_key):
 		var info = proposal_board_icons[winning_role_key]
+		winning_node = info["node"]
+		
 		Global.placed_cards.append({
 			"card_data": Global.winning_card_data,
 			"local_position": info["local_pos"],
 		})
+		
 
 	# Remove losing cards from grid
 	for role_key in proposal_board_icons:
@@ -491,7 +496,12 @@ func _on_voting_completed() -> void:
 				node.queue_free()
 
 	proposal_board_icons = {}
-	get_tree().change_scene_to_file("res://scenes/Won.tscn")
+	# check if need to negotiate with Big Farm Co
+	var land_type = grid_scene.get_land_type(winning_node)
+	if land_type == 2:
+		get_tree().change_scene_to_file("res://scenes/RollToNegotiate.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/Won.tscn")
 	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 # tweening to hide/show cardbox scroll

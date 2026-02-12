@@ -67,11 +67,13 @@ func _ready() -> void:
 
 	# Track winner
 	Global.chosen.append(Global.winner)
-
+	var win_effects
 	var win: LandOptionCardData = Global.winning_card_data
 	if win == null:
-		print("No proposal chosen.")
-		return
+		win_effects = {
+		"env": 0, "econ": 0, "comm": 0,
+		"lv": 0, "fund": 0,
+	}
 
 	# ---- Compute passive totals from prior placed cards ----
 	var passive_env := 0
@@ -86,10 +88,11 @@ func _ready() -> void:
 		passive_econ += card.per_round_econ
 
 	# ---- Winning card effects dict ----
-	var win_effects := {
-		"env": win.env, "econ": win.econ, "comm": win.comm,
-		"lv": win.land_value, "fund": -win.cost,
-	}
+	if win != null:
+		win_effects = {
+			"env": win.env, "econ": win.econ, "comm": win.comm,
+			"lv": win.land_value, "fund": -win.cost,
+		}
 
 	# ---- Apply all effects to Global (same as old summary.gd) ----
 	for i in range(prior_card_count):
@@ -98,14 +101,17 @@ func _ready() -> void:
 		Global.community += card.per_round_comm
 		Global.economy += card.per_round_econ
 
-	Global.environment += win.env
-	Global.community += win.comm
-	Global.economy += win.econ
-	Global.landvalue += win.land_value
-	Global.fund -= win.cost
+	if win != null:
+		Global.environment += win.env
+		Global.community += win.comm
+		Global.economy += win.econ
+		Global.landvalue += win.land_value
+		Global.fund -= win.cost
 
-	# ---- Populate winning card section ----
-	winning_card_title.text = "%s  (one-time)" % win.name
+		# ---- Populate winning card section ----
+		winning_card_title.text = "%s  (one-time)" % win.name
+	else:
+		winning_card_title.text = "No winner this round"
 	_populate_metric_rows(winning_card_metrics, METRIC_DEFS_5, win_effects)
 
 	# ---- Populate passives section ----

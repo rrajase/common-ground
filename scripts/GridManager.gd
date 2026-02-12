@@ -70,6 +70,14 @@ func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
 	if card_grid_size.y % 2 == 0:
 		offset.y = 64.0
 	card.global_position = layer.to_global(snapped_local + offset)
+	
+func get_land_type(layers_under_card) -> int:
+	if layers_under_card.size() != 1:
+		return -1		# not on any layer OR too many layers
+	else:
+		var layer = layers_under_card[0]
+		var meta = layer.get_meta("land_type")
+		return meta
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
