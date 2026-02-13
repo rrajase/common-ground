@@ -240,6 +240,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	# Populate and show proposal detail card
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	metrics_table.show_preview(card_data)
 	finalize_button.visible = true
 	cancel_button.visible = true
 	abstain_button.visible = false
@@ -276,10 +277,12 @@ func _on_finalize_pressed() -> void:
 	current_board_icon = null
 	proposal_phase_active = false
 	top_text.visible = false
+	metrics_table.clear_preview()
 	proposal_finalized.emit(card_data)
 
 
 func _on_cancel_pressed() -> void:
+	metrics_table.clear_preview()
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
@@ -408,6 +411,7 @@ func _remove_discussion_preview_buttons() -> void:
 func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	metrics_table.show_preview(card_data)
 	finalize_button.visible = false
 	cancel_button.visible = false
 	discussion_detail_visible = true
@@ -416,6 +420,7 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
 func _dismiss_discussion_detail() -> void:
 	if discussion_detail_visible:
 		proposal_detail.visible = false
+		metrics_table.clear_preview()
 		discussion_detail_visible = false
 
 
