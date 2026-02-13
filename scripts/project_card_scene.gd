@@ -27,6 +27,23 @@ func _on_link_button_pressed() -> void:
 	OS.shell_open("https://sustainablestormwater.org/2009/05/28/stormwater-101-detention-and-retention-basins/") # Replace with function body.
 
 
+func populate(card_data: LandOptionCardData) -> void:
+	#var card = extended_cards[i]
+	#var card_data: LandOptionCardData = card_resources[i]
+	#var link = card.get_node("cardBase/LinkButton")
+	# Populate the ProjectCard display
+	proj_name.text = card_data.name
+	picture.texture = card_data.image
+	if card_data.protection:
+		prot.text = card_data.protection + " protection"
+	else:
+		prot.text = "no protection"
+	env.text = str(card_data.env)
+	comm.text = str(card_data.comm)
+	econ.text = str(card_data.econ)
+	land.text = str(card_data.land_value)
+	desc.text = card_data.description
+	cost.text = str(card_data.cost)
 
 func _on_park_button_pressed() -> void:
 	var resource = park_resource

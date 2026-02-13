@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_805va"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="2_805va"]
 [ext_resource type="Script" uid="uid://bywpm8vcass8c" path="res://scripts/end.gd" id="2_uehg5"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]

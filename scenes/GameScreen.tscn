@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_1iofb"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="2_1iofb"]
 [ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="5_nt2i5"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
@@ -46,9 +46,9 @@ region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hshbf"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 4
-border_width_right = 4
-border_width_bottom = 4
+border_width_left = 6
+border_width_right = 6
+border_width_bottom = 6
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
@@ -87,6 +87,7 @@ border_width_right = 4
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
+anti_aliasing = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hshbf"]
 atlas = ExtResource("1_gj13t")

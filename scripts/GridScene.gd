@@ -23,10 +23,10 @@ func spawn_card(pos: Vector2, texture, grid_size: Vector2i = Vector2i(1, 1)):
 	card_instance.z_index = 1000
 	card_instance.set_card_for_grid(texture, grid_size)
 
-func is_card_placement_valid(card: Node2D) -> bool:
+func is_card_placement_valid(card_icon: Node2D, card_data: LandOptionCardData) -> bool:
 	var gm = $GridManager
-	var layers = gm.get_layers_under_card(card)
-	return gm.is_card_placement_valid(layers, card)
+	var layers = gm.get_layers_under_card(card_icon)
+	return gm.is_card_placement_valid(layers, card_icon, card_data)
 
 func remove_last_card() -> void:
 	var cards = $CardContainer.get_children()
