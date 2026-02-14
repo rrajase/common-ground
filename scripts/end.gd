@@ -8,12 +8,36 @@ var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize 
 @onready var econCrown: Button = $Panel/crowns/econ_crown
 @onready var farmerCrown: Button = $Panel/crowns/farmer_crown
 
+@onready var commLabel: Panel = $Panel/crowns/comm_crown/Panel2
+@onready var envLabel: Panel = $Panel/crowns/env_crown/Panel2
+@onready var econLabel: Panel = $Panel/crowns/econ_crown/Panel2
+@onready var farmerLabel: Panel = $Panel/crowns/farmer_crown/Panel2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Display metrics
+	var commSum = get_node("Panel/Panel/Label7")
+	var envSum = get_node("Panel/Panel/Label8")
+	var landSum = get_node("Panel/Panel/Label9")
+	var econSum = get_node("Panel/Panel/Label10")
+	var fundSum = get_node("Panel/Panel/Label11")
+	
+	commSum.text = str(Global.community) + "/" + str(Global.community_goal)
+	envSum.text = str(Global.environment) + "/" + str(Global.environment_goal)
+	landSum.text = str(Global.landvalue) + "/" + str(Global.landvalue_goal)
+	econSum.text = str(Global.economy) + "/" + str(Global.economy_goal)
+	fundSum.text = str(Global.fund) + " coins"
+	
+	# Decide game and role win results
 	commCrown.visible = false
 	envCrown.visible = false
 	econCrown.visible = false
 	farmerCrown.visible = false
+	
+	commLabel.visible = false
+	envLabel.visible = false
+	econLabel.visible = false
+	farmerLabel.visible = false
 	
 	# var community_goal = 25
 	# var economy_goal = 25
@@ -46,3 +70,42 @@ func _process(delta: float) -> void:
 
 func playAgain() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+
+
+func pressCommCrown() -> void:
+	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\n\nYou prioritized your community\nand improved their metrics to \n"+str(Global.community)+"/"+str(Global.communityLeader_goal)
+	commLabel.visible = true
+	envLabel.visible = false
+	econLabel.visible = false
+	farmerLabel.visible = false
+
+
+func pressEnvCrown() -> void:
+	$Panel/crowns/env_crown/Panel2/Label.text = "YOU WIN!\n\nYou used your scientific knowledge\nto improve the environment to "+str(Global.environment)+"/"+str(Global.environmentalist_goal)
+	envLabel.visible = true
+	commLabel.visible = false
+	econLabel.visible = false
+	farmerLabel.visible = false
+
+
+func pressEconCrown() -> void:
+	$Panel/crowns/econ_crown/Panel2/Label.text = "YOU WIN!\n\nYou made money-smart choices\nand got the local economy to "+str(Global.economy)+"/"+str(Global.greenEconomist_goal)
+	econLabel.visible = true
+	commLabel.visible = false
+	envLabel.visible = false
+	farmerLabel.visible = false
+
+
+func pressFarmCrown() -> void:
+	$Panel/crowns/farmer_crown/Panel2/Label.text = "YOU WIN!\n\nYou made right choices to\nimprove your land value to\n$"+str(Global.landvalue)+"/$"+str(Global.localFarmer_goal)
+	farmerLabel.visible = true
+	commLabel.visible = false
+	envLabel.visible = false
+	econLabel.visible = false
+
+
+func onX() -> void:
+	commLabel.visible = false
+	envLabel.visible = false
+	econLabel.visible = false
+	farmerLabel.visible = false

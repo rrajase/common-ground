@@ -32,15 +32,15 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-var community_goal = 25
-var economy_goal = 25
-var environment_goal = 25
-var landvalue_goal = 60
+const community_goal = 25
+const economy_goal = 25
+const environment_goal = 25
+const landvalue_goal = 60
 
-var communityLeader_goal = 30
-var greenEconomist_goal = 30
-var environmentalist_goal = 30
-var localFarmer_goal = 60
+const communityLeader_goal = 30
+const greenEconomist_goal = 30
+const environmentalist_goal = 30
+const localFarmer_goal = 60
 
 var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 
