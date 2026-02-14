@@ -46,8 +46,8 @@ corner_radius_bottom_left = 15
 shadow_size = 5
 shadow_offset = Vector2(3, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
-bg_color = Color(0.972549, 0.92941177, 0.6509804, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -60,8 +60,8 @@ corner_radius_bottom_left = 15
 shadow_size = 5
 shadow_offset = Vector2(3, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.972549, 0.92941177, 0.6509804, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -228,6 +228,49 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 3
 
+[node name="LandPanel" type="Panel" parent="Background/Content/ColumnsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_column_panel")
+
+[node name="PanelVBox" type="VBoxContainer" parent="Background/Content/ColumnsRow/LandPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="LandHeader" type="Label" parent="Background/Content/ColumnsRow/LandPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47843137, 0.1764706, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("1_qsl8c")
+theme_override_font_sizes/font_size = 26
+text = "Land Effects"
+horizontal_alignment = 1
+
+[node name="LandDivider" type="ColorRect" parent="Background/Content/ColumnsRow/LandPanel/PanelVBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
+
+[node name="LandTitle" type="Label" parent="Background/Content/ColumnsRow/LandPanel/PanelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="LandMetrics" type="VBoxContainer" parent="Background/Content/ColumnsRow/LandPanel/PanelVBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
 [node name="NetChangeBar" type="Panel" parent="Background/Content"]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
@@ -270,8 +313,8 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_sp5ps")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 text = "Next Round"
 
 [node name="EndGameButton" type="Button" parent="Background/Content/ButtonRow"]
@@ -285,8 +328,8 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_sp5ps")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 text = "End Game"
 
 [connection signal="pressed" from="Background/Content/ButtonRow/NextRoundButton" to="." method="_on_next_round"]

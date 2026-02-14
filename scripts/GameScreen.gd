@@ -503,6 +503,7 @@ func _on_voting_completed() -> void:
 	proposal_board_icons = {}
 	# check if need to negotiate with Big Farm Co
 	var land_type = grid_scene.get_land_type(winning_node)
+	Global.winning_card_land = land_type
 	if land_type == 2:
 		get_tree().change_scene_to_file("res://scenes/RollToNegotiate.tscn")
 	else:

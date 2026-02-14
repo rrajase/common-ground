@@ -22,6 +22,7 @@ func _on_button_pressed() -> void:
 		so you cannot build on the land right now :("
 		$NextRound.visible = true
 		Global.winning_card_data = null
+		Global.winning_card_land = -1
 		
 	else:
 		$Result.text = "You succeed in your negotiations and 
