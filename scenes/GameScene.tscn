@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://daiei61uj31fv"]
 
-[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_7s5hy"]
+[ext_resource type="Script" uid="uid://7cps3qdtmrpl" path="res://scripts/GameManager.gd" id="1_7s5hy"]
 [ext_resource type="PackedScene" uid="uid://bvt3jvf1et4ef" path="res://scenes/GameScreen.tscn" id="1_vh257"]
-[ext_resource type="Script" path="res://scripts/RoundManager.gd" id="3_xs4ih"]
-[ext_resource type="Script" path="res://scripts/TurnManager.gd" id="4_6ytau"]
+[ext_resource type="Script" uid="uid://cyqvg0foi81bk" path="res://scripts/RoundManager.gd" id="3_xs4ih"]
+[ext_resource type="Script" uid="uid://cqw8d73w5q44k" path="res://scripts/TurnManager.gd" id="4_6ytau"]
 [ext_resource type="PackedScene" uid="uid://dpr57kb12tb6h" path="res://scenes/RoundSummary.tscn" id="5_7s5hy"]
 
 [node name="GameScene" type="Node2D"]
