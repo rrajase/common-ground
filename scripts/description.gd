@@ -15,7 +15,7 @@ const Econ = {
 	"texture": "res://assets/cards/role_cards/econ.svg",
 	"goal": {
 		"label" : "res://assets/map/Vector.svg",
-		"val": "60	",
+		"val": "30	",
 	},
 	"ability": "Once per game, half\nthe cost of a project.",
 }

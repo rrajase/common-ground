@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://dqpb77uqpvwwy"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_joagy"]
-[ext_resource type="Script" uid="uid://uur8p1sbrr07" path="res://scripts/details.gd" id="2_upgta"]
+[ext_resource type="Script" uid="uid://b5nfsaexf4iqj" path="res://scripts/details.gd" id="2_upgta"]
 [ext_resource type="Texture2D" uid="uid://dyhhsdcxdpaaq" path="res://assets/cards/role_cards/econ.svg" id="3_joagy"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_c2r0i"]
 [ext_resource type="Texture2D" uid="uid://cvlgv4y0carot" path="res://assets/map/mdi_environment.svg" id="5_upgta"]
@@ -136,8 +136,7 @@ theme_override_colors/font_color = Color(0.07450981, 0.2901961, 0.02745098, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
 theme_override_fonts/font = ExtResource("4_c2r0i")
 theme_override_font_sizes/font_size = 36
-text = "Goal: Get the sum of the environment metric 
-and the economy metric to 60"
+text = "Goal: Get the economy metric to 30"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -211,10 +211,12 @@ const ROLE_NAMES := {
 
 const ROLE_IDX := {
 	"Comm": 0,
-	"Econ": 1,
-	"Env": 2,
+	"Econ": 2,
+	"Env": 1,
 	"Farm": 3,
 }
+
+var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
 	proposal_phase_active = true
@@ -294,6 +296,10 @@ func _on_cancel_pressed() -> void:
 	toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
+	var turn_mgr = get_node("../RoundManager/TurnManager")
+	var role_key = turn_mgr.current_player
+	if not Global.proposals and role_key == Global.player4:
+		return
 	# Reset proposal phase UI
 	_reset_player_icons()
 	proposal_detail.visible = false
