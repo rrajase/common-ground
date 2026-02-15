@@ -1,0 +1,119 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvbp5vw53yown"]
+
+[ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scenes/how_to.gd" id="1_dyln5"]
+[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="3_0ptfp"]
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[node name="Exposition" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dyln5")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1job7")
+
+[node name="Panel" type="Panel" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -398.25
+offset_top = -182.75
+offset_right = 398.25
+offset_bottom = 182.75
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Story" type="Label" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -385.1875
+offset_top = -206.0
+offset_right = 385.1875
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 26
+text = "Common Ground is a multiplayer, decision-making game where players work together to improve their community’s environment, well-being, and economy by repurposing unsustainable irrigated cropland surrounding their town. Propose and debate sustainable land repurposing projects that serve the common goal—or your own interests—to build a better community."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Panel2" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 201.0
+offset_right = 531.0
+offset_bottom = 392.0
+theme = ExtResource("2_pi0r6")
+
+[node name="Panel3" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 341.0
+offset_right = 1013.0
+offset_bottom = 532.0
+theme = ExtResource("2_pi0r6")
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.86700004
+anchor_right = 0.5
+anchor_bottom = 0.86700004
+offset_left = -133.0
+offset_top = -46.24005
+offset_right = 134.0
+offset_bottom = 45.75995
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_0ptfp")
+text = "Next"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.054
+anchor_right = 0.5
+anchor_bottom = 0.060000002
+offset_left = -368.0
+offset_top = -19.880001
+offset_right = 369.0
+offset_bottom = 122.8
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("4_7yvnd")
+theme_override_font_sizes/font_size = 60
+text = "Thank you for playing
+Common Ground!
+"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
