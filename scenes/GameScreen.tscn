@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=31 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -16,6 +16,7 @@
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
+[ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -504,6 +505,16 @@ scale = Vector2(0.7, 0.7)
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
+
+[node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 515.9
+offset_top = 1556.0
+offset_right = 863.9
+offset_bottom = 2056.0
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001

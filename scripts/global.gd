@@ -61,3 +61,6 @@ var last_event_effects: Dictionary = {}  # { "env": int, "econ": int, "comm": in
 
 # Votes (for negotiating with Big Farm Co)
 var votes: int = 0
+
+# Vetoed (keeps track of if we are going back bc of a veto)
+var can_veto = false

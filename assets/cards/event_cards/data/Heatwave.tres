@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="EventCardData" load_steps=3 format=3 uid="uid://cul1yif5d11h7"]
 
 [ext_resource type="Texture2D" uid="uid://dope5cexwyn1b" path="res://assets/cards/event_cards/godoticon.svg" id="1_snmjy"]
-[ext_resource type="Script" uid="uid://wd8fvkyuyyor" path="res://assets/cards/event_cards/EventCardData.gd" id="1_tc6tp"]
+[ext_resource type="Script" uid="uid://c7hxv3ucpaue0" path="res://scripts/events/EventCardData.gd" id="1_tc6tp"]
+
 
 [resource]
 script = ExtResource("1_tc6tp")
