@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bvbp5vw53yown"]
+[gd_scene load_steps=10 format=3 uid="uid://bvbp5vw53yown"]
 
 [ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scenes/how_to.gd" id="1_dyln5"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_0ptfp"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+[ext_resource type="PackedScene" uid="uid://bvt3jvf1et4ef" path="res://scenes/GameScreen.tscn" id="7_7yvnd"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="8_dknyy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -323,6 +325,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Panel7" type="Panel" parent="Panel"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -408,4 +411,291 @@ text = "Thank you for playing
 Common Ground!"
 horizontal_alignment = 1
 
+[node name="GameScreen2" parent="." instance=ExtResource("7_7yvnd")]
+script = null
+
+[node name="Panel7" type="Panel" parent="GameScreen2"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 569.0
+offset_top = 64.0
+offset_right = 1065.5
+offset_bottom = 230.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "See your current
+metrics in this
+table."
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel7"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.5
+offset_top = -64.0625
+offset_right = -28.5
+offset_bottom = -16.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
+[node name="Panel8" type="Panel" parent="GameScreen2"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 478.0
+offset_top = 531.0
+offset_right = 974.5
+offset_bottom = 697.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "Keep track of the
+players' turns with 
+these icons."
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel8"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.5
+offset_top = -61.0625
+offset_right = -28.5
+offset_bottom = -13.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
+[node name="Panel9" type="Panel" parent="GameScreen2"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 399.0
+offset_top = 327.0
+offset_right = 895.5
+offset_bottom = 493.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "Place projects on 
+your chosen plot 
+of land:"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel9"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.5
+offset_top = -61.0625
+offset_right = -28.5
+offset_bottom = -13.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
+[node name="Panel10" type="Panel" parent="GameScreen2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 170.0
+offset_top = 129.0
+offset_right = 506.5
+offset_bottom = 295.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "Big Farm
+Corporation,"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel10"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.5
+offset_top = -152.0625
+offset_right = -19.5
+offset_bottom = -104.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
+[node name="Panel11" type="Panel" parent="GameScreen2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 79.0
+offset_top = 330.0
+offset_right = 415.5
+offset_bottom = 496.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel11"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "Abandoned
+Land,"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel11"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.5
+offset_top = -67.0625
+offset_right = -19.5
+offset_bottom = -19.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
+[node name="Panel12" type="Panel" parent="GameScreen2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 782.0
+offset_top = 509.0
+offset_right = 1118.5
+offset_bottom = 675.0625
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_pi0r6")
+
+[node name="Label3" type="Label" parent="GameScreen2/Panel12"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_font_sizes/font_size = 40
+text = "or Local
+Farmland."
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameScreen2/Panel12"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.5
+offset_top = -142.0625
+offset_right = -232.5
+offset_bottom = -94.0625
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("8_dknyy")
+theme_override_font_sizes/font_size = 40
+text = "Next"
+
 [connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel7/Button" to="." method="_on_ui_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel8/Button" to="." method="_on_ui_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel9/Button" to="." method="_on_ui_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel10/Button" to="." method="_on_ui_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel11/Button" to="." method="_on_ui_pressed"]
+[connection signal="pressed" from="GameScreen2/Panel12/Button" to="." method="_on_ui_pressed"]
