@@ -35,6 +35,13 @@ const METRIC_DEFS_3 := [
 ]
 
 # -------------------------------------------------------------------
+# LAND TYPE EFFECT DICTIONARY
+# -------------------------------------------------------------------
+
+const CORP_TILE_EFFECTS = {"econ": -1, "env": -1, "comm": -1, "lv": 0}
+const LOCAL_TILE_EFFECTS = {"econ": 1, "env": -1, "comm": 0, "lv": 1}
+
+# -------------------------------------------------------------------
 # NODE REFERENCES
 # -------------------------------------------------------------------
 
@@ -50,6 +57,9 @@ const METRIC_DEFS_3 := [
 
 @onready var event_title: Label                = $Background/Content/ColumnsRow/EventPanel/PanelVBox/EventTitle
 @onready var event_metrics: VBoxContainer      = $Background/Content/ColumnsRow/EventPanel/PanelVBox/EventMetrics
+
+@onready var land_title: Label                = $Background/Content/ColumnsRow/LandPanel/PanelVBox/LandTitle
+@onready var land_metrics: VBoxContainer      = $Background/Content/ColumnsRow/LandPanel/PanelVBox/LandMetrics
 
 @onready var net_metrics: HBoxContainer        = $Background/Content/NetChangeBar/NetHBox/NetMetrics
 
@@ -73,8 +83,8 @@ func _ready() -> void:
 		win_effects = {
 		"env": 0, "econ": 0, "comm": 0,
 		"lv": 0, "fund": 0,
-	}
-
+		}
+		
 	# ---- Compute passive totals from prior placed cards ----
 	var passive_env := 0
 	var passive_comm := 0
@@ -86,14 +96,47 @@ func _ready() -> void:
 		passive_env += card.per_round_env
 		passive_comm += card.per_round_comm
 		passive_econ += card.per_round_econ
-
-	# ---- Winning card effects dict ----
+	
+	var land_type_text = ""
 	if win != null:
+		# ---- Winning card effects dict ----
 		win_effects = {
 			"env": win.env, "econ": win.econ, "comm": win.comm,
 			"lv": win.land_value, "fund": -win.cost,
 		}
-
+		# --- Winning card land effects ---
+		# If we have a winner, update the remaining land
+		var tiles_covered = win.grid_size.x * win.grid_size.y
+		match Global.winning_card_land:
+			1:
+				Global.open_corp_tiles -= tiles_covered
+				land_type_text = "BigAg Land"
+			2: 
+				Global.open_local_tiles -= tiles_covered
+				land_type_text = "Local Farmand"
+			3:
+				Global.open_abandoned_tiles -= tiles_covered
+				land_type_text = "Abandoned Land"
+			_:
+				pass
+	
+	var corp_land_efx : Dictionary = {"env": 0, "comm": 0, "econ": 0, "lv": 0}
+	var local_land_efx : Dictionary = {"env": 0, "comm": 0, "econ": 0, "lv": 0}
+	
+	# Update the land effects
+	for metric in corp_land_efx:
+		corp_land_efx[metric] += CORP_TILE_EFFECTS[metric] * Global.open_corp_tiles
+		local_land_efx[metric] += LOCAL_TILE_EFFECTS[metric] * Global.open_local_tiles
+	
+	# Combine land effects
+	var land_effects := {
+		"env":  corp_land_efx["env"]  + local_land_efx["env"],
+		"econ": corp_land_efx["econ"] + local_land_efx["econ"],
+		"comm": corp_land_efx["comm"] + local_land_efx["comm"],
+		"lv":   corp_land_efx["lv"]   + local_land_efx["lv"],
+		"fund": 0,
+	}
+		
 	# ---- Apply all effects to Global (same as old summary.gd) ----
 	for i in range(prior_card_count):
 		var card: LandOptionCardData = Global.placed_cards[i]["card_data"]
@@ -107,13 +150,28 @@ func _ready() -> void:
 		Global.economy += win.econ
 		Global.landvalue += win.land_value
 		Global.fund -= win.cost
-
+		
 		# ---- Populate winning card section ----
-		winning_card_title.text = "%s  (one-time)" % win.name
+		winning_card_title.text = "%s" % win.name
 	else:
 		winning_card_title.text = "No winner this round"
 	_populate_metric_rows(winning_card_metrics, METRIC_DEFS_5, win_effects)
-
+	
+	# Update land type effects
+	Global.environment += land_effects["env"]
+	Global.community += land_effects["comm"]
+	Global.economy += land_effects["econ"]
+	Global.landvalue += land_effects["lv"]
+	Global.fund += land_effects["fund"]
+	
+	# Set land title text
+	land_title.text = "Unused Land Effects"
+	if win != null:
+		land_title.text = " Built on " + land_type_text
+	
+	# Populate land type section
+	_populate_metric_rows(land_metrics, METRIC_DEFS_5, land_effects)
+	
 	# ---- Populate passives section ----
 	if prior_card_count > 0:
 		passives_section.visible = true
@@ -134,7 +192,7 @@ func _ready() -> void:
 	# ---- Populate net change bar ----
 	var net := { "env": 0, "econ": 0, "comm": 0, "lv": 0, "fund": 0 }
 	for key in net:
-		net[key] = win_effects.get(key, 0) + evt_fx.get(key, 0)
+		net[key] = win_effects.get(key, 0) + evt_fx.get(key, 0) + land_effects.get(key, 0)
 	net["env"] += passive_env
 	net["econ"] += passive_econ
 	net["comm"] += passive_comm

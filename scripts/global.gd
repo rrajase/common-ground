@@ -50,6 +50,7 @@ var proposals: Array = []
 
 # The winning LandOptionCardData for the current round
 var winning_card_data: LandOptionCardData = null
+var winning_card_land = -1
 
 # Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
 var placed_cards: Array = []
@@ -64,3 +65,7 @@ var votes: int = 0
 
 # Vetoed (keeps track of if we are going back bc of a veto)
 var can_veto = false
+# Unused land on grid for tracking residual effects 
+var open_corp_tiles: int = 0
+var open_local_tiles: int = 0
+var open_abandoned_tiles: int = 0
