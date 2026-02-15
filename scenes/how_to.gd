@@ -1,17 +1,47 @@
 extends Control
 
 
+@onready var button = $Next
+@onready var Panel1 = $Panel/Panel
+@onready var Panel2 = $Panel/Panel2
+@onready var Panel3 = $Panel/Panel3
+@onready var Panel4 = $Panel/Panel4
+@onready var Panel5 = $Panel/Panel5
+@onready var Panel6 = $Panel/Panel6
+@onready var Panel7 = $Panel/Panel7
+
 var text_page = 1
 
+func _ready() -> void:
+	Panel1.visible = true
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = false
+
 func _on_next_pressed() -> void:
-	var story_panel = $Panel/Story
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = false
 	text_page += 1
-	if text_page == 1:
-		story_panel.text = "You currently live in Townsville, a small community in California’s Central Valley. Agriculture currently dominates the local industry.\n\nHowever, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community cannot sustainably live under these conditions."
 	if text_page == 2:
-		story_panel.text = "Therefore, in this game, you and your fellow community members will be exploring Multi-Benefit Land Repurposing around your community.\n\nThis is a way of retiring cropland and replacing that land with something that will have more positive effects on the success metrics: community, economy, environment, and land value."
-	if text_page == 3:
-		story_panel.text = "You will be portraying one of the following roles: Community Leader, Environmentalist, Green Economist, and Local Farmer. Each of these roles has a unique goal and ability.\n\nAssign roles to find out more!"
-		$Next.text = "Assign Roles"
-	if text_page == 4:
-		get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
+		Panel2.visible = true
+	elif text_page == 3:
+		Panel3.visible = true
+	elif text_page == 4:
+		Panel4.visible = true
+	elif text_page == 5:
+		Panel5.visible = true
+	elif text_page == 6:
+		Panel6.visible = true
+	elif text_page == 7:
+		Panel7.visible = true
+		button.text = "Back to Menu"
+	else:
+		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
