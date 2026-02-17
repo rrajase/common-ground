@@ -28,7 +28,7 @@ extends Control
 		if is_node_ready():
 			land_value_goal_label.text = "/" + str(value)
 
-@export var fund_goal: int = 1000
+@export var fund_goal: int = 100
 
 # -------------------------------------------------------------------
 # NODE REFERENCES
@@ -71,6 +71,13 @@ extends Control
 @onready var fund_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer/ValueContainer/ProgressBar
 @onready var fund_name: Label = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer/ValueContainer/NameLabel
 
+# Preview state
+var _previewing: bool = false
+var _preview_card: LandOptionCardData = null
+var _original_value_settings: LabelSettings
+var _original_goal_settings: LabelSettings
+var _original_fund_settings: LabelSettings
+
 # Store original cell sizes for restoring from compact mode
 const FULL_CELL_SIZE := Vector2(155, 48)
 const COMPACT_CELL_SIZE := Vector2(50, 32)
@@ -86,6 +93,7 @@ var _original_cell_style: StyleBox
 const COLOR_RED := Color("#E74C3C")
 const COLOR_YELLOW := Color("#F1C40F")
 const COLOR_GREEN := Color("#27AE60")
+const COLOR_DEFAULT_LABEL := Color(0.2, 0.2, 0.2)
 
 # -------------------------------------------------------------------
 # READY
@@ -94,6 +102,11 @@ const COLOR_GREEN := Color("#27AE60")
 func _ready() -> void:
 	# Store original cell style for compact mode toggling
 	_original_cell_style = community_cell.get_theme_stylebox("panel")
+
+	# Store original LabelSettings for preview restore
+	_original_value_settings = community_value.label_settings
+	_original_goal_settings = community_goal_label.label_settings
+	_original_fund_settings = fund_value.label_settings
 
 	# Set goals from Global
 	community_goal = Global.community_goal
@@ -114,6 +127,8 @@ func _ready() -> void:
 	Global.metrics_changed.connect(_refresh_from_global)
 
 func _refresh_from_global() -> void:
+	if _previewing:
+		return
 	update_all_metrics(
 		Global.community,
 		Global.economy,
@@ -249,6 +264,12 @@ func _update_bar_color(bar: ProgressBar, percent: float) -> void:
 # -------------------------------------------------------------------
 
 func set_compact_mode(compact: bool) -> void:
+	if compact and _previewing:
+		var saved_card := _preview_card
+		clear_preview()
+		_preview_card = saved_card
+	elif not compact and _preview_card != null:
+		show_preview(_preview_card)
 	# Hide/show title
 	title_label.visible = !compact
 
@@ -292,11 +313,104 @@ func set_compact_mode(compact: bool) -> void:
 	land_value_goal_label.visible = !compact
 	land_value_bar.visible = !compact
 
-	# Fund - hide name and bar but keep icon and value visible
+	# Fund - hide name and bar but keep icon and value visible, never show panel
 	fund_cell.custom_minimum_size = cell_size
-	if compact:
-		fund_cell.add_theme_stylebox_override("panel", empty_style)
-	else:
-		fund_cell.add_theme_stylebox_override("panel", _original_cell_style)
+	fund_cell.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	fund_name.visible = !compact
 	fund_bar.visible = !compact
+
+# -------------------------------------------------------------------
+# METRIC PREVIEW
+# -------------------------------------------------------------------
+
+func show_preview(card_data: LandOptionCardData) -> void:
+	_previewing = true
+	_preview_card = card_data
+
+	# Compute projected values
+	var comm_proj := Global.community + card_data.comm
+	var econ_proj := Global.economy + card_data.econ
+	var env_proj := Global.environment + card_data.env
+	var lv_proj := Global.landvalue + card_data.land_value
+	var fund_proj := Global.fund - card_data.cost
+
+	# Update the 4 main metrics
+	_apply_metric_preview(
+		community_value, community_goal_label, community_bar,
+		Global.community, comm_proj, community_goal
+	)
+	_apply_metric_preview(
+		economy_value, economy_goal_label, economy_bar,
+		Global.economy, econ_proj, economy_goal
+	)
+	_apply_metric_preview(
+		environment_value, environment_goal_label, environment_bar,
+		Global.environment, env_proj, environment_goal
+	)
+	_apply_metric_preview(
+		land_value_value, land_value_goal_label, land_value_bar,
+		Global.landvalue, lv_proj, land_value_goal
+	)
+
+	# Update fund (no goal label — delta is inline)
+	var fund_delta := -card_data.cost
+	var delta_str := "(-$%d)" % card_data.cost if fund_delta < 0 else "(+$%d)" % abs(fund_delta)
+	var fund_settings := _original_fund_settings.duplicate() as LabelSettings
+	if fund_delta == 0:
+		fund_value.text = "$%d" % Global.fund
+	else:
+		fund_value.text = "$%d → $%d %s" % [Global.fund, fund_proj, delta_str]
+		fund_settings.font_color = COLOR_RED if fund_delta < 0 else COLOR_GREEN
+	fund_value.label_settings = fund_settings
+
+	var fund_percent := clampf(float(fund_proj) / float(fund_goal), 0.0, 1.0) if fund_goal > 0 else 0.0
+	fund_bar.value = fund_percent * 100.0
+	_update_bar_color(fund_bar, fund_percent)
+
+
+func _apply_metric_preview(
+	value_label: Label, goal_label: Label, bar: ProgressBar,
+	current: int, projected: int, goal: int
+) -> void:
+	var delta := projected - current
+	var color := COLOR_GREEN if delta > 0 else (COLOR_RED if delta < 0 else COLOR_DEFAULT_LABEL)
+
+	# ValueLabel keeps default color, shows only the current value
+	value_label.text = str(current)
+
+	# GoalLabel gets the colored arrow + projected + delta
+	var sign_str := "+" if delta > 0 else ""
+	goal_label.text = "→ %d (%s%d)" % [projected, sign_str, delta]
+	var goal_settings := _original_value_settings.duplicate() as LabelSettings
+	goal_settings.font_color = color
+	goal_label.label_settings = goal_settings
+
+	var percent := clampf(float(projected) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
+	bar.value = percent * 100.0
+	_update_bar_color(bar, percent)
+
+
+func clear_preview() -> void:
+	_previewing = false
+	_preview_card = null
+
+	# Restore goal labels to "/goal" format
+	community_goal_label.text = "/" + str(community_goal)
+	economy_goal_label.text = "/" + str(economy_goal)
+	environment_goal_label.text = "/" + str(environment_goal)
+	land_value_goal_label.text = "/" + str(land_value_goal)
+
+	# Restore original shared LabelSettings (resets font colors)
+	community_value.label_settings = _original_value_settings
+	economy_value.label_settings = _original_value_settings
+	environment_value.label_settings = _original_value_settings
+	land_value_value.label_settings = _original_value_settings
+	fund_value.label_settings = _original_fund_settings
+
+	community_goal_label.label_settings = _original_goal_settings
+	economy_goal_label.label_settings = _original_goal_settings
+	environment_goal_label.label_settings = _original_goal_settings
+	land_value_goal_label.label_settings = _original_goal_settings
+
+	# Restore real values + progress bars
+	_refresh_from_global()

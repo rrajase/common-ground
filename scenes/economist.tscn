@@ -125,8 +125,7 @@ theme_override_colors/font_color = Color(0.07450981, 0.2901961, 0.02745098, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
 theme_override_fonts/font = ExtResource("4_c2r0i")
 theme_override_font_sizes/font_size = 36
-text = "Goal: Get the sum of the environment metric 
-and the economy metric to 60"
+text = "Goal: Get the economy metric to 30"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -1,0 +1,104 @@
+[gd_scene load_steps=8 format=3 uid="uid://drs5vwghf3o01"]
+
+[ext_resource type="Script" uid="uid://bj2qy15w0yt3p" path="res://scripts/exposition.gd" id="1_ws1qh"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_plfbl"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="3_ky5yi"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_ijmy8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tvld"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_k6tw3"]
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 26
+Label/styles/normal = SubResource("StyleBoxFlat_0tvld")
+
+[node name="Exposition" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ws1qh")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1job7")
+
+[node name="Story" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.45700002
+anchor_right = 0.5
+anchor_bottom = 0.45700002
+offset_left = -316.5
+offset_top = -142.04001
+offset_right = 316.5
+offset_bottom = 166.45999
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_k6tw3")
+theme_override_fonts/font = ExtResource("2_plfbl")
+theme_override_font_sizes/font_size = 26
+text = "You currently live in Townsville, a small community in California’s Central Valley. Agriculture currently dominates the local industry. 
+ 
+However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community cannot sustainably live under these conditions."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.86700004
+anchor_right = 0.5
+anchor_bottom = 0.86700004
+offset_left = -133.0
+offset_top = -46.24005
+offset_right = 134.0
+offset_bottom = 45.75995
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_ky5yi")
+text = "Next"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.054
+anchor_right = 0.5
+anchor_bottom = 0.060000002
+offset_left = -368.0
+offset_top = -19.880001
+offset_right = 369.0
+offset_bottom = 122.8
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("4_ijmy8")
+theme_override_font_sizes/font_size = 60
+text = "Welcome to Townsville!
+"
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

@@ -129,24 +129,27 @@ func _available_players() -> void:
 func choose_player(role: Button) -> void:
 	if role.name == "Comm":
 		voter = "Community Leader"
-		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \nAbility: Double Vote"
+		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
+		highlight_player_icon(3)
 	elif role.name == "Envi":
 		voter = "Environmentalist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \nAbility: Double an option's enviromental impact"
+		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
+		highlight_player_icon(2)
 	elif role.name == "Econ":
 		voter = "Green Economist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment and Economy to 60 \nAbility: Cut cost in half"
+		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
+		highlight_player_icon(1)
 	else:
 		voter = "Local Farmer"
-		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \nAbility: Veto on your land"
+		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
-
+		highlight_player_icon(0)
 	# disable clicking players
-	for player in players:
-		player.disabled = true
+	#for player in players:
+		#player.disabled = true
 
 	for option_button in option_buttons_list:
 		option_button.focus_mode = 1
@@ -156,18 +159,33 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
-	top_text.text = "%s Vote.
-	Select a project, choose whether to use your ability, and cast your vote." % voter
+	top_text.text = "%s Vote. Select a project, choose whether to use your ability, and cast your vote." % voter
 	$cast_vote_text.visible = true
 	$cast_vote_text/Cast_Vote.disabled = true
 	$cast_vote_text/Use_Ability.button_pressed = false
+	$cast_vote_text/You_have_selected.text = "You have selected:"
 
 	#if can't use ability (already used it or is local farmer)
 	if voter == "Local Farmer" or Global.used_ability[voter] == true:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
+		
 
+func highlight_player_icon(active_index: int) -> void:
+	# Wait one frame so Godot's layout pass has computed icon sizes
+	await get_tree().process_frame
+	var icons = $player_box.get_children()
+	for i in range(icons.size()):
+		if i == active_index:
+			# Pivot at bottom-center so the icon grows upward
+			icons[i].disabled = false
+			icons[i].pivot_offset = Vector2(icons[i].size.x / 2.0, icons[i].size.y)
+			icons[i].scale = Vector2(1.3, 1.3)
+		else:
+			icons[i].disabled = true
+			icons[i].pivot_offset = Vector2.ZERO
+			icons[i].scale = Vector2(1.0, 1.0)
 
 func choose_option(project: Button) -> void:
 	var display_key = button_display_keys.get(project.name, project.name)
@@ -184,7 +202,6 @@ func spawn_vote_icon() -> void:
 	var icon_position = $cast_vote_text.global_position
 	if project_index != -1:
 		icon_position =  option_buttons_list[project_index].global_position
-	
 
 	var vote_icon = TextureRect.new()
 	vote_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -206,8 +223,11 @@ func spawn_vote_icon() -> void:
 	# move over if someone already voted
 	vote_icon.global_position = icon_position
 	for pos in icon_positions:
-		if pos == vote_icon.position:
-			vote_icon.position.x += 40
+		if pos == vote_icon.global_position:
+			if icon_positions.size() >= 2:
+				vote_icon.position.y += 40
+			if icon_positions.size() % 2 == 1:
+				vote_icon.position.x += 40
 	icon_positions.append(vote_icon.global_position)
 
 
@@ -215,6 +235,11 @@ func _on_cast_vote_pressed() -> void:
 	spawn_vote_icon()
 		
 	$cast_vote_text.visible = false
+	
+	var icons = $player_box.get_children()
+	for i in range(icons.size()):
+		icons[i].pivot_offset = Vector2.ZERO
+		icons[i].scale = Vector2(1.0, 1.0)
 
 	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["Green Economist"] = true
@@ -251,6 +276,7 @@ func all_voted() -> void:
 			winner = project
 			Global.winner = winner
 			votes = options[project]
+			Global.votes = votes
 
 	# check if there is a tie
 	for project in options:
@@ -264,9 +290,11 @@ func all_voted() -> void:
 	$option_buttons.visible = false
 	$player_box.visible = false
 	$cast_vote_text.visible = false
+	$vote_icons.visible = false
 
 	if tie == false:
 		_store_winning_card_data(winner)
+		_show_winning_board_icon()
 		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner
 		summary_button.visible = true
 	else:
@@ -287,6 +315,7 @@ func _on_next_button_pressed() -> String:
 		var winner = ties[project]
 		Global.winner = winner
 		_store_winning_card_data(winner)
+		_show_winning_board_icon()
 		top_text.text = "And the winner, is %s" % winner
 		next_button.visible = false
 		# Hide interactive elements so summary button is clickable
@@ -316,12 +345,30 @@ func _store_winning_card_data(winner_key: String) -> void:
 				Global.used_ability["Environmentalist"] = true
 			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
 				print("Green Economist using ability")
+			# Local Farmer can't veto if they voted for the project
+			if voted["Local Farmer"] != winner_key:
+				Global.can_veto = true
+			else:
+				Global.can_veto = false
+
 				@warning_ignore("integer_division")
 				card_data.cost = card_data.cost / 2
 				Global.used_ability["Green Economist"] = true
 			Global.winning_card_data = card_data
 			return
 
+
+func _show_winning_board_icon() -> void:
+	for proposal in Global.proposals:
+		var card_data: LandOptionCardData = proposal["card_data"]
+		var role_name: String = proposal["role_name"]
+		var display_key = "%s (%s)" % [card_data.name, role_name]
+		if display_key == Global.winner:
+			var role_key: String = proposal["role_key"]
+			var icon_info = board_icons_ref.get(role_key)
+			if icon_info and is_instance_valid(icon_info["node"]):
+				icon_info["node"].visible = true
+			break
 
 func _on_summary_button_pressed() -> void:
 	voting_completed.emit()

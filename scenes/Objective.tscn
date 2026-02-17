@@ -1,0 +1,104 @@
+[gd_scene load_steps=8 format=3 uid="uid://c8b1x7iip7u81"]
+
+[ext_resource type="Script" uid="uid://cl32ywwewgyai" path="res://scripts/objective.gd" id="1_04mp5"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_8nt16"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_judbn"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="4_5eira"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8htsj"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tvld"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_4akch"]
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 26
+Label/styles/normal = SubResource("StyleBoxFlat_0tvld")
+
+[node name="Objective" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_04mp5")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8htsj")
+
+[node name="Story" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.25
+offset_top = -112.25
+offset_right = 312.25
+offset_bottom = 112.25
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4akch")
+theme_override_fonts/font = ExtResource("2_8nt16")
+theme_override_font_sizes/font_size = 26
+text = "Achieve your personal goal by the end of four rounds. However, keep a careful eye on all of the metrics! If any of them are below 25 at the end of the game, then everybody loses! 
+
+Watch out for floods, droughts, and heatwaves!!"
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.089
+anchor_right = 0.5
+anchor_bottom = 0.089
+offset_left = -370.0
+offset_top = -38.08
+offset_right = 367.0
+offset_bottom = 108.92
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("3_judbn")
+theme_override_font_sizes/font_size = 60
+text = "Game Objective
+"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.86700004
+anchor_right = 0.5
+anchor_bottom = 0.86700004
+offset_left = -133.0
+offset_top = -46.24005
+offset_right = 134.0
+offset_bottom = 45.75995
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_5eira")
+text = "Next"
+
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

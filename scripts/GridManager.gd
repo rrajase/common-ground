@@ -1,6 +1,12 @@
 extends Node2D
 class_name GridManager
 
+# Constant variables identifying each land type's metadata
+const BG_META = 1
+const CORP_META = 2
+const LOCAL_META = 3
+const ABANDONED_META = 4
+
 var layers: Array[TileMapLayer] = []
 @onready var corp_river_layer = get_node("CorpLandRiver")
 @onready var local_river_layer = get_node("LocalLandRiver")
@@ -10,7 +16,23 @@ func _ready() -> void:
 	for child in get_children():
 		if child is TileMapLayer and not layers.has(child):
 			layers.append(child)
-
+	initialize_grid_globals()
+			
+func initialize_grid_globals():
+	# If this isn't the first round, then we've already set the grid globals
+	if Global.current_round != 1:
+		return
+	for layer in layers:
+		match layer.get_meta("land_type"):
+			CORP_META:
+				Global.open_corp_tiles = layer.get_used_cells().size()
+			LOCAL_META: 
+				Global.open_local_tiles = layer.get_used_cells().size()
+			ABANDONED_META:
+				Global.open_abandoned_tiles = layer.get_used_cells().size()
+			_:
+				pass
+	
 # Returns a list of TileMapLayers that are under the card's footprint
 func get_layers_under_card(card: Node2D):
 	var layers_under_card: Array[TileMapLayer] = []
@@ -83,6 +105,14 @@ func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
 	if card_grid_size.y % 2 == 0:
 		offset.y = 64.0
 	card.global_position = layer.to_global(snapped_local + offset)
+	
+func get_land_type(layers_under_card) -> int:
+	if layers_under_card.size() != 1:
+		return -1		# not on any layer OR too many layers
+	else:
+		var layer = layers_under_card[0]
+		var meta = layer.get_meta("land_type")
+		return meta
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

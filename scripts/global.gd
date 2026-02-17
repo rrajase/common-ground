@@ -32,10 +32,15 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-var community_goal = 25
-var economy_goal = 25
-var environment_goal = 25
-var landvalue_goal = 60
+const community_goal = 25
+const economy_goal = 25
+const environment_goal = 25
+const landvalue_goal = 60
+
+const communityLeader_goal = 30
+const greenEconomist_goal = 30
+const environmentalist_goal = 30
+const localFarmer_goal = 60
 
 var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 
@@ -50,6 +55,22 @@ var proposals: Array = []
 
 # The winning LandOptionCardData for the current round
 var winning_card_data: LandOptionCardData = null
+var winning_card_land = -1
 
 # Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
 var placed_cards: Array = []
+
+# Event snapshot (set by EventScene before transitioning to Summary)
+var last_event_name: String = ""
+var last_event_protection_count: int = 0
+var last_event_effects: Dictionary = {}  # { "env": int, "econ": int, "comm": int, "lv": int, "fund": int }
+
+# Votes (for negotiating with Big Farm Co)
+var votes: int = 0
+
+# Vetoed (keeps track of if we are going back bc of a veto)
+var can_veto = false
+# Unused land on grid for tracking residual effects 
+var open_corp_tiles: int = 0
+var open_local_tiles: int = 0
+var open_abandoned_tiles: int = 0

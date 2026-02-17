@@ -216,10 +216,12 @@ const ROLE_NAMES := {
 
 const ROLE_IDX := {
 	"Comm": 0,
-	"Econ": 1,
-	"Env": 2,
+	"Econ": 2,
+	"Env": 1,
 	"Farm": 3,
 }
+
+var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
 	proposal_phase_active = true
@@ -265,6 +267,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	# Populate and show proposal detail card
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	metrics_table.show_preview(card_data)
 	finalize_button.visible = true
 	cancel_button.visible = true
 	abstain_button.visible = false
@@ -299,14 +302,17 @@ func _on_finalize_pressed() -> void:
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
+	current_board_icon.locked = true
 	current_board_icon = null
 	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
+	metrics_table.clear_preview()
 	proposal_finalized.emit(card_data)
 
 
 func _on_cancel_pressed() -> void:
+	metrics_table.clear_preview()
 	proposal_detail.visible = false
 	finalize_button.visible = false
 	cancel_button.visible = false
@@ -319,6 +325,10 @@ func _on_cancel_pressed() -> void:
 	toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
+	var turn_mgr = get_node("../RoundManager/TurnManager")
+	var role_key = turn_mgr.current_player
+	if not Global.proposals and role_key == Global.player4:
+		return
 	# Reset proposal phase UI
 	_reset_player_icons()
 	proposal_detail.visible = false
@@ -437,6 +447,7 @@ func _remove_discussion_preview_buttons() -> void:
 func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	metrics_table.show_preview(card_data)
 	finalize_button.visible = false
 	cancel_button.visible = false
 	discussion_detail_visible = true
@@ -445,6 +456,7 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
 func _dismiss_discussion_detail() -> void:
 	if discussion_detail_visible:
 		proposal_detail.visible = false
+		metrics_table.clear_preview()
 		discussion_detail_visible = false
 
 
@@ -503,14 +515,19 @@ func _on_voting_completed() -> void:
 		if proposal["card_data"] == Global.winning_card_data:
 			winning_role_key = proposal["role_key"]
 			break
-
+	
 	# Store winner's grid position for persistence
+	# print(proposal_board_icons)
+	var winning_node
 	if proposal_board_icons.has(winning_role_key):
 		var info = proposal_board_icons[winning_role_key]
+		winning_node = info["node"]
+		
 		Global.placed_cards.append({
 			"card_data": Global.winning_card_data,
 			"local_position": info["local_pos"],
 		})
+		
 
 	# Remove losing cards from grid
 	for role_key in proposal_board_icons:
@@ -520,7 +537,16 @@ func _on_voting_completed() -> void:
 				node.queue_free()
 
 	proposal_board_icons = {}
-	get_tree().change_scene_to_file("res://scenes/Won.tscn")
+	# check if need to negotiate with Big Farm Co
+	var land_type = grid_scene.get_land_type(winning_node)
+	Global.winning_card_land = land_type
+	if land_type == 2:
+		print("here")
+		get_tree().change_scene_to_file("res://scenes/RollToNegotiate.tscn")
+	elif land_type == 3 and Global.can_veto == true:
+		get_tree().change_scene_to_file("res://scenes/LocalFarmerVeto.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/Won.tscn")
 	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 # tweening to hide/show cardbox scroll

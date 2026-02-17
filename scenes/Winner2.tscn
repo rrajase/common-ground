@@ -56,7 +56,11 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o1ugm")
 
 [node name="ProposalDetailCard" parent="Panel" instance=ExtResource("1_jq8r7")]
-position = Vector2(458, 135)
+layout_mode = 0
+offset_left = 458.0
+offset_top = 135.0
+offset_right = 778.0
+offset_bottom = 635.0
 scale = Vector2(0.75, 0.75)
 script = ExtResource("2_ryiyg")
 

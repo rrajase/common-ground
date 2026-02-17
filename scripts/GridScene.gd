@@ -27,6 +27,13 @@ func is_card_placement_valid(card_icon: Node2D, card_data: LandOptionCardData) -
 	var gm = $GridManager
 	var layers = gm.get_layers_under_card(card_icon)
 	return gm.is_card_placement_valid(layers, card_icon, card_data)
+	
+
+func get_land_type(card: Node2D) -> int:
+	var gm = $GridManager
+	var layers = gm.get_layers_under_card(card)
+	return gm.get_land_type(layers)
+	
 
 func remove_last_card() -> void:
 	var cards = $CardContainer.get_children()
