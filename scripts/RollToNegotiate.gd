@@ -71,6 +71,11 @@ func finished_rolling() -> void:
 		Global.winning_card_data = null
 		Global.winning_card_land = -1
 		
+		# remove the placed card from the grid
+		# It was placed last, so we access the last item
+		Global.placed_cards.remove_at(-1)
+		
+		
 	else:
 		$Result.text = "You succeed in your negotiations and 
 		can build on the land!"
