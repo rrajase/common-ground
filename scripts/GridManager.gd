@@ -31,19 +31,10 @@ func get_layers_under_card(card: Node2D):
 	return layers_under_card
 
 # Checks if the card placement is a valid placement
-func is_card_placement_valid(layers_under_card, card_icon: Node2D = null): #, card_data: LandOptionCardData = null
+func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_data: LandOptionCardData = null):
 	if layers_under_card.size() != 1:
 		return false		# not on any layer OR too many layers
 	else:
-		## TODO 
-		## invalid if non floodplain restoration on river 
-		#print(card_data)
-		#if card_data.name != "Floodplain Restoration":
-			## check if it's on river
-			#for layer in layers_under_card:
-				#if layer == local_river_layer or layer == corp_river_layer:
-					#return false
-			
 		var layer = layers_under_card[0]
 		var meta = layer.get_meta("land_type")
 		if meta:
@@ -53,6 +44,17 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null): #, ca
 				return false
 		else:
 			push_error("No 'land_type' metadata on TileMapLayer", layer.name)
+			
+		# invalid if non floodplain restoration on river 
+		# invalid if floodplain not on river
+		if card_data:
+			if card_data.name == "Floodplain Restoration":
+				if layer != local_river_layer and layer != corp_river_layer:
+					return false
+			else: 
+				if layer == local_river_layer or layer == corp_river_layer:
+						return false
+
 	# For multi-cell cards, verify every cell in footprint is on this layer
 	if card_icon and "grid_size" in card_icon:
 		var gs = card_icon.grid_size
