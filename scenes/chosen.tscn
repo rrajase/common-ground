@@ -1,6 +1,7 @@
-[gd_scene load_steps=15 format=3 uid="uid://g2uwh06qhtr3"]
+[gd_scene load_steps=16 format=3 uid="uid://g2uwh06qhtr3"]
 
-[ext_resource type="Script" uid="uid://dhy7ep7ferh5r" path="res://scripts/chosen.gd" id="2_wr20r"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="2_lk13j"]
+[ext_resource type="Script" uid="uid://dvktfqy64ft5p" path="res://scripts/chosen.gd" id="2_wr20r"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_wr20r"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="3_ws4c1"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_y2hrb"]
@@ -9,14 +10,6 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr20r"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk13j"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ws4c1"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -74,6 +67,14 @@ border_width_right = 6
 border_width_bottom = 6
 border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk13j"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
 [node name="Chosen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -94,19 +95,23 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wr20r")
 
 [node name="Button" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = -1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -74.0
-offset_right = 373.0
+offset_left = 10.0
+offset_bottom = -10.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("2_lk13j")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
 text = "Roll again?"
 icon = ExtResource("3_ws4c1")
-alignment = 2
 expand_icon = true
 
 [node name="Label" type="Label" parent="Panel"]
@@ -427,33 +432,35 @@ theme_override_font_sizes/font_size = 24
 vertical_alignment = 1
 
 [node name="Button2" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(200, 80)
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -155.0
-offset_top = -74.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("2_lk13j")
 theme_override_fonts/font = ExtResource("3_wr20r")
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
 text = "Next!"
-alignment = 2
 expand_icon = true
 
 [node name="Button2" type="Button" parent="Panel/Button2"]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -155.0
-offset_top = -74.0
+offset_left = -267.0
+offset_top = -151.0
+offset_right = -112.0
+offset_bottom = -68.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -464,5 +471,5 @@ alignment = 2
 expand_icon = true
 
 [connection signal="pressed" from="Panel/Button" to="." method="_on_roll_again"]
-[connection signal="pressed" from="Panel/Button2" to="." method="_on_play"]
+[connection signal="pressed" from="Panel/Button2" to="." method="on_play"]
 [connection signal="pressed" from="Panel/Button2/Button2" to="." method="on_play"]
