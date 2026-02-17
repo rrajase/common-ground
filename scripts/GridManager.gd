@@ -8,6 +8,8 @@ const LOCAL_META = 3
 const ABANDONED_META = 4
 
 var layers: Array[TileMapLayer] = []
+@onready var corp_river_layer = get_node("CorpLandRiver")
+@onready var local_river_layer = get_node("LocalLandRiver")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -51,7 +53,7 @@ func get_layers_under_card(card: Node2D):
 	return layers_under_card
 
 # Checks if the card placement is a valid placement
-func is_card_placement_valid(layers_under_card, card: Node2D = null):
+func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_data: LandOptionCardData = null):
 	if layers_under_card.size() != 1:
 		return false		# not on any layer OR too many layers
 	else:
@@ -64,15 +66,26 @@ func is_card_placement_valid(layers_under_card, card: Node2D = null):
 				return false
 		else:
 			push_error("No 'land_type' metadata on TileMapLayer", layer.name)
+			
+		# invalid if non floodplain restoration on river 
+		# invalid if floodplain not on river
+		if card_data:
+			if card_data.name == "Floodplain Restoration":
+				if layer != local_river_layer and layer != corp_river_layer:
+					return false
+			else: 
+				if layer == local_river_layer or layer == corp_river_layer:
+						return false
+
 	# For multi-cell cards, verify every cell in footprint is on this layer
-	if card and "grid_size" in card:
-		var gs = card.grid_size
+	if card_icon and "grid_size" in card_icon:
+		var gs = card_icon.grid_size
 		if gs.x > 1 or gs.y > 1:
 			var target_layer = layers_under_card[0]
 			var half_extent = Vector2(gs) * 128.0 / 2.0
 			for dx in range(gs.x):
 				for dy in range(gs.y):
-					var cell_center = card.global_position - half_extent + Vector2(dx * 128 + 64, dy * 128 + 64)
+					var cell_center = card_icon.global_position - half_extent + Vector2(dx * 128 + 64, dy * 128 + 64)
 					var lp = target_layer.to_local(cell_center)
 					var mc = target_layer.local_to_map(lp)
 					if target_layer.get_cell_source_id(mc) == -1:

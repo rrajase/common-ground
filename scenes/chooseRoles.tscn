@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://c3uak0e7xsqfx" path="res://scripts/choseRoles.gd" id="2_vvjre"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_sugp2"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_x88yl"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_0wfyh")
@@ -11,14 +12,6 @@ default_font_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -82,10 +75,10 @@ anchor_left = 0.031000001
 anchor_top = -0.42100003
 anchor_right = 1.031
 anchor_bottom = 0.57900006
-offset_left = 0.2879982
-offset_top = -0.19198608
-offset_right = 0.28796387
-offset_bottom = -0.19204712
+offset_left = -39.68
+offset_top = 303.12003
+offset_right = -39.680054
+offset_bottom = 303.11996
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0wfyh")
@@ -93,36 +86,35 @@ script = ExtResource("2_vvjre")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.027
-anchor_top = 0.42100003
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.4210001
-offset_left = 0.10400009
-offset_top = 0.19198608
-offset_right = -31.0
-offset_bottom = 0.19189453
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
 
 [node name="Button" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(200, 80)
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -209.0
-offset_top = -74.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("3_x88yl")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 4
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_0wfyh")
 text = "Roll!"
 icon = ExtResource("1_o5qli")
-alignment = 2
 expand_icon = true
 
 [node name="Label" type="Label" parent="Panel"]
@@ -302,7 +294,7 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tefeu")
 
-[node name="Panel" type="Panel" parent="Panel/Panel/Panel2"]
+[node name="RoleHeader" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -311,7 +303,7 @@ offset_bottom = -0.092502594
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tipki")
 
-[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel"]
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/RoleHeader"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -324,13 +316,30 @@ text = "Role"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Panel1" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.102000006
+anchor_right = 1.0
+anchor_bottom = 0.326
+offset_top = -0.119003296
+offset_bottom = -0.04699707
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel1"]
+position = Vector2(59.99997, 52.999992)
+scale = Vector2(0.47376758, 0.4867474)
+texture = ExtResource("3_sugp2")
+
 [node name="Panel2" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.77000004
+anchor_top = 0.75500005
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -0.06503296
+offset_top = -206.17252
+offset_bottom = -206.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
@@ -360,32 +369,15 @@ texture = ExtResource("3_sugp2")
 [node name="Panel4" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.75500005
+anchor_top = 0.77000004
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -206.17252
-offset_bottom = -206.0
+offset_top = -0.06503296
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel4"]
-position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("3_sugp2")
-
-[node name="Panel5" type="Panel" parent="Panel/Panel/Panel2"]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.102000006
-anchor_right = 1.0
-anchor_bottom = 0.326
-offset_top = -0.119003296
-offset_bottom = -0.04699707
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
-
-[node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel5"]
 position = Vector2(59.99997, 52.999992)
 scale = Vector2(0.47376758, 0.4867474)
 texture = ExtResource("3_sugp2")

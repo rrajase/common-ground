@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dog57kdkvgqmk" path="res://scripts/description.gd" id="2_dipyx"]
 [ext_resource type="StyleBox" uid="uid://cpqx7fiyru44c" path="res://assets/backBox.tres" id="3_dipyx"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="4_8n3bb"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="4_dipyx"]
 
 [sub_resource type="Image" id="Image_gwr0b"]
 data = {
@@ -509,14 +510,6 @@ border_width_left = 6
 border_width_top = 6
 border_width_right = 6
 border_width_bottom = 6
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk13j"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
 border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [node name="Chosen" type="Control"]
@@ -1104,21 +1097,20 @@ scale = Vector2(0.47376758, 0.4867474)
 texture = ExtResource("4_8n3bb")
 
 [node name="Button2" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(350, 80)
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -155.0
-offset_top = -74.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("4_dipyx")
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_lk13j")
 text = "Start Game"
-alignment = 2
 expand_icon = true
 
 [connection signal="pressed" from="Panel/Panel/Panel2/Panel2/Button" to="." method="player4_click"]

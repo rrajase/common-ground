@@ -49,6 +49,7 @@ var metrics_button_shown_right: float
 
 # Proposal phase state
 var current_board_icon: Node2D = null
+var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
 
@@ -151,6 +152,10 @@ func _ready() -> void:
 			land.text = str(card_data.land_value)
 			desc.text = card_data.description
 			cost.text = str(card_data.cost)
+			# Make child controls pass mouse events through to the Button
+			_set_mouse_passthrough(card)
+			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
+			card.pressed.connect(_on_extended_card_pressed.bind(i))
 
 func _set_mouse_passthrough(node: Control) -> void:
 	for child in node.get_children():
@@ -234,6 +239,26 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	if not cardbox_shown:
 		toggle_cardbox()
 
+func _on_extended_card_pressed(card_index: int) -> void:
+	if not proposal_phase_active:
+		return
+	var card_data: LandOptionCardData = card_resources[card_index]
+	# Populate and show proposal detail card
+	proposal_detail.populate(card_data)
+	proposal_detail.visible = true
+	finalize_button.visible = true
+	cancel_button.visible = true
+	abstain_button.visible = false
+	# Spawn BoardIcon on the grid at a center position
+	var center_pos = grid_scene.global_position
+	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
+	# Store reference to the last spawned card
+	var cards = grid_scene.get_node("CardContainer").get_children()
+	if cards.size() > 0:
+		current_board_icon = cards[-1]
+		current_card_data = card_data
+	# Close cardbox carousel
+	cardbox_extended_to_closed()
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active:
@@ -253,6 +278,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	var cards = grid_scene.get_node("CardContainer").get_children()
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
+		current_card_data = card_data
 	# Close cardbox carousel
 	if cardbox_shown:
 		toggle_cardbox()
@@ -260,7 +286,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 
 func _on_finalize_pressed() -> void:
 	# Block finalization if the card is not on a valid grid placement
-	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon):
+	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon, current_card_data):
 		return
 	var card_data = proposal_detail.current_card_data
 	# Store the board icon reference for this player's proposal
@@ -278,6 +304,7 @@ func _on_finalize_pressed() -> void:
 	abstain_button.visible = true
 	current_board_icon.locked = true
 	current_board_icon = null
+	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
 	metrics_table.clear_preview()
@@ -294,6 +321,7 @@ func _on_cancel_pressed() -> void:
 	if current_board_icon:
 		grid_scene.remove_last_card()
 		current_board_icon = null
+		current_card_data = null
 	toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
@@ -308,6 +336,7 @@ func _on_abstain_pressed() -> void:
 	cancel_button.visible = false
 	abstain_button.visible = false
 	current_board_icon = null
+	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
 	# Advance to next turn (TurnManager's turn-ID guard handles the stale one-shot)
@@ -569,3 +598,22 @@ func _on_extended_card_box_tab_pressed() -> void:
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 548), 0.5)
+
+func cardbox_extended_to_closed() -> void:
+	# close extended cardbox
+	var extended_cardbox_tween = create_tween()
+	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 800), 0.8)
+	await get_tree().create_timer(0.3).timeout
+	# show closed mini cardbox
+	var cardbox_tween = create_tween()
+	var game_pos_tween = create_tween()
+	var game_size_tween = create_tween()
+	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 705), 0.5)
+	game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
+	game_size_tween.tween_property(gameboardBox, "position", Vector2(640,415), 0.5)
+	cardbox_shown = false
+	
