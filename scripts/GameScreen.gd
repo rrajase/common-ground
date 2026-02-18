@@ -541,7 +541,6 @@ func _on_voting_completed() -> void:
 	var land_type = grid_scene.get_land_type(winning_node)
 	Global.winning_card_land = land_type
 	if land_type == 2:
-		print("here")
 		get_tree().change_scene_to_file("res://scenes/RollToNegotiate.tscn")
 	elif land_type == 3 and Global.can_veto == true:
 		get_tree().change_scene_to_file("res://scenes/LocalFarmerVeto.tscn")

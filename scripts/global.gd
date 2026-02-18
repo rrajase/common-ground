@@ -22,7 +22,7 @@ var environment: int = 0:
 		environment = value
 		metrics_changed.emit()
 
-var landvalue: int = 40:
+var landvalue: int = 50:
 	set(value):
 		landvalue = value
 		metrics_changed.emit()
@@ -32,15 +32,15 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-const community_goal = 25
-const economy_goal = 25
-const environment_goal = 25
-const landvalue_goal = 60
+const community_goal = 100
+const economy_goal = 100
+const environment_goal = 100
+const landvalue_goal = 150
 
-const communityLeader_goal = 30
-const greenEconomist_goal = 30
-const environmentalist_goal = 30
-const localFarmer_goal = 60
+const communityLeader_goal = 125
+const greenEconomist_goal = 125
+const environmentalist_goal = 125
+const localFarmer_goal = 175
 
 var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
 

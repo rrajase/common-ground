@@ -3,23 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://dope5cexwyn1b" path="res://assets/cards/event_cards/godoticon.svg" id="1_2py8l"]
 [ext_resource type="Script" uid="uid://c7hxv3ucpaue0" path="res://scripts/events/EventCardData.gd" id="1_6qlyq"]
 
-
 [resource]
 script = ExtResource("1_6qlyq")
 name = "Flood"
 description = "This is a flood"
 image = ExtResource("1_2py8l")
 icon_index = 1
-comm0 = -4
-econ0 = -7
-land_value0 = -5
+comm0 = -10
+econ0 = -20
+land_value0 = -10
 money0 = -10
-comm1 = -2
-econ1 = -3
-land_value1 = -3
+comm1 = -5
+econ1 = -10
+land_value1 = -5
 money1 = -5
 comm2 = -1
 econ2 = -1
 land_value2 = -1
 money2 = -1
-metadata/_custom_type_script = "uid://wd8fvkyuyyor"
