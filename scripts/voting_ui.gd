@@ -353,15 +353,10 @@ func _store_winning_card_data(winner_key: String) -> void:
 				Global.can_veto = true
 			else:
 				Global.can_veto = false
+
 			
-			# reset card data
+
 			Global.winning_card_data = card_data
-			if using_ability['Environmentalist'] == true and voted["Environmentalist"] == winner_key:
-				@warning_ignore("integer_division")
-				card_data.env = card_data.env / 2 
-			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
-				card_data.cost = card_data.cost * 2
-			
 			return
 
 
