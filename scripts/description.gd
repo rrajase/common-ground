@@ -1,7 +1,7 @@
 extends Control
 
 const Farm = {
-	"name": "Local Farmer	",
+	"name": "Local Farmer",
 	"texture": "res://assets/cards/role_cards/farm.svg",
 	"goal": {
 		"label" : "res://assets/map/game-icons_farmer.svg",
@@ -11,7 +11,7 @@ const Farm = {
 }
 
 const Econ = {
-	"name": "Green Economist	",
+	"name": "Green Economist",
 	"texture": "res://assets/cards/role_cards/econ.svg",
 	"goal": {
 		"label" : "res://assets/map/Vector.svg",
@@ -21,7 +21,7 @@ const Econ = {
 }
 
 const Comm = {
-	"name": "Community Leader	",
+	"name": "Community Leader",
 	"texture": "res://assets/cards/role_cards/comm.svg",
 	"goal": {
 		"label" : "res://assets/map/gridicons_house.svg",
@@ -31,7 +31,7 @@ const Comm = {
 }
 
 const Env = {
-	"name": "Environmentalist	",
+	"name": "Environmentalist",
 	"texture": "res://assets/cards/role_cards/env.svg",
 	"goal": {
 		"label" : "res://assets/map/mdi_environment.svg",

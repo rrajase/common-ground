@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be1hns1qfqef0"
-path="res://.godot/imported/green_area_park2.png-5f98762f1812c3bd2a62dcb53e286abb.ctex"
+uid="uid://qmbb0v83lvg3"
+path="res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eeacc7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/v1-pixel-art/green_area_park2.png"
-dest_files=["res://.godot/imported/green_area_park2.png-5f98762f1812c3bd2a62dcb53e286abb.ctex"]
+source_file="res://assets/v1-pixel-art/player-comm.png"
+dest_files=["res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eeacc7.ctex"]
 
 [params]
 
