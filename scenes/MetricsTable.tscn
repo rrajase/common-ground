@@ -1,12 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://cay21kys4ak0k"]
+[gd_scene load_steps=18 format=3 uid="uid://cay21kys4ak0k"]
 
 [ext_resource type="Script" uid="uid://jmohys5jef12" path="res://scripts/MetricsTable.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="3_font_vt323"]
-[ext_resource type="Texture2D" uid="uid://bndk88otilt7t" path="res://assets/metric_icons/community-icon.svg.svg" id="4_community_icon"]
-[ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="5_economy_icon"]
-[ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="6_environment_icon"]
-[ext_resource type="Texture2D" uid="uid://c7by2vilia4g1" path="res://assets/metric_icons/landvalue-icon.svg.svg" id="7_landvalue_icon"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="4_all_icons"]
 [ext_resource type="Texture2D" uid="uid://2beyegvqxdp6" path="res://assets/metric_icons/fund.png" id="8_fund_icon"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_panel_bg"]
@@ -60,6 +57,22 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_comm"]
+atlas = ExtResource("4_all_icons")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_econ"]
+atlas = ExtResource("4_all_icons")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_env"]
+atlas = ExtResource("4_all_icons")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_land"]
+atlas = ExtResource("4_all_icons")
+region = Rect2(16, 0, 16, 16)
+
 [node name="MetricsTable" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -104,7 +117,8 @@ theme_override_constants/v_separation = 4
 columns = 1
 
 [node name="CommunityCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
-custom_minimum_size = Vector2(155, 48)
+clip_contents = true
+custom_minimum_size = Vector2(155, 58)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
@@ -114,15 +128,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("4_community_icon")
+texture = SubResource("AtlasTexture_comm")
 expand_mode = 1
 stretch_mode = 5
 
@@ -159,7 +179,8 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
 show_percentage = false
 
 [node name="EconomyCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
-custom_minimum_size = Vector2(155, 48)
+clip_contents = true
+custom_minimum_size = Vector2(155, 58)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
@@ -169,15 +190,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("5_economy_icon")
+texture = SubResource("AtlasTexture_econ")
 expand_mode = 1
 stretch_mode = 5
 
@@ -214,7 +241,8 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
 show_percentage = false
 
 [node name="EnvironmentCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
-custom_minimum_size = Vector2(155, 48)
+clip_contents = true
+custom_minimum_size = Vector2(155, 58)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
@@ -224,15 +252,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("6_environment_icon")
+texture = SubResource("AtlasTexture_env")
 expand_mode = 1
 stretch_mode = 5
 
@@ -269,7 +303,8 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
 show_percentage = false
 
 [node name="LandValueCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
-custom_minimum_size = Vector2(155, 48)
+clip_contents = true
+custom_minimum_size = Vector2(155, 58)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
@@ -279,15 +314,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("7_landvalue_icon")
+texture = SubResource("AtlasTexture_land")
 expand_mode = 1
 stretch_mode = 5
 

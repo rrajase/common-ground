@@ -499,7 +499,7 @@ func _on_discussion_timer_ended() -> void:
 				node.visible = false
 		# Initialize voting UI with shared textbox nodes
 		voting_ui.reset()
-		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons)
+		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons, metrics_table, proposal_detail)
 		voting_ui.visible = true
 		voting_ui.modulate.a = 0.0
 	)
