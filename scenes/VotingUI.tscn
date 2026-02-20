@@ -107,6 +107,16 @@ theme = ExtResource("9_button1")
 theme_override_font_sizes/font_size = 24
 text = "Cast Vote"
 
+[node name="Cancel_Vote" type="Button" parent="cast_vote_text"]
+layout_mode = 0
+offset_left = 818.0
+offset_top = 250.0
+offset_right = 950.0
+offset_bottom = 285.0
+theme = ExtResource("9_button1")
+theme_override_font_sizes/font_size = 24
+text = "Cancel"
+
 [node name="You_have_selected" type="Label" parent="cast_vote_text"]
 layout_mode = 0
 offset_left = 818.0
