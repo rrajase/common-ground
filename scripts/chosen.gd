@@ -3,6 +3,10 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	
+	var font = load("res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf")
+	
 	var n = randi_range(0,23)
 	var player1 = get_node("Panel/Panel/Panel2/Panel5/Sprite2D")
 	var player1Lab = get_node("Panel/Panel/Panel2/Panel5/Label")
@@ -13,11 +17,17 @@ func _ready() -> void:
 	var player4 = get_node("Panel/Panel/Panel2/Panel2/Sprite2D")
 	var player4Lab = get_node("Panel/Panel/Panel2/Panel2/Label")
 	
+	# Set fonts
+	player1Lab.add_theme_font_override("font", font)
+	player2Lab.add_theme_font_override("font", font)
+	player3Lab.add_theme_font_override("font", font)
+	player4Lab.add_theme_font_override("font", font)
+	
 	# Choose Player 1
 	if n < 6:
 		Global.player1 = "Comm"
 		player1.texture = preload("res://assets/cards/role_cards/comm.svg")
-		player1Lab.text = "Community Leader"
+		player1Lab.text = "Community Leader"	
 	elif n < 12:
 		Global.player1 = "Econ"
 		player1.texture = preload("res://assets/cards/role_cards/econ.svg")

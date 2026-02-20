@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
 [ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="3_econ"]
 [ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="4_farm"]
-[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="9_button1"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_omrl0"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
@@ -90,31 +90,35 @@ offset_bottom = 80.0
 [node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
 layout_mode = 0
 offset_left = 816.0
-offset_top = 398.0
+offset_top = 400.0
 offset_right = 959.0
-offset_bottom = 435.0
-theme = ExtResource("9_button1")
+offset_bottom = 437.0
+theme = ExtResource("5_omrl0")
 theme_override_font_sizes/font_size = 24
 text = "Use Ability"
 
 [node name="Cast_Vote" type="Button" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 1003.0
-offset_top = 403.0
-offset_right = 1130.0
-offset_bottom = 438.0
-theme = ExtResource("9_button1")
+offset_left = 1013.0
+offset_top = 400.0
+offset_right = 1140.0
+offset_bottom = 435.0
+theme = ExtResource("5_omrl0")
 theme_override_font_sizes/font_size = 24
 text = "Cast Vote"
 
 [node name="Cancel_Vote" type="Button" parent="cast_vote_text"]
-layout_mode = 0
-offset_left = 818.0
-offset_top = 250.0
-offset_right = 950.0
-offset_bottom = 285.0
-theme = ExtResource("9_button1")
-theme_override_font_sizes/font_size = 24
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 12.625001
+anchor_right = 1.0
+anchor_bottom = 13.500001
+offset_left = -70.0
+offset_top = -22.00003
+offset_right = 72.0
+offset_bottom = 9.999939
+theme = ExtResource("5_omrl0")
+theme_override_font_sizes/font_size = 35
 text = "Cancel"
 
 [node name="You_have_selected" type="Label" parent="cast_vote_text"]

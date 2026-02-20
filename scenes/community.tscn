@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cvaaptrheq35k" path="res://assets/cards/role_cards/comm.svg" id="3_hhpwn"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_tidej"]
 [ext_resource type="Texture2D" uid="uid://01rab8si1eo8" path="res://assets/map/gridicons_house.svg" id="4_uihwk"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="6_xhgtm"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_xhgtm")
@@ -19,14 +20,6 @@ border_width_left = 6
 border_width_top = 6
 border_width_right = 6
 border_width_bottom = 6
-border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tidej"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
 border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [node name="scenes" type="Control"]
@@ -89,22 +82,16 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -353.5
-offset_top = 9.0
-offset_right = 353.5
-offset_bottom = 266.75
+offset_left = -348.0
+offset_top = 11.75
+offset_right = 368.0
+offset_bottom = 269.5
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_tidej")
 theme_override_font_sizes/font_size = 28
-text = "You were ecstatic when you could take over the community 
-center for your hometown you love so much. Now it's time 
-to use your authority for good by repurposing land around 
-the town and bringing back spaces for kids to run and people 
-to form connections, just like when you were growing up. We
-can also help bring back local agricultural culture by getting 
-resources back in the hands of the town."
-vertical_alignment = 1
+text = "You were ecstatic when you could take over the community center for your hometown you love so much. Now it's time to use your authority for good by repurposing land around the town and bringing back spaces for kids to run and people to form connections, just like when you were growing up. We can also help bring back local agricultural culture by getting resources back in the hands of the town."
+autowrap_mode = 2
 
 [node name="Label2" type="Label" parent="Panel/Panel"]
 layout_mode = 1
@@ -113,17 +100,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -353.5
-offset_top = -34.0
-offset_right = 353.5
-offset_bottom = 199.875
+offset_left = -385.0
+offset_top = 46.875
+offset_right = 322.0
+offset_bottom = 108.75
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.07450981, 0.2901961, 0.02745098, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
 theme_override_fonts/font = ExtResource("3_tidej")
 theme_override_font_sizes/font_size = 36
-text = "Goal: Get the community well-being metric to 30."
+text = "Goal: Get the community well-being metric to 125"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -134,21 +120,21 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -367.0
-offset_top = -141.75
-offset_right = 367.0
+offset_left = -362.0
+offset_top = -96.0
+offset_right = 372.0
+offset_bottom = -35.25
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.019607844, 0.14509805, 0.4509804, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
 theme_override_fonts/font = ExtResource("3_tidej")
 theme_override_font_sizes/font_size = 34
-text = "Ability: Once per game, your vote counts as two votes."
+text = "Ability: Once per game, your vote counts as two votes"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel"]
-position = Vector2(592.0002, 254.75)
+position = Vector2(737, 289.74997)
 scale = Vector2(0.6791045, 0.6791045)
 texture = ExtResource("4_uihwk")
 
@@ -159,15 +145,15 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -142.0
-offset_top = -74.0
+offset_left = -154.0
+offset_top = -83.0
+offset_right = -12.0
+offset_bottom = -9.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("6_xhgtm")
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_tidej")
 text = "Back"
-alignment = 2
 expand_icon = true
 
 [connection signal="pressed" from="Panel/Button2" to="." method="back"]

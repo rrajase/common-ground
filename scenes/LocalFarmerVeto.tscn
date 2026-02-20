@@ -80,6 +80,7 @@ theme_override_fonts/font = ExtResource("2_8l2ic")
 theme_override_font_sizes/font_size = 32
 text = "The Local Farmer has had this land in their family for generations, so their opinion matters most.
 Do they consent to having their lands repurposed?"
+horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
