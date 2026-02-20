@@ -69,6 +69,43 @@ func _process(delta: float) -> void:
 
 
 func playAgain() -> void:
+	# RESET ALL GLOBAL VARS
+	Global.player1 = ""
+	Global.player2 = ""
+	Global.player3 = ""
+	Global.player4 = ""
+
+	Global.community = 0
+	Global.economy = 0
+	Global.community = 0
+	Global.landvalue = 50
+
+	Global.fund = 100
+
+	Global.used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+
+	Global.winner = ["", "", ""]
+	Global.chosen = []
+
+	Global.current_round = 1
+
+	# Proposals for the current round: Array of { "card_data": LandOptionCardData, "role_key": String, "role_name": String }
+	Global.proposals = []
+
+	# The winning LandOptionCardData for the current round
+	Global.winning_card_data = null
+	Global.winning_card_land = -1
+
+	# Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
+	Global.placed_cards = []
+
+	Global.open_corp_tiles = 0
+	Global.open_local_tiles = 0
+	Global.open_abandoned_tiles = 0
+
+	Global.double_environment = false
+	Global.halve_cost = false
+	
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
 
