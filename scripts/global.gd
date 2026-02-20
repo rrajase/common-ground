@@ -74,3 +74,7 @@ var can_veto = false
 var open_corp_tiles: int = 0
 var open_local_tiles: int = 0
 var open_abandoned_tiles: int = 0
+
+# To reset metric after ability
+var double_environment = false
+var halve_cost = false
