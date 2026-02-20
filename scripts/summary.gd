@@ -197,6 +197,14 @@ func _ready() -> void:
 	net["econ"] += passive_econ
 	net["comm"] += passive_comm
 	_populate_metric_chips(net_metrics, METRIC_DEFS_5, net)
+	
+	if Global.halve_cost == true:
+		win.cost = win.cost * 2
+		Global.halve_cost = false
+	if Global.double_environment == true:
+		@warning_ignore("integer_division")
+		win.env = win.env / 2
+		Global.double_environment = false
 
 # -------------------------------------------------------------------
 # BUILD METRIC ROWS (for column panels — icon + name + value per row)

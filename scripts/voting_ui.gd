@@ -381,11 +381,13 @@ func _store_winning_card_data(winner_key: String) -> void:
 				print("Environmentalist using ability")
 				card_data.env = card_data.env * 2
 				Global.used_ability["Environmentalist"] = true
+				Global.double_environment = true
 			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
 				print("Green Economist using ability")
-				Global.used_ability["Green Economist"] = true
 				@warning_ignore("integer_division")
 				card_data.cost = card_data.cost / 2
+				Global.used_ability["Green Economist"] = true
+				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
 			if voted["Local Farmer"] != winner_key:
 				Global.can_veto = true

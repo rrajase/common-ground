@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=32 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -12,12 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
-[ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="11_vt323"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
+[ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -437,7 +437,6 @@ texture = ExtResource("7_1iofb")
 expand_mode = 1
 
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
-visible = false
 layout_mode = 0
 offset_left = 42.0
 offset_top = 130.0
@@ -502,15 +501,8 @@ text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 0.0
 offset_bottom = 0.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="GridAnchor" type="Node2D" parent="."]
 position = Vector2(640, 415)

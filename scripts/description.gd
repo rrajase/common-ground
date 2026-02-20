@@ -1,43 +1,43 @@
 extends Control
 
 const Farm = {
-	"name": "Local Farmer	",
+	"name": "Local Farmer	  ",
 	"texture": "res://assets/cards/role_cards/farm.svg",
 	"goal": {
 		"label" : "res://assets/map/game-icons_farmer.svg",
-		"val": "60	",
+		"val": "60	   ",
 	},
 	"ability": "Veto any project\nproposal on your land.",
 }
 
 const Econ = {
-	"name": "Green Economist	",
+	"name": "Green Economist	  ",
 	"texture": "res://assets/cards/role_cards/econ.svg",
 	"goal": {
 		"label" : "res://assets/map/Vector.svg",
-		"val": "30	",
+		"val": "30	   ",
 	},
 	"ability": "Once per game, half\nthe cost of a project.",
 }
 
 const Comm = {
-	"name": "Community Leader	",
+	"name": "Community Leader	  ",
 	"texture": "res://assets/cards/role_cards/comm.svg",
 	"goal": {
 		"label" : "res://assets/map/gridicons_house.svg",
-		"val": "30	",
+		"val": "30	   ",
 	},
 	"ability": "Once per game, use an\nextra vote.",
 }
 
 const Env = {
-	"name": "Environmentalist	",
+	"name": "Environmentalist	  ",
 	"texture": "res://assets/cards/role_cards/env.svg",
 	"goal": {
 		"label" : "res://assets/map/mdi_environment.svg",
-		"val": "30	",
+		"val": "30	   ",
 	},
-	"ability": "Once per game, double\na projects’s environmental\nscore.",
+	"ability": "Once per game, double a\nproject's environmental\nscore.",
 }
 
 # Called when the node enters the scene tree for the first time.
