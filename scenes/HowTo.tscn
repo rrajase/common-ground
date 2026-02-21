@@ -106,12 +106,14 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "Achieve your personal goal (based on your assigned 
-role) by the end of 4 rounds. However, if any of the
- four metrics (environment, economy, community wellbeing,
-farmer land value) are below 25 by the end of the 
-game, or community fund is depleted, everyone loses!
-"
+text = "Work with fellow players to beat them and win by 
+the end of 4 rounds. 
+
+However, if any of the four metrics (environment, 
+economy, community wellbeing, farmer land 
+value) are below their threshold  by the end of 
+the game, or community fund is depleted...
+EVERYBODY LOSES!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -157,13 +159,11 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "Assign one player to be the Facilitator to perform 
-relevant actions on the game device. The Facilitator 
-can also take on one of the roles below
- if only 4 people are playing.
+text = "Assign one player to be the Facilitator to control 
+and click on the game device. 
 
-Afterwards, each player can choose one of the 
-following roles: Environmentalist, Community Leader,
+Afterwards, each player is assigned a role: 
+Environmentalist, Community Leader,
 Local Farmer, or Green Economist."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -198,11 +198,14 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Panel/Panel4"]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -326.0
+offset_left = -288.0
+offset_top = -327.0
+offset_right = 288.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
@@ -211,11 +214,12 @@ text = "The players start the game with a collective
 fund of 100 coins.
 
 Each round begins with every player taking a 
-turn to propose a land repurposing project. 
-This includes reading each project card and 
-its effects, then choosing and placing the card 
-you would like to build.
-A player may also choose to abstain entirely."
+turn to propose a project. 
+Players do this by selecting a project card 
+and dragging it to the plot of land they want 
+to place it on.
+A player may also choose to abstain rater than 
+propose."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -259,12 +263,11 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
 text = "Once everyone has made a proposal, the players 
-are given two minutes to discuss, afterwards 
-holding a vote. Whichever option has the most 
-votes wins.
+are given two minutes to discuss. Afterwards,
+a vote is held. 
 
-After an option has been voted upon, the 
-project is built."
+Whichever option has the most 
+votes wins."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -277,7 +280,7 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -140.0
-offset_top = -182.125
+offset_top = -276.0
 offset_right = 438.0
 offset_bottom = 198.0
 grow_horizontal = 2
@@ -302,20 +305,23 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -326.0
+offset_top = -424.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "If the chosen option is planned to be built on 
-Big  Farm Corporation Land, it requires the 
-sum of votes  plus a dice roll to be at least 
-8. Otherwise, the option cannot be built and 
-the round continues with no project built.
+text = "After voting, the winning project is built.
 
-(For example, if 3 people voted for the proposal,
- a dice roll of at least 5 is needed to build 
-it.)"
+If the chosen option is planned to be built on 
+Big  Farm Corporation Land, it requires 
+negotiations held via rolling 2 dice and 
+summing woth the votes. If negotiations fail 
+(ie. the sum is less than 8), the 
+option cannot be built and the round continues
+ with no new project built.
+
+If 3 people voted for the option, a dice roll
+of at least 5 would be needed to built it."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -327,7 +333,7 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -190.0
-offset_top = -184.062
+offset_top = -273.0
 offset_right = 441.0
 offset_bottom = 208.06299
 grow_horizontal = 2
@@ -352,21 +358,22 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -343.0625
+offset_top = -433.063
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "The round ends with a natural event, chosen by a 
-random number generator from one to 
-ten, after which the appropriate event is 
-enacted.
+text = "The round ends with a natural event 
+(drought, flood, or heatwave), chosen by a 
+random number generator.
 
 At the end of the round, the effects from the 
-unrepurposed land, built options, and events 
-are added up and the farmer’s land value, 
-collective fund, and metrics are updated 
-accordingly. Now the next round can begin!"
+unrepurposed land, built projects, and events 
+are added up. The farmer’s land value, 
+collective fund, and metrics are then updated 
+accordingly. 
+
+Now the next round can begin!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -504,4 +511,11 @@ text = "Thank you for playing
 Common Ground!"
 horizontal_alignment = 2
 
+[connection signal="pressed" from="Panel/Obj" to="." method="_on_obj_pressed"]
+[connection signal="pressed" from="Panel/Setup" to="." method="_on_setup_pressed"]
+[connection signal="pressed" from="Panel/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Panel/DisVote" to="." method="_on_dis_vote_pressed"]
+[connection signal="pressed" from="Panel/Build" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="Panel/End" to="." method="_on_end_pressed"]
+[connection signal="pressed" from="Panel/Screen" to="." method="_on_screen_pressed"]
 [connection signal="pressed" from="Panel/Menu" to="." method="_on_menu_pressed"]

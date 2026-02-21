@@ -59,9 +59,9 @@ grow_vertical = 2
 theme = SubResource("Theme_k6tw3")
 theme_override_fonts/font = ExtResource("2_plfbl")
 theme_override_font_sizes/font_size = 26
-text = "You currently live in Townsville, a small community in California’s Central Valley. Agriculture currently dominates the local industry. 
- 
-However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community cannot sustainably live under these conditions."
+text = "You  live in Townsville, a small community in California’s Central Valley. Agriculture dominates the local industry. 
+
+However, current unsustainable agricultural practices perpetuated by large corporations have led to unlivable air quality and a severe lack of water. You and your community cannot sustainably live under these conditions."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2

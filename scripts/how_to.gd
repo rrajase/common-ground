@@ -21,3 +21,73 @@ func _ready() -> void:
 
 func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+
+
+func _on_screen_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/UIHowTo.tscn")
+
+
+func _on_obj_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = true
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = false
+
+
+func _on_setup_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = true
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = false
+
+
+func _on_start_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = true
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = false
+
+
+func _on_dis_vote_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = true
+	Panel6.visible = false
+	Panel7.visible = false
+
+
+func _on_build_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = true
+	Panel7.visible = false
+
+
+func _on_end_pressed() -> void:
+	Title.visible = false
+	Panel1.visible = false
+	Panel2.visible = false
+	Panel3.visible = false
+	Panel4.visible = false
+	Panel5.visible = false
+	Panel6.visible = false
+	Panel7.visible = true
