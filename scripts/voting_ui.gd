@@ -5,7 +5,7 @@ signal voting_completed
 @onready var players = $player_box.get_children()
 
 # Injected references to shared textbox nodes (set via initialize())
-var top_text: Label
+var top_text: RichTextLabel
 var next_button: Button
 var summary_button: Button
 var grid_scene_ref: Node2D = null
@@ -28,6 +28,9 @@ var using_ability = {"Green Economist": false, "Environmentalist": false}
 
 var icon_positions = []
 
+# Role Color Dictionary
+var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
+
 
 func _ready() -> void:
 	# bind buttons to roles
@@ -37,7 +40,7 @@ func _ready() -> void:
 	$cast_vote_text/Cast_Vote.pressed.connect(_on_cast_vote_pressed)
 	$cast_vote_text/Cancel_Vote.pressed.connect(_on_cancel_vote_pressed)
 
-func initialize(p_top_text: Label, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary, p_metrics_table: Control = null, p_proposal_detail: Control = null) -> void:
+func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary, p_metrics_table: Control = null, p_proposal_detail: Control = null) -> void:
 	top_text = p_top_text
 	next_button = p_next_button
 	summary_button = p_summary_button
@@ -179,7 +182,7 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
-	top_text.text = "%s Vote. Select a project, choose whether to use your ability, and cast your vote." % voter
+	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [role_colors[voter], voter]
 	$cast_vote_text.visible = true
 	$cast_vote_text/Cast_Vote.disabled = true
 	$cast_vote_text/Use_Ability.button_pressed = false
