@@ -3,7 +3,7 @@ extends Control
 signal discussion_ended  # tells GameScreen to transition to voting
 
 # Injected references (set via initialize())
-var top_text: Label
+var top_text: RichTextLabel
 var proposal_detail: Control  # ProposalDetailCard
 var metrics_table: Control
 var grid_scene: Node2D
@@ -33,7 +33,7 @@ var _saved_cancel_layout: Dictionary = {}
 var _discussion_active: bool = false
 
 
-func initialize(p_top_text: Label, p_proposal_detail: Control, p_metrics_table: Control,
+func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics_table: Control,
 		p_grid_scene: Node2D, p_proposal_board_icons: Dictionary, p_finalize_button: Button,
 		p_cancel_button: Button, p_discussion_timer: Control) -> void:
 	top_text = p_top_text

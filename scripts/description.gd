@@ -5,7 +5,7 @@ const Farm = {
 	"texture": "res://assets/cards/role_cards/farm.svg",
 	"goal": {
 		"label" : "res://assets/map/game-icons_farmer.svg",
-		"val": "60	   ",
+		"val": "175	   ",
 	},
 	"ability": "Veto any project\nproposal on your land.",
 }
@@ -15,7 +15,7 @@ const Econ = {
 	"texture": "res://assets/cards/role_cards/econ.svg",
 	"goal": {
 		"label" : "res://assets/map/Vector.svg",
-		"val": "30	   ",
+		"val": "125	   ",
 	},
 	"ability": "Once per game, half\nthe cost of a project.",
 }
@@ -25,7 +25,7 @@ const Comm = {
 	"texture": "res://assets/cards/role_cards/comm.svg",
 	"goal": {
 		"label" : "res://assets/map/gridicons_house.svg",
-		"val": "30	   ",
+		"val": "125	   ",
 	},
 	"ability": "Once per game, use an\nextra vote.",
 }
@@ -35,7 +35,7 @@ const Env = {
 	"texture": "res://assets/cards/role_cards/env.svg",
 	"goal": {
 		"label" : "res://assets/map/mdi_environment.svg",
-		"val": "30	   ",
+		"val": "125	   ",
 	},
 	"ability": "Once per game, double a\nproject's environmental\nscore.",
 }
