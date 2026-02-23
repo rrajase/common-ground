@@ -94,7 +94,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
 
 [node name="Button" type="Button" parent="Panel"]
-custom_minimum_size = Vector2(200, 80)
+custom_minimum_size = Vector2(300, 80)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0

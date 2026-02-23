@@ -1,20 +1,20 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bo8l10qi140lt"]
 
-[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://scripts/LandOptionCardData.gd" id="1_4q776"]
-[ext_resource type="Texture2D" path="res://assets/lv-art/wetland.PNG" id="1_k3diy"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_4q776"]
+[ext_resource type="Texture2D" uid="uid://dyybyla0o36av" path="res://assets/v1-pixel-art/wetland-restoration.png" id="1_xot7j"]
 
 [resource]
 script = ExtResource("1_4q776")
 name = "Wetland Restoration"
 description = "Rebuilds natural wetlands to improve biodiversity, water filtration, and drought buffering."
-image = ExtResource("1_k3diy")
-grid_size = Vector2i(2, 2)
+image = ExtResource("1_xot7j")
 env = 10
 comm = 5
 econ = 10
+grid_size = Vector2i(2, 2)
 cost = 10
 protection = "drought"
 per_round_env = 1
 per_round_comm = 1
 per_round_econ = 1
-metadata/_custom_type_script = "uid://d25hvl5lso6sm"
+addons = Array[String](["tourism"])

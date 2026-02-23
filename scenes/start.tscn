@@ -283,7 +283,7 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("4_kdmts")
-text = "Start  Round"
+text = "Start Round"
 expand_icon = true
 
 [connection signal="pressed" from="Panel/Button2" to="." method="start"]

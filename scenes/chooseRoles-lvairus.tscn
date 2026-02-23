@@ -90,6 +90,7 @@ icon = ExtResource("4_3m7tp")
 expand_icon = true
 
 [node name="table" type="HBoxContainer" parent="background"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -344,7 +345,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="4-person-display" type="HBoxContainer" parent="background"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -358,26 +358,65 @@ offset_bottom = 88.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="background/4-person-display"]
+[node name="VBoxContainer" type="VBoxContainer" parent="background/4-person-display"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="background/4-person-display/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "1"
+label_settings = ExtResource("7_hksa8")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="background/4-person-display/VBoxContainer"]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 texture = ExtResource("9_hksa8")
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="background/4-person-display"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="background/4-person-display"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="background/4-person-display/VBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "2"
+label_settings = ExtResource("7_hksa8")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="background/4-person-display/VBoxContainer2"]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 texture = ExtResource("9_hksa8")
-expand_mode = 2
 stretch_mode = 4
 
-[node name="TextureRect3" type="TextureRect" parent="background/4-person-display"]
+[node name="VBoxContainer3" type="VBoxContainer" parent="background/4-person-display"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="background/4-person-display/VBoxContainer3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "3"
+label_settings = ExtResource("7_hksa8")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="background/4-person-display/VBoxContainer3"]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 texture = ExtResource("9_hksa8")
 stretch_mode = 4
 
-[node name="TextureRect4" type="TextureRect" parent="background/4-person-display"]
+[node name="VBoxContainer4" type="VBoxContainer" parent="background/4-person-display"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="background/4-person-display/VBoxContainer4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "4"
+label_settings = ExtResource("7_hksa8")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="background/4-person-display/VBoxContainer4"]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 texture = ExtResource("9_hksa8")

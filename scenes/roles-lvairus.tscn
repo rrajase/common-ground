@@ -1,0 +1,551 @@
+[gd_scene load_steps=15 format=3 uid="uid://b23qucuimey37"]
+
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_8c7wv"]
+[ext_resource type="Script" uid="uid://dappi6v04qecn" path="res://scripts/roles_lvairus.gd" id="2_st1mn"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_q0ad0"]
+[ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="4_rydiw"]
+[ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/table-panel.tres" id="5_bc8bs"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/label-table-header.tres" id="6_22maj"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="7_c3h3o"]
+[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="8_7lquv"]
+[ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="10_nee3n"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="11_jl0ag"]
+
+[sub_resource type="Theme" id="Theme_0wfyh"]
+default_font = ExtResource("1_8c7wv")
+default_font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vyi7l"]
+font = ExtResource("7_c3h3o")
+font_size = 72
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+shadow_color = Color(0.7, 0.38966668, 0.21000001, 0.5882353)
+shadow_offset = Vector2(-1, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aolyn"]
+load_path = "res://.godot/imported/player-unknown.png-8d5d0ad4b2dcd7a272895bc337ee2a03.ctex"
+
+[node name="scenes" type="Control"]
+layout_mode = 3
+anchor_left = 0.031000001
+anchor_top = -0.42100003
+anchor_right = 1.031
+anchor_bottom = 0.57900006
+offset_left = -39.68
+offset_top = 303.12003
+offset_right = -39.680054
+offset_bottom = 303.11996
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0wfyh")
+script = ExtResource("2_st1mn")
+
+[node name="background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -435.5
+offset_top = 10.0
+offset_right = 435.5
+offset_bottom = 107.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 24
+text = "Assign Roles!!
+Give every player a number, then roll to assign a role to everyone."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -90.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_q0ad0")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 48
+text = "Roll!"
+icon = ExtResource("4_rydiw")
+expand_icon = true
+
+[node name="table" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.5
+offset_top = -243.0
+offset_right = 384.5
+offset_bottom = 243.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -6
+
+[node name="player-column" type="VBoxContainer" parent="table"]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="player-header" type="Panel" parent="table/player-column"]
+custom_minimum_size = Vector2(225, 50)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label" type="Label" parent="table/player-column/player-header"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Player"
+label_settings = ExtResource("6_22maj")
+
+[node name="Panel1" type="Panel" parent="table/player-column"]
+custom_minimum_size = Vector2(225, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label" type="Label" parent="table/player-column/Panel1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = SubResource("LabelSettings_vyi7l")
+horizontal_alignment = 1
+
+[node name="Panel2" type="Panel" parent="table/player-column"]
+custom_minimum_size = Vector2(225, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label2" type="Label" parent="table/player-column/Panel2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_top = -36.5
+offset_right = 14.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"
+label_settings = SubResource("LabelSettings_vyi7l")
+horizontal_alignment = 1
+
+[node name="Panel3" type="Panel" parent="table/player-column"]
+custom_minimum_size = Vector2(225, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label3" type="Label" parent="table/player-column/Panel3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_top = -36.5
+offset_right = 14.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+label_settings = SubResource("LabelSettings_vyi7l")
+horizontal_alignment = 1
+
+[node name="Panel4" type="Panel" parent="table/player-column"]
+custom_minimum_size = Vector2(225, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label4" type="Label" parent="table/player-column/Panel4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.5
+offset_top = -36.5
+offset_right = 14.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "4"
+label_settings = SubResource("LabelSettings_vyi7l")
+horizontal_alignment = 1
+
+[node name="role-column" type="VBoxContainer" parent="table"]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="role-header" type="Panel" parent="table/role-column"]
+custom_minimum_size = Vector2(550, 50)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="Label" type="Label" parent="table/role-column/role-header"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -14.5
+offset_right = 28.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Role"
+label_settings = ExtResource("6_22maj")
+
+[node name="Panel1" type="Panel" parent="table/role-column"]
+custom_minimum_size = Vector2(550, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="unknown-player" type="TextureRect" parent="table/role-column/Panel1"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_aolyn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel2" type="Panel" parent="table/role-column"]
+custom_minimum_size = Vector2(550, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="unknown-player2" type="TextureRect" parent="table/role-column/Panel2"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_aolyn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel3" type="Panel" parent="table/role-column"]
+custom_minimum_size = Vector2(550, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="unknown-player3" type="TextureRect" parent="table/role-column/Panel3"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_aolyn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel4" type="Panel" parent="table/role-column"]
+custom_minimum_size = Vector2(550, 115)
+layout_mode = 2
+theme = ExtResource("5_bc8bs")
+
+[node name="unknown-player4" type="TextureRect" parent="table/role-column/Panel4"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_aolyn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="4-person-display" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -518.0
+offset_top = -243.0
+offset_right = 518.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="player1" type="VBoxContainer" parent="4-person-display"]
+layout_mode = 2
+
+[node name="number" type="Label" parent="4-person-display/player1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 48
+text = "1"
+horizontal_alignment = 1
+
+[node name="img" type="TextureRect" parent="4-person-display/player1"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_7lquv")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="name" type="Label" parent="4-person-display/player1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 32
+text = "Local Farmer"
+horizontal_alignment = 1
+
+[node name="goal" type="HBoxContainer" parent="4-person-display/player1"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="icon" type="TextureRect" parent="4-person-display/player1/goal"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("10_nee3n")
+expand_mode = 1
+
+[node name="value" type="Label" parent="4-person-display/player1/goal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 48
+text = "30"
+
+[node name="ability" type="Label" parent="4-person-display/player1"]
+custom_minimum_size = Vector2(256, 24)
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_c3h3o")
+theme_override_font_sizes/font_size = 32
+text = "Veto any project proposal on your land"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="player2" type="VBoxContainer" parent="4-person-display"]
+layout_mode = 2
+
+[node name="number" type="Label" parent="4-person-display/player2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 48
+text = "2"
+horizontal_alignment = 1
+
+[node name="img" type="TextureRect" parent="4-person-display/player2"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_7lquv")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="name" type="Label" parent="4-person-display/player2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 32
+text = "Local Farmer"
+horizontal_alignment = 1
+
+[node name="goal" type="HBoxContainer" parent="4-person-display/player2"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="icon" type="TextureRect" parent="4-person-display/player2/goal"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("10_nee3n")
+expand_mode = 1
+
+[node name="value" type="Label" parent="4-person-display/player2/goal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 48
+text = "30"
+
+[node name="ability" type="Label" parent="4-person-display/player2"]
+custom_minimum_size = Vector2(256, 24)
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_c3h3o")
+theme_override_font_sizes/font_size = 32
+text = "Veto any project proposal on your land"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="player3" type="VBoxContainer" parent="4-person-display"]
+layout_mode = 2
+
+[node name="number" type="Label" parent="4-person-display/player3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 48
+text = "3"
+horizontal_alignment = 1
+
+[node name="img" type="TextureRect" parent="4-person-display/player3"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_7lquv")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="name" type="Label" parent="4-person-display/player3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 32
+text = "Local Farmer"
+horizontal_alignment = 1
+
+[node name="goal" type="HBoxContainer" parent="4-person-display/player3"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="icon" type="TextureRect" parent="4-person-display/player3/goal"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("10_nee3n")
+expand_mode = 1
+
+[node name="value" type="Label" parent="4-person-display/player3/goal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 48
+text = "30"
+
+[node name="ability" type="Label" parent="4-person-display/player3"]
+custom_minimum_size = Vector2(256, 24)
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_c3h3o")
+theme_override_font_sizes/font_size = 32
+text = "Veto any project proposal on your land"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="player4" type="VBoxContainer" parent="4-person-display"]
+layout_mode = 2
+
+[node name="number" type="Label" parent="4-person-display/player4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 48
+text = "4"
+horizontal_alignment = 1
+
+[node name="img" type="TextureRect" parent="4-person-display/player4"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_7lquv")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="name" type="Label" parent="4-person-display/player4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_font_sizes/font_size = 32
+text = "Local Farmer"
+horizontal_alignment = 1
+
+[node name="goal" type="HBoxContainer" parent="4-person-display/player4"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="icon" type="TextureRect" parent="4-person-display/player4/goal"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("10_nee3n")
+expand_mode = 1
+
+[node name="value" type="Label" parent="4-person-display/player4/goal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 48
+text = "30"
+
+[node name="ability" type="Label" parent="4-person-display/player4"]
+custom_minimum_size = Vector2(256, 24)
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_c3h3o")
+theme_override_font_sizes/font_size = 32
+text = "Veto any project proposal on your land"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_roll"]

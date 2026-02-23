@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bj5y6ssvak7m1"]
 
-[ext_resource type="Script" uid="uid://d25hvl5lso6sm" path="res://scripts/LandOptionCardData.gd" id="1_810f0"]
-[ext_resource type="Texture2D" uid="uid://cm8gcv0l5ov5x" path="res://assets/lv-art/park-120x120.JPG" id="1_fify4"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_810f0"]
+[ext_resource type="Texture2D" uid="uid://be1hns1qfqef0" path="res://assets/v1-pixel-art/green_area_park.png" id="1_fify4"]
 
 [resource]
 script = ExtResource("1_810f0")
@@ -15,4 +15,3 @@ protection = "heatwave"
 per_round_env = 1
 per_round_comm = 2
 per_round_econ = 1
-metadata/_custom_type_script = "uid://d25hvl5lso6sm"

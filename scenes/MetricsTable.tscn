@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://jmohys5jef12" path="res://scripts/MetricsTable.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="3_font_vt323"]
-[ext_resource type="Texture2D" uid="uid://bndk88otilt7t" path="res://assets/metric_icons/community-icon.svg.svg" id="4_community_icon"]
-[ext_resource type="Texture2D" uid="uid://cnfypvqo312t" path="res://assets/metric_icons/economy-icon.svg.svg" id="5_economy_icon"]
-[ext_resource type="Texture2D" uid="uid://yqyp4qnfag88" path="res://assets/metric_icons/environment-icon.svg.svg" id="6_environment_icon"]
-[ext_resource type="Texture2D" uid="uid://c7by2vilia4g1" path="res://assets/metric_icons/landvalue-icon.svg.svg" id="7_landvalue_icon"]
-[ext_resource type="Texture2D" uid="uid://2beyegvqxdp6" path="res://assets/metric_icons/fund.png" id="8_fund_icon"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="3_qxqdf"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="5_gy881"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="6_v4l60"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="7_4le60"]
+[ext_resource type="Texture2D" uid="uid://ogm2uf2og00w" path="res://assets/v1-pixel-art/icon-fund.png" id="9_v4l60"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_panel_bg"]
 
@@ -26,7 +26,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.6, 0.6, 0.6, 1)
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -101,7 +101,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
-columns = 1
 
 [node name="CommunityCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
 custom_minimum_size = Vector2(155, 48)
@@ -111,18 +110,23 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("4_community_icon")
+texture = ExtResource("3_qxqdf")
 expand_mode = 1
 stretch_mode = 5
 
@@ -166,18 +170,23 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer"]
+modulate = Color(0.86, 0.56358665, 0.0516, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("5_economy_icon")
+texture = ExtResource("5_gy881")
 expand_mode = 1
 stretch_mode = 5
 
@@ -221,18 +230,23 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer"]
+modulate = Color(0.21960784, 0.5411765, 0.08235294, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("6_environment_icon")
+texture = ExtResource("6_v4l60")
 expand_mode = 1
 stretch_mode = 5
 
@@ -276,18 +290,23 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cell_bg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer"]
+modulate = Color(0.68, 0.31348002, 0.15640001, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("7_landvalue_icon")
+texture = ExtResource("7_4le60")
 expand_mode = 1
 stretch_mode = 5
 
@@ -343,10 +362,11 @@ grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer"]
+modulate = Color(0.36078432, 0.050980393, 0.050980393, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("8_fund_icon")
+texture = ExtResource("9_v4l60")
 expand_mode = 1
 stretch_mode = 5
 
