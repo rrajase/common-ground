@@ -1,6 +1,6 @@
-[gd_scene load_steps=36 format=3 uid="uid://k4dn70uaxjp7"]
+[gd_scene load_steps=37 format=3 uid="uid://k4dn70uaxjp7"]
 
-[ext_resource type="Script" uid="uid://dd1mcwyw7m4qp" path="res://scripts/ui_how_to.gd" id="1_iou4i"]
+[ext_resource type="Script" path="res://scripts/ui_how_to.gd" id="1_iou4i"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="1_tw417"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="2_iou4i"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_o2b2f"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="15_ermiu"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="16_4ke2q"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_tfh10"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="20_toefl"]
 [ext_resource type="Texture2D" uid="uid://bq30e3iicjjxa" path="res://assets/noun-right-arrow-3465498.svg" id="22_6anpv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
@@ -691,12 +692,11 @@ anchor_bottom = 1.0
 offset_left = 60.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "See your current
-metrics in this
-table. "
+text = "See your current metrics in this table. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel7"]
 layout_mode = 1
@@ -750,15 +750,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 31.0
+offset_left = 13.0
+offset_top = -5.0
+offset_right = -52.5
+offset_bottom = -3.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Keep track of the
-players' turns with 
-these icons. "
+text = "Keep track of the players' turns with these icons. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel8"]
 layout_mode = 1
@@ -815,12 +817,11 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Place projects on 
-your chosen plot 
-of land: "
+text = "Place projects on your chosen plot of land: "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel9"]
 layout_mode = 1
@@ -862,11 +863,11 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Big Farm
-Corporation, "
+text = "Big Farm Corporation, "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel10"]
 layout_mode = 1
@@ -923,11 +924,11 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Abandoned
-Land, "
+text = "Abandoned Land, "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel11"]
 layout_mode = 1
@@ -985,12 +986,12 @@ offset_left = 6.0
 offset_right = -35.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "or Local
-Farmland. "
+text = "or Local Farmland. "
 horizontal_alignment = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel12"]
 layout_mode = 1
@@ -1045,12 +1046,11 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Click this tab to
-see your project
-options. "
+text = "Click this tab to see your project options. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel13"]
 layout_mode = 1
@@ -1108,11 +1108,11 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Each project card
-looks like this. "
+text = "Each project card looks like this. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel14"]
 layout_mode = 1
@@ -1161,14 +1161,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 41.0
+offset_left = 80.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "It has the title
-and image,"
+text = "It has the title and image,"
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel15"]
 layout_mode = 1
@@ -1227,12 +1227,11 @@ offset_left = 24.75
 offset_right = -11.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "Any event protections
-and metric
-effects, "
+text = "Any event protections and metric effects, "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel16"]
 layout_mode = 1
@@ -1289,16 +1288,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 21.25
 offset_top = 0.03125
-offset_right = -15.25
+offset_right = -87.5
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "As well as the cost,
-description, and
-a link to learn more. "
+text = "As well as the cost, description, and a link to learn more. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel17"]
 layout_mode = 1
@@ -1359,13 +1357,11 @@ offset_right = -15.25
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "During discussion,
-use this timer to keep
-track of time, ending
-early if needed. "
+text = "During discussion, use this timer to keep track of time, ending early if needed. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel18"]
 layout_mode = 1
@@ -1425,13 +1421,11 @@ offset_right = -15.25
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+theme_override_fonts/font = ExtResource("20_toefl")
 theme_override_font_sizes/font_size = 40
-text = "To know what to do,
-reference this text
-box throughout
-the game. "
+text = "To know what to do, reference this text box throughout the game. "
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="Panel19"]
 layout_mode = 1
