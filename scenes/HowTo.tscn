@@ -1,11 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://bvbp5vw53yown"]
+[gd_scene load_steps=9 format=3 uid="uid://bvbp5vw53yown"]
 
-[ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
+[ext_resource type="Script" path="res://scripts/how_to.gd" id="1_dyln5"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
-[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="3_0ptfp"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_dknyy"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_0ptfp"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_0ptfp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -53,10 +54,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 36
-text = "Forgot any rules of the game?
-You're in the right place!
+text = "Forgot any rules of the game? You're in the right place!
 
 Click on a tab to learn more."
 horizontal_alignment = 1
@@ -106,16 +106,12 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "Work with fellow players to beat them and win by 
-the end of 4 rounds. 
-
-However, if any of the four metrics (environment, 
-economy, community wellbeing, farmer land 
-value) are below their threshold  by the end of 
-the game, or community fund is depleted...
+text = "Work with fellow players to beat them and win by the end of 4 rounds. 
+However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game, or community fund is depleted...
 EVERYBODY LOSES!"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel3" type="Panel" parent="Panel"]
 visible = false
@@ -159,14 +155,11 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "Assign one player to be the Facilitator to control 
-and click on the game device. 
-
-Afterwards, each player is assigned a role: 
-Environmentalist, Community Leader,
-Local Farmer, or Green Economist."
+text = "Assign one player to be the Facilitator to control and click on the game device. 
+Afterwards, each player is assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel4" type="Panel" parent="Panel"]
 visible = false
@@ -210,18 +203,13 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "The players start the game with a collective 
-fund of 100 coins.
-
-Each round begins with every player taking a 
-turn to propose a project. 
-Players do this by selecting a project card 
-and dragging it to the plot of land they want 
-to place it on.
+text = "The players start the game with a collective fund of 100 coins.
+Each round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.
 A player may also choose to abstain rater than 
 propose."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel5" type="Panel" parent="Panel"]
 visible = false
@@ -262,14 +250,11 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "Once everyone has made a proposal, the players 
-are given two minutes to discuss. Afterwards,
-a vote is held. 
-
-Whichever option has the most 
-votes wins."
+text = "Once everyone has made a proposal, the players are given two minutes to discuss. Afterwards, a vote is held. 
+Whichever option has the most votes wins."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel6" type="Panel" parent="Panel"]
 visible = false
@@ -311,19 +296,12 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
 text = "After voting, the winning project is built.
+If the chosen option is planned to be built on Big  Farm Corporation Land, it requires negotiations held via rolling 2 dice and summing with the votes. If negotiations fail (i.e. the sum is less than 8), the option cannot be built and the round continues with no new project built.
 
-If the chosen option is planned to be built on 
-Big  Farm Corporation Land, it requires 
-negotiations held via rolling 2 dice and 
-summing woth the votes. If negotiations fail 
-(ie. the sum is less than 8), the 
-option cannot be built and the round continues
- with no new project built.
-
-If 3 people voted for the option, a dice roll
-of at least 5 would be needed to built it."
+For example: If 3 people voted for the option, a dice roll of at least 5 would be needed to built it."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Panel7" type="Panel" parent="Panel"]
 layout_mode = 1
@@ -363,19 +341,14 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
-text = "The round ends with a natural event 
-(drought, flood, or heatwave), chosen by a 
-random number generator.
+text = "The round ends with a natural event (drought, flood, or heatwave), chosen by a random number generator.
 
-At the end of the round, the effects from the 
-unrepurposed land, built projects, and events 
-are added up. The farmer’s land value, 
-collective fund, and metrics are then updated 
-accordingly. 
+At the end of the round, the effects from the unrepurposed land, built projects, and events are added up. The farmer’s land value, collective fund, and metrics are then updated accordingly. 
 
 Now the next round can begin!"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Obj" type="Button" parent="Panel"]
 layout_mode = 0
@@ -383,7 +356,8 @@ offset_left = 30.0
 offset_top = 80.0
 offset_right = 273.0
 offset_bottom = 144.0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Objective"
 
 [node name="Setup" type="Button" parent="Panel"]
@@ -399,7 +373,8 @@ offset_right = -367.0
 offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Setup"
 
 [node name="Start" type="Button" parent="Panel"]
@@ -415,7 +390,8 @@ offset_right = -367.0
 offset_bottom = -396.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Start
 "
 
@@ -429,7 +405,8 @@ offset_top = -370.0
 offset_right = 273.0
 offset_bottom = -306.0
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Voting
 "
 
@@ -443,7 +420,8 @@ offset_top = -280.0
 offset_right = 273.0
 offset_bottom = -216.0
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Building
 "
 
@@ -457,7 +435,8 @@ offset_top = -190.0
 offset_right = 273.0
 offset_bottom = -126.0
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "End
 "
 
@@ -471,7 +450,8 @@ offset_top = -100.0
 offset_right = 349.0
 offset_bottom = -36.0
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Game Board
 "
 
@@ -485,7 +465,8 @@ offset_top = -100.0
 offset_right = 1035.0
 offset_bottom = -36.0
 grow_vertical = 0
-theme = ExtResource("3_0ptfp")
+theme = ExtResource("5_0ptfp")
+theme_override_font_sizes/font_size = 48
 text = "Back to Main Menu
 "
 
