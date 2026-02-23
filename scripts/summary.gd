@@ -71,7 +71,10 @@ func _ready() -> void:
 	# Button visibility
 	end_game_btn.visible = false
 	next_round_btn.visible = true
-	if Global.current_round == Global.MAX_ROUNDS:
+	
+	# end game if we have no more round OR we run out of funds
+	#TODO: indicate to player if they ran out of money at end screen
+	if Global.current_round == Global.MAX_ROUNDS || Global.fund < 5:
 		next_round_btn.visible = false
 		end_game_btn.visible = true
 

@@ -6,6 +6,9 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var round_label: Label = $Background/RoundLabel
 # goal and ability reference
 @onready var goal_and_ability: Label = $Background/goal_and_ability
+# insufficient funds reference
+@onready var insufficient_funds: Label = $Background/insufficient_funds
+
 # metricbox references
 @onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_toggle_button: Button = $Background/metricbox/MetricToggleButton
@@ -266,10 +269,12 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		return
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
+	
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
 	finalize_button.visible = true
+	finalize_button.disabled = false
 	cancel_button.visible = true
 	abstain_button.visible = false
 	
@@ -283,6 +288,14 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		current_card_data = card_data
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
+	
+	var invalid_card = card_data.cost > Global.fund
+	if invalid_card:
+		insufficient_funds.text = "Insufficient funds to build " + card_data.name
+	
+	goal_and_ability.visible = !invalid_card
+	finalize_button.disabled = invalid_card
+	insufficient_funds.visible = invalid_card
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active:
@@ -309,7 +322,15 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	# Close cardbox carousel
 	if cardbox_shown:
 		toggle_cardbox()
-	goal_and_ability.visible = true
+	
+	var invalid_card = card_data.cost > Global.fund
+	if invalid_card:
+		insufficient_funds.text = "Insufficient funds to build " + card_data.name
+	
+	goal_and_ability.visible = !invalid_card
+	finalize_button.disabled = invalid_card
+	insufficient_funds.visible = invalid_card
+	
 
 
 func _on_finalize_pressed() -> void:
@@ -355,6 +376,7 @@ func _on_cancel_pressed() -> void:
 	cancel_button.visible = false
 	abstain_button.visible = true
 	goal_and_ability.visible = false
+	insufficient_funds.visible = false
 	# Remove the board icon from the grid
 	if current_board_icon:
 		grid_scene.remove_last_card()
