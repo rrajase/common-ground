@@ -2,6 +2,13 @@ extends Node2D
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
+# Round label reference
+@onready var round_label: Label = $Background/RoundLabel
+# goal and ability reference
+@onready var goal_and_ability: Label = $Background/goal_and_ability
+# insufficient funds reference
+@onready var insufficient_funds: Label = $Background/insufficient_funds
+
 # metricbox references
 @onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_toggle_button: Button = $Background/metricbox/MetricToggleButton
@@ -11,12 +18,14 @@ signal proposal_finalized(card_data: LandOptionCardData)
 
 # Voting UI references
 @onready var voting_ui: Control = $VotingUI
-@onready var top_text: Label = $Background/textbox/top_text
+@onready var discussion_ui: Control = $Background/DiscussionUI
+@onready var top_text: RichTextLabel = $Background/textbox/top_text
 @onready var next_button_voting: Button = $Background/textbox/next_button
 @onready var summary_button: Button = $Background/textbox/summary_button
 
 # Proposal detail card
 @onready var proposal_detail: Control = $Background/ProposalDetailCard
+@onready var select_card_panel: Panel = $Background/select_card_panel
 @onready var finalize_button: Button = $Background/FinalizeButton
 @onready var cancel_button: Button = $Background/CancelButton
 @onready var abstain_button: Button = $Background/AbstainButton
@@ -53,9 +62,8 @@ var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
 
-# Discussion preview state
-var discussion_preview_buttons: Array = []
-var discussion_detail_visible: bool = false
+# Role color dictionary
+var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
 
 # Card resources
 var card_resources: Array = [
@@ -85,15 +93,15 @@ func _ready() -> void:
 	# Hide timer initially
 	discussion_timer.visible = false
 
-	# Connect discussion timer signals to transition to voting
-	discussion_timer.timer_ended.connect(_on_discussion_timer_ended)
-	discussion_timer.timer_ended_early.connect(_on_discussion_timer_ended)
+	# Connect discussion_ended signal
+	discussion_ui.discussion_ended.connect(_on_discussion_ended)
 
 	# Connect voting completed signal
 	voting_ui.voting_completed.connect(_on_voting_completed)
 
 	# Hide proposal detail initially
 	proposal_detail.visible = false
+	select_card_panel.visible = true
 
 	# Connect Finalize/Cancel buttons
 	finalize_button.pressed.connect(_on_finalize_pressed)
@@ -232,17 +240,34 @@ const ROLE_IDX := {
 var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
+	var round_mgr = get_node("../RoundManager")
+	round_label.text = "Round %d of 4" % round_mgr.round_number
+	
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
 	player_index = ROLE_IDX.get(player_name, player_name)
 	if display_name != "":
-		top_text.text = "%s, select your proposal" % display_name
+		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location." % [role_colors[display_name], display_name]
 	else:
 		top_text.text = "Select your proposal"
 	top_text.visible = true
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
+
+	if player_index == 0:
+		goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
+	elif player_index == 1:
+		goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
+	elif player_index == 2:
+		goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
+	else:
+		goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	
 	# Open cardbox if not already shown
 	if not cardbox_shown:
 		toggle_cardbox()
@@ -252,11 +277,15 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		return
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
+	
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	select_card_panel.visible = false
 	finalize_button.visible = true
+	finalize_button.disabled = false
 	cancel_button.visible = true
 	abstain_button.visible = false
+	
 	# Spawn BoardIcon on the grid at a center position
 	var center_pos = grid_scene.global_position
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
@@ -267,6 +296,14 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		current_card_data = card_data
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
+	
+	var invalid_card = card_data.cost > Global.fund
+	if invalid_card:
+		insufficient_funds.text = "Insufficient funds to build " + card_data.name
+	
+	goal_and_ability.visible = !invalid_card
+	finalize_button.disabled = invalid_card
+	insufficient_funds.visible = invalid_card
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active:
@@ -275,10 +312,13 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	# Populate and show proposal detail card
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
+	select_card_panel.visible = false
 	metrics_table.show_preview(card_data)
 	finalize_button.visible = true
 	cancel_button.visible = true
 	abstain_button.visible = false
+	
+		
 	# Spawn BoardIcon on the grid at a center position
 	var center_pos = grid_scene.global_position
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
@@ -290,9 +330,21 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	# Close cardbox carousel
 	if cardbox_shown:
 		toggle_cardbox()
+	
+	var invalid_card = card_data.cost > Global.fund
+	if invalid_card:
+		insufficient_funds.text = "Insufficient funds to build " + card_data.name
+	
+	goal_and_ability.visible = !invalid_card
+	finalize_button.disabled = invalid_card
+	insufficient_funds.visible = invalid_card
+	
 
 
 func _on_finalize_pressed() -> void:
+	if discussion_active:
+		discussion_ui.on_finalize_pressed()
+		return
 	# Block finalization if the card is not on a valid grid placement
 	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon, current_card_data):
 		return
@@ -307,6 +359,7 @@ func _on_finalize_pressed() -> void:
 	# Reset player icon highlights
 	_reset_player_icons()
 	proposal_detail.visible = false
+	select_card_panel.visible = true
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
@@ -315,16 +368,23 @@ func _on_finalize_pressed() -> void:
 	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
+	goal_and_ability.visible = false
 	metrics_table.clear_preview()
 	proposal_finalized.emit(card_data)
 
 
 func _on_cancel_pressed() -> void:
+	if discussion_active:
+		discussion_ui.on_cancel_pressed()
+		return
 	metrics_table.clear_preview()
 	proposal_detail.visible = false
+	select_card_panel.visible = true
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
+	goal_and_ability.visible = false
+	insufficient_funds.visible = false
 	# Remove the board icon from the grid
 	if current_board_icon:
 		grid_scene.remove_last_card()
@@ -340,6 +400,7 @@ func _on_abstain_pressed() -> void:
 	# Reset proposal phase UI
 	_reset_player_icons()
 	proposal_detail.visible = false
+	select_card_panel.visible = true
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = false
@@ -384,100 +445,15 @@ func start_deliberation() -> void:
 		gameboardBox.position = Vector2(640, 415)
 		cardbox_shown = false
 	discussion_active = true
-	# Lock all board icons to prevent dragging during discussion
-	for role_key in proposal_board_icons:
-		var node = proposal_board_icons[role_key]["node"]
-		if is_instance_valid(node):
-			node.locked = true
-	top_text.text = "It's time to discuss!"
-	top_text.visible = true
-	show_discussion_timer()
-	discussion_timer.start_timer()
-	_create_discussion_preview_buttons()
+	select_card_panel.visible = false
+	discussion_ui.initialize(top_text, proposal_detail, metrics_table, grid_scene,
+		proposal_board_icons, finalize_button, cancel_button, discussion_timer)
+	discussion_ui.start()
 
 
-func show_discussion_timer() -> void:
-	discussion_timer.visible = true
-
-
-func hide_discussion_timer() -> void:
-	discussion_timer.visible = false
-
-
-func _create_discussion_preview_buttons() -> void:
-	_remove_discussion_preview_buttons()
-	var bg = $Background
-	for proposal in Global.proposals:
-		var card_data: LandOptionCardData = proposal["card_data"]
-		var role_key: String = proposal["role_key"]
-		var icon_info = proposal_board_icons.get(role_key)
-		if not icon_info or not grid_scene:
-			continue
-
-		var btn = Button.new()
-		btn.flat = true
-		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-
-		# Style: transparent normal, semi-transparent white on hover
-		var normal_style = StyleBoxFlat.new()
-		normal_style.bg_color = Color(0, 0, 0, 0)
-		var hover_style = StyleBoxFlat.new()
-		hover_style.bg_color = Color(1, 1, 1, 0.2)
-
-		btn.add_theme_stylebox_override("normal", normal_style)
-		btn.add_theme_stylebox_override("hover", hover_style)
-		btn.add_theme_stylebox_override("pressed", hover_style)
-		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-
-		# Position over the board icon (same math as voting_ui.setup_options)
-		var world_pos = grid_scene.to_global(icon_info["local_pos"])
-		var effective_scale = grid_scene.get_global_transform().get_scale()
-		var visual_size = Vector2(card_data.grid_size) * 128.0 * effective_scale
-		var container_pos = bg.global_position
-		var relative = world_pos - container_pos
-		btn.offset_left = relative.x - visual_size.x / 2.0
-		btn.offset_top = relative.y - visual_size.y / 2.0
-		btn.offset_right = relative.x + visual_size.x / 2.0
-		btn.offset_bottom = relative.y + visual_size.y / 2.0
-
-		btn.pressed.connect(_on_discussion_preview_pressed.bind(card_data))
-		bg.add_child(btn)
-		discussion_preview_buttons.append(btn)
-
-
-func _remove_discussion_preview_buttons() -> void:
-	for btn in discussion_preview_buttons:
-		if is_instance_valid(btn):
-			btn.queue_free()
-	discussion_preview_buttons.clear()
-
-
-func _on_discussion_preview_pressed(card_data: LandOptionCardData) -> void:
-	proposal_detail.populate(card_data)
-	proposal_detail.visible = true
-	metrics_table.show_preview(card_data)
-	finalize_button.visible = false
-	cancel_button.visible = false
-	discussion_detail_visible = true
-
-
-func _dismiss_discussion_detail() -> void:
-	if discussion_detail_visible:
-		proposal_detail.visible = false
-		metrics_table.clear_preview()
-		discussion_detail_visible = false
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if discussion_detail_visible and event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			_dismiss_discussion_detail()
-
-
-func _on_discussion_timer_ended() -> void:
-	_dismiss_discussion_detail()
-	_remove_discussion_preview_buttons()
+func _on_discussion_ended() -> void:
 	discussion_active = false
+	discussion_ui.reset()
 	voting_active = true
 
 	var tween = create_tween()
@@ -486,10 +462,6 @@ func _on_discussion_timer_ended() -> void:
 	# If cardbox is shown, slide it down offscreen
 	if cardbox_shown:
 		toggle_cardbox()
-		#tween.tween_property(cardbox, "position", Vector2(0, 625), 0.5)
-		#tween.parallel().tween_property(gameboardBox, "scale", Vector2(1, 1), 0.5)
-		#tween.parallel().tween_property(gameboardBox, "position", Vector2(570.0, 370.0), 0.5)
-		#cardbox_shown = false
 
 	# Fade out discussion timer
 	tween.parallel().tween_property(discussion_timer, "modulate:a", 0.0, 0.5)
@@ -507,7 +479,7 @@ func _on_discussion_timer_ended() -> void:
 				node.visible = false
 		# Initialize voting UI with shared textbox nodes
 		voting_ui.reset()
-		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons)
+		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons, metrics_table, proposal_detail)
 		voting_ui.visible = true
 		voting_ui.modulate.a = 0.0
 	)
@@ -549,7 +521,6 @@ func _on_voting_completed() -> void:
 	var land_type = grid_scene.get_land_type(winning_node)
 	Global.winning_card_land = land_type
 	if land_type == 2:
-		print("here")
 		get_tree().change_scene_to_file("res://scenes/RollToNegotiate.tscn")
 	elif land_type == 3 and Global.can_veto == true:
 		get_tree().change_scene_to_file("res://scenes/LocalFarmerVeto.tscn")

@@ -32,9 +32,3 @@ func start_deliberation():
 	print("Starting deliberation phase")
 	var game_screen = get_node("../GameScreen")
 	game_screen.start_deliberation()
-
-func start_voting():
-	pass
-
-func start_resolution():
-	pass

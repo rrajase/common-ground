@@ -90,7 +90,25 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_d
 					var mc = target_layer.local_to_map(lp)
 					if target_layer.get_cell_source_id(mc) == -1:
 						return false
-	#TODO: check for card collisions
+	# Check for collisions with existing cards
+	if card_icon:
+		var snap_layer = layers_under_card[0]
+		var snapped_pos = _get_snapped_global_position(snap_layer, card_icon)
+		var card_gs = card_icon.grid_size if "grid_size" in card_icon else Vector2i(1, 1)
+		var new_cells = _get_occupied_cells_at(snapped_pos, card_gs)
+
+		var card_container = get_parent().get_node_or_null("CardContainer")
+		if not card_container:
+			push_warning("GridManager: CardContainer not found; skipping collision check")
+		else:
+			for existing in card_container.get_children():
+				if existing == card_icon or not is_instance_valid(existing):
+					continue
+				var egs = existing.grid_size if "grid_size" in existing else Vector2i(1, 1)
+				var existing_cells = _get_occupied_cells_at(existing.global_position, egs)
+				for cell in new_cells:
+					if cell in existing_cells:
+						return false
 	return true
 
 func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
@@ -105,7 +123,33 @@ func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
 	if card_grid_size.y % 2 == 0:
 		offset.y = 64.0
 	card.global_position = layer.to_global(snapped_local + offset)
-	
+
+func _get_snapped_global_position(layer: TileMapLayer, card: Node2D) -> Vector2:
+	var gs = card.grid_size if "grid_size" in card else Vector2i(1, 1)
+	var local_pos = layer.to_local(card.global_position)
+	var cell = layer.local_to_map(local_pos)
+	var snapped_local = layer.map_to_local(cell)
+	var offset = Vector2.ZERO
+	if gs.x % 2 == 0:
+		offset.x = 64.0
+	if gs.y % 2 == 0:
+		offset.y = 64.0
+	return layer.to_global(snapped_local + offset)
+
+func _get_occupied_cells_at(global_pos: Vector2, grid_size: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	if layers.size() == 0:
+		return cells
+	# All layers share the same grid origin and tile size, so any layer works as reference
+	var ref_layer = layers[0]
+	var half_extent = Vector2(grid_size) * 128.0 / 2.0
+	for dx in range(grid_size.x):
+		for dy in range(grid_size.y):
+			var cell_center = global_pos - half_extent + Vector2(dx * 128 + 64, dy * 128 + 64)
+			var lp = ref_layer.to_local(cell_center)
+			cells.append(ref_layer.local_to_map(lp))
+	return cells
+
 func get_land_type(layers_under_card) -> int:
 	if layers_under_card.size() != 1:
 		return -1		# not on any layer OR too many layers

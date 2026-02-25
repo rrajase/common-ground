@@ -5,11 +5,14 @@ signal voting_completed
 @onready var players = $player_box.get_children()
 
 # Injected references to shared textbox nodes (set via initialize())
-var top_text: Label
+var top_text: RichTextLabel
 var next_button: Button
 var summary_button: Button
 var grid_scene_ref: Node2D = null
 var board_icons_ref: Dictionary = {}
+var metrics_table_ref: Control = null
+var proposal_detail_ref: Control = null
+var button_card_data: Dictionary = {}  # btn.name -> LandOptionCardData
 
 # global variables
 var tiebreaker = RandomNumberGenerator.new()
@@ -25,6 +28,9 @@ var using_ability = {"Green Economist": false, "Environmentalist": false}
 
 var icon_positions = []
 
+# Role Color Dictionary
+var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
+
 
 func _ready() -> void:
 	# bind buttons to roles
@@ -32,13 +38,16 @@ func _ready() -> void:
 		player.pressed.connect(choose_player.bind(player))
 	# Connect cast vote button
 	$cast_vote_text/Cast_Vote.pressed.connect(_on_cast_vote_pressed)
+	$cast_vote_text/Cancel_Vote.pressed.connect(_on_cancel_vote_pressed)
 
-func initialize(p_top_text: Label, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary) -> void:
+func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary, p_metrics_table: Control = null, p_proposal_detail: Control = null) -> void:
 	top_text = p_top_text
 	next_button = p_next_button
 	summary_button = p_summary_button
 	grid_scene_ref = p_grid_scene
 	board_icons_ref = p_board_icons
+	metrics_table_ref = p_metrics_table
+	proposal_detail_ref = p_proposal_detail
 	# Connect shared button signals
 	next_button.pressed.connect(_on_next_button_pressed)
 	summary_button.pressed.connect(_on_summary_button_pressed)
@@ -51,6 +60,7 @@ func setup_options() -> void:
 		child.queue_free()
 	option_buttons_list = []
 	button_display_keys = {}
+	button_card_data = {}
 	options = {}
 
 	for i in range(Global.proposals.size()):
@@ -85,6 +95,7 @@ func setup_options() -> void:
 
 		option_buttons_list.append(btn)
 		button_display_keys[btn.name] = display_key
+		button_card_data[btn.name] = card_data
 		options[display_key] = 0
 
 func reset() -> void:
@@ -94,9 +105,12 @@ func reset() -> void:
 	options = {}
 	button_display_keys = {}
 	option_buttons_list = []
+	button_card_data = {}
+	metrics_table_ref = null
+	proposal_detail_ref = null
 	voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
 	using_ability = {"Green Economist": false, "Environmentalist": false}
-	
+
 	# Disconnect shared button signals if connected
 	if next_button and next_button.pressed.is_connected(_on_next_button_pressed):
 		next_button.pressed.disconnect(_on_next_button_pressed)
@@ -104,11 +118,20 @@ func reset() -> void:
 		summary_button.pressed.disconnect(_on_summary_button_pressed)
 
 func _available_players() -> void:
+	# Clear preview
+	if proposal_detail_ref:
+		proposal_detail_ref.visible = false
+	if metrics_table_ref:
+		metrics_table_ref.clear_preview()
 	top_text.text = "Click on a player to cast their vote."
 	top_text.visible = true
 	$cast_vote_text.visible = false
 	next_button.visible = false
 	summary_button.visible = false
+	# Darken option buttons until a player is selected
+	for option_button in option_buttons_list:
+		option_button.disabled = true
+		option_button.focus_mode = 0
 	if voted["Community Leader"] != "":
 		$player_box/Comm.disabled = true
 	else:
@@ -159,7 +182,7 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
-	top_text.text = "%s Vote. Select a project, choose whether to use your ability, and cast your vote." % voter
+	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [role_colors[voter], voter]
 	$cast_vote_text.visible = true
 	$cast_vote_text/Cast_Vote.disabled = true
 	$cast_vote_text/Use_Ability.button_pressed = false
@@ -192,6 +215,14 @@ func choose_option(project: Button) -> void:
 	selected = display_key
 	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
 	$cast_vote_text/Cast_Vote.disabled = false
+	# Show card preview and metric preview
+	var card_data = button_card_data.get(project.name)
+	if card_data:
+		if proposal_detail_ref:
+			proposal_detail_ref.populate(card_data)
+			proposal_detail_ref.visible = true
+		if metrics_table_ref:
+			metrics_table_ref.show_preview(card_data)
 
 func spawn_vote_icon() -> void:
 	var project_index = -1;
@@ -232,8 +263,13 @@ func spawn_vote_icon() -> void:
 
 
 func _on_cast_vote_pressed() -> void:
+	# Clear preview
+	if proposal_detail_ref:
+		proposal_detail_ref.visible = false
+	if metrics_table_ref:
+		metrics_table_ref.clear_preview()
 	spawn_vote_icon()
-		
+
 	$cast_vote_text.visible = false
 	
 	var icons = $player_box.get_children()
@@ -266,6 +302,11 @@ func _on_cast_vote_pressed() -> void:
 		all_voted()
 
 func all_voted() -> void:
+	# Clear preview
+	if proposal_detail_ref:
+		proposal_detail_ref.visible = false
+	if metrics_table_ref:
+		metrics_table_ref.clear_preview()
 	var winner = ""
 	var votes = 0
 	var tie = false
@@ -343,17 +384,21 @@ func _store_winning_card_data(winner_key: String) -> void:
 				print("Environmentalist using ability")
 				card_data.env = card_data.env * 2
 				Global.used_ability["Environmentalist"] = true
+				Global.double_environment = true
 			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
 				print("Green Economist using ability")
+				@warning_ignore("integer_division")
+				card_data.cost = card_data.cost / 2
+				Global.used_ability["Green Economist"] = true
+				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
 			if voted["Local Farmer"] != winner_key:
 				Global.can_veto = true
 			else:
 				Global.can_veto = false
 
-				@warning_ignore("integer_division")
-				card_data.cost = card_data.cost / 2
-				Global.used_ability["Green Economist"] = true
+			
+
 			Global.winning_card_data = card_data
 			return
 
@@ -369,6 +414,27 @@ func _show_winning_board_icon() -> void:
 			if icon_info and is_instance_valid(icon_info["node"]):
 				icon_info["node"].visible = true
 			break
+
+func _on_cancel_vote_pressed() -> void:
+	# Clear preview
+	if proposal_detail_ref:
+		proposal_detail_ref.visible = false
+	if metrics_table_ref:
+		metrics_table_ref.clear_preview()
+	# Reset state
+	selected = ""
+	voter = ""
+	# Un-highlight player icons
+	var icons = $player_box.get_children()
+	for icon in icons:
+		icon.pivot_offset = Vector2.ZERO
+		icon.scale = Vector2(1.0, 1.0)
+	# Disable option buttons
+	for option_button in option_buttons_list:
+		option_button.disabled = true
+		option_button.focus_mode = 0
+	# Return to player selection
+	_available_players()
 
 func _on_summary_button_pressed() -> void:
 	voting_completed.emit()

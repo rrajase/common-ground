@@ -1,23 +1,22 @@
 [gd_resource type="Resource" script_class="EventCardData" load_steps=3 format=3 uid="uid://sa8617n5l1fy"]
 
 [ext_resource type="Texture2D" uid="uid://dope5cexwyn1b" path="res://assets/cards/event_cards/godoticon.svg" id="1_jhmyp"]
-[ext_resource type="Script" uid="uid://wd8fvkyuyyor" path="res://scripts/events/EventCardData.gd" id="1_yefyo"]
+[ext_resource type="Script" uid="uid://c7hxv3ucpaue0" path="res://scripts/events/EventCardData.gd" id="1_yefyo"]
 
 [resource]
 script = ExtResource("1_yefyo")
 name = "Drought"
 description = "Drought happened!"
 image = ExtResource("1_jhmyp")
-env0 = -7
-econ0 = -4
-land_value0 = -5
+env0 = -20
+econ0 = -15
+land_value0 = -10
 money0 = -10
-env1 = -3
-econ1 = -2
-land_value1 = -3
+env1 = -10
+econ1 = -5
+land_value1 = -5
 money1 = -5
 env2 = -1
 econ2 = -1
 land_value2 = -1
 money2 = -1
-metadata/_custom_type_script = "uid://wd8fvkyuyyor"

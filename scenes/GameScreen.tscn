@@ -1,15 +1,17 @@
-[gd_scene load_steps=32 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=34 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="2_1iofb"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="2_1iofb"]
+[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_lk6j4"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="5_nt2i5"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 [ext_resource type="Texture2D" uid="uid://bex631mdhf70h" path="res://assets/v1-pixel-art/icon-caret.png" id="10_bpgbe"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="11_vt323"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="12_button2"]
 [ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="12_c6sp0"]
 [ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="12_lk6j4"]
@@ -17,8 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="14_pmwhp"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
-[ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="16_hla2o"]
-[ext_resource type="PackedScene" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
+[ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
+[ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
+[ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -89,6 +92,18 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 anti_aliasing = false
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hshbf"]
+atlas = ExtResource("1_gj13t")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk6j4"]
+bg_color = Color(0.77254903, 0.7137255, 0.5529412, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="GameScreen2" type="Node2D"]
 script = ExtResource("1_gamescreen")
 
@@ -98,13 +113,8 @@ anchor_mode = 0
 [node name="Background" type="Panel" parent="."]
 texture_filter = 1
 clip_contents = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_right = 1280.0
 offset_bottom = 720.0
-grow_horizontal = 2
-grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
@@ -220,15 +230,17 @@ offset_bottom = 119.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hshbf")
 
-[node name="top_text" type="Label" parent="Background/textbox"]
-visible = false
+[node name="top_text" type="RichTextLabel" parent="Background/textbox"]
 layout_mode = 0
 offset_left = 39.5
 offset_top = 17.0
 offset_right = 621.0
 offset_bottom = 100.0
-theme_override_fonts/font = ExtResource("11_vt323")
-theme_override_font_sizes/font_size = 24
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/normal_font = ExtResource("4_lk6j4")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
 autowrap_mode = 2
 
 [node name="next_button" type="Button" parent="Background/textbox"]
@@ -429,7 +441,6 @@ texture = ExtResource("12_lk6j4")
 expand_mode = 1
 
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
-visible = false
 layout_mode = 0
 offset_left = 42.0
 offset_top = 130.0
@@ -446,10 +457,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -307.0
-offset_top = 40.0
-offset_right = -50.0
-offset_bottom = 99.0
+offset_left = -316.0
+offset_top = -24.0
+offset_right = -66.0
+offset_bottom = 26.0
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("2_1iofb")
@@ -464,10 +475,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -307.0
-offset_top = 112.0
-offset_right = -50.0
-offset_bottom = 171.0
+offset_left = -316.0
+offset_top = 35.0
+offset_right = -66.0
+offset_bottom = 85.0
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("2_1iofb")
@@ -475,22 +486,91 @@ theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
 [node name="AbstainButton" type="Button" parent="Background"]
-visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -1117.0
-offset_top = -9.0
-offset_right = -860.0
-offset_bottom = 50.0
+offset_left = -257.0
+offset_top = -15.0
+offset_bottom = 44.0
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Abstain"
+
+[node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
+visible = false
+layout_mode = 1
+offset_left = -52.0
+offset_top = -1.0
+offset_right = -52.0
+offset_bottom = -1.0
+
+[node name="goal_and_ability" type="Label" parent="Background"]
+visible = false
+layout_mode = 0
+offset_left = 935.0
+offset_top = 466.0
+offset_right = 1271.0
+offset_bottom = 588.0
+theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_font_sizes/font_size = 29
+text = "Goal:
+
+Ability:"
+autowrap_mode = 2
+
+[node name="insufficient_funds" type="Label" parent="Background"]
+visible = false
+layout_mode = 0
+offset_left = 935.0
+offset_top = 466.0
+offset_right = 1271.0
+offset_bottom = 588.0
+theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_font_sizes/font_size = 29
+text = "Insufficient funds to build"
+autowrap_mode = 2
+
+[node name="select_card_panel" type="Panel" parent="Background"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 132.0
+offset_right = 280.0
+offset_bottom = 503.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
+
+[node name="select_card_text" type="Label" parent="Background/select_card_panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = -12.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_font_sizes/font_size = 30
+text = "Select a land repurposing card to see more info"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="RoundLabel" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 69.0
+offset_right = 92.0
+offset_bottom = 92.0
+theme = ExtResource("16_hla2o")
+theme_override_font_sizes/font_size = 24
+text = "Round x of 4"
 
 [node name="GridAnchor" type="Node2D" parent="."]
 position = Vector2(640, 415)

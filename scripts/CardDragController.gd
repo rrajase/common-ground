@@ -5,6 +5,8 @@ extends Node2D
 var current_layers_under_card
 var initial_pos = Vector2.ZERO
 var dragged_card = null
+var _original_scale = Vector2.ONE
+var _lift_tween: Tween = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -38,6 +40,11 @@ func _input(event: InputEvent):
 			if card:
 				dragged_card = card
 				initial_pos = card.global_position
+				# Lift effect — scale up slightly
+				_original_scale = card.scale
+				_lift_tween = card.create_tween()
+				_lift_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				_lift_tween.tween_property(card, "scale", _original_scale * 1.1, 0.15)
 		elif dragged_card:
 			try_drop_card()
 
@@ -45,12 +52,31 @@ func try_drop_card():
 	if not grid_manager:
 		print("Grid Manager invalid")
 		return
+	# Kill lift tween so it doesn't fight the drop animation
+	if _lift_tween and _lift_tween.is_valid():
+		_lift_tween.kill()
+	_lift_tween = null
 	if not grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
-		dragged_card.global_position = initial_pos
-		#reset color now that we're back at the original position
-		if dragged_card.sprite:
-			dragged_card.sprite.modulate = Color(1,1,1)
-			print("Invalid placement")
+		# Invalid — rubber-band snap-back
+		var card = dragged_card
+		card.locked = true  # prevent re-grab during animation
+		var tween = card.create_tween()
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.set_parallel(true)
+		tween.tween_property(card, "global_position", initial_pos, 0.3)
+		tween.tween_property(card, "scale", _original_scale, 0.2)
+		if card.sprite:
+			tween.tween_property(card.sprite, "modulate", Color(1, 1, 1), 0.15)
+		tween.set_parallel(false)
+		tween.tween_callback(func(): card.locked = false)
+		print("Invalid placement")
+	else:
+		# Valid placement — play bounce
+		var card = dragged_card
+		card.scale = _original_scale * 0.8
+		var tween = card.create_tween()
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(card, "scale", _original_scale, 0.3)
 	# reset card being dragged
 	dragged_card = null
 			

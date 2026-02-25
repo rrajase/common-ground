@@ -8,27 +8,39 @@ extends Control
 	set(value):
 		community_goal = value
 		if is_node_ready():
-			community_goal_label.text = "/" + str(value)
+			community_goal_label.text = "/%d (%d)" % [value, community_role_goal]
 
 @export var economy_goal: int = 100:
 	set(value):
 		economy_goal = value
 		if is_node_ready():
-			economy_goal_label.text = "/" + str(value)
+			economy_goal_label.text = "/%d (%d)" % [value, economy_role_goal]
 
 @export var environment_goal: int = 100:
 	set(value):
 		environment_goal = value
 		if is_node_ready():
-			environment_goal_label.text = "/" + str(value)
+			environment_goal_label.text = "/%d (%d)" % [value, environment_role_goal]
 
 @export var land_value_goal: int = 100:
 	set(value):
 		land_value_goal = value
 		if is_node_ready():
-			land_value_goal_label.text = "/" + str(value)
+			land_value_goal_label.text = "/%d (%d)" % [value, land_value_role_goal]
 
 @export var fund_goal: int = 100
+
+# Role goals (bar extends to these values)
+var community_role_goal: int = 125
+var economy_role_goal: int = 125
+var environment_role_goal: int = 125
+var land_value_role_goal: int = 175
+
+# Marker node references (white line at general goal)
+var community_marker: ColorRect
+var economy_marker: ColorRect
+var environment_marker: ColorRect
+var land_value_marker: ColorRect
 
 # -------------------------------------------------------------------
 # NODE REFERENCES
@@ -79,7 +91,7 @@ var _original_goal_settings: LabelSettings
 var _original_fund_settings: LabelSettings
 
 # Store original cell sizes for restoring from compact mode
-const FULL_CELL_SIZE := Vector2(155, 48)
+const FULL_CELL_SIZE := Vector2(155, 58)
 const COMPACT_CELL_SIZE := Vector2(50, 32)
 
 # References for compact mode styling
@@ -108,17 +120,38 @@ func _ready() -> void:
 	_original_goal_settings = community_goal_label.label_settings
 	_original_fund_settings = fund_value.label_settings
 
-	# Set goals from Global
+	# Load role goals from Global
+	community_role_goal = Global.communityLeader_goal
+	economy_role_goal = Global.greenEconomist_goal
+	environment_role_goal = Global.environmentalist_goal
+	land_value_role_goal = Global.localFarmer_goal
+
+	# Set goals from Global (setters update goal labels using role goals above)
 	community_goal = Global.community_goal
 	economy_goal = Global.economy_goal
 	environment_goal = Global.environment_goal
 	land_value_goal = Global.landvalue_goal
 
-	# Set initial goal labels
-	community_goal_label.text = "/" + str(community_goal)
-	economy_goal_label.text = "/" + str(economy_goal)
-	environment_goal_label.text = "/" + str(environment_goal)
-	land_value_goal_label.text = "/" + str(land_value_goal)
+	# Set initial goal labels (show both general and role goal)
+	community_goal_label.text = "/%d (%d)" % [community_goal, community_role_goal]
+	economy_goal_label.text = "/%d (%d)" % [economy_goal, economy_role_goal]
+	environment_goal_label.text = "/%d (%d)" % [environment_goal, environment_role_goal]
+	land_value_goal_label.text = "/%d (%d)" % [land_value_goal, land_value_role_goal]
+
+	# Create markers (white line at general goal position)
+	community_marker = _create_marker(community_bar, community_goal, community_role_goal)
+	economy_marker = _create_marker(economy_bar, economy_goal, economy_role_goal)
+	environment_marker = _create_marker(environment_bar, environment_goal, environment_role_goal)
+	land_value_marker = _create_marker(land_value_bar, land_value_goal, land_value_role_goal)
+
+	# Position markers after layout is ready
+	_position_all_markers.call_deferred()
+
+	# Reposition markers on bar resize
+	community_bar.resized.connect(_position_all_markers)
+	economy_bar.resized.connect(_position_all_markers)
+	environment_bar.resized.connect(_position_all_markers)
+	land_value_bar.resized.connect(_position_all_markers)
 
 	# Initialize with Global values
 	_refresh_from_global()
@@ -142,16 +175,16 @@ func _refresh_from_global() -> void:
 # -------------------------------------------------------------------
 
 func update_community(value: int) -> void:
-	_update_metric(community_value, community_bar, value, community_goal)
+	_update_metric(community_value, community_bar, value, community_goal, community_role_goal)
 
 func update_economy(value: int) -> void:
-	_update_metric(economy_value, economy_bar, value, economy_goal)
+	_update_metric(economy_value, economy_bar, value, economy_goal, economy_role_goal)
 
 func update_environment(value: int) -> void:
-	_update_metric(environment_value, environment_bar, value, environment_goal)
+	_update_metric(environment_value, environment_bar, value, environment_goal, environment_role_goal)
 
 func update_land_value(value: int) -> void:
-	_update_metric(land_value_value, land_value_bar, value, land_value_goal)
+	_update_metric(land_value_value, land_value_bar, value, land_value_goal, land_value_role_goal)
 
 func update_fund(value: int) -> void:
 	_update_fund_metric(fund_value, fund_bar, value, fund_goal)
@@ -171,6 +204,7 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 	var label: Label
 	var bar: ProgressBar
 	var goal: int
+	var role_goal: int = 0
 	var is_fund := false
 
 	match metric_name.to_lower():
@@ -178,18 +212,22 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 			label = community_value
 			bar = community_bar
 			goal = community_goal
+			role_goal = community_role_goal
 		"economy":
 			label = economy_value
 			bar = economy_bar
 			goal = economy_goal
+			role_goal = economy_role_goal
 		"environment":
 			label = environment_value
 			bar = environment_bar
 			goal = environment_goal
+			role_goal = environment_role_goal
 		"land_value", "landvalue":
 			label = land_value_value
 			bar = land_value_bar
 			goal = land_value_goal
+			role_goal = land_value_role_goal
 		"fund":
 			label = fund_value
 			bar = fund_bar
@@ -212,7 +250,7 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 		)
 	else:
 		tw.tween_method(
-			func(v: int): _update_metric(label, bar, v, goal),
+			func(v: int): _update_metric(label, bar, v, goal, role_goal),
 			old_value,
 			new_value,
 			duration
@@ -222,13 +260,13 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 # INTERNAL HELPERS
 # -------------------------------------------------------------------
 
-func _update_metric(label: Label, bar: ProgressBar, value: int, goal: int) -> void:
+func _update_metric(label: Label, bar: ProgressBar, value: int, goal: int, role_goal: int) -> void:
 	label.text = str(value)
 
-	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
+	var percent := clampf(float(value) / float(role_goal), 0.0, 1.0) if role_goal > 0 else 0.0
 	bar.value = percent * 100.0
 
-	_update_bar_color(bar, percent)
+	_update_bar_color(bar, value, goal)
 
 func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) -> void:
 	label.text = "$" + str(value)
@@ -236,9 +274,13 @@ func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) 
 	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
 	bar.value = percent * 100.0
 
-	_update_bar_color(bar, percent)
+	_update_bar_color_percent(bar, percent)
 
-func _update_bar_color(bar: ProgressBar, percent: float) -> void:
+func _update_bar_color(bar: ProgressBar, value: int, goal: int) -> void:
+	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
+	_update_bar_color_percent(bar, percent)
+
+func _update_bar_color_percent(bar: ProgressBar, percent: float) -> void:
 	var color: Color
 
 	if percent <= 0.5:
@@ -258,6 +300,29 @@ func _update_bar_color(bar: ProgressBar, percent: float) -> void:
 	fill_style.corner_radius_bottom_left = 5
 	fill_style.corner_radius_bottom_right = 5
 	bar.add_theme_stylebox_override("fill", fill_style)
+
+# -------------------------------------------------------------------
+# MARKER HELPERS
+# -------------------------------------------------------------------
+
+func _create_marker(bar: ProgressBar, general_goal: int, role_goal: int) -> ColorRect:
+	var marker := ColorRect.new()
+	marker.color = Color.WHITE
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(marker)
+	return marker
+
+func _position_marker(marker: ColorRect, bar: ProgressBar, general_goal: int, role_goal: int) -> void:
+	var ratio := float(general_goal) / float(role_goal)
+	var x_pos := ratio * bar.size.x
+	marker.position = Vector2(x_pos - 1.0, 0.0)
+	marker.size = Vector2(2.0, bar.size.y)
+
+func _position_all_markers() -> void:
+	_position_marker(community_marker, community_bar, community_goal, community_role_goal)
+	_position_marker(economy_marker, economy_bar, economy_goal, economy_role_goal)
+	_position_marker(environment_marker, environment_bar, environment_goal, environment_role_goal)
+	_position_marker(land_value_marker, land_value_bar, land_value_goal, land_value_role_goal)
 
 # -------------------------------------------------------------------
 # COMPACT MODE
@@ -313,6 +378,12 @@ func set_compact_mode(compact: bool) -> void:
 	land_value_goal_label.visible = !compact
 	land_value_bar.visible = !compact
 
+	# Hide/show markers in compact mode
+	community_marker.visible = !compact
+	economy_marker.visible = !compact
+	environment_marker.visible = !compact
+	land_value_marker.visible = !compact
+
 	# Fund - hide name and bar but keep icon and value visible, never show panel
 	fund_cell.custom_minimum_size = cell_size
 	fund_cell.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -337,19 +408,19 @@ func show_preview(card_data: LandOptionCardData) -> void:
 	# Update the 4 main metrics
 	_apply_metric_preview(
 		community_value, community_goal_label, community_bar,
-		Global.community, comm_proj, community_goal
+		Global.community, comm_proj, community_goal, community_role_goal
 	)
 	_apply_metric_preview(
 		economy_value, economy_goal_label, economy_bar,
-		Global.economy, econ_proj, economy_goal
+		Global.economy, econ_proj, economy_goal, economy_role_goal
 	)
 	_apply_metric_preview(
 		environment_value, environment_goal_label, environment_bar,
-		Global.environment, env_proj, environment_goal
+		Global.environment, env_proj, environment_goal, environment_role_goal
 	)
 	_apply_metric_preview(
 		land_value_value, land_value_goal_label, land_value_bar,
-		Global.landvalue, lv_proj, land_value_goal
+		Global.landvalue, lv_proj, land_value_goal, land_value_role_goal
 	)
 
 	# Update fund (no goal label — delta is inline)
@@ -365,12 +436,12 @@ func show_preview(card_data: LandOptionCardData) -> void:
 
 	var fund_percent := clampf(float(fund_proj) / float(fund_goal), 0.0, 1.0) if fund_goal > 0 else 0.0
 	fund_bar.value = fund_percent * 100.0
-	_update_bar_color(fund_bar, fund_percent)
+	_update_bar_color_percent(fund_bar, fund_percent)
 
 
 func _apply_metric_preview(
 	value_label: Label, goal_label: Label, bar: ProgressBar,
-	current: int, projected: int, goal: int
+	current: int, projected: int, goal: int, role_goal: int
 ) -> void:
 	var delta := projected - current
 	var color := COLOR_GREEN if delta > 0 else (COLOR_RED if delta < 0 else COLOR_DEFAULT_LABEL)
@@ -385,20 +456,21 @@ func _apply_metric_preview(
 	goal_settings.font_color = color
 	goal_label.label_settings = goal_settings
 
-	var percent := clampf(float(projected) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
+	# Bar fill based on role_goal, color based on general goal
+	var percent := clampf(float(projected) / float(role_goal), 0.0, 1.0) if role_goal > 0 else 0.0
 	bar.value = percent * 100.0
-	_update_bar_color(bar, percent)
+	_update_bar_color(bar, projected, goal)
 
 
 func clear_preview() -> void:
 	_previewing = false
 	_preview_card = null
 
-	# Restore goal labels to "/goal" format
-	community_goal_label.text = "/" + str(community_goal)
-	economy_goal_label.text = "/" + str(economy_goal)
-	environment_goal_label.text = "/" + str(environment_goal)
-	land_value_goal_label.text = "/" + str(land_value_goal)
+	# Restore goal labels to "/goal (role_goal)" format
+	community_goal_label.text = "/%d (%d)" % [community_goal, community_role_goal]
+	economy_goal_label.text = "/%d (%d)" % [economy_goal, economy_role_goal]
+	environment_goal_label.text = "/%d (%d)" % [environment_goal, environment_role_goal]
+	land_value_goal_label.text = "/%d (%d)" % [land_value_goal, land_value_role_goal]
 
 	# Restore original shared LabelSettings (resets font colors)
 	community_value.label_settings = _original_value_settings

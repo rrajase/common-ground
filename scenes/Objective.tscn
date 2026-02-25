@@ -61,7 +61,8 @@ theme_override_fonts/font = ExtResource("2_8nt16")
 theme_override_font_sizes/font_size = 26
 text = "Achieve your personal goal by the end of four rounds. However, keep a careful eye on all of the metrics! If any of them are below 25 at the end of the game, then everybody loses! 
 
-Watch out for floods, droughts, and heatwaves!!"
+Also, watch out for floods, droughts, and heatwaves!"
+horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
