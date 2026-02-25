@@ -1,11 +1,9 @@
-[gd_scene load_steps=34 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=35 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="2_1iofb"]
-[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="4_5m38y"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_lk6j4"]
-[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="5_nt2i5"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
@@ -22,6 +20,7 @@
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
+[ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="18_fk3qu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -91,10 +90,6 @@ border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 anti_aliasing = false
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hshbf"]
-atlas = ExtResource("1_gj13t")
-region = Rect2(48, 32, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk6j4"]
 bg_color = Color(0.77254903, 0.7137255, 0.5529412, 1)
@@ -578,12 +573,12 @@ scale = Vector2(0.7, 0.7)
 
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
 
-[node name="Grid2" parent="GridAnchor" instance=ExtResource("16_hla2o")]
+[node name="Grid2" parent="GridAnchor" instance=ExtResource("18_fk3qu")]
 visible = false
 offset_left = -384.2857
-offset_top = -382.85715
+offset_top = -384.2857
 offset_right = -384.2857
-offset_bottom = -382.85715
+offset_bottom = -384.2857
 
 [node name="DiscussionTimer" parent="." instance=ExtResource("9_discussion_timer")]
 anchors_preset = 5
