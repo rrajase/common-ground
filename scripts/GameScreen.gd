@@ -14,7 +14,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var metrics_toggle_button: Button = $Background/metricbox/MetricToggleButton
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
 # timer reference
-@onready var discussion_timer: Control = $Background/DiscussionTimer
+@onready var discussion_timer: Control = $DiscussionTimer
 
 # Voting UI references
 @onready var voting_ui: Control = $VotingUI
@@ -77,6 +77,7 @@ var card_resources: Array = [
 	preload("res://assets/cards/option_cards/data/WetlandRestoration.tres"),
 ]
 
+
 func _ready() -> void:
 	# Store the metrics positions
 	metricbox_shown_left = metricbox.offset_left
@@ -106,29 +107,36 @@ func _ready() -> void:
 	finalize_button.pressed.connect(_on_finalize_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
 	abstain_button.pressed.connect(_on_abstain_pressed)
+	
+	# populate minicardbox and extended cardbox
+	populate_mini_cardbox()
+	populate_extended_cardbox()
 
-	# Connect each MiniProjectCard button and populate from card_resources
+func populate_mini_cardbox() -> void:
+	# populate cardbox with all projects
 	var card_container = $Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer
-	var mini_cards = card_container.get_children()
-	for i in range(mini_cards.size()):
-		if i < card_resources.size():
-			var card = mini_cards[i]
-			var card_data: LandOptionCardData = card_resources[i]
-			# Populate the MiniProjectCard display
-			var name_label = card.get_node("cardBase/projectName")
-			var cost_label = card.get_node("cardBase/costCircle/cost")
-			var picture_rect = card.get_node("cardBase/pictureBox/TextureRect")
-			if name_label:
-				name_label.text = card_data.name
-			if cost_label:
-				cost_label.text = str(card_data.cost)
-			if picture_rect and card_data.image:
-				picture_rect.texture = card_data.image
-			# Make child controls pass mouse events through to the Button
-			_set_mouse_passthrough(card)
-			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
-			card.pressed.connect(_on_mini_card_pressed.bind(i))
-			
+	var mini_project_card_scene = preload("res://scenes/MiniProjectCard.tscn")
+	for i in range(card_resources.size()):
+		# instantiate new miniprojectcard scene in the cardbox
+		var mini_project_card = mini_project_card_scene.instantiate()
+		card_container.add_child(mini_project_card)
+		# Populate the MiniProjectCard display
+		var card_data: LandOptionCardData = card_resources[i]
+		var name_label = mini_project_card.get_node("cardBase/projectName")
+		var cost_label = mini_project_card.get_node("cardBase/costCircle/cost")
+		var picture_rect = mini_project_card.get_node("cardBase/pictureBox/TextureRect")
+		if name_label:
+			name_label.text = card_data.name
+		if cost_label:
+			cost_label.text = str(card_data.cost)
+		if picture_rect and card_data.image:
+			picture_rect.texture = card_data.image
+		# Make child controls pass mouse events through to the Button
+		_set_mouse_passthrough(mini_project_card)
+		# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
+		mini_project_card.pressed.connect(_on_mini_card_pressed.bind(i))
+	
+func populate_extended_cardbox() -> void:
 	# Populate ProjectCards in ExtendedCardbox from card_resources
 	var extended_card_container = $extendedCardbox/MarginContainer/ScrollContainer/GridContainer
 	var extended_cards = extended_card_container.get_children()
@@ -550,14 +558,17 @@ func toggle_cardbox() -> void:
 # tweening to hide/show cardbox scroll
 # hide normal cardbox and show extended carbox display
 func _on_card_box_tab_pressed() -> void:
+	# only allow extending cardbox when minicardbox is shown
 	if not cardbox_shown or voting_active or discussion_active:
 		return
+	# hide mini cardbox
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 800), 0.5)
+	# show extended cardbox
 	var extended_cardbox_tween = create_tween()
 	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
-	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 60), 0.8)
+	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 130), 0.8)
 
 func _on_extended_card_box_tab_pressed() -> void:
 	# close extended cardbox

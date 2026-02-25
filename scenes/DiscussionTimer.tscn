@@ -32,6 +32,7 @@ anchors_preset = 0
 script = ExtResource("1_script")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,8 +62,9 @@ vertical_alignment = 1
 
 [node name="EndEarlyButton" type="Button" parent="VBoxContainer"]
 texture_filter = 1
+custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 theme = ExtResource("3_cn01q")
 theme_override_fonts/font = ExtResource("2_font_bold")
 text = "End Early"

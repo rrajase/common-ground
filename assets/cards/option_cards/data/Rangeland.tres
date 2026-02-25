@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://dbli8vd811nw1"]
 
 [ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_5bxpt"]
-[ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="1_k3diy"]
+[ext_resource type="Texture2D" uid="uid://clnoro81a411i" path="res://assets/v1-pixel-art/rangeland.png" id="1_yln70"]
 
 [resource]
 script = ExtResource("1_5bxpt")
 name = "Rangeland (Non-irrigated)"
 description = "Low-intensity grazing lands that support habitat and drought-resistant cultural landscapes."
-image = ExtResource("1_k3diy")
+image = ExtResource("1_yln70")
 comm = 60
 econ = 20
 land_value = 60
@@ -17,3 +17,4 @@ protection = "drought"
 per_round_env = 5
 per_round_comm = 10
 per_round_econ = 10
+addons = Array[String](["tourism"])

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://0glyvxsq1blk"]
 
 [ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_etyki"]
-[ext_resource type="Texture2D" uid="uid://bc8cbw6su6xel" path="res://assets/lv-art/floodplain.PNG" id="1_k3diy"]
+[ext_resource type="Texture2D" uid="uid://cwubqqovsyb8p" path="res://assets/v1-pixel-art/floodplain-restoration.png" id="1_x53tt"]
 
 [resource]
 script = ExtResource("1_etyki")
 name = "Floodplain Restoration"
 description = "Restores natural river overflow zones to absorb flooding and improve ecological function."
-image = ExtResource("1_k3diy")
+image = ExtResource("1_x53tt")
 env = 60
 comm = 35
 grid_size = Vector2i(2, 2)

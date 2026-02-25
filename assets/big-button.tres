@@ -59,6 +59,7 @@ anti_aliasing = false
 
 [resource]
 default_font = ExtResource("1_o5i0t")
+default_font_size = 48
 Button/colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 Button/colors/font_focus_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 Button/colors/font_hover_color = Color(0.5058824, 0.05490196, 0.05490196, 1)

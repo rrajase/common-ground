@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://c8b1x7iip7u81"]
+[gd_scene load_steps=8 format=3 uid="uid://cqrd6xfa8fv8h"]
 
-[ext_resource type="Script" uid="uid://cl32ywwewgyai" path="res://scripts/objective.gd" id="1_04mp5"]
+[ext_resource type="Script" path="res://scripts/objective.gd" id="1_04mp5"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_8nt16"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_judbn"]
-[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="4_5eira"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_04mp5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8htsj"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -87,19 +87,18 @@ text = "Game Objective
 horizontal_alignment = 1
 
 [node name="Next" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 80)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.86700004
-anchor_right = 0.5
-anchor_bottom = 0.86700004
-offset_left = -133.0
-offset_top = -46.24005
-offset_right = 134.0
-offset_bottom = 45.75995
-grow_horizontal = 2
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("4_5eira")
+theme = ExtResource("4_04mp5")
 text = "Next"
 
 [connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

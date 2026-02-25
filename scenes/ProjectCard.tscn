@@ -1,9 +1,12 @@
-[gd_scene load_steps=23 format=3 uid="uid://s0628vbgufy1"]
+[gd_scene load_steps=21 format=3 uid="uid://s0628vbgufy1"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_v44ek"]
 [ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="3_b2ix5"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="4_c2skx"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_c2skx"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_2ktya"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="6_s1s5l"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="7_h36ui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
 bg_color = Color(1, 0.9137255, 0.6901961, 1)
@@ -50,13 +53,6 @@ draw_center = false
 border_width_right = 4
 border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oxm08"]
-atlas = ExtResource("4_c2skx")
-region = Rect2(80, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wq61i"]
-atlas = SubResource("AtlasTexture_oxm08")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxmnk"]
 bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
 draw_center = false
@@ -71,10 +67,6 @@ bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
 draw_center = false
 border_width_right = 4
 border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eoarx"]
-atlas = ExtResource("4_c2skx")
-region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ipgx"]
 bg_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
@@ -91,10 +83,6 @@ draw_center = false
 border_width_right = 4
 border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k5ds3"]
-atlas = ExtResource("4_c2skx")
-region = Rect2(16, 16, 16, 16)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpfok"]
 bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
 draw_center = false
@@ -109,10 +97,6 @@ bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
 draw_center = false
 border_width_right = 4
 border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e56yg"]
-atlas = ExtResource("4_c2skx")
-region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f077j"]
 bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
@@ -255,7 +239,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_wq61i")
+texture = ExtResource("4_c2skx")
 
 [node name="commBox" type="Panel" parent="cardBase/metricsContainer"]
 custom_minimum_size = Vector2(125, 50)
@@ -303,7 +287,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_eoarx")
+texture = ExtResource("5_2ktya")
 
 [node name="econBox" type="Panel" parent="cardBase/metricsContainer"]
 custom_minimum_size = Vector2(125, 50)
@@ -351,7 +335,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_k5ds3")
+texture = ExtResource("6_s1s5l")
 
 [node name="landBox" type="Panel" parent="cardBase/metricsContainer"]
 custom_minimum_size = Vector2(125, 50)
@@ -399,7 +383,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_e56yg")
+texture = ExtResource("7_h36ui")
 
 [node name="desc" type="Label" parent="cardBase"]
 texture_filter = 1

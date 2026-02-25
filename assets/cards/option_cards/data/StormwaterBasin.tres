@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bc1nkckse8w1y"]
 
-[ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="1_k3diy"]
+[ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="1_k3diy"]
 [ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_y7by3"]
 
 [resource]
@@ -16,3 +16,5 @@ protection = "flood"
 per_round_env = 5
 per_round_comm = 5
 per_round_econ = 5
+combos = Array[String](["greenareapark"])
+addons = Array[String](["trail"])

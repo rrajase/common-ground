@@ -18,3 +18,5 @@ class_name LandOptionCardData
 @export var per_round_env : int = 0          # optional: passive tick effects
 @export var per_round_comm : int = 0
 @export var per_round_econ : int = 0
+@export var combos: Array[String] = []
+@export var addons: Array[String] = []

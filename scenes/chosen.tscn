@@ -438,7 +438,7 @@ theme_override_font_sizes/font_size = 24
 vertical_alignment = 1
 
 [node name="Button2" type="Button" parent="Panel"]
-custom_minimum_size = Vector2(200, 80)
+custom_minimum_size = Vector2(300, 80)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -450,8 +450,6 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2_lk13j")
-theme_override_fonts/font = ExtResource("3_wr20r")
-theme_override_font_sizes/font_size = 48
 text = "Next!"
 expand_icon = true
 

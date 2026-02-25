@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bshqrptk1dr0"]
 
-[ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="1_k3diy"]
 [ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_v3xga"]
+[ext_resource type="Texture2D" uid="uid://dbgk5c6xfbmi7" path="res://assets/v1-pixel-art/water-facility.png" id="1_v8q8s"]
 
 [resource]
 script = ExtResource("1_v3xga")
 name = "Water Treatment Facility"
 description = "Processes and recycles water to support public health and industrial/commercial demand."
-image = ExtResource("1_k3diy")
+image = ExtResource("1_v8q8s")
 env = 35
 comm = 40
 econ = 60
@@ -16,3 +16,4 @@ cost = 50
 per_round_env = 5
 per_round_comm = 5
 per_round_econ = 10
+combos = Array[String](["solarpanels"])
