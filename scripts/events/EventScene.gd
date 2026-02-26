@@ -9,19 +9,24 @@ const DATA_PATH := "res://assets/cards/event_cards/data/"
 const METRIC_DEFS := [
 	{ "key": "env",  "atlas_region": Rect2(80, 0, 16, 16),
 	  "bg": Color(0.914, 0.961, 0.855), "border": Color(0.078, 0.616, 0.165),
-	  "icon_color": Color(0.078, 0.616, 0.165) },
+	  "icon_color": Color(0.078, 0.616, 0.165),
+	  "icon_tex": "res://assets/v1-pixel-art/icon-environment.png"},
 	{ "key": "econ", "atlas_region": Rect2(16, 16, 16, 16),
 	  "bg": Color(0.980, 0.902, 0.749), "border": Color(0.890, 0.541, 0.086),
-	  "icon_color": Color(0.890, 0.541, 0.086) },
+	  "icon_color": Color(0.890, 0.541, 0.086),
+	  "icon_tex": "res://assets/v1-pixel-art/icon-economy.png" },
 	{ "key": "comm", "atlas_region": Rect2(32, 32, 16, 16),
 	  "bg": Color(0.851, 0.918, 0.996), "border": Color(0.204, 0.482, 0.902),
-	  "icon_color": Color(0.204, 0.482, 0.902) },
+	  "icon_color": Color(0.204, 0.482, 0.902),
+	  "icon_tex": "res://assets/v1-pixel-art/icon-community.png" },
 	{ "key": "lv",   "atlas_region": Rect2(16, 0, 16, 16),
 	  "bg": Color(0.969, 0.863, 0.863), "border": Color(0.678, 0.153, 0.153),
-	  "icon_color": Color(0.678, 0.153, 0.153) },
+	  "icon_color": Color(0.678, 0.153, 0.153),
+	  "icon_tex": "res://assets/v1-pixel-art/icon-farmvalue.png" },
 	{ "key": "fund", "atlas_region": Rect2(-1, -1, -1, -1),
 	  "bg": Color(0.941, 0.922, 0.871), "border": Color(0.522, 0.035, 0.035),
-	  "icon_color": Color(1, 1, 1, 1) },
+	  "icon_color": Color("#5C0D0D"),
+	  "icon_tex": "res://assets/v1-pixel-art/icon-fund.png" },
 ]
 
 const METRIC_BG_INACTIVE     := Color(0.93, 0.93, 0.93)
@@ -179,7 +184,7 @@ func _load_events() -> void:
 
 func _build_panel_metrics(stats_grid: GridContainer) -> Array:
 	var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
-	var fund_tex = load("res://assets/metric_icons/fund.png")
+	var fund_tex = load("res://assets/v1-pixel-art/icon-fund.png")
 	var font = load("res://fonts/VT323-Regular.ttf")
 	var items: Array = []
 
@@ -225,6 +230,7 @@ func _build_panel_metrics(stats_grid: GridContainer) -> Array:
 			at.atlas = atlas
 			at.region = region
 			icon.texture = at
+			icon.texture = load(def["icon_tex"])
 			icon.modulate = def["icon_color"]
 		else:
 			# Use fund.png

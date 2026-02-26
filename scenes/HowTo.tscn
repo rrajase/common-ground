@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://bvbp5vw53yown"]
 
-[ext_resource type="Script" path="res://scripts/how_to.gd" id="1_dyln5"]
+[ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_dknyy"]

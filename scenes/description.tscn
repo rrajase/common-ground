@@ -1,9 +1,10 @@
-[gd_scene load_steps=19 format=4 uid="uid://cdunnjek11edq"]
+[gd_scene load_steps=20 format=4 uid="uid://cdunnjek11edq"]
 
 [ext_resource type="Script" uid="uid://dog57kdkvgqmk" path="res://scripts/description.gd" id="2_dipyx"]
+[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown 2.png" id="3_cghun"]
 [ext_resource type="StyleBox" uid="uid://cpqx7fiyru44c" path="res://assets/backBox.tres" id="3_dipyx"]
-[ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="4_8n3bb"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_dipyx"]
+[ext_resource type="Texture2D" uid="uid://csulhlr2i53iw" path="res://assets/v1-pixel-art/icon-help.png" id="4_xa87j"]
 
 [sub_resource type="Image" id="Image_gwr0b"]
 data = {
@@ -759,8 +760,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel2"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+texture = ExtResource("3_cghun")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel2"]
 layout_mode = 1
@@ -799,8 +799,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel3"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+texture = ExtResource("3_cghun")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel3"]
 layout_mode = 1
@@ -839,8 +838,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel4"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+texture = ExtResource("3_cghun")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel4"]
 layout_mode = 1
@@ -878,8 +876,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel5"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+texture = ExtResource("3_cghun")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel5"]
 layout_mode = 1
@@ -1035,8 +1032,8 @@ vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel3/Label2"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+scale = Vector2(3, 3)
+texture = ExtResource("4_xa87j")
 
 [node name="Label3" type="Label" parent="Panel/Panel/Panel3"]
 layout_mode = 1
@@ -1056,8 +1053,8 @@ vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel3/Label3"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+scale = Vector2(3, 3)
+texture = ExtResource("4_xa87j")
 
 [node name="Label4" type="Label" parent="Panel/Panel/Panel3"]
 layout_mode = 1
@@ -1077,8 +1074,8 @@ vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel3/Label4"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+scale = Vector2(3, 3)
+texture = ExtResource("4_xa87j")
 
 [node name="Label5" type="Label" parent="Panel/Panel/Panel3"]
 layout_mode = 1
@@ -1098,8 +1095,8 @@ vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel3/Label5"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("4_8n3bb")
+scale = Vector2(3, 3)
+texture = ExtResource("4_xa87j")
 
 [node name="Button2" type="Button" parent="Panel"]
 custom_minimum_size = Vector2(300, 80)

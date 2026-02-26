@@ -13,7 +13,6 @@ signal proposal_finalized(card_data: LandOptionCardData)
 
 # metricbox references
 @onready var metricbox: Panel = $Background/metricbox
-@onready var metrics_toggle_button: Button = $Background/metricbox/MetricToggleButton
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
 # timer reference
 @onready var discussion_timer: Control = $DiscussionTimer
@@ -33,7 +32,6 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
 
-
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
 
@@ -46,18 +44,6 @@ const COMPACT_HEIGHT: float = 220.0
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false
-
-var is_metrics_visible: bool = true
-var slide_distance: float
-var current_metrics_tween: Tween
-
-# Store initial positions
-var metricbox_shown_left: float
-var metricbox_shown_right: float
-var metricbox_shown_top: float
-var metricbox_shown_bottom: float
-var metrics_button_shown_left: float
-var metrics_button_shown_right: float
 
 # Proposal phase state
 var current_board_icon: Node2D = null
@@ -82,17 +68,6 @@ var card_resources: Array = [
 
 
 func _ready() -> void:
-	# Store the metrics positions
-	metricbox_shown_left = metricbox.offset_left
-	metricbox_shown_right = metricbox.offset_right
-	metricbox_shown_top = metricbox.offset_top
-	metricbox_shown_bottom = metricbox.offset_bottom
-	metrics_button_shown_left = metrics_toggle_button.offset_left
-	metrics_button_shown_right = metrics_toggle_button.offset_right
-	slide_distance = (metricbox_shown_right - metricbox_shown_left)
-
-	metrics_toggle_button.pressed.connect(_on_metrics_toggle_pressed)
-
 	# Hide timer initially
 	discussion_timer.visible = false
 
@@ -186,49 +161,10 @@ func _set_mouse_passthrough(node: Control) -> void:
 			_set_mouse_passthrough(child)
 
 
-func _on_metrics_toggle_pressed() -> void:
-	# Kill any existing tween
-	if current_metrics_tween and current_metrics_tween.is_valid():
-		current_metrics_tween.kill()
-
-	# Create tween
-	current_metrics_tween = create_tween()
-	current_metrics_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
-
-	if is_metrics_visible:
-		# Collapse to compact mode - shrink width and height
-		var compact_left = metricbox_shown_right - COMPACT_WIDTH
-		var compact_bottom = metricbox_shown_top + COMPACT_HEIGHT
-		var button_offset = compact_left - metricbox_shown_left
-
-		# Set compact mode immediately (before tween starts)
-		metrics_table.set_compact_mode(true)
-
-		# Tween the metricbox size
-		current_metrics_tween.tween_property(metricbox, "offset_left", compact_left, 0.5)
-		current_metrics_tween.parallel().tween_property(metricbox, "offset_bottom", compact_bottom, 0.5)
-		# Move the toggle button with the metricbox
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_left", metrics_button_shown_left + button_offset, 0.5)
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_right", metrics_button_shown_right + button_offset, 0.5)
-		# Rotate arrow to point left (indicating "click to expand")
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "rotation_degrees", 180.0, 0.3)
-	else:
-		# Expand to full mode - restore full size
-		# Restore compact mode first
-		metrics_table.set_compact_mode(false)
-
-		current_metrics_tween.tween_property(metricbox, "offset_left", metricbox_shown_left, 0.5)
-		current_metrics_tween.parallel().tween_property(metricbox, "offset_bottom", metricbox_shown_bottom, 0.5)
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_left", metrics_button_shown_left, 0.5)
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "offset_right", metrics_button_shown_right, 0.5)
-		# Rotate arrow to point right (indicating "click to collapse")
-		current_metrics_tween.parallel().tween_property(metrics_toggle_button, "rotation_degrees", 0.0, 0.3)
-
-	is_metrics_visible = !is_metrics_visible
-
-
 # --- Proposal Phase ---
 
+## Keeping Track of Full Name of Roles
+## Global Players are tracked with nickname of roles (see global.gd)
 const ROLE_NAMES := {
 	"Comm": "Community Leader",
 	"Econ": "Green Economist",
@@ -236,10 +172,12 @@ const ROLE_NAMES := {
 	"Farm": "Local Farmer",
 }
 
+## Keeping Track of Index of Roles
+## Icons are in a set order in the Game Screen
 const ROLE_IDX := {
 	"Comm": 0,
-	"Econ": 2,
 	"Env": 1,
+	"Econ": 2,
 	"Farm": 3,
 }
 
@@ -401,8 +339,11 @@ func _on_cancel_pressed() -> void:
 func _on_abstain_pressed() -> void:
 	var turn_mgr = get_node("../RoundManager/TurnManager")
 	var role_key = turn_mgr.current_player
+	
+	## If there are no proposals (everybody else abstained) and we are at the last player, you cannot abstain.
 	if not Global.proposals and role_key == Global.player4:
 		return
+		
 	# Reset proposal phase UI
 	_reset_player_icons()
 	proposal_detail.visible = false
@@ -414,6 +355,7 @@ func _on_abstain_pressed() -> void:
 	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
+	
 	# Advance to next turn (TurnManager's turn-ID guard handles the stale one-shot)
 	var round_mgr = get_node("../RoundManager")
 	round_mgr.turn_finished()
@@ -472,26 +414,27 @@ func _on_discussion_ended() -> void:
 	# Fade out discussion timer
 	tween.parallel().tween_property(discussion_timer, "modulate:a", 0.0, 0.5)
 
-	# After fade out: hide timer, set up voting UI
+	# After fade out: hide timer, set up voting UI (keep board icons visible underneath)
 	tween.tween_callback(func():
 		discussion_timer.visible = false
 		discussion_timer.modulate.a = 1.0
-		# Hide decorative cardbox player icons before voting buttons appear
-		cardbox_players.visible = false
-		# Hide proposal board icons so they don't duplicate the voting buttons
-		for role_key in proposal_board_icons:
-			var node = proposal_board_icons[role_key]["node"]
-			if is_instance_valid(node):
-				node.visible = false
 		# Initialize voting UI with shared textbox nodes
 		voting_ui.reset()
-		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons, metrics_table, proposal_detail)
+		voting_ui.initialize(top_text, next_button_voting, summary_button, grid_scene, proposal_board_icons, metrics_table, proposal_detail, cardbox_players.get_children())
 		voting_ui.visible = true
 		voting_ui.modulate.a = 0.0
 	)
 
 	# Fade/slide voting UI in
 	tween.tween_property(voting_ui, "modulate:a", 1.0, 0.5)
+
+	# After voting UI is fully visible, hide the proposal board icons underneath
+	tween.tween_callback(func():
+		for role_key in proposal_board_icons:
+			var node = proposal_board_icons[role_key]["node"]
+			if is_instance_valid(node):
+				node.visible = false
+	)
 
 
 func _on_voting_completed() -> void:
@@ -532,7 +475,6 @@ func _on_voting_completed() -> void:
 		get_tree().change_scene_to_file("res://scenes/LocalFarmerVeto.tscn")
 	else:
 		get_tree().change_scene_to_file("res://scenes/Won.tscn")
-	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 # tweening to hide/show cardbox scroll
 func toggle_cardbox() -> void:

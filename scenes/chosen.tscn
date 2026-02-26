@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dvktfqy64ft5p" path="res://scripts/chosen.gd" id="2_wr20r"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_wr20r"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="3_ws4c1"]
-[ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_y2hrb"]
+[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown 2.png" id="5_lk13j"]
 
 [sub_resource type="Theme" id="Theme_mkmj3"]
 
@@ -332,8 +332,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel2"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("3_y2hrb")
+texture = ExtResource("5_lk13j")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel2"]
 layout_mode = 1
@@ -362,8 +361,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel3"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("3_y2hrb")
+texture = ExtResource("5_lk13j")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel3"]
 layout_mode = 1
@@ -392,8 +390,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel4"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("3_y2hrb")
+texture = ExtResource("5_lk13j")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel4"]
 layout_mode = 1
@@ -421,8 +418,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nbhyg")
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Panel/Panel2/Panel5"]
 position = Vector2(59.99997, 52.999992)
-scale = Vector2(0.47376758, 0.4867474)
-texture = ExtResource("3_y2hrb")
+texture = ExtResource("5_lk13j")
 
 [node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel5"]
 layout_mode = 1
