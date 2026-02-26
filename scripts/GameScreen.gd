@@ -5,7 +5,9 @@ signal proposal_finalized(card_data: LandOptionCardData)
 # Round label reference
 @onready var round_label: Label = $Background/RoundLabel
 # goal and ability reference
-@onready var goal_and_ability: Label = $Background/goal_and_ability
+@onready var goal_and_ability_panel: Panel = $Background/goal_and_ability_panel
+@onready var goal_and_ability: Label = $Background/goal_and_ability_panel/goal_and_ability
+
 # insufficient funds reference
 @onready var insufficient_funds: Label = $Background/insufficient_funds
 
@@ -30,6 +32,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var cancel_button: Button = $Background/CancelButton
 @onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
+
 
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
@@ -111,6 +114,9 @@ func _ready() -> void:
 	# populate minicardbox and extended cardbox
 	populate_mini_cardbox()
 	populate_extended_cardbox()
+	
+	# connect signal for current position
+	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
 
 func populate_mini_cardbox() -> void:
 	# populate cardbox with all projects
@@ -256,16 +262,16 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	_highlight_player_icon(player_index)
 
 	if player_index == 0:
-		goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
+		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
 	elif player_index == 1:
-		goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
+		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
 	elif player_index == 2:
-		goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
+		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
 	else:
-		goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
+		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
 	
 	# Open cardbox if not already shown
@@ -301,7 +307,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if invalid_card:
 		insufficient_funds.text = "Insufficient funds to build " + card_data.name
 	
-	goal_and_ability.visible = !invalid_card
+	goal_and_ability_panel.visible = !invalid_card
 	finalize_button.disabled = invalid_card
 	insufficient_funds.visible = invalid_card
 
@@ -335,7 +341,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	if invalid_card:
 		insufficient_funds.text = "Insufficient funds to build " + card_data.name
 	
-	goal_and_ability.visible = !invalid_card
+	goal_and_ability_panel.visible = !invalid_card
 	finalize_button.disabled = invalid_card
 	insufficient_funds.visible = invalid_card
 	
@@ -368,7 +374,7 @@ func _on_finalize_pressed() -> void:
 	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
-	goal_and_ability.visible = false
+	goal_and_ability_panel.visible = false
 	metrics_table.clear_preview()
 	proposal_finalized.emit(card_data)
 
@@ -383,7 +389,7 @@ func _on_cancel_pressed() -> void:
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
-	goal_and_ability.visible = false
+	goal_and_ability_panel.visible = false
 	insufficient_funds.visible = false
 	# Remove the board icon from the grid
 	if current_board_icon:
@@ -599,3 +605,11 @@ func cardbox_extended_to_closed() -> void:
 	game_size_tween.tween_property(gameboardBox, "position", Vector2(640,415), 0.5)
 	cardbox_shown = false
 	
+func _on_position_changed(land_type: int) -> void:
+	
+	if land_type == 2:
+		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which has per-round effects of -1 to community well-being, environment, and economy." % [role_colors["Local Farmer"]]
+	elif land_type == 3:
+		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [role_colors["Community Leader"]]
+	elif land_type == 4:
+		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [role_colors["Green Economist"]]

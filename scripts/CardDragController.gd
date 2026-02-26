@@ -8,6 +8,8 @@ var dragged_card = null
 var _original_scale = Vector2.ONE
 var _lift_tween: Tween = null
 
+signal current_land_type(land_type)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -71,6 +73,9 @@ func try_drop_card():
 		tween.tween_callback(func(): card.locked = false)
 		print("Invalid placement")
 	else:
+		# emit land type to be caught by game screen
+		var land_type = grid_manager.get_land_type(current_layers_under_card)
+		current_land_type.emit(land_type)
 		# Valid placement — play bounce
 		var card = dragged_card
 		card.scale = _original_scale * 0.8

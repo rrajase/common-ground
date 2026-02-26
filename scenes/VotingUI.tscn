@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckakfenqtxc3v"]
+[gd_scene load_steps=10 format=3 uid="uid://ckakfenqtxc3v"]
 
 [ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
@@ -11,6 +11,18 @@
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_comm"]
 load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168f5c5d.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omrl0"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="VotingUI" type="Control"]
 visible = false
@@ -132,17 +144,30 @@ theme_override_font_sizes/font_size = 24
 text = "You have selected: "
 autowrap_mode = 3
 
-[node name="goal_and_ability" type="Label" parent="cast_vote_text"]
+[node name="goal_and_ability_panel" type="Panel" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 818.0
-offset_top = 448.0
-offset_right = 1139.0
-offset_bottom = 592.0
-theme_override_fonts/font = ExtResource("10_font")
-theme_override_font_sizes/font_size = 24
-text = "Goal:
+offset_left = 804.0
+offset_top = 446.0
+offset_right = 1136.0
+offset_bottom = 578.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omrl0")
 
+[node name="goal_and_ability" type="Label" parent="cast_vote_text/goal_and_ability_panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.102000006
+anchor_right = 0.934
+anchor_bottom = 0.85200006
+offset_left = -0.120010376
+offset_top = -0.05600071
+offset_right = 2.1759949
+offset_bottom = 10.943993
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 26
+text = "Goal:
 Ability:"
+autowrap_mode = 2
 
 [node name="vote_icons" type="Control" parent="."]
 anchors_preset = 0

@@ -1,5 +1,16 @@
 extends Control
 
+# create references for the text
+@onready var top_text: Label = $TopText
+@onready var game_text_panel: Panel = $GameTextPanel
+@onready var game_text: Label = $GameTextPanel/GameText
+@onready var roll_button: Button = $RollButton
+@onready var next_button: Button = $NextButton
+
+
+# create references for the dice
+@onready var dice1: StaticBody2D = $dice1
+@onready var dice2: StaticBody2D = $dice2
 @onready var faces1: Node2D = $dice1/faces
 @onready var faces2: Node2D = $dice2/faces
 
@@ -9,20 +20,20 @@ var current_index2 = 0
 var roll1 = 0
 var roll2 = 0
 
+var success
+
 func _ready() -> void:
-	# dice_roll = RandomNumberGenerator.new()
-	$Result.visible = false
-	$Build.visible = false
-	$dice1.visible = false
-	$dice2.visible = false
-	
+	dice1.visible = false
+	dice2.visible = false
 	_set_start_face()
-	
-func _on_button_pressed() -> void:
-	$RollButton.visible = false
-	$GameText.text = "Rolling..."
-	$dice1.visible = true
-	$dice2.visible = true
+
+
+func _on_roll_button_pressed() -> void:
+	game_text_panel.visible = false
+	roll_button.visible = false
+	top_text.text = "Rolling..."
+	dice1.visible = true
+	dice2.visible = true
 	_roll_dice()
 
 func _set_start_face():
@@ -56,38 +67,47 @@ func _roll_dice():
 	is_rolling = false
 	roll1 = current_index1 + 1
 	roll2 = current_index2 + 1
+	await get_tree().create_timer(2.0).timeout
+	dice1.visible = false
+	dice2.visible = false
 	finished_rolling()
 
 func finished_rolling() -> void:
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
-	$GameText.text="You rolled a: " + str(roll) + " and you had " + str(Global.votes) + " votes \n" + str(roll) + " + " + str(Global.votes) + " = " + str(total) 
 	
+	game_text_panel.visible = true
+	game_text.text="You rolled a " + str(roll) + " and you had " + str(Global.votes) + " votes \n" + str(roll) + " + " + str(Global.votes) + " = " + str(total) 
+	dice1.position.y += 200
+	dice2.position.y += 200
 	
 	if total < 8:
-		$Result.text = "You unfortunately do not succeed in negotiations,
-		so you cannot build on the land right now :("
-		$NextRound.visible = true
+		success = false;
+		top_text.text = "Oh no!"
+		game_text.text += "\n\nYou unfortunately do not succeed in negotiations, so you cannot build on the land right now :("
 		Global.winning_card_data = null
 		Global.winning_card_land = -1
 		
 		# remove the placed card from the grid
 		# It was placed last, so we access the last item
 		Global.placed_cards.remove_at(-1)
+		next_button.text = "Event"
 		
 		
 	else:
-		$Result.text = "You succeed in your negotiations and 
-		can build on the land!"
-		$Build.visible = true
+		success = true;
+		top_text.text = "Success!"
+		game_text.text += "\n\nYou succeed in your negotiations and can build on the land!"
+		next_button.text = "Build Project"
+	
+	next_button.visible = true
 		
 	
-	$Result.visible = true
-
-func _on_build_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Won.tscn")
-
-
-func _on_next_round_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")
 	
+
+
+func _on_next_button_pressed() -> void:
+	if success == false:
+		get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/Won.tscn")

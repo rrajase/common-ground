@@ -14,6 +14,10 @@ var metrics_table_ref: Control = null
 var proposal_detail_ref: Control = null
 var button_card_data: Dictionary = {}  # btn.name -> LandOptionCardData
 
+# references to goal and ability
+@onready var goal_and_ability_panel: Panel = $cast_vote_text/goal_and_ability_panel
+@onready var goal_and_ability: Label = $cast_vote_text/goal_and_ability_panel/goal_and_ability
+
 # global variables
 var tiebreaker = RandomNumberGenerator.new()
 var selected = ""
@@ -152,23 +156,23 @@ func _available_players() -> void:
 func choose_player(role: Button) -> void:
 	if role.name == "Comm":
 		voter = "Community Leader"
-		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
-		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
+		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
 		highlight_player_icon(3)
 	elif role.name == "Envi":
 		voter = "Environmentalist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
-		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
+		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
 		highlight_player_icon(2)
 	elif role.name == "Econ":
 		voter = "Green Economist"
-		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
-		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
+		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
 		highlight_player_icon(1)
 	else:
 		voter = "Local Farmer"
-		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
-		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
+		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
 		highlight_player_icon(0)
 	# disable clicking players
 	#for player in players:

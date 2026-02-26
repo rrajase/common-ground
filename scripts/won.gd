@@ -1,6 +1,9 @@
 extends Control
 
-@onready var winning_card = $Container/ProposalDetailCard
+@onready var winning_card: Button = $Container/ProposalDetailCard
+@onready var story_label:Label  = $StoryPanel/Story
+@onready var land_label: Label = $LandLabel
+
 var card_data = Global.winning_card_data
 
 func _ready() -> void:
@@ -9,7 +12,12 @@ func _ready() -> void:
 	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 func set_text() -> void:
-	var story_label = $Story
+	if Global.winning_card_land == 2:
+		land_label.text = "On Big Ag & Co. land"
+	if Global.winning_card_land == 3:
+		land_label.text = "On Local Farmland"
+	if Global.winning_card_land == 4:
+		land_label.text = "On Abandoned Land"
 	
 	if card_data.name == "Agroecology Practices":
 		story_label.text = "You start to implement more sustainable farming practices in Townsville and immediately see a difference in the community and its residents. \nThe air quality is better with reduced pesticides and the soil is richer and more nutrient filled from the compost you laid down, leading to healthier crops."

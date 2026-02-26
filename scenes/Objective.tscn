@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cqrd6xfa8fv8h"]
 
-[ext_resource type="Script" path="res://scripts/objective.gd" id="1_04mp5"]
+[ext_resource type="Script" uid="uid://cl32ywwewgyai" path="res://scripts/objective.gd" id="1_04mp5"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_8nt16"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_judbn"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_04mp5"]
@@ -59,7 +59,7 @@ grow_vertical = 2
 theme = SubResource("Theme_4akch")
 theme_override_fonts/font = ExtResource("2_8nt16")
 theme_override_font_sizes/font_size = 26
-text = "Achieve your personal goal by the end of four rounds. However, keep a careful eye on all of the metrics! If any of them are below 25 at the end of the game, then everybody loses! 
+text = "Achieve your personal goal by the end of four rounds. However, keep a careful eye on all of the metrics! If any of them are below 100 at the end of the game, then everybody loses! 
 
 Also, watch out for floods, droughts, and heatwaves!"
 horizontal_alignment = 1

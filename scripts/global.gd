@@ -78,3 +78,6 @@ var open_abandoned_tiles: int = 0
 # To reset metric after ability
 var double_environment = false
 var halve_cost = false
+
+# for current land type when placing projects
+#var current_land_type: int = 0

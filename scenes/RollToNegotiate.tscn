@@ -1,64 +1,32 @@
-[gd_scene load_steps=15 format=3 uid="uid://b1mn6vuhva7tl"]
+[gd_scene load_steps=12 format=3 uid="uid://b1mn6vuhva7tl"]
 
 [ext_resource type="Script" uid="uid://bliay4s61dc00" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_rfud5"]
-[ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="3_7rb87"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_n1iao"]
-[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="4_uvqkm"]
+[ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_uvqkm"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_w1k5d"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="4_yun1k"]
 [ext_resource type="Script" uid="uid://mk1fgos1f0aa" path="res://scenes/dice.gd" id="6_yun1k"]
 [ext_resource type="Texture2D" uid="uid://dhxddai4mv7ct" path="res://assets/dice/dice.png" id="7_w1k5d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mjef"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
-[sub_resource type="Theme" id="Theme_7rb87"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1iao"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1k5d"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 2
-shadow_offset = Vector2(3, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfud5"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 2
-shadow_offset = Vector2(3, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43f8x"]
-bg_color = Color(0.972549, 0.92941177, 0.6509804, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 2
-shadow_offset = Vector2(3, 3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7rb87"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oh58f"]
-size = Vector2(93, 94)
+size = Vector2(145, 150)
 
 [node name="RollToNegotiate" type="Control"]
 layout_mode = 3
@@ -80,196 +48,192 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5mjef")
 metadata/_edit_lock_ = true
 
-[node name="GameText" type="Label" parent="."]
+[node name="TopText" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15100001
+anchor_top = 0.051000003
+anchor_right = 0.85200006
+anchor_bottom = 0.149
+offset_left = -0.28001404
+offset_top = 0.27999878
+offset_right = 0.4399414
+offset_bottom = -0.2800064
+grow_horizontal = 2
+theme = ExtResource("2_uvqkm")
+theme_override_font_sizes/font_size = 60
+text = "Roll to Negotiate with Big Ag & Co."
+horizontal_alignment = 1
+
+[node name="GameTextPanel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -431.0
-offset_top = -323.0
-offset_right = 464.0
-offset_bottom = -246.0
+offset_left = -340.0
+offset_top = -154.0
+offset_right = 380.0
+offset_bottom = 129.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_7rb87")
+theme_override_styles/panel = SubResource("StyleBoxFlat_w1k5d")
+
+[node name="GameText" type="Label" parent="GameTextPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -323.5
+offset_top = -106.5
+offset_right = 346.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_rfud5")
-theme_override_font_sizes/font_size = 64
-text = "Roll to Negotiate with Big Farm Co."
+theme_override_font_sizes/font_size = 36
+text = "You've decided to build on land owned by Big Ag & Co. This requires a dice roll!
+
+Remember: You need a total of 8 or more to successfully build!"
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="RollButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.36875
-anchor_top = 0.37638888
-anchor_right = 0.61527777
-anchor_bottom = 0.5044753
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_rfud5")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_n1iao")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_rfud5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_43f8x")
+anchor_left = 0.82890624
+anchor_top = 0.8472222
+anchor_right = 0.98402774
+anchor_bottom = 0.9614197
+theme = ExtResource("4_w1k5d")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7rb87")
 text = "Roll"
 metadata/_edit_use_anchors_ = true
 
-[node name="Result" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -462.0
-offset_top = -230.0
-offset_right = 466.0
-offset_bottom = -104.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_rfud5")
-theme_override_font_sizes/font_size = 40
-text = "You succeed in your negotiations and 
-can build on the land!"
-horizontal_alignment = 1
-
-[node name="Build" type="Button" parent="."]
-visible = false
-layout_mode = 0
-anchor_left = 0.3715278
-anchor_top = 0.54012346
-anchor_right = 0.6180556
-anchor_bottom = 0.66820985
-offset_bottom = 3.0517578e-05
-theme = ExtResource("3_7rb87")
-text = "Build Project"
-metadata/_edit_use_anchors_ = true
-
-[node name="NextRound" type="Button" parent="."]
+[node name="NextButton" type="Button" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.3984375
-anchor_top = 0.54320985
-anchor_right = 0.59375
-anchor_bottom = 0.66049385
-offset_top = 3.0517578e-05
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("4_uvqkm")
-theme_override_fonts/font = ExtResource("3_n1iao")
-text = "Next "
+anchor_left = 0.7367188
+anchor_top = 0.84305555
+anchor_right = 0.9832465
+anchor_bottom = 0.9711419
+offset_bottom = 3.0517578e-05
+theme = ExtResource("4_yun1k")
+theme_override_font_sizes/font_size = 40
+text = "Build Project"
 metadata/_edit_use_anchors_ = true
 
 [node name="dice1" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(-87, -4)
 input_pickable = true
 script = ExtResource("6_yun1k")
 
 [node name="faces" type="Node2D" parent="dice1"]
 
 [node name="1" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(0, 0, 32.429634, 32)
 
 [node name="2" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(31.604424, 0.09914589, 33.18518, 31.999998)
 
 [node name="3" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(64.197014, -0.09838486, 31.999992, 32.39506)
 
 [node name="4" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(95.80195, 0.29667664, 32.592598, 32.395058)
 
 [node name="5" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(128.39455, -0.09838486, 32.197525, 31.999998)
 
 [node name="6" type="Sprite2D" parent="dice1/faces"]
-position = Vector2(585.5, 317)
-scale = Vector2(3, 3)
+position = Vector2(620.5, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(160.47949, -0.09838486, 31.40741, 31.407024)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dice1"]
-position = Vector2(584, 317)
+position = Vector2(619, 305)
 shape = SubResource("RectangleShape2D_oh58f")
 
 [node name="dice2" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(26, -4)
 input_pickable = true
 script = ExtResource("6_yun1k")
 
 [node name="faces" type="Node2D" parent="dice2"]
 
 [node name="1" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(0, 0, 32.429634, 32)
 
 [node name="2" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(31.604424, 0.09914589, 33.18518, 31.999998)
 
 [node name="3" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(64.197014, -0.09838486, 31.999992, 32.39506)
 
 [node name="4" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(95.80195, 0.29667664, 32.592598, 32.395058)
 
 [node name="5" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(128.39455, -0.09838486, 32.197525, 31.999998)
 
 [node name="6" type="Sprite2D" parent="dice2/faces"]
-position = Vector2(692, 317)
-scale = Vector2(3, 3)
+position = Vector2(727, 305)
+scale = Vector2(5, 5)
 texture = ExtResource("7_w1k5d")
 region_enabled = true
 region_rect = Rect2(160.47949, -0.09838486, 31.40741, 31.407024)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dice2"]
-position = Vector2(690.5, 317)
+position = Vector2(723.5, 306)
 shape = SubResource("RectangleShape2D_oh58f")
 
-[connection signal="pressed" from="RollButton" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Build" to="." method="_on_build_pressed"]
-[connection signal="pressed" from="NextRound" to="." method="_on_next_round_pressed"]
+[connection signal="pressed" from="RollButton" to="." method="_on_roll_button_pressed"]
+[connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]

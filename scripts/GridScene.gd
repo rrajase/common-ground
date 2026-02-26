@@ -1,6 +1,7 @@
 extends Node2D
 
 var card_scene = preload("res://scenes/BoardIcon.tscn")
+@onready var card_drag_controller: Node2D = $CardDragController
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,7 +18,7 @@ func _ready() -> void:
 	
 func spawn_card(pos: Vector2, texture, grid_size: Vector2i = Vector2i(1, 1)):
 	var card_instance = card_scene.instantiate()
-	$CardDragController.grid_manager = $GridManager
+	card_drag_controller.grid_manager = $GridManager
 	$CardContainer.add_child(card_instance)
 	card_instance.global_position = pos
 	card_instance.z_index = 1000
