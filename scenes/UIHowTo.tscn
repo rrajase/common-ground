@@ -270,7 +270,7 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 452.0
+offset_left = 350.0
 offset_right = 639.0
 offset_bottom = 326.0
 grow_horizontal = 2
@@ -284,6 +284,7 @@ offset_right = -8.0
 offset_bottom = -8.0
 
 [node name="MetricToggleButton" type="Button" parent="Background/metricbox"]
+visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 5

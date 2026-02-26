@@ -2,40 +2,44 @@ extends Control
 
 const Farm = {
 	"name": "Local Farmer	  ",
-	"texture": "res://assets/cards/role_cards/farm.svg",
+	"texture": "res://assets/v1-pixel-art/player-farmer.png",
 	"goal": {
-		"label" : "res://assets/map/game-icons_farmer.svg",
+		"label" : "res://assets/v1-pixel-art/icon-farmvalue.png",
 		"val": "175	   ",
+		"color": "#AD2727"
 	},
 	"ability": "Veto any project\nproposal on your land.",
 }
 
 const Econ = {
 	"name": "Green Economist	  ",
-	"texture": "res://assets/cards/role_cards/econ.svg",
+	"texture": "res://assets/v1-pixel-art/player-econ.png",
 	"goal": {
-		"label" : "res://assets/map/Vector.svg",
+		"label" : "res://assets/v1-pixel-art/icon-economy.png",
 		"val": "125	   ",
+		"color": "#DB900D"
 	},
 	"ability": "Once per game, half\nthe cost of a project.",
 }
 
 const Comm = {
 	"name": "Community Leader	  ",
-	"texture": "res://assets/cards/role_cards/comm.svg",
+	"texture": "res://assets/v1-pixel-art/player-comm.png",
 	"goal": {
-		"label" : "res://assets/map/gridicons_house.svg",
+		"label" : "res://assets/v1-pixel-art/icon-community.png",
 		"val": "125	   ",
+		"color": "#347BE6",
 	},
 	"ability": "Once per game, use an\nextra vote.",
 }
 
 const Env = {
 	"name": "Environmentalist	  ",
-	"texture": "res://assets/cards/role_cards/env.svg",
+	"texture": "res://assets/v1-pixel-art/player-env.png",
 	"goal": {
-		"label" : "res://assets/map/mdi_environment.svg",
+		"label" : "res://assets/v1-pixel-art/icon-environment.png",
 		"val": "125	   ",
+		"color": "#388A15",
 	},
 	"ability": "Once per game, double a\nproject's environmental\nscore.",
 }
@@ -68,24 +72,28 @@ func _ready() -> void:
 		player1.texture = preload(Comm["texture"])
 		player1Lab.text = Comm["name"]
 		player1GoalSym.texture = preload(Comm["goal"]["label"])
+		player1GoalSym.modulate = Comm["goal"]["color"]
 		player1GoalLab.text = Comm["goal"]["val"]
 		player1Ab.text = Comm["ability"]
 	elif Global.player1 == "Econ":
 		player1.texture = preload(Econ["texture"])
 		player1Lab.text = Econ["name"]
 		player1GoalSym.texture = preload(Econ["goal"]["label"])
+		player1GoalSym.modulate = Econ["goal"]["color"]
 		player1GoalLab.text = Econ["goal"]["val"]
 		player1Ab.text = Econ["ability"]
 	elif Global.player1 == "Env":
 		player1.texture = preload(Env["texture"])
 		player1Lab.text = Env["name"]
 		player1GoalSym.texture = preload(Env["goal"]["label"])
+		player1GoalSym.modulate = Env["goal"]["color"]
 		player1GoalLab.text = Env["goal"]["val"]
 		player1Ab.text = Env["ability"]
 	else:
 		player1.texture = preload(Farm["texture"])
 		player1Lab.text = Farm["name"]
 		player1GoalSym.texture = preload(Farm["goal"]["label"])
+		player1GoalSym.modulate = Farm["goal"]["color"]
 		player1GoalLab.text = Farm["goal"]["val"]
 		player1Ab.text = Farm["ability"]
 	
@@ -94,24 +102,28 @@ func _ready() -> void:
 		player2.texture = preload(Comm["texture"])
 		player2Lab.text = Comm["name"]
 		player2GoalSym.texture = preload(Comm["goal"]["label"])
+		player2GoalSym.modulate = Comm["goal"]["color"]
 		player2GoalLab.text = Comm["goal"]["val"]
 		player2Ab.text = Comm["ability"]
 	elif Global.player2 == "Econ":
 		player2.texture = preload(Econ["texture"])
 		player2Lab.text = Econ["name"]
 		player2GoalSym.texture = preload(Econ["goal"]["label"])
+		player2GoalSym.modulate = Econ["goal"]["color"]
 		player2GoalLab.text = Econ["goal"]["val"]
 		player2Ab.text = Econ["ability"]
 	elif Global.player2 == "Env":
 		player2.texture = preload(Env["texture"])
 		player2Lab.text = Env["name"]
 		player2GoalSym.texture = preload(Env["goal"]["label"])
+		player2GoalSym.modulate = Env["goal"]["color"]
 		player2GoalLab.text = Env["goal"]["val"]
 		player2Ab.text = Env["ability"]
 	else:
 		player2.texture = preload(Farm["texture"])
 		player2Lab.text = Farm["name"]
 		player2GoalSym.texture = preload(Farm["goal"]["label"])
+		player2GoalSym.modulate = Farm["goal"]["color"]
 		player2GoalLab.text = Farm["goal"]["val"]
 		player2Ab.text = Farm["ability"]
 	
@@ -120,24 +132,28 @@ func _ready() -> void:
 		player3.texture = preload(Comm["texture"])
 		player3Lab.text = Comm["name"]
 		player3GoalSym.texture = preload(Comm["goal"]["label"])
+		player3GoalSym.modulate = Comm["goal"]["color"]
 		player3GoalLab.text = Comm["goal"]["val"]
 		player3Ab.text = Comm["ability"]
 	elif Global.player3 == "Econ":
 		player3.texture = preload(Econ["texture"])
 		player3Lab.text = Econ["name"]
 		player3GoalSym.texture = preload(Econ["goal"]["label"])
+		player3GoalSym.modulate = Econ["goal"]["color"]
 		player3GoalLab.text = Econ["goal"]["val"]
 		player3Ab.text = Econ["ability"]
 	elif Global.player3 == "Env":
 		player3.texture = preload(Env["texture"])
 		player3Lab.text = Env["name"]
 		player3GoalSym.texture = preload(Env["goal"]["label"])
+		player3GoalSym.modulate = Env["goal"]["color"]
 		player3GoalLab.text = Env["goal"]["val"]
 		player3Ab.text = Env["ability"]
 	else:
 		player3.texture = preload(Farm["texture"])
 		player3Lab.text = Farm["name"]
 		player3GoalSym.texture = preload(Farm["goal"]["label"])
+		player3GoalSym.modulate = Farm["goal"]["color"]
 		player3GoalLab.text = Farm["goal"]["val"]
 		player3Ab.text = Farm["ability"]
 	
@@ -146,24 +162,28 @@ func _ready() -> void:
 		player4.texture = preload(Comm["texture"])
 		player4Lab.text = Comm["name"]
 		player4GoalSym.texture = preload(Comm["goal"]["label"])
+		player4GoalSym.modulate = Comm["goal"]["color"]
 		player4GoalLab.text = Comm["goal"]["val"]
 		player4Ab.text = Comm["ability"]
 	elif Global.player4 == "Econ":
 		player4.texture = preload(Econ["texture"])
 		player4Lab.text = Econ["name"]
 		player4GoalSym.texture = preload(Econ["goal"]["label"])
+		player4GoalSym.modulate = Econ["goal"]["color"]
 		player4GoalLab.text = Econ["goal"]["val"]
 		player4Ab.text = Econ["ability"]
 	elif Global.player4 == "Env":
 		player4.texture = preload(Env["texture"])
 		player4Lab.text = Env["name"]
 		player4GoalSym.texture = preload(Env["goal"]["label"])
+		player4GoalSym.modulate = Env["goal"]["color"]
 		player4GoalLab.text = Env["goal"]["val"]
 		player4Ab.text = Env["ability"]
 	else:
 		player4.texture = preload(Farm["texture"])
 		player4Lab.text = Farm["name"]
 		player4GoalSym.texture = preload(Farm["goal"]["label"])
+		player4GoalSym.modulate = Farm["goal"]["color"]
 		player4GoalLab.text = Farm["goal"]["val"]
 		player4Ab.text = Farm["ability"]
 		
