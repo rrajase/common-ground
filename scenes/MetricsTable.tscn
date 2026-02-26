@@ -355,7 +355,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("8_i6ui0")
+texture = ExtResource("8_fund_icon")
 expand_mode = 1
 stretch_mode = 5
 
