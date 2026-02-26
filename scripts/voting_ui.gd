@@ -2,9 +2,8 @@ extends Control
 
 signal voting_completed
 
-@onready var players = $player_box.get_children()
-
 # Injected references to shared textbox nodes (set via initialize())
+var player_buttons_ref: Dictionary = {}  # "Comm" -> Button, etc.
 var top_text: RichTextLabel
 var next_button: Button
 var summary_button: Button
@@ -26,21 +25,19 @@ var button_display_keys: Dictionary = {}  # button node name -> display_key
 var voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
 var using_ability = {"Green Economist": false, "Environmentalist": false}
 
-var icon_positions = []
+var vote_counts_per_option: Dictionary = {}  # project_index -> count of votes placed
 
 # Role Color Dictionary
 var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
 
 
 func _ready() -> void:
-	# bind buttons to roles
-	for player in players:
-		player.pressed.connect(choose_player.bind(player))
 	# Connect cast vote button
 	$cast_vote_text/Cast_Vote.pressed.connect(_on_cast_vote_pressed)
 	$cast_vote_text/Cancel_Vote.pressed.connect(_on_cancel_vote_pressed)
+	$cast_vote_text/Use_Ability.toggled.connect(_on_ability_toggled)
 
-func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary, p_metrics_table: Control = null, p_proposal_detail: Control = null) -> void:
+func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_button: Button, p_grid_scene: Node2D, p_board_icons: Dictionary, p_metrics_table: Control = null, p_proposal_detail: Control = null, p_player_buttons: Array = []) -> void:
 	top_text = p_top_text
 	next_button = p_next_button
 	summary_button = p_summary_button
@@ -48,6 +45,12 @@ func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_butt
 	board_icons_ref = p_board_icons
 	metrics_table_ref = p_metrics_table
 	proposal_detail_ref = p_proposal_detail
+	# Set up player buttons from injected references
+	player_buttons_ref = {}
+	for btn in p_player_buttons:
+		player_buttons_ref[btn.name] = btn
+		btn.disabled = false
+		btn.pressed.connect(choose_player.bind(btn))
 	# Connect shared button signals
 	next_button.pressed.connect(_on_next_button_pressed)
 	summary_button.pressed.connect(_on_summary_button_pressed)
@@ -110,6 +113,19 @@ func reset() -> void:
 	proposal_detail_ref = null
 	voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
 	using_ability = {"Green Economist": false, "Environmentalist": false}
+	vote_counts_per_option = {}
+
+	# Disconnect player button signals and re-disable
+	for btn in player_buttons_ref.values():
+		var bound_callable = choose_player.bind(btn)
+		if btn.pressed.is_connected(bound_callable):
+			btn.pressed.disconnect(bound_callable)
+		btn.visible = true
+		btn.disabled = true
+		btn.modulate = Color(1, 1, 1, 1)
+		btn.pivot_offset = Vector2.ZERO
+		btn.scale = Vector2(1.0, 1.0)
+	player_buttons_ref = {}
 
 	# Disconnect shared button signals if connected
 	if next_button and next_button.pressed.is_connected(_on_next_button_pressed):
@@ -118,75 +134,55 @@ func reset() -> void:
 		summary_button.pressed.disconnect(_on_summary_button_pressed)
 
 func _available_players() -> void:
+	# Reset selection state for next voter
+	selected = ""
+	voter = ""
 	# Clear preview
 	if proposal_detail_ref:
 		proposal_detail_ref.visible = false
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
-	top_text.text = "Click on a player to cast their vote."
+	top_text.text = "Click on a player icon to cast their vote."
 	top_text.visible = true
 	$cast_vote_text.visible = false
 	next_button.visible = false
 	summary_button.visible = false
-	# Darken option buttons until a player is selected
+	# Keep option buttons enabled so players can preview projects before picking a voter
 	for option_button in option_buttons_list:
-		option_button.disabled = true
-		option_button.focus_mode = 0
-	if voted["Community Leader"] != "":
-		$player_box/Comm.disabled = true
-	else:
-		$player_box/Comm.disabled = false
-	if voted["Environmentalist"] != "":
-		$player_box/Envi.disabled = true
-	else:
-		$player_box/Envi.disabled = false
-	if voted["Green Economist"] != "":
-		$player_box/Econ.disabled = true
-	else:
-		$player_box/Econ.disabled = false
-	if voted["Local Farmer"] != "":
-		$player_box/Farm.disabled = true
-	else:
-		$player_box/Farm.disabled = false
+		option_button.disabled = false
+		option_button.focus_mode = 1
+	var role_map = {"Comm": "Community Leader", "Envi": "Environmentalist", "Econ": "Green Economist", "Farm": "Local Farmer"}
+	for btn_name in role_map:
+		var has_voted = voted[role_map[btn_name]] != ""
+		player_buttons_ref[btn_name].disabled = has_voted
+		player_buttons_ref[btn_name].modulate = Color(0.4, 0.4, 0.4, 0.7) if has_voted else Color(1, 1, 1, 1)
 
 func choose_player(role: Button) -> void:
 	if role.name == "Comm":
 		voter = "Community Leader"
 		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \n\nAbility: Double Vote"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-		highlight_player_icon(3)
 	elif role.name == "Envi":
 		voter = "Environmentalist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \n\nAbility: Double an option's \n enviromental impact"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-		highlight_player_icon(2)
 	elif role.name == "Econ":
 		voter = "Green Economist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment \n and Economy to 60 \n\nAbility: Cut cost in half"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-		highlight_player_icon(1)
 	else:
 		voter = "Local Farmer"
 		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \n\nAbility: Veto on your land"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
-		highlight_player_icon(0)
-	# disable clicking players
-	#for player in players:
-		#player.disabled = true
-
-	for option_button in option_buttons_list:
-		option_button.focus_mode = 1
-
-	# enable clicking roles
-	for option_button in option_buttons_list:
-		option_button.disabled = false
+	highlight_player_icon(role.name)
 
 	# set label properties
 	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [role_colors[voter], voter]
 	$cast_vote_text.visible = true
-	$cast_vote_text/Cast_Vote.disabled = true
+	# Enable Cast_Vote only if a project was already previewed, otherwise keep disabled
+	$cast_vote_text/Cast_Vote.disabled = (selected == "")
 	$cast_vote_text/Use_Ability.button_pressed = false
-	$cast_vote_text/You_have_selected.text = "You have selected:"
+	$cast_vote_text/You_have_selected.text = "You have selected:" if selected == "" else "You have selected: %s" % selected
 
 	#if can't use ability (already used it or is local farmer)
 	if voter == "Local Farmer" or Global.used_ability[voter] == true:
@@ -195,71 +191,94 @@ func choose_player(role: Button) -> void:
 		$cast_vote_text/Use_Ability.disabled = false
 		
 
-func highlight_player_icon(active_index: int) -> void:
+func highlight_player_icon(active_name: String) -> void:
 	# Wait one frame so Godot's layout pass has computed icon sizes
 	await get_tree().process_frame
-	var icons = $player_box.get_children()
-	for i in range(icons.size()):
-		if i == active_index:
+	for btn_name in player_buttons_ref:
+		var btn = player_buttons_ref[btn_name]
+		if btn_name == active_name:
 			# Pivot at bottom-center so the icon grows upward
-			icons[i].disabled = false
-			icons[i].pivot_offset = Vector2(icons[i].size.x / 2.0, icons[i].size.y)
-			icons[i].scale = Vector2(1.3, 1.3)
+			btn.disabled = false
+			btn.pivot_offset = Vector2(btn.size.x / 2.0, btn.size.y)
+			btn.scale = Vector2(1.3, 1.3)
 		else:
-			icons[i].disabled = true
-			icons[i].pivot_offset = Vector2.ZERO
-			icons[i].scale = Vector2(1.0, 1.0)
+			btn.disabled = true
+			btn.pivot_offset = Vector2.ZERO
+			btn.scale = Vector2(1.0, 1.0)
 
 func choose_option(project: Button) -> void:
 	var display_key = button_display_keys.get(project.name, project.name)
 	selected = display_key
 	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
-	$cast_vote_text/Cast_Vote.disabled = false
+	# Only enable Cast_Vote when both a voter and an option are selected
+	$cast_vote_text/Cast_Vote.disabled = (voter == "")
 	# Show card preview and metric preview
 	var card_data = button_card_data.get(project.name)
 	if card_data:
+		var preview_data = _get_ability_modified_card(card_data)
 		if proposal_detail_ref:
-			proposal_detail_ref.populate(card_data)
+			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
 		if metrics_table_ref:
-			metrics_table_ref.show_preview(card_data)
+			metrics_table_ref.show_preview(preview_data)
+
+func _get_ability_modified_card(card_data: LandOptionCardData) -> LandOptionCardData:
+	if voter == "" or not $cast_vote_text/Use_Ability.button_pressed:
+		return card_data
+	var modified = card_data.duplicate()
+	if voter == "Environmentalist" and not Global.used_ability["Environmentalist"]:
+		modified.env = modified.env * 2
+	elif voter == "Green Economist" and not Global.used_ability["Green Economist"]:
+		@warning_ignore("integer_division")
+		modified.cost = modified.cost / 2
+	return modified
+
+func _on_ability_toggled(_toggled: bool) -> void:
+	if selected == "":
+		return
+	# Find the card_data for the currently selected option
+	var card_data: LandOptionCardData = null
+	for btn_name in button_display_keys:
+		if button_display_keys[btn_name] == selected:
+			card_data = button_card_data[btn_name]
+			break
+	if card_data:
+		var preview_data = _get_ability_modified_card(card_data)
+		if proposal_detail_ref and proposal_detail_ref.visible:
+			proposal_detail_ref.populate(preview_data)
+		if metrics_table_ref:
+			metrics_table_ref.show_preview(preview_data)
 
 func spawn_vote_icon() -> void:
-	var project_index = -1;
-	for i in range(0, button_display_keys.values().size()):
+	var project_index = -1
+	for i in range(button_display_keys.values().size()):
 		if button_display_keys.values()[i] == selected:
 			project_index = i
-			
-	var icon_position = $cast_vote_text.global_position
-	if project_index != -1:
-		icon_position =  option_buttons_list[project_index].global_position
 
 	var vote_icon = TextureRect.new()
 	vote_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vote_icon.size =  Vector2(40, 40)
-	
+	vote_icon.size = Vector2(40, 40)
+
 	# load texture based on who is voting
 	if voter == "Community Leader":
-		vote_icon.texture = load("res://assets/lv-art/player-leader.png")
+		vote_icon.texture = load("res://assets/v1-pixel-art/player-comm.png")
 	elif voter == "Environmentalist":
-		vote_icon.texture = load("res://assets/lv-art/player-environmentalist.png")
+		vote_icon.texture = load("res://assets/v1-pixel-art/player-env.png")
 	elif voter == "Green Economist":
-		vote_icon.texture = load("res://assets/lv-art/player-economist.png")
+		vote_icon.texture = load("res://assets/v1-pixel-art/player-econ.png")
 	else:
-		vote_icon.texture = load("res://assets/lv-art/player-farmer.png")
-
+		vote_icon.texture = load("res://assets/v1-pixel-art/player-farmer.png")
 
 	$vote_icons.add_child(vote_icon)
-	
-	# move over if someone already voted
-	vote_icon.global_position = icon_position
-	for pos in icon_positions:
-		if pos == vote_icon.global_position:
-			if icon_positions.size() >= 2:
-				vote_icon.position.y += 40
-			if icon_positions.size() % 2 == 1:
-				vote_icon.position.x += 40
-	icon_positions.append(vote_icon.global_position)
+
+	# Position at the option button, then offset in a 2-column grid
+	var base_position = $cast_vote_text.global_position
+	if project_index != -1:
+		base_position = option_buttons_list[project_index].global_position
+
+	var count = vote_counts_per_option.get(project_index, 0)
+	vote_icon.global_position = base_position + Vector2((count % 2) * 40, (count / 2) * 40)
+	vote_counts_per_option[project_index] = count + 1
 
 
 func _on_cast_vote_pressed() -> void:
@@ -272,10 +291,9 @@ func _on_cast_vote_pressed() -> void:
 
 	$cast_vote_text.visible = false
 	
-	var icons = $player_box.get_children()
-	for i in range(icons.size()):
-		icons[i].pivot_offset = Vector2.ZERO
-		icons[i].scale = Vector2(1.0, 1.0)
+	for btn in player_buttons_ref.values():
+		btn.pivot_offset = Vector2.ZERO
+		btn.scale = Vector2(1.0, 1.0)
 
 	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["Green Economist"] = true
@@ -327,15 +345,18 @@ func all_voted() -> void:
 	if ties.size() > 1:
 		tie = true
 
-	# Hide interactive elements so the summary/next button is clickable
-	$option_buttons.visible = false
-	$player_box.visible = false
+	# Hide interactive controls but keep board icons and vote markers visible
+	for btn in player_buttons_ref.values():
+		btn.visible = false
 	$cast_vote_text.visible = false
-	$vote_icons.visible = false
+	# Make option buttons non-interactive but still visible on board
+	for option_button in option_buttons_list:
+		option_button.disabled = true
+		option_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	if tie == false:
 		_store_winning_card_data(winner)
-		_show_winning_board_icon()
+		_highlight_winning_option(winner)
 		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner
 		summary_button.visible = true
 	else:
@@ -356,14 +377,13 @@ func _on_next_button_pressed() -> String:
 		var winner = ties[project]
 		Global.winner = winner
 		_store_winning_card_data(winner)
-		_show_winning_board_icon()
+		_highlight_winning_option(winner)
 		top_text.text = "And the winner, is %s" % winner
 		next_button.visible = false
-		# Hide interactive elements so summary button is clickable
-		$option_buttons.visible = false
-		$player_box.visible = false
+		# Hide interactive controls but keep board icons and vote markers
+		for btn in player_buttons_ref.values():
+			btn.visible = false
 		$cast_vote_text.visible = false
-		$vote_icons.visible = false
 		summary_button.visible = true
 		return winner
 	else:
@@ -381,12 +401,10 @@ func _store_winning_card_data(winner_key: String) -> void:
 		var display_key = "%s (%s)" % [card_data.name, role_name]
 		if display_key == winner_key:
 			if using_ability['Environmentalist'] == true and voted["Environmentalist"] == winner_key:
-				print("Environmentalist using ability")
 				card_data.env = card_data.env * 2
 				Global.used_ability["Environmentalist"] = true
 				Global.double_environment = true
 			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
-				print("Green Economist using ability")
 				@warning_ignore("integer_division")
 				card_data.cost = card_data.cost / 2
 				Global.used_ability["Green Economist"] = true
@@ -403,16 +421,11 @@ func _store_winning_card_data(winner_key: String) -> void:
 			return
 
 
-func _show_winning_board_icon() -> void:
-	for proposal in Global.proposals:
-		var card_data: LandOptionCardData = proposal["card_data"]
-		var role_name: String = proposal["role_name"]
-		var display_key = "%s (%s)" % [card_data.name, role_name]
-		if display_key == Global.winner:
-			var role_key: String = proposal["role_key"]
-			var icon_info = board_icons_ref.get(role_key)
-			if icon_info and is_instance_valid(icon_info["node"]):
-				icon_info["node"].visible = true
+func _highlight_winning_option(winner_key: String) -> void:
+	for btn in option_buttons_list:
+		if button_display_keys.get(btn.name) == winner_key:
+			btn.disabled = false
+			btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			break
 
 func _on_cancel_vote_pressed() -> void:
@@ -425,14 +438,9 @@ func _on_cancel_vote_pressed() -> void:
 	selected = ""
 	voter = ""
 	# Un-highlight player icons
-	var icons = $player_box.get_children()
-	for icon in icons:
-		icon.pivot_offset = Vector2.ZERO
-		icon.scale = Vector2(1.0, 1.0)
-	# Disable option buttons
-	for option_button in option_buttons_list:
-		option_button.disabled = true
-		option_button.focus_mode = 0
+	for btn in player_buttons_ref.values():
+		btn.pivot_offset = Vector2.ZERO
+		btn.scale = Vector2(1.0, 1.0)
 	# Return to player selection
 	_available_players()
 

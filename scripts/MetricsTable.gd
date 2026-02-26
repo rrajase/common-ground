@@ -4,29 +4,10 @@ extends Control
 # EXPORTED GOAL VARIABLES (custom goals per metric)
 # -------------------------------------------------------------------
 
-@export var community_goal: int = 100:
-	set(value):
-		community_goal = value
-		if is_node_ready():
-			community_goal_label.text = "/%d (%d)" % [value, community_role_goal]
-
-@export var economy_goal: int = 100:
-	set(value):
-		economy_goal = value
-		if is_node_ready():
-			economy_goal_label.text = "/%d (%d)" % [value, economy_role_goal]
-
-@export var environment_goal: int = 100:
-	set(value):
-		environment_goal = value
-		if is_node_ready():
-			environment_goal_label.text = "/%d (%d)" % [value, environment_role_goal]
-
-@export var land_value_goal: int = 100:
-	set(value):
-		land_value_goal = value
-		if is_node_ready():
-			land_value_goal_label.text = "/%d (%d)" % [value, land_value_role_goal]
+@export var community_goal: int = 100
+@export var economy_goal: int = 100
+@export var environment_goal: int = 100
+@export var land_value_goal: int = 100
 
 @export var fund_goal: int = 100
 
@@ -36,67 +17,64 @@ var economy_role_goal: int = 125
 var environment_role_goal: int = 125
 var land_value_role_goal: int = 175
 
-# Marker node references (white line at general goal)
-var community_marker: ColorRect
-var economy_marker: ColorRect
-var environment_marker: ColorRect
-var land_value_marker: ColorRect
+# Bonus zone overlays (semi-transparent dark over bonus portion)
+var community_overlay: Panel
+var economy_overlay: Panel
+var environment_overlay: Panel
+var land_value_overlay: Panel
+
+# Goal icon labels (on bar) and number labels (above bar)
+# Each goal marker is [icon_label, number_label]
+var community_check_marker: Array[Label]
+var community_crown_marker: Array[Label]
+var economy_check_marker: Array[Label]
+var economy_crown_marker: Array[Label]
+var environment_check_marker: Array[Label]
+var environment_crown_marker: Array[Label]
+var land_value_check_marker: Array[Label]
+var land_value_crown_marker: Array[Label]
 
 # -------------------------------------------------------------------
 # NODE REFERENCES
 # -------------------------------------------------------------------
 
-# Title (for compact mode)
-@onready var title_label: Label = $PanelBackground/MarginContainer/VBoxContainer/TitleLabel
-
 # Community metric nodes
 @onready var community_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell
 @onready var community_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
-@onready var community_goal_label: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/ValueRow/GoalLabel
 @onready var community_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/ProgressBar
 @onready var community_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/NameLabel
 
 # Economy metric nodes
 @onready var economy_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell
 @onready var economy_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
-@onready var economy_goal_label: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/ValueRow/GoalLabel
 @onready var economy_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/ProgressBar
 @onready var economy_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/NameLabel
 
 # Environment metric nodes
 @onready var environment_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell
 @onready var environment_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
-@onready var environment_goal_label: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/ValueRow/GoalLabel
 @onready var environment_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/ProgressBar
 @onready var environment_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/NameLabel
 
 # Land value metric nodes
 @onready var land_value_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell
 @onready var land_value_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
-@onready var land_value_goal_label: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/ValueRow/GoalLabel
 @onready var land_value_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/ProgressBar
 @onready var land_value_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/NameLabel
 
 # Fund metric nodes
-@onready var fund_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell
-@onready var fund_value: Label = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer/ValueContainer/ValueLabel
-@onready var fund_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var fund_name: Label = $PanelBackground/MarginContainer/VBoxContainer/FundRow/FundCell/HBoxContainer/ValueContainer/NameLabel
+@onready var fund_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell
+@onready var fund_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/ValueLabel
+@onready var fund_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/ProgressBar
+@onready var fund_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/NameLabel
 
 # Preview state
 var _previewing: bool = false
 var _preview_card: LandOptionCardData = null
 var _original_value_settings: LabelSettings
-var _original_goal_settings: LabelSettings
 var _original_fund_settings: LabelSettings
 
-# Store original cell sizes for restoring from compact mode
-const FULL_CELL_SIZE := Vector2(155, 58)
-const COMPACT_CELL_SIZE := Vector2(50, 32)
-
-# References for compact mode styling
-@onready var metrics_grid: GridContainer = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid
-var _original_cell_style: StyleBox
+const FULL_CELL_SIZE := Vector2(250, 40)
 
 # -------------------------------------------------------------------
 # COLOR CONSTANTS
@@ -107,17 +85,17 @@ const COLOR_YELLOW := Color("#F1C40F")
 const COLOR_GREEN := Color("#27AE60")
 const COLOR_DEFAULT_LABEL := Color(0.2, 0.2, 0.2)
 
+# Visual position of the general goal check on the bar (0-1).
+# All metrics use the same ratio so check-to-crown distance is consistent.
+const GOAL_BAR_RATIO := 0.75
+
 # -------------------------------------------------------------------
 # READY
 # -------------------------------------------------------------------
 
 func _ready() -> void:
-	# Store original cell style for compact mode toggling
-	_original_cell_style = community_cell.get_theme_stylebox("panel")
-
 	# Store original LabelSettings for preview restore
 	_original_value_settings = community_value.label_settings
-	_original_goal_settings = community_goal_label.label_settings
 	_original_fund_settings = fund_value.label_settings
 
 	# Load role goals from Global
@@ -126,32 +104,39 @@ func _ready() -> void:
 	environment_role_goal = Global.environmentalist_goal
 	land_value_role_goal = Global.localFarmer_goal
 
-	# Set goals from Global (setters update goal labels using role goals above)
+	# Set goals from Global
 	community_goal = Global.community_goal
 	economy_goal = Global.economy_goal
 	environment_goal = Global.environment_goal
 	land_value_goal = Global.landvalue_goal
 
-	# Set initial goal labels (show both general and role goal)
-	community_goal_label.text = "/%d (%d)" % [community_goal, community_role_goal]
-	economy_goal_label.text = "/%d (%d)" % [economy_goal, economy_role_goal]
-	environment_goal_label.text = "/%d (%d)" % [environment_goal, environment_role_goal]
-	land_value_goal_label.text = "/%d (%d)" % [land_value_goal, land_value_role_goal]
+	# Create bonus zone overlays and goal dividers
+	community_overlay = _create_bonus_overlay(community_bar)
+	economy_overlay = _create_bonus_overlay(economy_bar)
+	environment_overlay = _create_bonus_overlay(environment_bar)
+	land_value_overlay = _create_bonus_overlay(land_value_bar)
 
-	# Create markers (white line at general goal position)
-	community_marker = _create_marker(community_bar, community_goal, community_role_goal)
-	economy_marker = _create_marker(economy_bar, economy_goal, economy_role_goal)
-	environment_marker = _create_marker(environment_bar, environment_goal, environment_role_goal)
-	land_value_marker = _create_marker(land_value_bar, land_value_goal, land_value_role_goal)
+	# Create goal markers (icon on bar + number above)
+	var check_color := COLOR_RED
+	var crown_color := Color("#B8860B")
 
-	# Position markers after layout is ready
-	_position_all_markers.call_deferred()
+	community_check_marker = _create_goal_marker(community_bar, "✓", str(community_goal), check_color)
+	community_crown_marker = _create_goal_marker(community_bar, "♛", str(community_role_goal), crown_color, 18)
+	economy_check_marker = _create_goal_marker(economy_bar, "✓", str(economy_goal), check_color)
+	economy_crown_marker = _create_goal_marker(economy_bar, "♛", str(economy_role_goal), crown_color, 18)
+	environment_check_marker = _create_goal_marker(environment_bar, "✓", str(environment_goal), check_color)
+	environment_crown_marker = _create_goal_marker(environment_bar, "♛", str(environment_role_goal), crown_color, 18)
+	land_value_check_marker = _create_goal_marker(land_value_bar, "✓", str(land_value_goal), check_color)
+	land_value_crown_marker = _create_goal_marker(land_value_bar, "♛", str(land_value_role_goal), crown_color, 18)
 
-	# Reposition markers on bar resize
-	community_bar.resized.connect(_position_all_markers)
-	economy_bar.resized.connect(_position_all_markers)
-	environment_bar.resized.connect(_position_all_markers)
-	land_value_bar.resized.connect(_position_all_markers)
+	# Position overlays/dividers/callouts after layout is ready
+	_position_all_overlays.call_deferred()
+
+	# Reposition on bar resize
+	community_bar.resized.connect(_position_all_overlays)
+	economy_bar.resized.connect(_position_all_overlays)
+	environment_bar.resized.connect(_position_all_overlays)
+	land_value_bar.resized.connect(_position_all_overlays)
 
 	# Initialize with Global values
 	_refresh_from_global()
@@ -260,15 +245,23 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 # INTERNAL HELPERS
 # -------------------------------------------------------------------
 
-func _update_metric(label: Label, bar: ProgressBar, value: int, goal: int, role_goal: int) -> void:
+static func _update_metric(label: Label, bar: ProgressBar, value: int, goal: int, role_goal: int) -> void:
 	label.text = str(value)
 
-	var percent := clampf(float(value) / float(role_goal), 0.0, 1.0) if role_goal > 0 else 0.0
-	bar.value = percent * 100.0
+	# Piecewise fill: 0→goal maps to 0→GOAL_BAR_RATIO, goal→role_goal maps to GOAL_BAR_RATIO→1.0
+	var bar_fill: float
+	if goal <= 0 or role_goal <= 0:
+		bar_fill = 0.0
+	elif value <= goal:
+		bar_fill = (float(value) / float(goal)) * GOAL_BAR_RATIO
+	else:
+		var bonus_frac := clampf(float(value - goal) / float(role_goal - goal), 0.0, 1.0)
+		bar_fill = GOAL_BAR_RATIO + bonus_frac * (1.0 - GOAL_BAR_RATIO)
+	bar.value = clampf(bar_fill, 0.0, 1.0) * 100.0
 
 	_update_bar_color(bar, value, goal)
 
-func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) -> void:
+static func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) -> void:
 	label.text = "$" + str(value)
 
 	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
@@ -276,11 +269,11 @@ func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) 
 
 	_update_bar_color_percent(bar, percent)
 
-func _update_bar_color(bar: ProgressBar, value: int, goal: int) -> void:
+static func _update_bar_color(bar: ProgressBar, value: int, goal: int) -> void:
 	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
 	_update_bar_color_percent(bar, percent)
 
-func _update_bar_color_percent(bar: ProgressBar, percent: float) -> void:
+static func _update_bar_color_percent(bar: ProgressBar, percent: float) -> void:
 	var color: Color
 
 	if percent <= 0.5:
@@ -302,93 +295,106 @@ func _update_bar_color_percent(bar: ProgressBar, percent: float) -> void:
 	bar.add_theme_stylebox_override("fill", fill_style)
 
 # -------------------------------------------------------------------
-# MARKER HELPERS
+# SEGMENTED BAR HELPERS
 # -------------------------------------------------------------------
 
-func _create_marker(bar: ProgressBar, general_goal: int, role_goal: int) -> ColorRect:
-	var marker := ColorRect.new()
-	marker.color = Color.WHITE
-	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.add_child(marker)
-	return marker
+func _create_bonus_overlay(bar: ProgressBar) -> Panel:
+	var overlay := Panel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.15)
+	style.corner_radius_top_right = 5
+	style.corner_radius_bottom_right = 5
+	style.corner_radius_top_left = 0
+	style.corner_radius_bottom_left = 0
+	overlay.add_theme_stylebox_override("panel", style)
+	overlay.z_index = 1
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(overlay)
+	return overlay
 
-func _position_marker(marker: ColorRect, bar: ProgressBar, general_goal: int, role_goal: int) -> void:
-	var ratio := float(general_goal) / float(role_goal)
-	var x_pos := ratio * bar.size.x
-	marker.position = Vector2(x_pos - 1.0, 0.0)
-	marker.size = Vector2(2.0, bar.size.y)
 
-func _position_all_markers() -> void:
-	_position_marker(community_marker, community_bar, community_goal, community_role_goal)
-	_position_marker(economy_marker, economy_bar, economy_goal, economy_role_goal)
-	_position_marker(environment_marker, environment_bar, environment_goal, environment_role_goal)
-	_position_marker(land_value_marker, land_value_bar, land_value_goal, land_value_role_goal)
+func _create_goal_marker(bar: ProgressBar, icon: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
+	# Icon label — sits on the bar
+	var icon_label := Label.new()
+	icon_label.text = icon
+	icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	icon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	icon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon_label.z_index = 3
+	var icon_settings := LabelSettings.new()
+	icon_settings.font_size = icon_font_size
+	icon_settings.font_color = color
+	icon_settings.outline_size = 3
+	icon_settings.outline_color = Color(0, 0, 0, 0.7)
+	icon_label.label_settings = icon_settings
+	bar.add_child(icon_label)
 
-# -------------------------------------------------------------------
-# COMPACT MODE
-# -------------------------------------------------------------------
+	# Number label — sits above the bar
+	var num_label := Label.new()
+	num_label.text = number
+	num_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	num_label.z_index = 3
+	var num_settings := LabelSettings.new()
+	num_settings.font_size = 12
+	num_settings.font_color = color
+	num_settings.outline_size = 2
+	num_settings.outline_color = Color(0, 0, 0, 0.6)
+	num_label.label_settings = num_settings
+	bar.add_child(num_label)
 
-func set_compact_mode(compact: bool) -> void:
-	if compact and _previewing:
-		var saved_card := _preview_card
-		clear_preview()
-		_preview_card = saved_card
-	elif not compact and _preview_card != null:
-		show_preview(_preview_card)
-	# Hide/show title
-	title_label.visible = !compact
+	bar.clip_contents = false
+	return [icon_label, num_label]
 
-	# Resize cells for compact/full mode
-	var cell_size = COMPACT_CELL_SIZE if compact else FULL_CELL_SIZE
-	community_cell.custom_minimum_size = cell_size
-	economy_cell.custom_minimum_size = cell_size
-	environment_cell.custom_minimum_size = cell_size
-	land_value_cell.custom_minimum_size = cell_size
+func _position_overlay(overlay: Panel, bar: ProgressBar, _general_goal: int, _role_goal: int) -> void:
+	# Overlay starts at the normalized goal position (consistent across all metrics)
+	var x_start := GOAL_BAR_RATIO * bar.size.x
+	overlay.position = Vector2(x_start, 0)
+	overlay.size = Vector2(bar.size.x - x_start, bar.size.y)
 
-	# Hide/show cell panel backgrounds in compact mode
-	var empty_style = StyleBoxEmpty.new()
-	if compact:
-		community_cell.add_theme_stylebox_override("panel", empty_style)
-		economy_cell.add_theme_stylebox_override("panel", empty_style)
-		environment_cell.add_theme_stylebox_override("panel", empty_style)
-		land_value_cell.add_theme_stylebox_override("panel", empty_style)
-	else:
-		community_cell.add_theme_stylebox_override("panel", _original_cell_style)
-		economy_cell.add_theme_stylebox_override("panel", _original_cell_style)
-		environment_cell.add_theme_stylebox_override("panel", _original_cell_style)
-		land_value_cell.add_theme_stylebox_override("panel", _original_cell_style)
+func _position_marker(marker: Array[Label], bar: ProgressBar, ratio: float) -> void:
+	var icon_label := marker[0]
+	var num_label := marker[1]
 
-	# Adjust spacing between metrics (more space in compact mode)
-	metrics_grid.add_theme_constant_override("v_separation", 8 if compact else 4)
+	# Ensure label sizes are computed even before first layout
+	var icon_size := icon_label.get_minimum_size()
+	if icon_label.size.length() > 0:
+		icon_size = icon_label.size
+	var num_size := num_label.get_minimum_size()
+	if num_label.size.length() > 0:
+		num_size = num_label.size
 
-	# Hide/show name labels, goal labels, and progress bars for each metric
-	community_name.visible = !compact
-	community_goal_label.visible = !compact
-	community_bar.visible = !compact
+	var bar_center_y := bar.size.y * 0.5
+	var x := ratio * bar.size.x
 
-	economy_name.visible = !compact
-	economy_goal_label.visible = !compact
-	economy_bar.visible = !compact
+	# Icon: centered on bar at the ratio position
+	icon_label.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
+	icon_label.position.x = clampf(icon_label.position.x, 0, bar.size.x - icon_size.x)
 
-	environment_name.visible = !compact
-	environment_goal_label.visible = !compact
-	environment_bar.visible = !compact
+	# Number: centered above the icon
+	var num_x := icon_label.position.x + icon_size.x * 0.5 - num_size.x * 0.5
+	num_x = clampf(num_x, 0, bar.size.x - num_size.x)
+	num_label.position = Vector2(num_x, -num_size.y)
 
-	land_value_name.visible = !compact
-	land_value_goal_label.visible = !compact
-	land_value_bar.visible = !compact
+func _position_all_overlays() -> void:
+	_position_overlay(community_overlay, community_bar, community_goal, community_role_goal)
+	_position_overlay(economy_overlay, economy_bar, economy_goal, economy_role_goal)
+	_position_overlay(environment_overlay, environment_bar, environment_goal, environment_role_goal)
+	_position_overlay(land_value_overlay, land_value_bar, land_value_goal, land_value_role_goal)
 
-	# Hide/show markers in compact mode
-	community_marker.visible = !compact
-	economy_marker.visible = !compact
-	environment_marker.visible = !compact
-	land_value_marker.visible = !compact
-
-	# Fund - hide name and bar but keep icon and value visible, never show panel
-	fund_cell.custom_minimum_size = cell_size
-	fund_cell.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	fund_name.visible = !compact
-	fund_bar.visible = !compact
+	# Check markers at GOAL_BAR_RATIO, crown markers at end (1.0) — consistent across all metrics
+	_position_marker(community_check_marker, community_bar, GOAL_BAR_RATIO)
+	_position_marker(community_crown_marker, community_bar, 1.0)
+	community_crown_marker[0].position.y -= 2
+	_position_marker(economy_check_marker, economy_bar, GOAL_BAR_RATIO)
+	_position_marker(economy_crown_marker, economy_bar, 1.0)
+	economy_crown_marker[0].position.y -= 2
+	_position_marker(environment_check_marker, environment_bar, GOAL_BAR_RATIO)
+	_position_marker(environment_crown_marker, environment_bar, 1.0)
+	environment_crown_marker[0].position.y -= 2
+	_position_marker(land_value_check_marker, land_value_bar, GOAL_BAR_RATIO)
+	_position_marker(land_value_crown_marker, land_value_bar, 1.0)
+	land_value_crown_marker[0].position.y -= 2
 
 # -------------------------------------------------------------------
 # METRIC PREVIEW
@@ -407,19 +413,19 @@ func show_preview(card_data: LandOptionCardData) -> void:
 
 	# Update the 4 main metrics
 	_apply_metric_preview(
-		community_value, community_goal_label, community_bar,
+		community_value, community_bar,
 		Global.community, comm_proj, community_goal, community_role_goal
 	)
 	_apply_metric_preview(
-		economy_value, economy_goal_label, economy_bar,
+		economy_value, economy_bar,
 		Global.economy, econ_proj, economy_goal, economy_role_goal
 	)
 	_apply_metric_preview(
-		environment_value, environment_goal_label, environment_bar,
+		environment_value, environment_bar,
 		Global.environment, env_proj, environment_goal, environment_role_goal
 	)
 	_apply_metric_preview(
-		land_value_value, land_value_goal_label, land_value_bar,
+		land_value_value, land_value_bar,
 		Global.landvalue, lv_proj, land_value_goal, land_value_role_goal
 	)
 
@@ -440,25 +446,29 @@ func show_preview(card_data: LandOptionCardData) -> void:
 
 
 func _apply_metric_preview(
-	value_label: Label, goal_label: Label, bar: ProgressBar,
+	value_label: Label, bar: ProgressBar,
 	current: int, projected: int, goal: int, role_goal: int
 ) -> void:
 	var delta := projected - current
 	var color := COLOR_GREEN if delta > 0 else (COLOR_RED if delta < 0 else COLOR_DEFAULT_LABEL)
 
-	# ValueLabel keeps default color, shows only the current value
-	value_label.text = str(current)
-
-	# GoalLabel gets the colored arrow + projected + delta
+	# Show current → projected (delta) in value label
 	var sign_str := "+" if delta > 0 else ""
-	goal_label.text = "→ %d (%s%d)" % [projected, sign_str, delta]
-	var goal_settings := _original_value_settings.duplicate() as LabelSettings
-	goal_settings.font_color = color
-	goal_label.label_settings = goal_settings
+	value_label.text = "%d → %d (%s%d)" % [current, projected, sign_str, delta]
+	var val_settings := _original_value_settings.duplicate() as LabelSettings
+	val_settings.font_color = color
+	value_label.label_settings = val_settings
 
-	# Bar fill based on role_goal, color based on general goal
-	var percent := clampf(float(projected) / float(role_goal), 0.0, 1.0) if role_goal > 0 else 0.0
-	bar.value = percent * 100.0
+	# Bar fill using piecewise mapping (same as _update_metric)
+	var bar_fill: float
+	if goal <= 0 or role_goal <= 0:
+		bar_fill = 0.0
+	elif projected <= goal:
+		bar_fill = (float(projected) / float(goal)) * GOAL_BAR_RATIO
+	else:
+		var bonus_frac := clampf(float(projected - goal) / float(role_goal - goal), 0.0, 1.0)
+		bar_fill = GOAL_BAR_RATIO + bonus_frac * (1.0 - GOAL_BAR_RATIO)
+	bar.value = clampf(bar_fill, 0.0, 1.0) * 100.0
 	_update_bar_color(bar, projected, goal)
 
 
@@ -466,23 +476,12 @@ func clear_preview() -> void:
 	_previewing = false
 	_preview_card = null
 
-	# Restore goal labels to "/goal (role_goal)" format
-	community_goal_label.text = "/%d (%d)" % [community_goal, community_role_goal]
-	economy_goal_label.text = "/%d (%d)" % [economy_goal, economy_role_goal]
-	environment_goal_label.text = "/%d (%d)" % [environment_goal, environment_role_goal]
-	land_value_goal_label.text = "/%d (%d)" % [land_value_goal, land_value_role_goal]
-
 	# Restore original shared LabelSettings (resets font colors)
 	community_value.label_settings = _original_value_settings
 	economy_value.label_settings = _original_value_settings
 	environment_value.label_settings = _original_value_settings
 	land_value_value.label_settings = _original_value_settings
 	fund_value.label_settings = _original_fund_settings
-
-	community_goal_label.label_settings = _original_goal_settings
-	economy_goal_label.label_settings = _original_goal_settings
-	environment_goal_label.label_settings = _original_goal_settings
-	land_value_goal_label.label_settings = _original_goal_settings
 
 	# Restore real values + progress bars
 	_refresh_from_global()
