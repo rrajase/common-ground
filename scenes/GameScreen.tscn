@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=33 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -63,18 +63,6 @@ border_width_bottom = 4
 border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_bottom_left = 10
 anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_btn"]
-bg_color = Color(1, 0.867, 0.502, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.2, 0.2, 0.2, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itox2"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -266,7 +254,7 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 426.0
+offset_left = 350.0
 offset_right = 639.0
 offset_bottom = 326.0
 grow_horizontal = 2
@@ -278,23 +266,6 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
-
-[node name="MetricToggleButton" type="Button" parent="Background/metricbox"]
-visible = false
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -139.5
-offset_top = 4.0
-offset_right = -92.5
-offset_bottom = 51.0
-grow_horizontal = 2
-pivot_offset = Vector2(17, 17)
-theme = ExtResource("2_1iofb")
-theme_override_styles/hover = SubResource("StyleBoxFlat_toggle_btn")
-text = ">"
 
 [node name="cardbox" type="Panel" parent="Background"]
 texture_filter = 1
@@ -399,41 +370,57 @@ offset_bottom = -6.0
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="comm_player" type="TextureRect" parent="Background/cardbox/players"]
+[node name="Comm" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("12_c6sp0")
-expand_mode = 1
+focus_mode = 0
+disabled = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("12_c6sp0")
+flat = true
+expand_icon = true
 
-[node name="env_player" type="TextureRect" parent="Background/cardbox/players"]
+[node name="Envi" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("13_5ro48")
-expand_mode = 1
+focus_mode = 0
+disabled = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("13_5ro48")
+flat = true
+expand_icon = true
 
-[node name="econ_player" type="TextureRect" parent="Background/cardbox/players"]
+[node name="Econ" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("14_pmwhp")
-expand_mode = 1
+focus_mode = 0
+disabled = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("14_pmwhp")
+flat = true
+expand_icon = true
 
-[node name="farmer_player" type="TextureRect" parent="Background/cardbox/players"]
+[node name="Farm" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("12_lk6j4")
-expand_mode = 1
+focus_mode = 0
+disabled = true
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+icon = ExtResource("12_lk6j4")
+flat = true
+expand_icon = true
 
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
 layout_mode = 0
