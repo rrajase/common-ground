@@ -225,6 +225,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
+	metrics_table.show_preview(card_data)
 	finalize_button.visible = true
 	finalize_button.disabled = false
 	cancel_button.visible = true
