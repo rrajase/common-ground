@@ -1,10 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://b1mn6vuhva7tl"]
+[gd_scene load_steps=11 format=3 uid="uid://b1mn6vuhva7tl"]
 
 [ext_resource type="Script" uid="uid://bliay4s61dc00" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_rfud5"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_uvqkm"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_w1k5d"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="4_yun1k"]
 [ext_resource type="Script" uid="uid://mk1fgos1f0aa" path="res://scenes/dice.gd" id="6_yun1k"]
 [ext_resource type="Texture2D" uid="uid://dhxddai4mv7ct" path="res://assets/dice/dice.png" id="7_w1k5d"]
 
@@ -117,12 +116,12 @@ metadata/_edit_use_anchors_ = true
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.7367188
-anchor_top = 0.84305555
+anchor_left = 0.75078124
+anchor_top = 0.8611111
 anchor_right = 0.9832465
 anchor_bottom = 0.9711419
 offset_bottom = 3.0517578e-05
-theme = ExtResource("4_yun1k")
+theme = ExtResource("4_w1k5d")
 theme_override_font_sizes/font_size = 40
 text = "Build Project"
 metadata/_edit_use_anchors_ = true

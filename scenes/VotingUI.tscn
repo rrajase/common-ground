@@ -1,18 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://ckakfenqtxc3v"]
+[gd_scene load_steps=5 format=3 uid="uid://ckakfenqtxc3v"]
 
 [ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="2_envi"]
-[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="3_econ"]
-[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="4_farm"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_omrl0"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_comm"]
-load_path = "res://.godot/imported/player-leader.png-991c97cd09c9bef330d46a41168f5c5d.ctex"
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omrl0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni6bt"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
 border_width_left = 2
 border_width_top = 2
@@ -26,64 +18,13 @@ corner_radius_bottom_left = 8
 
 [node name="VotingUI" type="Control"]
 visible = false
+z_index = 1001
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 script = ExtResource("1_script")
-
-[node name="player_box" type="Control" parent="."]
-anchors_preset = 0
-offset_left = 112.0
-offset_top = 80.0
-offset_right = 152.0
-offset_bottom = 120.0
-
-[node name="Farm" type="Button" parent="player_box"]
-layout_mode = 0
-offset_left = 1092.0
-offset_top = 555.0
-offset_right = 1152.0
-offset_bottom = 615.0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-icon = ExtResource("4_farm")
-flat = true
-expand_icon = true
-
-[node name="Econ" type="Button" parent="player_box"]
-layout_mode = 0
-offset_left = 1017.0
-offset_top = 555.0
-offset_right = 1077.0
-offset_bottom = 615.0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-icon = ExtResource("3_econ")
-flat = true
-expand_icon = true
-
-[node name="Envi" type="Button" parent="player_box"]
-layout_mode = 0
-offset_left = 942.0
-offset_top = 555.0
-offset_right = 1002.0
-offset_bottom = 615.0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-icon = ExtResource("2_envi")
-flat = true
-expand_icon = true
-
-[node name="Comm" type="Button" parent="player_box"]
-texture_filter = 1
-layout_mode = 0
-offset_left = 867.0
-offset_top = 555.0
-offset_right = 927.0
-offset_bottom = 615.0
-theme_override_styles/focus = SubResource("StyleBoxEmpty_1")
-icon = SubResource("CompressedTexture2D_comm")
-flat = true
-expand_icon = true
 
 [node name="option_buttons" type="Control" parent="."]
 anchors_preset = 0
@@ -146,25 +87,20 @@ autowrap_mode = 3
 
 [node name="goal_and_ability_panel" type="Panel" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 804.0
-offset_top = 446.0
-offset_right = 1136.0
-offset_bottom = 578.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_omrl0")
+offset_left = 819.0
+offset_top = 445.0
+offset_right = 1153.0
+offset_bottom = 584.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ni6bt")
 
 [node name="goal_and_ability" type="Label" parent="cast_vote_text/goal_and_ability_panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.102000006
-anchor_right = 0.934
-anchor_bottom = 0.85200006
-offset_left = -0.120010376
-offset_top = -0.05600071
-offset_right = 2.1759949
-offset_bottom = 10.943993
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 323.0
+offset_bottom = 128.0
 theme_override_fonts/font = ExtResource("10_font")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "Goal:
 Ability:"
 autowrap_mode = 2

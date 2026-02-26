@@ -178,6 +178,7 @@ func choose_player(role: Button) -> void:
 		voter = "Local Farmer"
 		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	highlight_player_icon(role.name)
 	# disable clicking players
 	#for player in players:
 		#player.disabled = true
