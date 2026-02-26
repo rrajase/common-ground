@@ -1,6 +1,6 @@
 [gd_scene load_steps=37 format=3 uid="uid://k4dn70uaxjp7"]
 
-[ext_resource type="Script" path="res://scripts/ui_how_to.gd" id="1_iou4i"]
+[ext_resource type="Script" uid="uid://dd1mcwyw7m4qp" path="res://scripts/ui_how_to.gd" id="1_iou4i"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="1_tw417"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="2_iou4i"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_o2b2f"]
@@ -270,7 +270,7 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 452.0
+offset_left = 350.0
 offset_right = 639.0
 offset_bottom = 326.0
 grow_horizontal = 2
@@ -284,6 +284,7 @@ offset_right = -8.0
 offset_bottom = -8.0
 
 [node name="MetricToggleButton" type="Button" parent="Background/metricbox"]
+visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 5

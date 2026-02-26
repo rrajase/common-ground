@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://qfxjmaeqtxk"]
+[gd_scene load_steps=24 format=3 uid="uid://qfxjmaeqtxk"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_u8aem"]
 [ext_resource type="Texture2D" uid="uid://cvaaptrheq35k" path="res://assets/cards/role_cards/comm.svg" id="2_lyl6f"]
@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="3_y5gi7"]
 [ext_resource type="Texture2D" uid="uid://dyhhsdcxdpaaq" path="res://assets/cards/role_cards/econ.svg" id="4_jit0k"]
 [ext_resource type="Texture2D" uid="uid://c2skqi0mcm20n" path="res://assets/cards/role_cards/env.svg" id="5_jx7a7"]
+[ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="7_uncom"]
+[ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="8_a6eys"]
+[ext_resource type="Texture2D" uid="uid://r2nxr1q430qa" path="res://assets/v1-pixel-art/player-env.png" id="9_46uwe"]
+[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="10_wmb8m"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_u8aem")
@@ -88,6 +92,23 @@ animations = [{
 "loop": true,
 "name": &"default",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_uncom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a6eys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_46uwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wmb8m")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 1.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lyl6f"]
@@ -108,6 +129,23 @@ animations = [{
 "loop": true,
 "name": &"default",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_wmb8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uncom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a6eys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_46uwe")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jit0k"]
@@ -128,6 +166,23 @@ animations = [{
 "loop": true,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_a6eys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_46uwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wmb8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uncom")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jx7a7"]
@@ -147,6 +202,23 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_46uwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wmb8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uncom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a6eys")
+}],
+"loop": true,
+"name": &"default2",
 "speed": 5.0
 }]
 
@@ -380,9 +452,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 
 [node name="player4" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel2"]
 position = Vector2(62.000004, 48.999992)
-scale = Vector2(0.4333499, 0.43334997)
 sprite_frames = SubResource("SpriteFrames_y5gi7")
-frame_progress = 0.51483595
+animation = &"default2"
 
 [node name="Panel3" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
@@ -398,9 +469,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 
 [node name="player3" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel3"]
 position = Vector2(64, 53)
-scale = Vector2(0.41428572, 0.41428572)
 sprite_frames = SubResource("SpriteFrames_lyl6f")
-frame_progress = 0.2207484
+animation = &"default2"
 
 [node name="Panel4" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
@@ -416,9 +486,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 
 [node name="player2" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel4"]
 position = Vector2(60, 57.999996)
-scale = Vector2(0.37573963, 0.37573963)
 sprite_frames = SubResource("SpriteFrames_jit0k")
-frame_progress = 0.7440063
+animation = &"default2"
 
 [node name="Panel5" type="Panel" parent="Panel/Panel/Panel2"]
 layout_mode = 1
@@ -433,6 +502,5 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
 
 [node name="player1" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel5"]
 position = Vector2(60, 51)
-scale = Vector2(0.41428572, 0.41428572)
 sprite_frames = SubResource("SpriteFrames_jx7a7")
-frame_progress = 0.026536288
+animation = &"default2"
