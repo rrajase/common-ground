@@ -1,24 +1,632 @@
 extends Control
 
+const MetricsHelper = preload("res://scripts/MetricsTable.gd")
 
-# Called when the node enters the scene tree for the first time.
+const METRIC_DEFS := [
+	{ "key": "comm", "name": "Community Well-Being",
+	  "icon_path": "res://assets/v1-pixel-art/icon-community.png",
+	  "bg": Color(0.851, 0.918, 0.996), "border": Color(0.204, 0.482, 0.902),
+	  "role_name": "Community Leader", "role_icon": "res://assets/v1-pixel-art/player-comm.png",
+	  "player_role_key": "Comm" },
+	{ "key": "env", "name": "Environment",
+	  "icon_path": "res://assets/v1-pixel-art/icon-environment.png",
+	  "bg": Color(0.914, 0.961, 0.855), "border": Color(0.078, 0.616, 0.165),
+	  "role_name": "Environmentalist", "role_icon": "res://assets/v1-pixel-art/player-env.png",
+	  "player_role_key": "Env" },
+	{ "key": "econ", "name": "Economy",
+	  "icon_path": "res://assets/v1-pixel-art/icon-economy.png",
+	  "bg": Color(0.980, 0.902, 0.749), "border": Color(0.890, 0.541, 0.086),
+	  "role_name": "Green Economist", "role_icon": "res://assets/v1-pixel-art/player-econ.png",
+	  "player_role_key": "Econ" },
+	{ "key": "lv", "name": "Farmer's Land Value",
+	  "icon_path": "res://assets/v1-pixel-art/icon-farmvalue.png",
+	  "bg": Color(0.969, 0.863, 0.863), "border": Color(0.678, 0.153, 0.153),
+	  "role_name": "Local Farmer", "role_icon": "res://assets/v1-pixel-art/player-farmer.png",
+	  "player_role_key": "Farm" },
+]
+
+const FUND_DEF := {
+	"bg": Color(0.941, 0.922, 0.871), "border": Color(0.522, 0.035, 0.035)
+}
+
+@onready var title_label := $Background/Content/TitleLabel
+@onready var subtitle_label := $Background/Content/SubtitleLabel
+@onready var metrics_panel := $Background/Content/MetricsPanel
+@onready var metrics_vbox := $Background/Content/MetricsPanel/PanelMargin/MetricsVBox
+@onready var start_button := $Background/Content/StartButton
+
+var _metric_rows: Array[Control] = []
+var _progress_bars: Array[Dictionary] = []
+var _bar_overlays: Array[Dictionary] = []
+
+# Hover card (unified popup below hovered metric row)
+var _hover_card: PanelContainer
+var _hover_card_tween: Tween
+var _hc_overall_icon: TextureRect
+var _hc_overall_icon_panel: PanelContainer
+var _hc_overall_check: Label
+var _hc_overall_label: Label
+var _hc_role_icon: TextureRect
+var _hc_role_crown: Label
+var _hc_role_label: Label
+var _hc_divider: ColorRect
+var _hc_player_icon: TextureRect
+var _hc_player_label: Label
+var _hc_ability_label: Label
+
+
 func _ready() -> void:
-	var commSum = get_node("Panel/Panel/Label7")
-	var envSum = get_node("Panel/Panel/Label8")
-	var landSum = get_node("Panel/Panel/Label9")
-	var econSum = get_node("Panel/Panel/Label10")
-	var fundSum = get_node("Panel/Panel/Label11")
-	
-	commSum.text = str(Global.community) + "/" + str(Global.community_goal)
-	envSum.text = str(Global.environment) + "/" + str(Global.environment_goal)
-	landSum.text = str(Global.landvalue) + "/" + str(Global.landvalue_goal)
-	econSum.text = str(Global.economy) + "/" + str(Global.economy_goal)
-	fundSum.text = str(Global.fund) + " coins"
+	title_label.text = "Round %d" % Global.current_round
+	_build_metric_rows()
+	_hover_card = _create_hover_card()
+	add_child(_hover_card)
+	_position_all_bar_extras.call_deferred()
+	_animate_entrance()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _find_player_for_role(role_key: String) -> int:
+	if Global.player1 == role_key: return 1
+	if Global.player2 == role_key: return 2
+	if Global.player3 == role_key: return 3
+	if Global.player4 == role_key: return 4
+	return 0
+
+
+func _build_metric_rows() -> void:
+	var values := {
+		"comm": {"v": Global.community, "g": Global.community_goal, "rg": Global.communityLeader_goal},
+		"env":  {"v": Global.environment, "g": Global.environment_goal, "rg": Global.environmentalist_goal},
+		"econ": {"v": Global.economy, "g": Global.economy_goal, "rg": Global.greenEconomist_goal},
+		"lv":   {"v": Global.landvalue, "g": Global.landvalue_goal, "rg": Global.localFarmer_goal},
+	}
+	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
+
+	for def in METRIC_DEFS:
+		var d = values[def["key"]]
+		var row = _create_metric_row(def, font, d["v"], d["g"], d["rg"])
+		metrics_vbox.add_child(row)
+		_metric_rows.append(row)
+		row.mouse_entered.connect(_show_hover_card.bind(def, d["v"], d["g"], d["rg"], row))
+		row.mouse_exited.connect(_hide_hover_card)
+
+	# Divider before fund
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(0, 2)
+	divider.color = Color(0.549, 0.251, 0.125, 0.35)
+	metrics_vbox.add_child(divider)
+	_metric_rows.append(divider)
+
+	# Fund row (no hover signals)
+	var fund_row = _create_fund_row(font)
+	metrics_vbox.add_child(fund_row)
+	_metric_rows.append(fund_row)
+
+
+func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role_goal: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(0, 52)
+	row.add_theme_constant_override("separation", 14)
+
+	# Icon in colored panel
+	var icon_panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = def["bg"]
+	sb.border_width_left = 2
+	sb.border_width_top = 2
+	sb.border_width_right = 2
+	sb.border_width_bottom = 2
+	sb.border_color = def["border"]
+	sb.corner_radius_top_left = 8
+	sb.corner_radius_top_right = 8
+	sb.corner_radius_bottom_right = 8
+	sb.corner_radius_bottom_left = 8
+	sb.content_margin_left = 4
+	sb.content_margin_top = 4
+	sb.content_margin_right = 4
+	sb.content_margin_bottom = 4
+	icon_panel.add_theme_stylebox_override("panel", sb)
+	icon_panel.custom_minimum_size = Vector2(42, 42)
+
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = Vector2(30, 30)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.texture = load(def["icon_path"])
+	icon.modulate = def["border"]
+	icon_panel.add_child(icon)
+	row.add_child(icon_panel)
+
+	# Name label
+	var name_lbl := Label.new()
+	name_lbl.text = def["name"]
+	name_lbl.add_theme_font_override("font", font)
+	name_lbl.add_theme_font_size_override("font_size", 28)
+	name_lbl.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2))
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(name_lbl)
+
+	# Value/Goal label
+	var val_lbl := Label.new()
+	val_lbl.text = "%d /%d" % [value, goal]
+	val_lbl.add_theme_font_override("font", font)
+	val_lbl.add_theme_font_size_override("font_size", 30)
+	val_lbl.add_theme_color_override("font_color", def["border"])
+	val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	val_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(val_lbl)
+
+	# Progress bar
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(180, 14)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.show_percentage = false
+	bar.clip_contents = false
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color(0.8, 0.8, 0.8)
+	bar_bg.corner_radius_top_left = 5
+	bar_bg.corner_radius_top_right = 5
+	bar_bg.corner_radius_bottom_left = 5
+	bar_bg.corner_radius_bottom_right = 5
+	bar.add_theme_stylebox_override("background", bar_bg)
+
+	# Piecewise fill: 0→goal = 0→75%, goal→role_goal = 75%→100%
+	var bar_fill: float
+	if goal <= 0 or role_goal <= 0:
+		bar_fill = 0.0
+	elif value <= goal:
+		bar_fill = (float(value) / float(goal)) * MetricsHelper.GOAL_BAR_RATIO
+	else:
+		var bonus_frac := clampf(float(value - goal) / float(role_goal - goal), 0.0, 1.0)
+		bar_fill = MetricsHelper.GOAL_BAR_RATIO + bonus_frac * (1.0 - MetricsHelper.GOAL_BAR_RATIO)
+	var target_val := clampf(bar_fill, 0.0, 1.0) * 100.0
+
+	bar.value = 0
+	MetricsHelper._update_bar_color(bar, value, goal)
+	_progress_bars.append({"bar": bar, "target": target_val})
+	row.add_child(bar)
+
+	# Bonus zone overlay (dark tint over bonus portion)
+	var overlay := Panel.new()
+	var overlay_style := StyleBoxFlat.new()
+	overlay_style.bg_color = Color(0, 0, 0, 0.15)
+	overlay_style.corner_radius_top_right = 5
+	overlay_style.corner_radius_bottom_right = 5
+	overlay_style.corner_radius_top_left = 0
+	overlay_style.corner_radius_bottom_left = 0
+	overlay.add_theme_stylebox_override("panel", overlay_style)
+	overlay.z_index = 1
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(overlay)
+
+	# Check marker (at general goal)
+	var check_color := MetricsHelper.COLOR_RED
+	var check_marker := _create_bar_marker(bar, "\u2713", str(goal), check_color)
+
+	# Crown marker (at role goal)
+	var crown_color := Color("#B8860B")
+	var crown_marker := _create_bar_marker(bar, "\u265B", str(role_goal), crown_color, 18)
+
+	_bar_overlays.append({
+		"bar": bar, "overlay": overlay,
+		"check": check_marker, "crown": crown_marker,
+	})
+
+	# Player avatar (small role icon at end of row)
+	var player_avatar := TextureRect.new()
+	player_avatar.custom_minimum_size = Vector2(32, 32)
+	player_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	player_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	player_avatar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	player_avatar.texture = load(def["role_icon"])
+	player_avatar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(player_avatar)
+
+	return row
+
+
+func _create_bar_marker(bar: ProgressBar, icon_text: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
+	var icon_label := Label.new()
+	icon_label.text = icon_text
+	icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	icon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	icon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon_label.z_index = 3
+	var icon_settings := LabelSettings.new()
+	icon_settings.font_size = icon_font_size
+	icon_settings.font_color = color
+	icon_settings.outline_size = 3
+	icon_settings.outline_color = Color(0, 0, 0, 0.7)
+	icon_label.label_settings = icon_settings
+	bar.add_child(icon_label)
+
+	var num_label := Label.new()
+	num_label.text = number
+	num_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	num_label.z_index = 3
+	var num_settings := LabelSettings.new()
+	num_settings.font_size = 15
+	num_settings.font_color = color
+	num_settings.outline_size = 2
+	num_settings.outline_color = Color(0, 0, 0, 0.6)
+	num_label.label_settings = num_settings
+	bar.add_child(num_label)
+
+	return [icon_label, num_label]
+
+
+func _position_all_bar_extras() -> void:
+	for info in _bar_overlays:
+		var bar: ProgressBar = info["bar"]
+		var overlay: Panel = info["overlay"]
+		var check: Array = info["check"]
+		var crown: Array = info["crown"]
+
+		# Overlay from GOAL_BAR_RATIO to end
+		var x_start := MetricsHelper.GOAL_BAR_RATIO * bar.size.x
+		overlay.position = Vector2(x_start, 0)
+		overlay.size = Vector2(bar.size.x - x_start, bar.size.y)
+
+		# Check at GOAL_BAR_RATIO, crown at 1.0
+		_position_bar_marker(check, bar, MetricsHelper.GOAL_BAR_RATIO)
+		_position_bar_marker(crown, bar, 1.0)
+		crown[0].position.y -= 2  # nudge crown icon up to center in bar
+
+		# Nudge number labels apart if they overlap
+		var check_num: Label = check[1]
+		var crown_num: Label = crown[1]
+		var check_right := check_num.position.x + check_num.size.x
+		var gap := 4.0
+		if check_right + gap > crown_num.position.x:
+			var mid := (check_num.position.x + crown_num.position.x + crown_num.size.x) * 0.5
+			check_num.position.x = mid - check_num.size.x - gap * 0.5
+			crown_num.position.x = mid + gap * 0.5
+			check_num.position.x = maxf(check_num.position.x, 0)
+			crown_num.position.x = minf(crown_num.position.x, bar.size.x - crown_num.size.x)
+
+
+func _position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -> void:
+	var icon_label: Label = marker[0]
+	var num_label: Label = marker[1]
+
+	var icon_size := icon_label.get_minimum_size()
+	if icon_label.size.length() > 0:
+		icon_size = icon_label.size
+	var num_size := num_label.get_minimum_size()
+	if num_label.size.length() > 0:
+		num_size = num_label.size
+
+	var bar_center_y := bar.size.y * 0.5
+	var x := ratio * bar.size.x
+
+	icon_label.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
+	icon_label.position.x = clampf(icon_label.position.x, 0, bar.size.x - icon_size.x)
+
+	var num_x := icon_label.position.x + icon_size.x * 0.5 - num_size.x * 0.5
+	num_x = clampf(num_x, 0, bar.size.x - num_size.x)
+	num_label.position = Vector2(num_x, -num_size.y)
+
+
+func _create_fund_row(font: Font) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(0, 52)
+	row.add_theme_constant_override("separation", 14)
+
+	# Icon in colored panel
+	var icon_panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = FUND_DEF["bg"]
+	sb.border_width_left = 2
+	sb.border_width_top = 2
+	sb.border_width_right = 2
+	sb.border_width_bottom = 2
+	sb.border_color = FUND_DEF["border"]
+	sb.corner_radius_top_left = 8
+	sb.corner_radius_top_right = 8
+	sb.corner_radius_bottom_right = 8
+	sb.corner_radius_bottom_left = 8
+	sb.content_margin_left = 4
+	sb.content_margin_top = 4
+	sb.content_margin_right = 4
+	sb.content_margin_bottom = 4
+	icon_panel.add_theme_stylebox_override("panel", sb)
+	icon_panel.custom_minimum_size = Vector2(42, 42)
+
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = Vector2(30, 30)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.texture = load("res://assets/v1-pixel-art/icon-fund.png")
+	icon.modulate = FUND_DEF["border"]
+	icon_panel.add_child(icon)
+	row.add_child(icon_panel)
+
+	# Name label
+	var name_lbl := Label.new()
+	name_lbl.text = "Community Fund"
+	name_lbl.add_theme_font_override("font", font)
+	name_lbl.add_theme_font_size_override("font_size", 28)
+	name_lbl.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2))
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(name_lbl)
+
+	# Value label
+	var val_lbl := Label.new()
+	val_lbl.text = "$%d" % Global.fund
+	val_lbl.add_theme_font_override("font", font)
+	val_lbl.add_theme_font_size_override("font_size", 30)
+	val_lbl.add_theme_color_override("font_color", FUND_DEF["border"])
+	val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	val_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(val_lbl)
+
+	return row
+
+
+func _animate_entrance() -> void:
+	# Hide everything initially
+	title_label.modulate.a = 0
+	subtitle_label.modulate.a = 0
+	metrics_panel.self_modulate.a = 0
+	start_button.modulate.a = 0
+	for row in _metric_rows:
+		row.modulate.a = 0
+
+	var tw := create_tween()
+
+	# 1. Title fades in
+	tw.tween_property(title_label, "modulate:a", 1.0, 0.3)
+	# 2. Subtitle fades in
+	tw.parallel().tween_property(subtitle_label, "modulate:a", 1.0, 0.25).set_delay(0.15)
+	# 3. Metrics panel background fades in
+	tw.parallel().tween_property(metrics_panel, "self_modulate:a", 1.0, 0.3).set_delay(0.25)
+	# 4. Each metric row fades in, staggered
+	for i in _metric_rows.size():
+		var row = _metric_rows[i]
+		tw.parallel().tween_property(row, "modulate:a", 1.0, 0.25) \
+			.set_delay(0.35 + 0.06 * i) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# 5. Progress bars fill up
+	var bar_start_delay := 0.35 + 0.06 * _metric_rows.size()
+	for i in _progress_bars.size():
+		var info = _progress_bars[i]
+		tw.parallel().tween_property(info["bar"], "value", info["target"], 0.5) \
+			.set_delay(bar_start_delay + 0.08 * i) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# 6. Button fades in last
+	tw.parallel().tween_property(start_button, "modulate:a", 1.0, 0.3) \
+		.set_delay(bar_start_delay + 0.3)
+
+
+# ── Hover card (unified popup below hovered metric row) ──────────────
+
+func _create_hover_card() -> PanelContainer:
+	var card := PanelContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.modulate.a = 0
+	card.z_index = 100
+
+	# Default panel style (border color updated dynamically per metric)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.992, 0.980, 0.902)
+	sb.border_width_left = 3
+	sb.border_width_top = 3
+	sb.border_width_right = 3
+	sb.border_width_bottom = 3
+	sb.border_color = Color(0.549, 0.251, 0.125)
+	sb.corner_radius_top_left = 14
+	sb.corner_radius_top_right = 14
+	sb.corner_radius_bottom_right = 14
+	sb.corner_radius_bottom_left = 14
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(3, 4)
+	sb.content_margin_left = 20
+	sb.content_margin_top = 14
+	sb.content_margin_right = 20
+	sb.content_margin_bottom = 14
+	card.add_theme_stylebox_override("panel", sb)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(vbox)
+
+	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
+
+	# Row 1: Overall goal  [metric_icon] "Overall Goal: 100"
+	var row1 := HBoxContainer.new()
+	row1.add_theme_constant_override("separation", 10)
+	row1.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(row1)
+
+	_hc_overall_icon_panel = PanelContainer.new()
+	_hc_overall_icon_panel.custom_minimum_size = Vector2(36, 36)
+	_hc_overall_icon_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row1.add_child(_hc_overall_icon_panel)
+
+	_hc_overall_icon = TextureRect.new()
+	_hc_overall_icon.custom_minimum_size = Vector2(28, 28)
+	_hc_overall_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_overall_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_overall_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_overall_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hc_overall_icon_panel.add_child(_hc_overall_icon)
+
+	_hc_overall_check = Label.new()
+	_hc_overall_check.text = "\u2713"
+	_hc_overall_check.add_theme_font_override("font", font)
+	_hc_overall_check.add_theme_font_size_override("font_size", 28)
+	_hc_overall_check.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_overall_check.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row1.add_child(_hc_overall_check)
+
+	_hc_overall_label = Label.new()
+	_hc_overall_label.add_theme_font_override("font", font)
+	_hc_overall_label.add_theme_font_size_override("font_size", 28)
+	_hc_overall_label.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
+	_hc_overall_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_overall_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row1.add_child(_hc_overall_label)
+
+	# Row 2: Role goal  [role_icon] "Community Leader Goal: 125"
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 10)
+	row2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(row2)
+
+	_hc_role_icon = TextureRect.new()
+	_hc_role_icon.custom_minimum_size = Vector2(36, 36)
+	_hc_role_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_role_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_role_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_role_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row2.add_child(_hc_role_icon)
+
+	_hc_role_crown = Label.new()
+	_hc_role_crown.text = "\u265b"
+	_hc_role_crown.add_theme_font_override("font", font)
+	_hc_role_crown.add_theme_font_size_override("font_size", 28)
+	_hc_role_crown.add_theme_color_override("font_color", Color("#B8860B"))
+	_hc_role_crown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_role_crown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row2.add_child(_hc_role_crown)
+
+	_hc_role_label = Label.new()
+	_hc_role_label.add_theme_font_override("font", font)
+	_hc_role_label.add_theme_font_size_override("font_size", 28)
+	_hc_role_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_role_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row2.add_child(_hc_role_label)
+
+	# Divider
+	_hc_divider = ColorRect.new()
+	_hc_divider.custom_minimum_size = Vector2(0, 2)
+	_hc_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(_hc_divider)
+
+	# Row 3: Player info  [role_icon] "Player 2 · 72/125 (58%)"
+	var row3 := HBoxContainer.new()
+	row3.add_theme_constant_override("separation", 10)
+	row3.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(row3)
+
+	_hc_player_icon = TextureRect.new()
+	_hc_player_icon.custom_minimum_size = Vector2(36, 36)
+	_hc_player_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_player_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_player_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_player_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row3.add_child(_hc_player_icon)
+
+	_hc_player_label = Label.new()
+	_hc_player_label.add_theme_font_override("font", font)
+	_hc_player_label.add_theme_font_size_override("font_size", 28)
+	_hc_player_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_player_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row3.add_child(_hc_player_label)
+
+	# Row 4: Ability status (indented to align with labels above)
+	var row4 := HBoxContainer.new()
+	row4.add_theme_constant_override("separation", 10)
+	row4.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(row4)
+
+	var ability_spacer := Control.new()
+	ability_spacer.custom_minimum_size = Vector2(36, 0)
+	ability_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row4.add_child(ability_spacer)
+
+	_hc_ability_label = Label.new()
+	_hc_ability_label.add_theme_font_override("font", font)
+	_hc_ability_label.add_theme_font_size_override("font_size", 26)
+	_hc_ability_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_ability_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row4.add_child(_hc_ability_label)
+
+	return card
+
+
+func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, row: Control) -> void:
+	var border_color: Color = def["border"]
+	var bg_color: Color = def["bg"]
+
+	# Update card border color to match metric
+	var sb: StyleBoxFlat = _hover_card.get_theme_stylebox("panel").duplicate()
+	sb.border_color = border_color
+	_hover_card.add_theme_stylebox_override("panel", sb)
+
+	# Row 1: Overall goal
+	_hc_overall_icon.texture = load(def["icon_path"])
+	_hc_overall_icon.modulate = border_color
+	_hc_overall_check.add_theme_color_override("font_color", Color("#E74C3C"))
+	_hc_overall_label.text = "Overall Goal: %d" % goal
+
+	var icon_sb := StyleBoxFlat.new()
+	icon_sb.bg_color = bg_color
+	icon_sb.border_width_left = 2
+	icon_sb.border_width_top = 2
+	icon_sb.border_width_right = 2
+	icon_sb.border_width_bottom = 2
+	icon_sb.border_color = border_color
+	icon_sb.corner_radius_top_left = 6
+	icon_sb.corner_radius_top_right = 6
+	icon_sb.corner_radius_bottom_right = 6
+	icon_sb.corner_radius_bottom_left = 6
+	icon_sb.content_margin_left = 3
+	icon_sb.content_margin_top = 3
+	icon_sb.content_margin_right = 3
+	icon_sb.content_margin_bottom = 3
+	_hc_overall_icon_panel.add_theme_stylebox_override("panel", icon_sb)
+
+	# Row 2: Role goal
+	_hc_role_icon.texture = load(def["role_icon"])
+	_hc_role_label.text = "%s Goal: %d" % [def["role_name"], role_goal]
+	_hc_role_label.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
+
+	# Divider color
+	_hc_divider.color = border_color.lerp(Color(0.5, 0.5, 0.5), 0.5)
+	_hc_divider.modulate.a = 0.4
+
+	# Row 3: Player info
+	var player_num := _find_player_for_role(def["player_role_key"])
+	var player_text := "Player %d" % player_num if player_num > 0 else "Unassigned"
+	var pct := 0
+	if role_goal > 0:
+		pct = int(float(value) / float(role_goal) * 100.0)
+	_hc_player_icon.texture = load(def["role_icon"])
+	_hc_player_label.text = "%s  \u00b7  %d/%d (%d%%)" % [player_text, value, role_goal, pct]
+	_hc_player_label.add_theme_color_override("font_color", border_color.lerp(Color(0.15, 0.15, 0.15), 0.3))
+
+	# Row 4: Ability status
+	var ability_used: bool = Global.used_ability.get(def["role_name"], false)
+	if ability_used:
+		_hc_ability_label.text = "\u2713 Ability used"
+		_hc_ability_label.add_theme_color_override("font_color", Color(0.4, 0.4, 0.4))
+	else:
+		_hc_ability_label.text = "\u26a1 Ability ready"
+		_hc_ability_label.add_theme_color_override("font_color", border_color.lerp(Color(0.2, 0.2, 0.2), 0.4))
+
+	# Position below the row, centered
+	var card_x := row.global_position.x + (row.size.x - _hover_card.size.x) * 0.5
+	var card_y := row.global_position.y + row.size.y + 6
+	_hover_card.position = Vector2(card_x, card_y)
+
+	# Fade in
+	if _hover_card_tween and _hover_card_tween.is_valid():
+		_hover_card_tween.kill()
+	_hover_card_tween = create_tween()
+	_hover_card_tween.tween_property(_hover_card, "modulate:a", 1.0, 0.15)
+
+
+func _hide_hover_card() -> void:
+	if _hover_card_tween and _hover_card_tween.is_valid():
+		_hover_card_tween.kill()
+	_hover_card_tween = create_tween()
+	_hover_card_tween.tween_property(_hover_card, "modulate:a", 0.0, 0.1)
 
 
 func start() -> void:
