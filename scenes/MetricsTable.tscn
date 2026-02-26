@@ -1,10 +1,13 @@
-[gd_scene load_steps=18 format=3 uid="uid://cay21kys4ak0k"]
+[gd_scene load_steps=17 format=3 uid="uid://cay21kys4ak0k"]
 
 [ext_resource type="Script" uid="uid://jmohys5jef12" path="res://scripts/MetricsTable.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="3_font_vt323"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="4_all_icons"]
-[ext_resource type="Texture2D" uid="uid://2beyegvqxdp6" path="res://assets/metric_icons/fund.png" id="8_fund_icon"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="3_qxqdf"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="5_gy881"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="6_v4l60"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="7_4le60"]
+[ext_resource type="Texture2D" uid="uid://ogm2uf2og00w" path="res://assets/v1-pixel-art/icon-fund.png" id="8_i6ui0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_panel_bg"]
 
@@ -56,22 +59,6 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_comm"]
-atlas = ExtResource("4_all_icons")
-region = Rect2(32, 32, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_econ"]
-atlas = ExtResource("4_all_icons")
-region = Rect2(16, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_env"]
-atlas = ExtResource("4_all_icons")
-region = Rect2(80, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_land"]
-atlas = ExtResource("4_all_icons")
-region = Rect2(16, 0, 16, 16)
 
 [node name="MetricsTable" type="Control"]
 layout_mode = 3
@@ -141,7 +128,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = SubResource("AtlasTexture_comm")
+texture = ExtResource("3_qxqdf")
 expand_mode = 1
 stretch_mode = 5
 
@@ -203,7 +190,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = SubResource("AtlasTexture_econ")
+texture = ExtResource("5_gy881")
 expand_mode = 1
 stretch_mode = 5
 
@@ -265,7 +252,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = SubResource("AtlasTexture_env")
+texture = ExtResource("6_v4l60")
 expand_mode = 1
 stretch_mode = 5
 
@@ -327,7 +314,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = SubResource("AtlasTexture_land")
+texture = ExtResource("7_4le60")
 expand_mode = 1
 stretch_mode = 5
 
@@ -387,7 +374,7 @@ modulate = Color(0.36078432, 0.050980393, 0.050980393, 1)
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("8_fund_icon")
+texture = ExtResource("8_i6ui0")
 expand_mode = 1
 stretch_mode = 5
 
