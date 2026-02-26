@@ -155,6 +155,8 @@ func _set_mouse_passthrough(node: Control) -> void:
 
 # --- Proposal Phase ---
 
+## Keeping Track of Full Name of Roles
+## Global Players are tracked with nickname of roles (see global.gd)
 const ROLE_NAMES := {
 	"Comm": "Community Leader",
 	"Econ": "Green Economist",
@@ -162,10 +164,12 @@ const ROLE_NAMES := {
 	"Farm": "Local Farmer",
 }
 
+## Keeping Track of Index of Roles
+## Icons are in a set order in the Game Screen
 const ROLE_IDX := {
 	"Comm": 0,
-	"Econ": 2,
 	"Env": 1,
+	"Econ": 2,
 	"Farm": 3,
 }
 
@@ -327,8 +331,11 @@ func _on_cancel_pressed() -> void:
 func _on_abstain_pressed() -> void:
 	var turn_mgr = get_node("../RoundManager/TurnManager")
 	var role_key = turn_mgr.current_player
+	
+	## If there are no proposals (everybody else abstained) and we are at the last player, you cannot abstain.
 	if not Global.proposals and role_key == Global.player4:
 		return
+		
 	# Reset proposal phase UI
 	_reset_player_icons()
 	proposal_detail.visible = false
@@ -340,6 +347,7 @@ func _on_abstain_pressed() -> void:
 	current_card_data = null
 	proposal_phase_active = false
 	top_text.visible = false
+	
 	# Advance to next turn (TurnManager's turn-ID guard handles the stale one-shot)
 	var round_mgr = get_node("../RoundManager")
 	round_mgr.turn_finished()

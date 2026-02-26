@@ -1,3 +1,7 @@
+'''
+Script for the individual role description scenes: community.tscn, economist.tscn, environmentalist.tscn, and farmer.tscn
+Simply codes functionality of "Back" button taking you back to general role description scene: description.tscn
+'''
 extends Node
 
 

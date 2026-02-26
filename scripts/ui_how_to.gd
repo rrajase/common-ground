@@ -1,5 +1,10 @@
+'''
+Script for the Game Screen Explanation Scene: UIHowTo.tscn
+Proceeds through different panels using the Next button
+'''
 extends Node2D
 
+# Get nodes of each individual information panel
 @onready var uiPanel1 = $Panel7
 @onready var uiPanel2 = $Panel8
 @onready var uiPanel3 = $Panel9
@@ -16,8 +21,10 @@ extends Node2D
 @onready var uiPanel13 = $Panel19
 @onready var uiPanel14 = $Panel20
 
+# Keep track of how many times we have hit Next
 var ui_page = 1
 
+# Start by making every panel invisible expect the first
 func _ready() -> void:
 	uiPanel1.visible = true
 	uiPanel2.visible = false
@@ -37,7 +44,9 @@ func _ready() -> void:
 	uiPanel13.visible = false
 	uiPanel14.visible = false
 		
+# When Next is pressed, make proper panel visible
 func _on_ui_pressed() -> void:
+	# First make every panel invisible
 	uiPanel1.visible = false
 	uiPanel2.visible = false
 	uiPanel3.visible = false
@@ -54,8 +63,10 @@ func _on_ui_pressed() -> void:
 	uiPanel13.visible = false
 	uiPanel14.visible = false
 	
+	# Move on to next panel
 	ui_page += 1
 	
+	# Display correct panel based on number of times Next has been pressed
 	if ui_page == 2:
 		uiPanel2.visible = true
 	elif ui_page == 3:
@@ -86,9 +97,10 @@ func _on_ui_pressed() -> void:
 		uiPanel13.visible = true
 	elif ui_page == 14:
 		uiPanel14.visible = true
+	# On last click, go back to How To Play Scene
 	elif ui_page == 15:
 		get_tree().change_scene_to_file("res://scenes/HowTo.tscn")
 
-
+# If the player clicks the "Read More" link, takes you to Game Instructions Google Document
 func _on_link_pressed() -> void:
 	OS.shell_open("https://docs.google.com/document/d/1f232gqxmmTmEvZ2wbfLgvkZtvo_-07R5fRLP-cGMDP8/edit?usp=sharing") 

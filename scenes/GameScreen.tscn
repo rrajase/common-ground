@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=34 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -377,8 +377,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
-disabled = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
 icon = ExtResource("12_c6sp0")
 flat = true
 expand_icon = true
@@ -390,8 +390,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
-disabled = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
 icon = ExtResource("13_5ro48")
 flat = true
 expand_icon = true
@@ -403,8 +403,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
-disabled = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
 icon = ExtResource("14_pmwhp")
 flat = true
 expand_icon = true
@@ -416,8 +416,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
-disabled = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = true
 icon = ExtResource("12_lk6j4")
 flat = true
 expand_icon = true

@@ -1,13 +1,20 @@
+'''
+Script for scenes/chosen.tscn
+The initial screen showing assigned roles, with options to procede or reassign
+'''
 extends Control
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	
+	## Getting the font for text
 	var font = load("res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf")
 	
+	## Generate a random number 1-24 to randomly assign each 4 roles
 	var n = randi_range(0,23)
+	
+	## Get the node of each player's icon and name
 	var player1 = get_node("Panel/Panel/Panel2/Panel5/Sprite2D")
 	var player1Lab = get_node("Panel/Panel/Panel2/Panel5/Label")
 	var player2 = get_node("Panel/Panel/Panel2/Panel4/Sprite2D")
@@ -23,11 +30,11 @@ func _ready() -> void:
 	player3Lab.add_theme_font_override("font", font)
 	player4Lab.add_theme_font_override("font", font)
 	
-	# Choose Player 1
+	# Based on RNG results, Assign Player 1
 	if n < 6:
-		Global.player1 = "Comm"
-		player1.texture = preload("res://assets/cards/role_cards/comm.svg")
-		player1Lab.text = "Community Leader"	
+		Global.player1 = "Comm" # Set Player 1's role globally
+		player1.texture = preload("res://assets/cards/role_cards/comm.svg") # Set Player 1's icon
+		player1Lab.text = "Community Leader" # Set the text of Player 1's name
 	elif n < 12:
 		Global.player1 = "Econ"
 		player1.texture = preload("res://assets/cards/role_cards/econ.svg")
@@ -41,11 +48,11 @@ func _ready() -> void:
 		player1.texture = preload("res://assets/cards/role_cards/farm.svg")
 		player1Lab.text = "Local Farmer"
 		
-	# Choose Player 2
+	# Based on RNG results, Assign Player 2
 	if n in [0,1,14,15,20,21]:
-		Global.player2 = "Econ"
-		player2.texture = preload("res://assets/cards/role_cards/econ.svg")
-		player2Lab.text = "Green Economist"
+		Global.player2 = "Econ" # Set Player 2's role globally
+		player2.texture = preload("res://assets/cards/role_cards/econ.svg")  # Set Player 2's icon
+		player2Lab.text = "Green Economist" # Set the text of Player 2's name
 	elif n in [2,3,8,9,22,23]:
 		Global.player2 = "Env"
 		player2.texture = preload("res://assets/cards/role_cards/env.svg")
@@ -59,11 +66,11 @@ func _ready() -> void:
 		player2.texture = preload("res://assets/cards/role_cards/comm.svg")
 		player2Lab.text = "Community Leader"
 		
-	# Choose Player 3
+	# Based on RNG results, Assign Player 3
 	if n in [0,5,6,11,19,21]:
-		Global.player3 = "Env"
-		player3.texture = preload("res://assets/cards/role_cards/env.svg")
-		player3Lab.text = "Environmentalist"
+		Global.player3 = "Env" # Set Player 3's role globally
+		player3.texture = preload("res://assets/cards/role_cards/env.svg") # Set Player 3's icon
+		player3Lab.text = "Environmentalist" # Set the text of Player 3's name
 	elif n in [1,3,7,9,13,15]:
 		Global.player3 = "Farm"
 		player3.texture = preload("res://assets/cards/role_cards/farm.svg")
@@ -77,11 +84,11 @@ func _ready() -> void:
 		player3.texture = preload("res://assets/cards/role_cards/econ.svg")
 		player3Lab.text = "Green Economist"
 		
-	# Choose Player 4
+	# Based on RNG results, Assign Player 4
 	if n in [0,2,6,8,12,14]:
-		Global.player4 = "Farm"
-		player4.texture = preload("res://assets/cards/role_cards/farm.svg")
-		player4Lab.text = "Local Farmer"
+		Global.player4 = "Farm" # Set Player 4's role globally
+		player4.texture = preload("res://assets/cards/role_cards/farm.svg") # Set Player 4's icon
+		player4Lab.text = "Local Farmer" # Set the text of Player 3's name
 	elif n in [9,11,15,17,21,23]:
 		Global.player4 = "Comm"
 		player4.texture = preload("res://assets/cards/role_cards/comm.svg")
@@ -102,7 +109,9 @@ func _process(delta: float) -> void:
 
 
 func _on_roll_again() -> void:
+	# If player's choose to roll again, change to previous scene
 	get_tree().change_scene_to_file("res://scenes/rolling.tscn")
 
 func on_play() -> void:
+	# Otherwise, proceed to role description scene
 	get_tree().change_scene_to_file("res://scenes/description.tscn")
