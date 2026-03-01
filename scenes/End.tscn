@@ -375,7 +375,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vujvw")
 
-[node name="comm_crown" type="Button" parent="Panel/crowns"]
+[node name="comm_crown" type="TextureRect" parent="Panel/crowns"]
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -387,10 +387,10 @@ offset_right = 100.0
 grow_vertical = 0
 size_flags_horizontal = 2
 size_flags_vertical = 8
-icon = ExtResource("8_oh7lv")
-flat = true
+texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/comm_crown"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -432,17 +432,7 @@ offset_bottom = 77.0
 grow_horizontal = 0
 texture = ExtResource("10_ohvto")
 
-[node name="Button" type="Button" parent="Panel/crowns/comm_crown/Panel2"]
-layout_mode = 0
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 30.0
-offset_bottom = 30.0
-theme = ExtResource("2_805va")
-theme_override_font_sizes/font_size = 30
-text = "X"
-
-[node name="env_crown" type="Button" parent="Panel/crowns"]
+[node name="env_crown" type="TextureRect" parent="Panel/crowns"]
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
@@ -452,10 +442,10 @@ offset_right = 364.0
 offset_bottom = 101.0
 size_flags_horizontal = 2
 size_flags_vertical = 4
-icon = ExtResource("8_oh7lv")
-flat = true
+texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/env_crown"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -498,17 +488,7 @@ offset_bottom = 77.0
 grow_horizontal = 0
 texture = ExtResource("11_f0sel")
 
-[node name="Button" type="Button" parent="Panel/crowns/env_crown/Panel2"]
-layout_mode = 0
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 30.0
-offset_bottom = 30.0
-theme = ExtResource("2_805va")
-theme_override_font_sizes/font_size = 30
-text = "X"
-
-[node name="econ_crown" type="Button" parent="Panel/crowns"]
+[node name="econ_crown" type="TextureRect" parent="Panel/crowns"]
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
@@ -518,8 +498,7 @@ offset_right = 575.0
 offset_bottom = 101.0
 size_flags_horizontal = 2
 size_flags_vertical = 4
-icon = ExtResource("8_oh7lv")
-flat = true
+texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/econ_crown"]
 layout_mode = 1
@@ -563,17 +542,7 @@ offset_bottom = 77.0
 grow_horizontal = 0
 texture = ExtResource("12_mh60m")
 
-[node name="Button2" type="Button" parent="Panel/crowns/econ_crown/Panel2"]
-layout_mode = 0
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 30.0
-offset_bottom = 30.0
-theme = ExtResource("2_805va")
-theme_override_font_sizes/font_size = 30
-text = "X"
-
-[node name="farmer_crown" type="Button" parent="Panel/crowns"]
+[node name="farmer_crown" type="TextureRect" parent="Panel/crowns"]
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -588,10 +557,10 @@ grow_horizontal = 0
 grow_vertical = 0
 size_flags_horizontal = 2
 size_flags_vertical = 4
-icon = ExtResource("8_oh7lv")
-flat = true
+texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/farmer_crown"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -633,16 +602,6 @@ offset_bottom = 77.0
 grow_horizontal = 0
 texture = ExtResource("11_d3ggx")
 
-[node name="Button" type="Button" parent="Panel/crowns/farmer_crown/Panel2"]
-layout_mode = 0
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 30.0
-offset_bottom = 30.0
-theme = ExtResource("2_805va")
-theme_override_font_sizes/font_size = 30
-text = "X"
-
 [node name="Button" type="Button" parent="Panel"]
 layout_mode = 1
 anchors_preset = 7
@@ -659,12 +618,12 @@ grow_vertical = 0
 theme = ExtResource("2_805va")
 text = "Play Again!"
 
-[connection signal="pressed" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]
-[connection signal="pressed" from="Panel/crowns/comm_crown/Panel2/Button" to="." method="onX"]
-[connection signal="pressed" from="Panel/crowns/env_crown" to="." method="pressEnvCrown"]
-[connection signal="pressed" from="Panel/crowns/env_crown/Panel2/Button" to="." method="onX"]
-[connection signal="pressed" from="Panel/crowns/econ_crown" to="." method="pressEconCrown"]
-[connection signal="pressed" from="Panel/crowns/econ_crown/Panel2/Button2" to="." method="onX"]
-[connection signal="pressed" from="Panel/crowns/farmer_crown" to="." method="pressFarmCrown"]
-[connection signal="pressed" from="Panel/crowns/farmer_crown/Panel2/Button" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/comm_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/env_crown" to="." method="pressEnvCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/env_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/econ_crown" to="." method="pressEconCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/econ_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/farmer_crown" to="." method="pressFarmCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/farmer_crown" to="." method="onX"]
 [connection signal="pressed" from="Panel/Button" to="." method="playAgain"]

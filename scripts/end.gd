@@ -1,12 +1,18 @@
+'''
+Script for the Game End Screen: End.tscn
+'''
+
 extends Control
 
+# Text for team winning/losing game
 var win = ["YOU WIN!","Good Job! \n\n Through your strategic planning,\nyou were able to improve the town\nto the required thresholds."]
 var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize all of your metrics.\nPlay again to try!"]
 
-@onready var commCrown: Button = $Panel/crowns/comm_crown
-@onready var envCrown: Button = $Panel/crowns/env_crown
-@onready var econCrown: Button = $Panel/crowns/econ_crown
-@onready var farmerCrown: Button = $Panel/crowns/farmer_crown
+# Get nodes of crowns and individual win labels
+@onready var commCrown: TextureRect = $Panel/crowns/comm_crown
+@onready var envCrown: TextureRect = $Panel/crowns/env_crown
+@onready var econCrown: TextureRect = $Panel/crowns/econ_crown
+@onready var farmerCrown: TextureRect = $Panel/crowns/farmer_crown
 
 @onready var commLabel: Panel = $Panel/crowns/comm_crown/Panel2
 @onready var envLabel: Panel = $Panel/crowns/env_crown/Panel2
@@ -28,7 +34,7 @@ func _ready() -> void:
 	econSum.text = str(Global.economy) + "/" + str(Global.economy_goal)
 	fundSum.text = str(Global.fund) + " coins"
 	
-	# Decide game and role win results
+	# Start with each individual win as invisible
 	commCrown.visible = false
 	envCrown.visible = false
 	econCrown.visible = false
@@ -39,17 +45,13 @@ func _ready() -> void:
 	econLabel.visible = false
 	farmerLabel.visible = false
 	
-	# var community_goal = 25
-	# var economy_goal = 25
-	# var environment_goal = 25
-	# var landvalue_goal = 60
+	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
+		# Display win text
 		get_node("Panel/Label3").text = win[0]
 		get_node("Panel/Label2").text = win[1]
-		#var communityLeader_goal = 30
-		#var greenEconomist_goal = 30
-		#var environmentalist_goal = 30
-		#var localFarmer_goal = 60
+		
+		# Display individual wins
 		if Global.community >= Global.communityLeader_goal:
 			commCrown.visible = true
 		if Global.economy >= Global.greenEconomist_goal:
@@ -59,13 +61,51 @@ func _ready() -> void:
 		if Global.landvalue >= Global.localFarmer_goal:
 			farmerCrown.visible = true
 	else:
+		# Display lose text, individual wins not possible
 		get_node("Panel/Label3").text = lose[0]
 		get_node("Panel/Label2").text = lose[1]
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	# Add pulsing animation for each crown
+	
+	# Create Tween Objects
+	var commTween = get_tree().create_tween()
+	var envTween = get_tree().create_tween()
+	var econTween = get_tree().create_tween()
+	var farmTween = get_tree().create_tween()
+	
+	# Pulse out
+	commTween.tween_property(commCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
+	envTween.tween_property(envCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
+	econTween.tween_property(econCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
+	farmTween.tween_property(farmerCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
+	
+	await get_tree().create_timer(0.4).timeout # wait for animation
+	
+	# Reset each tween object
+	commTween.kill()
+	envTween.kill()
+	econTween.kill()	
+	farmTween.kill()
+	commTween = get_tree().create_tween()
+	envTween = get_tree().create_tween()
+	econTween = get_tree().create_tween()
+	farmTween = get_tree().create_tween()
+	
+	# Pulse in
+	commTween.tween_property(commCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
+	envTween.tween_property(envCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
+	econTween.tween_property(econCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
+	farmTween.tween_property(farmerCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
+	
+	await get_tree().create_timer(0.4).timeout # wait for animation
+	
+	# Reset each tween object
+	commTween.kill()
+	envTween.kill()
+	econTween.kill()
+	farmTween.kill()
 
 
 func playAgain() -> void:
@@ -106,9 +146,10 @@ func playAgain() -> void:
 	Global.double_environment = false
 	Global.halve_cost = false
 	
+	# GO back to Main Menu
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
-
+# Show individual labels when each crown is hovered over
 func pressCommCrown() -> void:
 	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\n\nYou prioritized your community\nand improved their metrics to \n"+str(Global.community)+"/"+str(Global.communityLeader_goal)
 	commLabel.visible = true
@@ -139,7 +180,6 @@ func pressFarmCrown() -> void:
 	commLabel.visible = false
 	envLabel.visible = false
 	econLabel.visible = false
-
 
 func onX() -> void:
 	commLabel.visible = false
