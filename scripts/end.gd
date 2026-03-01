@@ -64,48 +64,51 @@ func _ready() -> void:
 		# Display lose text, individual wins not possible
 		get_node("Panel/Label3").text = lose[0]
 		get_node("Panel/Label2").text = lose[1]
+	
+	
+	# Animate crowns
+	while true:
+		# Create Tween Objects
+		var commTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		var envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		var econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		var farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		
+		# Pulse out
+		commTween.tween_property(commCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		envTween.tween_property(envCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		econTween.tween_property(econCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		farmTween.tween_property(farmerCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		
+		await get_tree().create_timer(0.5).timeout # wait for animation
+		
+		# Reset each tween object
+		commTween.kill()
+		envTween.kill()
+		econTween.kill()	
+		farmTween.kill()
+		commTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		
+		# Pulse in
+		commTween.tween_property(commCrown, "scale", Vector2.ONE, 0.4) # get smaller
+		envTween.tween_property(envCrown, "scale", Vector2.ONE, 0.4) # get smaller
+		econTween.tween_property(econCrown, "scale", Vector2.ONE, 0.4) # get smaller
+		farmTween.tween_property(farmerCrown, "scale", Vector2.ONE, 0.4) # get smaller
+		
+		await get_tree().create_timer(0.5).timeout # wait for animation
+		
+		# Reset each tween object
+		commTween.kill()
+		envTween.kill()
+		econTween.kill()
+		farmTween.kill()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	# Add pulsing animation for each crown
-	
-	# Create Tween Objects
-	var commTween = get_tree().create_tween()
-	var envTween = get_tree().create_tween()
-	var econTween = get_tree().create_tween()
-	var farmTween = get_tree().create_tween()
-	
-	# Pulse out
-	commTween.tween_property(commCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
-	envTween.tween_property(envCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
-	econTween.tween_property(econCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
-	farmTween.tween_property(farmerCrown, "scale", Vector2(1.5,1.5), 0.4) # get bigger 
-	
-	await get_tree().create_timer(0.4).timeout # wait for animation
-	
-	# Reset each tween object
-	commTween.kill()
-	envTween.kill()
-	econTween.kill()	
-	farmTween.kill()
-	commTween = get_tree().create_tween()
-	envTween = get_tree().create_tween()
-	econTween = get_tree().create_tween()
-	farmTween = get_tree().create_tween()
-	
-	# Pulse in
-	commTween.tween_property(commCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
-	envTween.tween_property(envCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
-	econTween.tween_property(econCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
-	farmTween.tween_property(farmerCrown, "scale", Vector2(0.75,0.75), 0.4) # get smaller
-	
-	await get_tree().create_timer(0.4).timeout # wait for animation
-	
-	# Reset each tween object
-	commTween.kill()
-	envTween.kill()
-	econTween.kill()
-	farmTween.kill()
+	pass
 
 
 func playAgain() -> void:

@@ -381,7 +381,7 @@ offset_bottom = -6.0
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="Comm" type="Button" parent="Background/cardbox/players"]
+[node name="Player1" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -394,7 +394,7 @@ icon = ExtResource("12_c6sp0")
 flat = true
 expand_icon = true
 
-[node name="Envi" type="Button" parent="Background/cardbox/players"]
+[node name="Player2" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -407,7 +407,7 @@ icon = ExtResource("13_5ro48")
 flat = true
 expand_icon = true
 
-[node name="Econ" type="Button" parent="Background/cardbox/players"]
+[node name="Player3" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -420,7 +420,7 @@ icon = ExtResource("14_pmwhp")
 flat = true
 expand_icon = true
 
-[node name="Farm" type="Button" parent="Background/cardbox/players"]
+[node name="Player4" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2

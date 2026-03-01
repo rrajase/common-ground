@@ -38,6 +38,10 @@ const COMPACT_HEIGHT: float = 220.0
 # Cardbox nodes
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_players = get_node("Background/cardbox/players")
+@onready var cardbox_player1 = get_node("Background/cardbox/players/Player1")
+@onready var cardbox_player2 = get_node("Background/cardbox/players/Player2")
+@onready var cardbox_player3 = get_node("Background/cardbox/players/Player3")
+@onready var cardbox_player4 = get_node("Background/cardbox/players/Player4")
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
@@ -66,6 +70,13 @@ var card_resources: Array = [
 	preload("res://assets/cards/option_cards/data/WetlandRestoration.tres"),
 ]
 
+## Keeping Track of Role Icons
+const ROLE_ICONS := [
+	"res://assets/v1-pixel-art/player-comm.png",
+	"res://assets/v1-pixel-art/player-econ.png",
+	"res://assets/v1-pixel-art/player-env.png",
+	"res://assets/v1-pixel-art/player-farmer.png",
+]
 
 func _ready() -> void:
 	# Hide timer initially
@@ -90,6 +101,22 @@ func _ready() -> void:
 	populate_mini_cardbox()
 	populate_extended_cardbox()
 	
+	# Set player icons
+	# Can't directly reference dictionary with non-const player name variable 
+	var players = [Global.player1, Global.player2, Global.player3, Global.player4]
+	var icons = [cardbox_player1, cardbox_player2, cardbox_player3, cardbox_player4]
+	
+	# Check player name and assign icon accordingly
+	for p in range(len(players)):
+		if players[p] == "Comm":
+			icons[p].icon = preload(ROLE_ICONS[0])
+		elif players[p] == "Econ":
+			icons[p].icon = preload(ROLE_ICONS[1])
+		elif players[p] == "Env":
+			icons[p].icon = preload(ROLE_ICONS[2])
+		else:
+			icons[p].icon = preload(ROLE_ICONS[3])			
+		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
 
@@ -172,15 +199,6 @@ const ROLE_NAMES := {
 	"Farm": "Local Farmer",
 }
 
-## Keeping Track of Index of Roles
-## Icons are in a set order in the Game Screen
-const ROLE_IDX := {
-	"Comm": 0,
-	"Env": 1,
-	"Econ": 2,
-	"Farm": 3,
-}
-
 var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
@@ -190,7 +208,6 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
-	player_index = ROLE_IDX.get(player_name, player_name)
 	if display_name != "":
 		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location." % [role_colors[display_name], display_name]
 	else:
@@ -199,13 +216,13 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
-	if player_index == 0:
+	if player_name == "Comm":
 		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif player_index == 1:
+	elif player_name == "Env":
 		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif player_index == 2:
+	elif player_name == "Econ":
 		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
 	else:
