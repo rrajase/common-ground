@@ -79,12 +79,6 @@ func _ready() -> void:
 	# Button visibility
 	end_game_btn.visible = false
 	next_round_btn.visible = true
-	
-	# end game if we have no more round OR we run out of funds
-	#TODO: indicate to player if they ran out of money at end screen
-	if Global.current_round == Global.MAX_ROUNDS || Global.fund < 5:
-		next_round_btn.visible = false
-		end_game_btn.visible = true
 
 	# Track winner
 	Global.chosen.append(Global.winner)
@@ -216,6 +210,12 @@ func _ready() -> void:
 		@warning_ignore("integer_division")
 		win.env = win.env / 2
 		Global.double_environment = false
+	
+	# end game if we have no more round OR we run out of funds
+	#TODO: indicate to player if they ran out of money at end screen
+	if Global.current_round == Global.MAX_ROUNDS || Global.fund < 5:
+		next_round_btn.visible = false
+		end_game_btn.visible = true
 
 # -------------------------------------------------------------------
 # BUILD METRIC ROWS (for column panels — icon + name + value per row)

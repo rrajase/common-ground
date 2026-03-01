@@ -4,6 +4,7 @@ extends Node2D
 
 var current_layers_under_card
 var initial_pos = Vector2.ZERO
+var last_snapped_pos = Vector2.ZERO
 var dragged_card = null
 var _original_scale = Vector2.ONE
 var _lift_tween: Tween = null
@@ -16,24 +17,37 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if dragged_card and grid_manager:
-		var mouse_pos = get_global_mouse_position()
+	if not dragged_card or not grid_manager:
+		return
+	
+	var mouse_pos = get_global_mouse_position()
+	dragged_card.global_position = mouse_pos
+	
+	# check grid layers below the dragged card
+	current_layers_under_card = grid_manager.get_layers_under_card(dragged_card)
+	var valid = false
+	var snapped_pos = mouse_pos
+	
+	if current_layers_under_card.size() == 1:
+		var layer = current_layers_under_card[0]
+		# see if snapped position is valid
+		snapped_pos = grid_manager._get_snapped_global_position(layer, dragged_card)
+		
+		# swap position with snapped position to see if snapped position is valid
+		var original_pos = dragged_card.global_position
+		dragged_card.global_position = snapped_pos
+		valid = grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card)
+		dragged_card.global_position = original_pos
+
+	if valid:
+		last_snapped_pos = snapped_pos
+		dragged_card.global_position = snapped_pos
+		if dragged_card.sprite:
+			dragged_card.sprite.modulate = Color(1,1,1)
+	else:
 		dragged_card.global_position = mouse_pos
-		
-		# check grid layers below the dragged card
-		current_layers_under_card = grid_manager.get_layers_under_card(dragged_card)
-		
-		# snap the card to the nearest grid cell if possible
-		if grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
-			var layer = current_layers_under_card[0]
-			grid_manager.snap_to_layer_grid(layer, dragged_card)
-			
-			# Tint card color based on validity
-			if dragged_card.sprite:
-				dragged_card.sprite.modulate = Color(1,1,1)
-		else:
-			if dragged_card.sprite:
-				dragged_card.sprite.modulate = Color(1, 0.5, 0.5)
+		if dragged_card.sprite:
+			dragged_card.sprite.modulate = Color(1, 0.5, 0.5)
 			
 func _input(event: InputEvent):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -61,6 +75,7 @@ func try_drop_card():
 	if not grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
 		# Invalid — rubber-band snap-back
 		var card = dragged_card
+		
 		card.locked = true  # prevent re-grab during animation
 		var tween = card.create_tween()
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -73,11 +88,20 @@ func try_drop_card():
 		tween.tween_callback(func(): card.locked = false)
 		print("Invalid placement")
 	else:
+		# change color and snap to grid
+		var card = dragged_card
+		
+		# snap to grid on previous position
+		card.global_position = last_snapped_pos
+		
+		if card.sprite:
+			dragged_card.sprite.modulate = Color(1,1,1)
+		#grid_manager.snap_to_layer_grid(current_layers_under_card[0], card)
+			
 		# emit land type to be caught by game screen
 		var land_type = grid_manager.get_land_type(current_layers_under_card)
 		current_land_type.emit(land_type)
 		# Valid placement — play bounce
-		var card = dragged_card
 		card.scale = _original_scale * 0.8
 		var tween = card.create_tween()
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

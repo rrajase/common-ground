@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dtjqg2epn3uk7"]
 
-[ext_resource type="Script" uid="uid://b8ynldn74telb" path="res://scripts/BoardIcon.gd" id="1_3m7sm"]
+[ext_resource type="Script" uid="uid://qlhlkevd8vni" path="res://scripts/BoardIcon.gd" id="1_3m7sm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ntxh"]
 

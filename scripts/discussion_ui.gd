@@ -329,7 +329,7 @@ func _confirm_position_edit() -> void:
 		return
 
 	# Validate new placement
-	if _editing_card_data and not grid_scene.is_card_placement_valid(node, _editing_card_data):
+	if node and not grid_scene.is_card_placement_valid(node):
 		# Invalid placement — stay in edit mode
 		return
 
