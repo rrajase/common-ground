@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=36 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="18_fk3qu"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/orange-white-button.tres" id="21_qgxpl"]
+[ext_resource type="StyleBox" uid="uid://c0au8u7tdsoqq" path="res://assets/themes/Exposition.tres" id="22_gl8f2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -381,7 +383,7 @@ offset_bottom = -6.0
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="Comm" type="Button" parent="Background/cardbox/players"]
+[node name="Player1" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -394,7 +396,7 @@ icon = ExtResource("12_c6sp0")
 flat = true
 expand_icon = true
 
-[node name="Envi" type="Button" parent="Background/cardbox/players"]
+[node name="Player2" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -407,7 +409,7 @@ icon = ExtResource("13_5ro48")
 flat = true
 expand_icon = true
 
-[node name="Econ" type="Button" parent="Background/cardbox/players"]
+[node name="Player3" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -420,7 +422,7 @@ icon = ExtResource("14_pmwhp")
 flat = true
 expand_icon = true
 
-[node name="Farm" type="Button" parent="Background/cardbox/players"]
+[node name="Player4" type="Button" parent="Background/cardbox/players"]
 texture_filter = 1
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
@@ -616,6 +618,36 @@ offset_bottom = 2056.0
 grow_horizontal = 1
 grow_vertical = 1
 
+[node name="Objective" type="RichTextLabel" parent="."]
+offset_left = 200.0
+offset_top = 210.0
+offset_right = 1076.5
+offset_bottom = 621.0
+theme = ExtResource("21_qgxpl")
+theme_override_styles/normal = ExtResource("22_gl8f2")
+bbcode_enabled = true
+text = "[color=black]Achieve your personal goal by the end of [color=brown]four rounds[/color]. However, keep a careful eye on all of the metrics! If any of them are [color=brown]below 100[/color] at the end of the game, then [color=brown]everybody loses! [/color]
+Also, watch out for [color=brown]floods, droughts, and heatwaves!"
+autowrap_mode = 2
+autowrap_trim_flags = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="Objective"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -205.5
+offset_top = -95.0
+offset_right = -58.5
+offset_bottom = -21.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Start"
+
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
 texture_filter = 1
@@ -731,4 +763,5 @@ size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
+[connection signal="pressed" from="Objective/Start" to="." method="_on_start"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]
