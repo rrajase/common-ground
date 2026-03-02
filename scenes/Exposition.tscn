@@ -43,7 +43,9 @@ grow_vertical = 2
 theme = ExtResource("2_ws1qh")
 theme_override_styles/normal = ExtResource("3_plfbl")
 bbcode_enabled = true
-text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.\\n\\nHowever, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
+text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.
+
+However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
 autowrap_mode = 2
 autowrap_trim_flags = 0
 horizontal_alignment = 1
