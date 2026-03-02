@@ -38,12 +38,17 @@ const COMPACT_HEIGHT: float = 220.0
 # Cardbox nodes
 @onready var cardbox = get_node("Background/cardbox")
 @onready var cardbox_players = get_node("Background/cardbox/players")
+@onready var cardbox_player1 = get_node("Background/cardbox/players/Player1")
+@onready var cardbox_player2 = get_node("Background/cardbox/players/Player2")
+@onready var cardbox_player3 = get_node("Background/cardbox/players/Player3")
+@onready var cardbox_player4 = get_node("Background/cardbox/players/Player4")
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false
+var extended_cardbox_shown = false
 
 # Proposal phase state
 var current_board_icon: Node2D = null
@@ -66,8 +71,18 @@ var card_resources: Array = [
 	preload("res://assets/cards/option_cards/data/WetlandRestoration.tres"),
 ]
 
+## Keeping Track of Role Icons
+const ROLE_ICONS := [
+	"res://assets/v1-pixel-art/player-comm.png",
+	"res://assets/v1-pixel-art/player-econ.png",
+	"res://assets/v1-pixel-art/player-env.png",
+	"res://assets/v1-pixel-art/player-farmer.png",
+]
 
 func _ready() -> void:
+	# Hide objective
+	$Objective.visible = false
+	
 	# Hide timer initially
 	discussion_timer.visible = false
 
@@ -90,6 +105,26 @@ func _ready() -> void:
 	populate_mini_cardbox()
 	populate_extended_cardbox()
 	
+	# Set player icons
+	# Can't directly reference dictionary with non-const player name variable 
+	var players = [Global.player1, Global.player2, Global.player3, Global.player4]
+	var icons = [cardbox_player1, cardbox_player2, cardbox_player3, cardbox_player4]
+	
+	# Check player name and assign icon + name accordingly
+	for p in range(len(players)):
+		if players[p] == "Comm":
+			icons[p].icon = preload(ROLE_ICONS[0])
+			icons[p].name = "Comm"
+		elif players[p] == "Econ":
+			icons[p].icon = preload(ROLE_ICONS[1])
+			icons[p].name = "Econ"
+		elif players[p] == "Env":
+			icons[p].icon = preload(ROLE_ICONS[2])
+			icons[p].name = "Envi"
+		else:
+			icons[p].icon = preload(ROLE_ICONS[3])	
+			icons[p].name = "Farm"		
+		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
 
@@ -126,7 +161,17 @@ func populate_mini_cardbox() -> void:
 		_set_mouse_passthrough(mini_project_card)
 		# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
 		mini_project_card.pressed.connect(_on_mini_card_pressed.bind(i))
-	
+		
+		var card_base = mini_project_card.get_node("cardBase")
+		var cost_circle = card_base.get_node("costCircle")
+		
+		# disable and color card out if it is not affordable
+		if card_data.cost > Global.fund:
+			mini_project_card.disabled = true
+			update_card_affordability(card_base, Color(0.6, 0.6, 0.6), false)
+			update_card_affordability(cost_circle, Color(1, 0.2, 0.2), true)
+			cost_label.add_theme_color_override("font_color", Color(1, 0.2, 0.2))
+			
 func populate_extended_cardbox() -> void:
 	# Populate ProjectCards in ExtendedCardbox from card_resources
 	var extended_card_container = $extendedCardbox/MarginContainer/ScrollContainer/GridContainer
@@ -173,6 +218,16 @@ func populate_extended_cardbox() -> void:
 			_set_mouse_passthrough(card)
 			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
 			card.pressed.connect(_on_extended_card_pressed.bind(i))
+			
+			var card_base = card.get_node("cardBase")
+			var cost_circle = card_base.get_node("costCircle")
+			var cost_label = cost_circle.get_node("costLabel")
+			# disable and color card out if it is not affordable
+			if card_data.cost > Global.fund:
+				card.disabled = true
+				update_card_affordability(card_base, Color(0.6, 0.6, 0.6), false)
+				update_card_affordability(cost_circle, Color(0.7, 0.2, 0.1), true)
+				cost_label.add_theme_color_override("font_color", Color(0.7, 0.2, 0.1))
 
 func _set_mouse_passthrough(node: Control) -> void:
 	for child in node.get_children():
@@ -186,6 +241,15 @@ func highlight_image(img: TextureRect) -> void:
 		var rect = Rect2(Vector2.ZERO, img.size)
 		img.draw_rect(rect, "#810E0E", false, 3))
 	
+func update_card_affordability(card, color, border):
+	var stylebox = card.get("theme_override_styles/panel")
+	var new = stylebox.duplicate()
+	if not border:
+		new.bg_color = color
+	if border:
+		new.border_color = color
+	
+	card.add_theme_stylebox_override("panel", new)
 
 # --- Proposal Phase ---
 
@@ -200,6 +264,7 @@ const ROLE_NAMES := {
 
 ## Keeping Track of Index of Roles
 ## Icons are in a set order in the Game Screen
+# (from lvairus branch)
 const ROLE_IDX := {
 	"comm": 0,
 	"env": 1,
@@ -216,22 +281,22 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
-	player_index = ROLE_IDX.get(player_name, -1)#player_name)
+	# player_index = ROLE_IDX.get(player_name, player_name) (lvairus branch)
 	if display_name != "":
-		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location." % [role_colors[display_name], display_name]
+		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [role_colors[display_name], display_name]
 	else:
-		top_text.text = "Select your proposal"
+		top_text.text = "Select your proposal. You may also abstain from proposing."
 	top_text.visible = true
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
-	if player_index == 0:
+	if player_name == "Comm":
 		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif player_index == 1:
+	elif player_name == "Env":
 		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif player_index == 2:
+	elif player_name == "Econ":
 		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
 	else:
@@ -259,7 +324,8 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	
 	# Spawn BoardIcon on the grid at a center position
 	var center_pos = grid_scene.global_position
-	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
+	var river_required = card_data.name == "Wetland Restoration" || card_data.name == "Floodplain Restoration"
+	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
 	if cards.size() > 0:
@@ -292,7 +358,9 @@ func _on_mini_card_pressed(card_index: int) -> void:
 		
 	# Spawn BoardIcon on the grid at a center position
 	var center_pos = grid_scene.global_position
-	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size)
+	var river_required = card_data.name == "Wetland Restoration" || card_data.name == "Floodplain Restoration"
+	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
+	
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
 	if cards.size() > 0:
@@ -317,7 +385,7 @@ func _on_finalize_pressed() -> void:
 		discussion_ui.on_finalize_pressed()
 		return
 	# Block finalization if the card is not on a valid grid placement
-	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon, current_card_data):
+	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon):
 		return
 	var card_data = proposal_detail.current_card_data
 	# Store the board icon reference for this player's proposal
@@ -361,7 +429,9 @@ func _on_cancel_pressed() -> void:
 		grid_scene.remove_last_card()
 		current_board_icon = null
 		current_card_data = null
-	toggle_cardbox()
+	# only toggle cardbox if we canceled via button, not tab
+	if not extended_cardbox_shown:
+		toggle_cardbox()
 		
 func _on_abstain_pressed() -> void:
 	var turn_mgr = get_node("../RoundManager/TurnManager")
@@ -507,6 +577,7 @@ func _on_voting_completed() -> void:
 func toggle_cardbox() -> void:
 	if voting_active or discussion_active:
 			return
+		
 	if cardbox_shown == false: # show card panel
 		var cardbox_tween = create_tween()
 		var game_pos_tween = create_tween()
@@ -534,8 +605,9 @@ func toggle_cardbox() -> void:
 # hide normal cardbox and show extended carbox display
 func _on_card_box_tab_pressed() -> void:
 	# only allow extending cardbox when minicardbox is shown
-	if not cardbox_shown or voting_active or discussion_active:
+	if voting_active or discussion_active:
 		return
+	extended_cardbox_shown = true
 	# hide mini cardbox
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -544,9 +616,14 @@ func _on_card_box_tab_pressed() -> void:
 	var extended_cardbox_tween = create_tween()
 	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 130), 0.8)
+	
+	# Remove current board icon from grid
+	if current_board_icon:
+		_on_cancel_pressed()
 
 func _on_extended_card_box_tab_pressed() -> void:
 	# close extended cardbox
+	extended_cardbox_shown = false
 	var extended_cardbox_tween = create_tween()
 	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 800), 0.8)
@@ -555,6 +632,15 @@ func _on_extended_card_box_tab_pressed() -> void:
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	cardbox_tween.tween_property(cardbox, "position", Vector2(0, 548), 0.5)
+	
+	# fix gameboard tween
+	var game_pos_tween = create_tween()
+	var game_size_tween = create_tween()
+	game_pos_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	game_size_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.5,0.5), 0.5)
+	game_size_tween.tween_property(gameboardBox, "position", Vector2(640,330), 0.5)
+	cardbox_shown = true 
 
 func cardbox_extended_to_closed() -> void:
 	# close extended cardbox
@@ -562,6 +648,7 @@ func cardbox_extended_to_closed() -> void:
 	extended_cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	extended_cardbox_tween.tween_property(extendedCardbox, "position", Vector2(0, 800), 0.8)
 	await get_tree().create_timer(0.3).timeout
+	
 	# show closed mini cardbox
 	var cardbox_tween = create_tween()
 	var game_pos_tween = create_tween()
@@ -582,3 +669,6 @@ func _on_position_changed(land_type: int) -> void:
 		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [role_colors["Community Leader"]]
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [role_colors["Green Economist"]]
+
+func _on_start():
+	$Objective.visible = false

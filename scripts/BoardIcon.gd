@@ -5,6 +5,7 @@ extends Node2D
 
 var grid_size: Vector2i = Vector2i(1, 1)
 var locked: bool = false
+var river_required = false
 const TILE_SIZE: int = 128
 
 func set_card_for_grid(texture: Texture2D, p_grid_size: Vector2i = Vector2i(1, 1)) -> void:

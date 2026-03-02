@@ -70,7 +70,7 @@ func start() -> void:
 		var node = proposal_board_icons[role_key]["node"]
 		if is_instance_valid(node):
 			node.locked = true
-	top_text.text = "It's time to discuss!"
+	top_text.text = "Discussion Time: Convince your teammates that your option is best! Click on a proposed project to learn more about it."
 	top_text.visible = true
 	discussion_timer.visible = true
 	discussion_timer.start_timer()
@@ -329,7 +329,7 @@ func _confirm_position_edit() -> void:
 		return
 
 	# Validate new placement
-	if _editing_card_data and not grid_scene.is_card_placement_valid(node, _editing_card_data):
+	if node and not grid_scene.is_card_placement_valid(node):
 		# Invalid placement — stay in edit mode
 		return
 

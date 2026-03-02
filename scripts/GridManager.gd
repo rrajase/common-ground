@@ -53,32 +53,31 @@ func get_layers_under_card(card: Node2D):
 	return layers_under_card
 
 # Checks if the card placement is a valid placement
-func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_data: LandOptionCardData = null):
-	if layers_under_card.size() != 1:
+func is_card_placement_valid(layers_under_card, card_icon: Node2D = null):
+	if layers_under_card.size() != 1 || not card_icon:
 		return false		# not on any layer OR too many layers
+	
+	var layer = layers_under_card[0]
+	var meta = layer.get_meta("land_type")
+	if meta:
+		# when 'land_type' is 1, this corresponds to the background layer
+		# the background layer cannot have cards on it
+		if meta == 1:
+			return false
 	else:
-		var layer = layers_under_card[0]
-		var meta = layer.get_meta("land_type")
-		if meta:
-			# when 'land_type' is 1, this corresponds to the background layer
-			# the background layer cannot have cards on it
-			if meta == 1:
-				return false
-		else:
-			push_error("No 'land_type' metadata on TileMapLayer", layer.name)
-			
-		# invalid if non floodplain restoration on river 
-		# invalid if floodplain not on river
-		if card_data:
-			if card_data.name == "Floodplain Restoration" or card_data.name == "Wetland Restoration":
-				if layer != local_river_layer and layer != corp_river_layer:
-					return false
-			else: 
-				if layer == local_river_layer or layer == corp_river_layer:
-						return false
+		push_error("No 'land_type' metadata on TileMapLayer", layer.name)
+		
+	# invalid if non floodplain restoration on river 
+	# invalid if floodplain not on river
+	if card_icon.river_required:
+		if layer != local_river_layer and layer != corp_river_layer:
+			return false
+	else: 
+		if layer == local_river_layer or layer == corp_river_layer:
+			return false
 
 	# For multi-cell cards, verify every cell in footprint is on this layer
-	if card_icon and "grid_size" in card_icon:
+	if "grid_size" in card_icon:
 		var gs = card_icon.grid_size
 		if gs.x > 1 or gs.y > 1:
 			var target_layer = layers_under_card[0]
@@ -90,6 +89,7 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_d
 					var mc = target_layer.local_to_map(lp)
 					if target_layer.get_cell_source_id(mc) == -1:
 						return false
+	
 	# Check for collisions with existing cards
 	if card_icon:
 		var snap_layer = layers_under_card[0]
