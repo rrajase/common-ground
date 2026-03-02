@@ -1,15 +1,17 @@
-[gd_scene load_steps=15 format=3 uid="uid://b23qucuimey37"]
+[gd_scene load_steps=23 format=3 uid="uid://b23qucuimey37"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_8c7wv"]
 [ext_resource type="Script" uid="uid://dappi6v04qecn" path="res://scripts/roles_lvairus.gd" id="2_st1mn"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_q0ad0"]
-[ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="4_rydiw"]
+[ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="4_st1mn"]
 [ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/table-panel.tres" id="5_bc8bs"]
 [ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/label-table-header.tres" id="6_22maj"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="7_c3h3o"]
-[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="8_7lquv"]
+[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="8_8c7wv"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="10_nee3n"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="10_st1mn"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="11_jl0ag"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="14_bc8bs"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_8c7wv")
@@ -26,7 +28,36 @@ shadow_color = Color(0.7, 0.38966668, 0.21000001, 0.5882353)
 shadow_offset = Vector2(-1, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aolyn"]
-load_path = "res://.godot/imported/player-unknown.png-8d5d0ad4b2dcd7a272895bc337ee2a03.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rydiw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_detail = 1
+
+[sub_resource type="Theme" id="Theme_rydiw"]
+Button/styles/focus = SubResource("StyleBoxFlat_rydiw")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0ad0"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="Theme_bc8bs"]
+Panel/styles/panel = SubResource("StyleBoxFlat_q0ad0")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_st1mn"]
+load_path = "res://.godot/imported/player-env.png-41188d6cce3ba593f4794a021f0aaac5.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_22maj"]
+font = ExtResource("14_bc8bs")
+font_size = 48
+font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [node name="scenes" type="Control"]
 layout_mode = 3
@@ -63,9 +94,8 @@ offset_right = 435.5
 offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-theme_override_font_sizes/font_size = 24
-text = "Assign Roles!!
-Give every player a number, then roll to assign a role to everyone."
+theme_override_font_sizes/font_size = 32
+text = "Give every player a number, then roll to assign a role to everyone."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -92,7 +122,33 @@ theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_constants/h_separation = 4
 theme_override_font_sizes/font_size = 48
 text = "Roll!"
-icon = ExtResource("4_rydiw")
+icon = ExtResource("4_st1mn")
+expand_icon = true
+
+[node name="next" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -90.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_q0ad0")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 48
+text = "Next"
 expand_icon = true
 
 [node name="table" type="HBoxContainer" parent="."]
@@ -333,15 +389,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -518.0
-offset_top = -243.0
-offset_right = 518.0
-offset_bottom = 225.0
+offset_left = -553.0
+offset_top = -235.0
+offset_right = 553.0
+offset_bottom = 231.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
 
 [node name="player1" type="VBoxContainer" parent="4-person-display"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="number" type="Label" parent="4-person-display/player1"]
 layout_mode = 2
@@ -350,50 +408,78 @@ theme_override_font_sizes/font_size = 48
 text = "1"
 horizontal_alignment = 1
 
-[node name="img" type="TextureRect" parent="4-person-display/player1"]
-custom_minimum_size = Vector2(200, 200)
+[node name="img" type="Button" parent="4-person-display/player1"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("8_7lquv")
-expand_mode = 4
-stretch_mode = 4
+theme = SubResource("Theme_rydiw")
+icon = ExtResource("8_8c7wv")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
-[node name="name" type="Label" parent="4-person-display/player1"]
+[node name="Panel" type="Button" parent="4-person-display/player1"]
+custom_minimum_size = Vector2(100, 260)
+layout_mode = 2
+theme = ExtResource("3_q0ad0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="4-person-display/player1/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="name" type="Label" parent="4-person-display/player1/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Local Farmer"
+label_settings = ExtResource("6_22maj")
 horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="goal" type="HBoxContainer" parent="4-person-display/player1"]
+[node name="goal" type="HBoxContainer" parent="4-person-display/player1/Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+alignment = 1
 
-[node name="icon" type="TextureRect" parent="4-person-display/player1/goal"]
+[node name="icon" type="TextureRect" parent="4-person-display/player1/Panel/VBoxContainer/goal"]
+modulate = Color(0.67, 0.17554002, 0.12060001, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-texture = ExtResource("10_nee3n")
+size_flags_horizontal = 4
+texture = ExtResource("10_st1mn")
 expand_mode = 1
 
-[node name="value" type="Label" parent="4-person-display/player1/goal"]
+[node name="value" type="Label" parent="4-person-display/player1/Panel/VBoxContainer/goal"]
+custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("11_jl0ag")
 theme_override_font_sizes/font_size = 48
-text = "30"
+text = "100"
 
-[node name="ability" type="Label" parent="4-person-display/player1"]
-custom_minimum_size = Vector2(256, 24)
+[node name="ability" type="Label" parent="4-person-display/player1/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
 theme_override_constants/line_spacing = -4
 theme_override_fonts/font = ExtResource("7_c3h3o")
 theme_override_font_sizes/font_size = 32
-text = "Veto any project proposal on your land"
+text = "Once per game, double a project's environmental score"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="player2" type="VBoxContainer" parent="4-person-display"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="number" type="Label" parent="4-person-display/player2"]
 layout_mode = 2
@@ -402,50 +488,73 @@ theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
 
-[node name="img" type="TextureRect" parent="4-person-display/player2"]
-custom_minimum_size = Vector2(200, 200)
+[node name="img" type="Button" parent="4-person-display/player2"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("8_7lquv")
-expand_mode = 4
-stretch_mode = 4
+theme = SubResource("Theme_rydiw")
+icon = ExtResource("8_8c7wv")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
-[node name="name" type="Label" parent="4-person-display/player2"]
+[node name="Panel" type="Button" parent="4-person-display/player2"]
+custom_minimum_size = Vector2(100, 260)
+layout_mode = 2
+theme = ExtResource("3_q0ad0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="4-person-display/player2/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="name" type="Label" parent="4-person-display/player2/Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_font_sizes/font_size = 32
-text = "Local Farmer"
+theme_override_font_sizes/font_size = 24
+text = "Environmentalist"
+label_settings = ExtResource("6_22maj")
 horizontal_alignment = 1
 
-[node name="goal" type="HBoxContainer" parent="4-person-display/player2"]
+[node name="goal" type="HBoxContainer" parent="4-person-display/player2/Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+alignment = 1
 
-[node name="icon" type="TextureRect" parent="4-person-display/player2/goal"]
+[node name="icon" type="TextureRect" parent="4-person-display/player2/Panel/VBoxContainer/goal"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("10_nee3n")
 expand_mode = 1
 
-[node name="value" type="Label" parent="4-person-display/player2/goal"]
+[node name="value" type="Label" parent="4-person-display/player2/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("11_jl0ag")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
-[node name="ability" type="Label" parent="4-person-display/player2"]
-custom_minimum_size = Vector2(256, 24)
+[node name="ability" type="Label" parent="4-person-display/player2/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
+size_flags_horizontal = 5
 theme_override_constants/line_spacing = -4
 theme_override_fonts/font = ExtResource("7_c3h3o")
 theme_override_font_sizes/font_size = 32
-text = "Veto any project proposal on your land"
+text = "Once per game, double a project's environmental score"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="player3" type="VBoxContainer" parent="4-person-display"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="number" type="Label" parent="4-person-display/player3"]
 layout_mode = 2
@@ -454,41 +563,62 @@ theme_override_font_sizes/font_size = 48
 text = "3"
 horizontal_alignment = 1
 
-[node name="img" type="TextureRect" parent="4-person-display/player3"]
-custom_minimum_size = Vector2(200, 200)
+[node name="img" type="Button" parent="4-person-display/player3"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("8_7lquv")
-expand_mode = 4
-stretch_mode = 4
+theme = SubResource("Theme_rydiw")
+icon = ExtResource("8_8c7wv")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
-[node name="name" type="Label" parent="4-person-display/player3"]
+[node name="Panel" type="Button" parent="4-person-display/player3"]
+custom_minimum_size = Vector2(100, 260)
+layout_mode = 2
+theme = ExtResource("3_q0ad0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="4-person-display/player3/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="name" type="Label" parent="4-person-display/player3/Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Local Farmer"
+label_settings = ExtResource("6_22maj")
 horizontal_alignment = 1
 
-[node name="goal" type="HBoxContainer" parent="4-person-display/player3"]
+[node name="goal" type="HBoxContainer" parent="4-person-display/player3/Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="icon" type="TextureRect" parent="4-person-display/player3/goal"]
+[node name="icon" type="TextureRect" parent="4-person-display/player3/Panel/VBoxContainer/goal"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("10_nee3n")
 expand_mode = 1
 
-[node name="value" type="Label" parent="4-person-display/player3/goal"]
+[node name="value" type="Label" parent="4-person-display/player3/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("11_jl0ag")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
-[node name="ability" type="Label" parent="4-person-display/player3"]
-custom_minimum_size = Vector2(256, 24)
+[node name="ability" type="Label" parent="4-person-display/player3/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
+size_flags_horizontal = 5
 theme_override_constants/line_spacing = -4
 theme_override_fonts/font = ExtResource("7_c3h3o")
 theme_override_font_sizes/font_size = 32
@@ -498,6 +628,7 @@ autowrap_mode = 2
 
 [node name="player4" type="VBoxContainer" parent="4-person-display"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="number" type="Label" parent="4-person-display/player4"]
 layout_mode = 2
@@ -506,41 +637,62 @@ theme_override_font_sizes/font_size = 48
 text = "4"
 horizontal_alignment = 1
 
-[node name="img" type="TextureRect" parent="4-person-display/player4"]
-custom_minimum_size = Vector2(200, 200)
+[node name="img" type="Button" parent="4-person-display/player4"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("8_7lquv")
-expand_mode = 4
-stretch_mode = 4
+theme = SubResource("Theme_rydiw")
+icon = ExtResource("8_8c7wv")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
-[node name="name" type="Label" parent="4-person-display/player4"]
+[node name="Panel" type="Button" parent="4-person-display/player4"]
+custom_minimum_size = Vector2(100, 260)
+layout_mode = 2
+theme = ExtResource("3_q0ad0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="4-person-display/player4/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="name" type="Label" parent="4-person-display/player4/Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Local Farmer"
+label_settings = ExtResource("6_22maj")
 horizontal_alignment = 1
 
-[node name="goal" type="HBoxContainer" parent="4-person-display/player4"]
+[node name="goal" type="HBoxContainer" parent="4-person-display/player4/Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="icon" type="TextureRect" parent="4-person-display/player4/goal"]
+[node name="icon" type="TextureRect" parent="4-person-display/player4/Panel/VBoxContainer/goal"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("10_nee3n")
 expand_mode = 1
 
-[node name="value" type="Label" parent="4-person-display/player4/goal"]
+[node name="value" type="Label" parent="4-person-display/player4/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("11_jl0ag")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
-[node name="ability" type="Label" parent="4-person-display/player4"]
-custom_minimum_size = Vector2(256, 24)
+[node name="ability" type="Label" parent="4-person-display/player4/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
+size_flags_horizontal = 5
 theme_override_constants/line_spacing = -4
 theme_override_fonts/font = ExtResource("7_c3h3o")
 theme_override_font_sizes/font_size = 32
@@ -548,4 +700,128 @@ text = "Veto any project proposal on your land"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="player_info_popup" type="Button" parent="."]
+visible = false
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="panel" type="Panel" parent="player_info_popup"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -441.0
+offset_top = -265.0
+offset_right = 441.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_bc8bs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="player_info_popup/panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="player_info_popup/panel/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="player_info_popup/panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_st1mn")
+expand_mode = 1
+
+[node name="name" type="Label" parent="player_info_popup/panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Environmentalist"
+label_settings = SubResource("LabelSettings_22maj")
+horizontal_alignment = 1
+
+[node name="story" type="Label" parent="player_info_popup/panel/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 28
+text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="goal" type="Label" parent="player_info_popup/panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 36
+text = "Goal: Get the environment metric to 125"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ability" type="Label" parent="player_info_popup/panel/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_jl0ag")
+theme_override_font_sizes/font_size = 36
+text = "Ability: Once per game, you can double a  projects’s environmental score."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="exit_button" type="Button" parent="player_info_popup/panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 83.0
+grow_horizontal = 0
+theme = ExtResource("3_q0ad0")
+theme_override_fonts/font = ExtResource("14_bc8bs")
+text = "x"
+flat = true
+
 [connection signal="pressed" from="Button" to="." method="_on_roll"]
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player1/img" to="." method="_on_p1_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player1/img" to="." method="_on_p1_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player1/img" to="." method="_on_p1_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player1/Panel" to="." method="_on_p1_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player1/Panel" to="." method="_on_p1_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player1/Panel" to="." method="_on_p1_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player2/img" to="." method="_on_p2_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player2/img" to="." method="_on_p2_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player2/img" to="." method="_on_p2_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player2/Panel" to="." method="_on_p2_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player2/Panel" to="." method="_on_p2_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player2/Panel" to="." method="_on_p2_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player3/img" to="." method="_on_p3_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player3/img" to="." method="_on_p3_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player3/img" to="." method="_on_p3_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player3/Panel" to="." method="_on_p3_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player3/Panel" to="." method="_on_p3_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player3/Panel" to="." method="_on_p3_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player4/img" to="." method="_on_p4_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player4/img" to="." method="_on_p4_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player4/img" to="." method="_on_p4_pressed"]
+[connection signal="mouse_entered" from="4-person-display/player4/Panel" to="." method="_on_p4_mouse_entered"]
+[connection signal="mouse_exited" from="4-person-display/player4/Panel" to="." method="_on_p4_mouse_exited"]
+[connection signal="pressed" from="4-person-display/player4/Panel" to="." method="_on_p4_pressed"]
+[connection signal="pressed" from="player_info_popup" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="player_info_popup/panel/exit_button" to="." method="_on_exit_button_pressed"]

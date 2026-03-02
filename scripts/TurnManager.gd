@@ -4,10 +4,10 @@ var current_player: String = ""
 var current_player_index: int = 0
 
 const ROLE_NAMES := {
-	"Comm": "Community Leader",
-	"Econ": "Green Economist",
-	"Env": "Environmentalist",
-	"Farm": "Local Farmer",
+	"comm": "Community Leader",
+	"econ": "Green Economist",
+	"env": "Environmentalist",
+	"farm": "Local Farmer",
 }
 
 var game_screen

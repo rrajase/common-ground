@@ -70,7 +70,7 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null, card_d
 		# invalid if non floodplain restoration on river 
 		# invalid if floodplain not on river
 		if card_data:
-			if card_data.name == "Floodplain Restoration":
+			if card_data.name == "Floodplain Restoration" or card_data.name == "Wetland Restoration":
 				if layer != local_river_layer and layer != corp_river_layer:
 					return false
 			else: 

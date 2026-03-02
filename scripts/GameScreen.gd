@@ -112,6 +112,16 @@ func populate_mini_cardbox() -> void:
 			cost_label.text = str(card_data.cost)
 		if picture_rect and card_data.image:
 			picture_rect.texture = card_data.image
+		if card_data.grid_size == Vector2i(2,2):
+			picture_rect.size = Vector2(70,70)
+			picture_rect.position = Vector2(-5,-5)
+		elif card_data.grid_size == Vector2i(2,1):
+			picture_rect.size = Vector2(100,50)
+			picture_rect.position = Vector2(-20,5)
+		else:
+			picture_rect.size = Vector2(50,50)
+			picture_rect.position = Vector2(5,5)
+		highlight_image(picture_rect)
 		# Make child controls pass mouse events through to the Button
 		_set_mouse_passthrough(mini_project_card)
 		# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
@@ -149,6 +159,16 @@ func populate_extended_cardbox() -> void:
 			land.text = str(card_data.land_value)
 			desc.text = card_data.description
 			cost.text = str(card_data.cost)
+			if card_data.grid_size == Vector2i(2,2):
+				picture.size = Vector2(150,150)
+				picture.position = Vector2(-2,-13)
+			elif card_data.grid_size == Vector2i(2,1):
+				picture.size = Vector2(200,100)
+				picture.position = Vector2(-27.5,21)
+			elif card_data.grid_size == Vector2i(1,1):
+				picture.size = Vector2(100,100)
+				picture.position = Vector2(22.5,21)
+			highlight_image(picture)
 			# Make child controls pass mouse events through to the Button
 			_set_mouse_passthrough(card)
 			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
@@ -160,25 +180,31 @@ func _set_mouse_passthrough(node: Control) -> void:
 			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_set_mouse_passthrough(child)
 
+func highlight_image(img: TextureRect) -> void:
+	img.queue_redraw()
+	img.draw.connect(func():
+		var rect = Rect2(Vector2.ZERO, img.size)
+		img.draw_rect(rect, "#810E0E", false, 3))
+	
 
 # --- Proposal Phase ---
 
 ## Keeping Track of Full Name of Roles
 ## Global Players are tracked with nickname of roles (see global.gd)
 const ROLE_NAMES := {
-	"Comm": "Community Leader",
-	"Econ": "Green Economist",
-	"Env": "Environmentalist",
-	"Farm": "Local Farmer",
+	"comm": "Community Leader",
+	"econ": "Green Economist",
+	"env": "Environmentalist",
+	"farm": "Local Farmer",
 }
 
 ## Keeping Track of Index of Roles
 ## Icons are in a set order in the Game Screen
 const ROLE_IDX := {
-	"Comm": 0,
-	"Env": 1,
-	"Econ": 2,
-	"Farm": 3,
+	"comm": 0,
+	"env": 1,
+	"econ": 2,
+	"farm": 3,
 }
 
 var abstained = true
@@ -190,7 +216,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
-	player_index = ROLE_IDX.get(player_name, player_name)
+	player_index = ROLE_IDX.get(player_name, -1)#player_name)
 	if display_name != "":
 		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location." % [role_colors[display_name], display_name]
 	else:

@@ -10,11 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 [ext_resource type="Texture2D" uid="uid://bex631mdhf70h" path="res://assets/v1-pixel-art/icon-caret.png" id="10_bpgbe"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
-[ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="12_c6sp0"]
-[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="12_lk6j4"]
-[ext_resource type="Texture2D" uid="uid://r2nxr1q430qa" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
-[ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="14_pmwhp"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
@@ -77,6 +74,15 @@ border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 anti_aliasing = false
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jit0k"]
+load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eeacc7.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
+load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
+load_path = "res://.godot/imported/player-farmer.png-a0dfd1e699fd13202f73f3e73d126555.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk3qu"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -390,7 +396,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = true
-icon = ExtResource("12_c6sp0")
+icon = SubResource("CompressedTexture2D_jit0k")
 flat = true
 expand_icon = true
 
@@ -416,7 +422,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = true
-icon = ExtResource("14_pmwhp")
+icon = SubResource("CompressedTexture2D_jx7a7")
 flat = true
 expand_icon = true
 
@@ -429,7 +435,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = true
-icon = ExtResource("12_lk6j4")
+icon = SubResource("CompressedTexture2D_nd405")
 flat = true
 expand_icon = true
 

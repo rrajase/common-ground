@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dvktfqy64ft5p" path="res://scripts/chosen.gd" id="2_wr20r"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_wr20r"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="3_ws4c1"]
-[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown 2.png" id="5_lk13j"]
+[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="5_lk13j"]
 
 [sub_resource type="Theme" id="Theme_mkmj3"]
 

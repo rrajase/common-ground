@@ -6,10 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="3_y5gi7"]
 [ext_resource type="Texture2D" uid="uid://dyhhsdcxdpaaq" path="res://assets/cards/role_cards/econ.svg" id="4_jit0k"]
 [ext_resource type="Texture2D" uid="uid://c2skqi0mcm20n" path="res://assets/cards/role_cards/env.svg" id="5_jx7a7"]
-[ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="7_uncom"]
-[ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="8_a6eys"]
-[ext_resource type="Texture2D" uid="uid://r2nxr1q430qa" path="res://assets/v1-pixel-art/player-env.png" id="9_46uwe"]
-[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="10_wmb8m"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="9_46uwe"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_u8aem")
@@ -74,6 +71,15 @@ border_width_right = 6
 border_width_bottom = 6
 border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jit0k"]
+load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eeacc7.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
+load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
+load_path = "res://.godot/imported/player-farmer.png-a0dfd1e699fd13202f73f3e73d126555.ctex"
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_y5gi7"]
 animations = [{
 "frames": [{
@@ -95,20 +101,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_uncom")
+"texture": SubResource("CompressedTexture2D_jit0k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_a6eys")
+"texture": SubResource("CompressedTexture2D_jx7a7")
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_46uwe")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_wmb8m")
+"texture": SubResource("CompressedTexture2D_nd405")
 }],
 "loop": true,
 "name": &"default2",
-"speed": 1.0
+"speed": 5.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lyl6f"]
@@ -132,13 +138,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("10_wmb8m")
+"texture": SubResource("CompressedTexture2D_nd405")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_uncom")
+"texture": SubResource("CompressedTexture2D_jit0k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_a6eys")
+"texture": SubResource("CompressedTexture2D_jx7a7")
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_46uwe")
@@ -169,16 +175,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_a6eys")
+"texture": SubResource("CompressedTexture2D_jx7a7")
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_46uwe")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_wmb8m")
+"texture": SubResource("CompressedTexture2D_nd405")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_uncom")
+"texture": SubResource("CompressedTexture2D_jit0k")
 }],
 "loop": true,
 "name": &"default2",
@@ -209,13 +215,13 @@ animations = [{
 "texture": ExtResource("9_46uwe")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_wmb8m")
+"texture": SubResource("CompressedTexture2D_nd405")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_uncom")
+"texture": SubResource("CompressedTexture2D_jit0k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_a6eys")
+"texture": SubResource("CompressedTexture2D_jx7a7")
 }],
 "loop": true,
 "name": &"default2",
