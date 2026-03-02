@@ -79,6 +79,9 @@ const ROLE_ICONS := [
 ]
 
 func _ready() -> void:
+	# Hide objective
+	$Objective.visible = false
+	
 	# Hide timer initially
 	discussion_timer.visible = false
 
@@ -106,16 +109,20 @@ func _ready() -> void:
 	var players = [Global.player1, Global.player2, Global.player3, Global.player4]
 	var icons = [cardbox_player1, cardbox_player2, cardbox_player3, cardbox_player4]
 	
-	# Check player name and assign icon accordingly
+	# Check player name and assign icon + name accordingly
 	for p in range(len(players)):
 		if players[p] == "Comm":
 			icons[p].icon = preload(ROLE_ICONS[0])
+			icons[p].name = "Comm"
 		elif players[p] == "Econ":
 			icons[p].icon = preload(ROLE_ICONS[1])
+			icons[p].name = "Econ"
 		elif players[p] == "Env":
 			icons[p].icon = preload(ROLE_ICONS[2])
+			icons[p].name = "Envi"
 		else:
-			icons[p].icon = preload(ROLE_ICONS[3])			
+			icons[p].icon = preload(ROLE_ICONS[3])	
+			icons[p].name = "Farm"		
 		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
@@ -573,3 +580,6 @@ func _on_position_changed(land_type: int) -> void:
 		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [role_colors["Community Leader"]]
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [role_colors["Green Economist"]]
+
+func _on_start():
+	$Objective.visible = false

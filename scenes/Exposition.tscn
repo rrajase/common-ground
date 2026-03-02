@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://450vfkf37ct2"]
+[gd_scene load_steps=7 format=3 uid="uid://450vfkf37ct2"]
 
 [ext_resource type="Script" uid="uid://bj2qy15w0yt3p" path="res://scripts/exposition.gd" id="1_ws1qh"]
-[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/orange-label.tres" id="2_ky5yi"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/orange-white-button.tres" id="2_ws1qh"]
+[ext_resource type="StyleBox" uid="uid://c0au8u7tdsoqq" path="res://assets/themes/Exposition.tres" id="3_plfbl"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_ws1qh"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_ijmy8"]
 
@@ -33,15 +34,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -534.0
+offset_left = -538.0
 offset_top = -238.49998
-offset_right = 534.0
+offset_right = 530.0
 offset_bottom = 238.5
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_ky5yi")
-text = "You  live in Townsville, a small community in California’s Central Valley. Agriculture dominates the local industry. 
-However, current unsustainable agricultural practices perpetuated by large corporations have led to unlivable air quality and a severe lack of water. You and your community cannot sustainably live under these conditions."
+theme = ExtResource("2_ws1qh")
+theme_override_styles/normal = ExtResource("3_plfbl")
+bbcode_enabled = true
+text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.\\n\\nHowever, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
 autowrap_mode = 2
 autowrap_trim_flags = 0
 horizontal_alignment = 1
@@ -62,6 +64,20 @@ grow_vertical = 0
 theme = ExtResource("3_ws1qh")
 text = "Next"
 
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -90.0
+offset_right = 310.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme = ExtResource("3_ws1qh")
+text = "Back"
+
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = -1
@@ -81,3 +97,4 @@ text = "Welcome to Townsville!
 "
 
 [connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
