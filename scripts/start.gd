@@ -21,7 +21,7 @@ const METRIC_DEFS := [
 	{ "key": "lv", "name": "Farmer's Land Value",
 	  "icon_path": "res://assets/v1-pixel-art/icon-farmvalue.png",
 	  "bg": Color(0.969, 0.863, 0.863), "border": Color(0.678, 0.153, 0.153),
-	  "role_name": "Local Farmer", "role_icon": "res://assets/v1-pixel-art/player-farmer.png",
+	  "role_name": "Local Farmer", "role_icon": "res://assets/v1-pixel-art/player-farm.png",
 	  "player_role_key": "farm" },
 ]
 

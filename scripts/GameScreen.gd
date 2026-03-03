@@ -76,7 +76,7 @@ const ROLE_ICONS := [
 	"res://assets/v1-pixel-art/player-comm.png",
 	"res://assets/v1-pixel-art/player-econ.png",
 	"res://assets/v1-pixel-art/player-env.png",
-	"res://assets/v1-pixel-art/player-farmer.png",
+	"res://assets/v1-pixel-art/player-farm.png",
 ]
 
 func _ready() -> void:
@@ -112,18 +112,21 @@ func _ready() -> void:
 	
 	# Check player name and assign icon + name accordingly
 	for p in range(len(players)):
-		if players[p] == "Comm":
+		if players[p] == "comm":
 			icons[p].icon = preload(ROLE_ICONS[0])
-			icons[p].name = "Comm"
-		elif players[p] == "Econ":
+			icons[p].name = "comm"
+		elif players[p] == "econ":
 			icons[p].icon = preload(ROLE_ICONS[1])
-			icons[p].name = "Econ"
-		elif players[p] == "Env":
+			icons[p].name = "econ"
+		elif players[p] == "env":
 			icons[p].icon = preload(ROLE_ICONS[2])
-			icons[p].name = "Envi"
-		else:
+			icons[p].name = "env"
+		elif players[p] == "farm":
 			icons[p].icon = preload(ROLE_ICONS[3])	
-			icons[p].name = "Farm"		
+			icons[p].name = "farm"
+		else: 
+			icons[p].icon = preload("res://assets/v1-pixel-art/player-unknown.png")	
+			icons[p].name = "player unknown"
 		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
@@ -290,18 +293,21 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
-	if player_name == "Comm":
+	if player_name == "comm":
 		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif player_name == "Env":
+	elif player_name == "env":
 		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif player_name == "Econ":
+	elif player_name == "econ":
 		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-	else:
+	elif player_name == "farm":
 		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	else:
+		goal_and_ability.text = "ERROR: player unknown"
+		
 	
 	# Open cardbox if not already shown
 	if not cardbox_shown:

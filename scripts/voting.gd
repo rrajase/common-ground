@@ -64,22 +64,25 @@ func choose_player(role: Button) -> void:
 	
 	role: the current player voting
 	"""
-	if role.name == "Comm":
+	if role.name == "comm":
 		voter = "Community Leader"
 		$cast_vote_text/goal_and_ability.text = "Goal: Community Wellbeing to 30 \nAbility: Double Vote"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0)) 
-	elif role.name == "Envi":
+	elif role.name == "env":
 		voter = "Environmentalist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Environment to 30 \nAbility: Double an option's enviromental impact"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0)) 
-	elif role.name == "Econ":
+	elif role.name == "econ":
 		voter = "Green Economist"
 		$cast_vote_text/goal_and_ability.text = "Goal: Sum of Enviroment and Economy to 60 \nAbility: Cut cost in half"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0)) 
-	else:
+	elif role.name == "farm":
 		voter = "Local Farmer"
 		$cast_vote_text/goal_and_ability.text = "Goal: Land Value to 60 \nAbility: Veto on your land"
 		$cast_vote_text/goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0)) 
+	else:
+		voter = "Unknown"
+		$cast_vote_text/goal_and_ability.text = "ERROR: Player unknown"
 	
 	# disable clicking players
 	for player in players:

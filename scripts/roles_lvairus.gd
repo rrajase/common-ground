@@ -46,7 +46,7 @@ const all_player_info = {
 	},
 	"farm": {
 		"name": "Local Farmer",
-		"texture": "res://assets/v1-pixel-art/player-farmer.png",
+		"texture": "res://assets/v1-pixel-art/player-farm.png",
 		"goal": {
 			"icon" : "res://assets/v1-pixel-art/icon-farmvalue.png",
 			"val": "175",
