@@ -3,10 +3,10 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="2_805va"]
 [ext_resource type="Script" uid="uid://bywpm8vcass8c" path="res://scripts/end.gd" id="2_uehg5"]
-[ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="4_f0sel"]
-[ext_resource type="Texture2D" uid="uid://r2nxr1q430qa" path="res://assets/v1-pixel-art/player-env.png" id="5_mh60m"]
-[ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="6_aawgk"]
-[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="7_yit58"]
+[ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="4_f0sel"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="5_mh60m"]
+[ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="6_aawgk"]
+[ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="7_f0sel"]
 [ext_resource type="Texture2D" uid="uid://b8pomej8r2k44" path="res://assets/cards/role_cards/crown.svg" id="8_oh7lv"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="9_vujvw"]
 [ext_resource type="Texture2D" uid="uid://01rab8si1eo8" path="res://assets/map/gridicons_house.svg" id="10_ohvto"]
@@ -152,7 +152,7 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 4
-texture = ExtResource("7_yit58")
+texture = ExtResource("7_f0sel")
 expand_mode = 1
 
 [node name="Panel" type="Panel" parent="Panel"]
