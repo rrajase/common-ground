@@ -76,7 +76,7 @@ const ROLE_ICONS := [
 	"res://assets/v1-pixel-art/player-comm.png",
 	"res://assets/v1-pixel-art/player-econ.png",
 	"res://assets/v1-pixel-art/player-env.png",
-	"res://assets/v1-pixel-art/player-farmer.png",
+	"res://assets/v1-pixel-art/player-farm.png",
 ]
 
 func _ready() -> void:
@@ -112,18 +112,21 @@ func _ready() -> void:
 	
 	# Check player name and assign icon + name accordingly
 	for p in range(len(players)):
-		if players[p] == "Comm":
+		if players[p] == "comm":
 			icons[p].icon = preload(ROLE_ICONS[0])
-			icons[p].name = "Comm"
-		elif players[p] == "Econ":
+			icons[p].name = "comm"
+		elif players[p] == "econ":
 			icons[p].icon = preload(ROLE_ICONS[1])
-			icons[p].name = "Econ"
-		elif players[p] == "Env":
+			icons[p].name = "econ"
+		elif players[p] == "env":
 			icons[p].icon = preload(ROLE_ICONS[2])
-			icons[p].name = "Envi"
-		else:
+			icons[p].name = "env"
+		elif players[p] == "farm":
 			icons[p].icon = preload(ROLE_ICONS[3])	
-			icons[p].name = "Farm"		
+			icons[p].name = "farm"
+		else: 
+			icons[p].icon = preload("res://assets/v1-pixel-art/player-unknown.png")	
+			icons[p].name = "player unknown"
 		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
@@ -147,6 +150,16 @@ func populate_mini_cardbox() -> void:
 			cost_label.text = str(card_data.cost)
 		if picture_rect and card_data.image:
 			picture_rect.texture = card_data.image
+		if card_data.grid_size == Vector2i(2,2):
+			picture_rect.size = Vector2(70,70)
+			picture_rect.position = Vector2(-5,-5)
+		elif card_data.grid_size == Vector2i(2,1):
+			picture_rect.size = Vector2(100,50)
+			picture_rect.position = Vector2(-20,5)
+		else:
+			picture_rect.size = Vector2(50,50)
+			picture_rect.position = Vector2(5,5)
+		highlight_image(picture_rect)
 		# Make child controls pass mouse events through to the Button
 		_set_mouse_passthrough(mini_project_card)
 		# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
@@ -194,6 +207,16 @@ func populate_extended_cardbox() -> void:
 			land.text = str(card_data.land_value)
 			desc.text = card_data.description
 			cost.text = str(card_data.cost)
+			if card_data.grid_size == Vector2i(2,2):
+				picture.size = Vector2(150,150)
+				picture.position = Vector2(-2,-13)
+			elif card_data.grid_size == Vector2i(2,1):
+				picture.size = Vector2(200,100)
+				picture.position = Vector2(-27.5,21)
+			elif card_data.grid_size == Vector2i(1,1):
+				picture.size = Vector2(100,100)
+				picture.position = Vector2(22.5,21)
+			highlight_image(picture)
 			# Make child controls pass mouse events through to the Button
 			_set_mouse_passthrough(card)
 			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
@@ -215,6 +238,12 @@ func _set_mouse_passthrough(node: Control) -> void:
 			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_set_mouse_passthrough(child)
 
+func highlight_image(img: TextureRect) -> void:
+	img.queue_redraw()
+	img.draw.connect(func():
+		var rect = Rect2(Vector2.ZERO, img.size)
+		img.draw_rect(rect, "#810E0E", false, 3))
+	
 func update_card_affordability(card, color, border):
 	var stylebox = card.get("theme_override_styles/panel")
 	var new = stylebox.duplicate()
@@ -230,10 +259,20 @@ func update_card_affordability(card, color, border):
 ## Keeping Track of Full Name of Roles
 ## Global Players are tracked with nickname of roles (see global.gd)
 const ROLE_NAMES := {
-	"Comm": "Community Leader",
-	"Econ": "Green Economist",
-	"Env": "Environmentalist",
-	"Farm": "Local Farmer",
+	"comm": "Community Leader",
+	"econ": "Green Economist",
+	"env": "Environmentalist",
+	"farm": "Local Farmer",
+}
+
+## Keeping Track of Index of Roles
+## Icons are in a set order in the Game Screen
+# (from lvairus branch)
+const ROLE_IDX := {
+	"comm": 0,
+	"env": 1,
+	"econ": 2,
+	"farm": 3,
 }
 
 var abstained = true
@@ -245,6 +284,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = ROLE_NAMES.get(player_name, player_name)
+	# player_index = ROLE_IDX.get(player_name, player_name) (lvairus branch)
 	if display_name != "":
 		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [role_colors[display_name], display_name]
 	else:
@@ -253,18 +293,21 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
-	if player_name == "Comm":
+	if player_name == "comm":
 		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif player_name == "Env":
+	elif player_name == "env":
 		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif player_name == "Econ":
+	elif player_name == "econ":
 		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-	else:
+	elif player_name == "farm":
 		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	else:
+		goal_and_ability.text = "ERROR: player unknown"
+		
 	
 	# Open cardbox if not already shown
 	if not cardbox_shown:

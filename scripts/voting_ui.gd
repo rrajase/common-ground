@@ -155,29 +155,32 @@ func _available_players() -> void:
 	for option_button in option_buttons_list:
 		option_button.disabled = false
 		option_button.focus_mode = 1
-	var role_map = {"Comm": "Community Leader", "Envi": "Environmentalist", "Econ": "Green Economist", "Farm": "Local Farmer"}
+	var role_map = {"comm": "Community Leader", "env": "Environmentalist", "econ": "Green Economist", "farm": "Local Farmer"}
 	for btn_name in role_map:
 		var has_voted = voted[role_map[btn_name]] != ""
 		player_buttons_ref[btn_name].disabled = has_voted
 		player_buttons_ref[btn_name].modulate = Color(0.4, 0.4, 0.4, 0.7) if has_voted else Color(1, 1, 1, 1)
 
 func choose_player(role: Button) -> void:
-	if role.name == "Comm":
+	if role.name == "comm":
 		voter = "Community Leader"
 		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif role.name == "Envi":
+	elif role.name == "env":
 		voter = "Environmentalist"
 		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif role.name == "Econ":
+	elif role.name == "econ":
 		voter = "Green Economist"
 		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-	else:
+	elif role.name == "farm":
 		voter = "Local Farmer"
 		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
 		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	else: 
+		voter = "player unknown"
+		goal_and_ability.text = "Player unknown"
 	highlight_player_icon(role.name)
 	# disable clicking players
 	#for player in players:
@@ -281,7 +284,7 @@ func spawn_vote_icon() -> void:
 	elif voter == "Green Economist":
 		vote_icon.texture = load("res://assets/v1-pixel-art/player-econ.png")
 	else:
-		vote_icon.texture = load("res://assets/v1-pixel-art/player-farmer.png")
+		vote_icon.texture = load("res://assets/v1-pixel-art/player-farm.png")
 
 	$vote_icons.add_child(vote_icon)
 

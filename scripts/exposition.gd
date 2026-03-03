@@ -17,7 +17,8 @@ func _on_next_pressed() -> void:
 		story_panel.text = "[color=black]You will be portraying one of the following [color=brown]roles[/color]: Community Leader, Environmentalist, Green Economist, or Local Farmer. Each of these roles has a unique [b]goal and ability[/b].\n\nAssign roles to find out more![/color]"
 		$Next.text = "Assign Roles"
 	if text_page == 4:
-		get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
+		#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
+		get_tree().change_scene_to_file("res://scenes/roles-lvairus.tscn")
 	
 func _on_back_pressed() -> void:
 	var story_panel = $Panel/Story

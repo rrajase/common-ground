@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_v44ek"]
-[ext_resource type="Texture2D" uid="uid://dh1efv8xj8tpx" path="res://assets/lv-art/basin-120x120.JPG" id="3_b2ix5"]
+[ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="3_c2skx"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_c2skx"]
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_2ktya"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="6_s1s5l"]
@@ -28,6 +28,7 @@ font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu7dl"]
 bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3lwl"]
 bg_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
@@ -147,17 +148,20 @@ offset_bottom = 213.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
 
 [node name="picture" type="TextureRect" parent="cardBase/pictureFrame"]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -84.0
+offset_right = 75.5
+offset_bottom = 66.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_b2ix5")
+texture = ExtResource("3_c2skx")
 expand_mode = 1
 stretch_mode = 5
 

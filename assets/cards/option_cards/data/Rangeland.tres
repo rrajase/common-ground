@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_5bxpt")
-name = "Rangeland (Non-irrigated)"
+name = "Rangeland"
 description = "Low-intensity grazing lands that support habitat and drought-resistant cultural landscapes."
 image = ExtResource("1_yln70")
 comm = 60
