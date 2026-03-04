@@ -114,26 +114,25 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null):
 func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
 	var card_grid_size = card.grid_size if "grid_size" in card else Vector2i(1, 1)
 	var local_pos = layer.to_local(card.global_position)
-	var cell = layer.local_to_map(local_pos)
-	var snapped_local = layer.map_to_local(cell)
-	# Offset for even dimensions so card covers full cells
 	var offset = Vector2.ZERO
 	if card_grid_size.x % 2 == 0:
 		offset.x = 64.0  # half of 128
 	if card_grid_size.y % 2 == 0:
 		offset.y = 64.0
+	var cell = layer.local_to_map(local_pos - offset)
+	var snapped_local = layer.map_to_local(cell)
 	card.global_position = layer.to_global(snapped_local + offset)
 
 func _get_snapped_global_position(layer: TileMapLayer, card: Node2D) -> Vector2:
 	var gs = card.grid_size if "grid_size" in card else Vector2i(1, 1)
 	var local_pos = layer.to_local(card.global_position)
-	var cell = layer.local_to_map(local_pos)
-	var snapped_local = layer.map_to_local(cell)
 	var offset = Vector2.ZERO
 	if gs.x % 2 == 0:
 		offset.x = 64.0
 	if gs.y % 2 == 0:
 		offset.y = 64.0
+	var cell = layer.local_to_map(local_pos - offset)
+	var snapped_local = layer.map_to_local(cell)
 	return layer.to_global(snapped_local + offset)
 
 func _get_occupied_cells_at(global_pos: Vector2, grid_size: Vector2i) -> Array[Vector2i]:
