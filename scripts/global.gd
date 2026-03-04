@@ -37,12 +37,68 @@ const economy_goal = 100
 const environment_goal = 100
 const landvalue_goal = 150
 
-const communityLeader_goal = 125
-const greenEconomist_goal = 125
-const environmentalist_goal = 125
-const localFarmer_goal = 175
+const ROLES := {
+	"comm": {
+		"name": "Community Leader",
+		"color": "1B4398",
+		"texture": "res://assets/v1-pixel-art/player-comm.png",
+		"goal_icon": "res://assets/v1-pixel-art/icon-community.png",
+		"goal_value": 125,
+		"goal_color": "#347BE6",
+		"ability": "Once per game, use an extra vote.",
+		"icon_index": 0,
+	},
+	"env": {
+		"name": "Environmentalist",
+		"color": "388A15",
+		"texture": "res://assets/v1-pixel-art/player-env.png",
+		"goal_icon": "res://assets/v1-pixel-art/icon-environment.png",
+		"goal_value": 125,
+		"goal_color": "#388A15",
+		"ability": "Once per game, double a project's environmental score.",
+		"icon_index": 1,
+	},
+	"econ": {
+		"name": "Green Economist",
+		"color": "A66C09",
+		"texture": "res://assets/v1-pixel-art/player-econ.png",
+		"goal_icon": "res://assets/v1-pixel-art/icon-economy.png",
+		"goal_value": 125,
+		"goal_color": "#DB900D",
+		"ability": "Once per game, half the cost of a project.",
+		"icon_index": 2,
+	},
+	"farm": {
+		"name": "Local Farmer",
+		"color": "AD2727",
+		"texture": "res://assets/v1-pixel-art/player-farm.png",
+		"goal_icon": "res://assets/v1-pixel-art/icon-farmvalue.png",
+		"goal_value": 175,
+		"goal_color": "#AD2727",
+		"ability": "Veto any project proposal on your land.",
+		"icon_index": 3,
+	},
+}
 
-var used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+static func role_name(key: String) -> String:
+	return ROLES[key]["name"]
+
+static func role_color(key: String) -> String:
+	return ROLES[key]["color"]
+
+static func make_voted_dict() -> Dictionary:
+	var d = {}
+	for key in ROLES:
+		d[key] = ""
+	return d
+
+static func make_ability_dict() -> Dictionary:
+	var d = {}
+	for key in ROLES:
+		d[key] = false
+	return d
+
+var used_ability = {"comm": false, "env": false, "econ": false, "farm": false}
 
 var winner = ["", "", ""]
 var chosen = []
@@ -55,6 +111,7 @@ var proposals: Array = []
 
 # The winning LandOptionCardData for the current round
 var winning_card_data: LandOptionCardData = null
+var winning_role_key: String = ""
 var winning_card_land = -1
 
 # Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }

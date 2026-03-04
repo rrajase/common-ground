@@ -13,48 +13,6 @@ const assn_num_to_role = {
 	4: "farm",
 }
 
-const all_player_info = {
-	"comm": {
-		"name": "Community Leader",
-		"texture": "res://assets/v1-pixel-art/player-comm.png",
-		"goal": {
-			"icon" : "res://assets/v1-pixel-art/icon-community.png",
-			"val": "125",
-			"color": "#347BE6",
-		},
-		"ability": "Once per game, use an extra vote.",
-	},
-	"env": {
-		"name": "Environmentalist",
-		"texture": "res://assets/v1-pixel-art/player-env.png",
-		"goal": {
-			"icon" : "res://assets/v1-pixel-art/icon-environment.png",
-			"val": "125	   ",
-			"color": "#388A15",
-		},
-		"ability": "Once per game, double a project's environmental score.",
-	},
-	"econ": {
-		"name": "Green Economist",
-		"texture": "res://assets/v1-pixel-art/player-econ.png",
-		"goal": {
-			"icon" : "res://assets/v1-pixel-art/icon-economy.png",
-			"val": "125",
-			"color": "#DB900D"
-		},
-		"ability": "Once per game, half the cost of a project.",
-	},
-	"farm": {
-		"name": "Local Farmer",
-		"texture": "res://assets/v1-pixel-art/player-farm.png",
-		"goal": {
-			"icon" : "res://assets/v1-pixel-art/icon-farmvalue.png",
-			"val": "175",
-			"color": "#AD2727"
-		},
-		"ability": "Veto any project proposal on your land.",
-	},
-}
 
 # get nodes for player info
 @onready var p1_nodes = {
@@ -152,10 +110,10 @@ func roll_characters() -> void:
 	# get a random assignment
 	assns = all_assignments.pick_random()
 	# change all the textures
-	p1_nodes["picture"].icon = load(all_player_info[assn_num_to_role[assns[0]]]["texture"])
-	p2_nodes["picture"].icon = load(all_player_info[assn_num_to_role[assns[1]]]["texture"])
-	p3_nodes["picture"].icon = load(all_player_info[assn_num_to_role[assns[2]]]["texture"])
-	p4_nodes["picture"].icon = load(all_player_info[assn_num_to_role[assns[3]]]["texture"])
+	p1_nodes["picture"].icon = load(Global.ROLES[assn_num_to_role[assns[0]]]["texture"])
+	p2_nodes["picture"].icon = load(Global.ROLES[assn_num_to_role[assns[1]]]["texture"])
+	p3_nodes["picture"].icon = load(Global.ROLES[assn_num_to_role[assns[2]]]["texture"])
+	p4_nodes["picture"].icon = load(Global.ROLES[assn_num_to_role[assns[3]]]["texture"])
 
 func roles_decided() -> void:
 	# text: "roles decided!"
@@ -171,14 +129,14 @@ func roles_decided() -> void:
 	# populate corresponding assignments
 	for player_idx in range(4):
 		# get the nodes and info for the player
-		var player_info = all_player_info[assn_num_to_role[assns[player_idx]]]
+		var player_info = Global.ROLES[assn_num_to_role[assns[player_idx]]]
 		var player_nodes = all_player_nodes[player_idx]
 		# populate text and textures
 		player_nodes["picture"].icon = load(player_info["texture"])
 		player_nodes["name"].text = player_info["name"]
-		player_nodes["goal"]["icon"].texture = load(player_info["goal"]["icon"])
-		player_nodes["goal"]["icon"].modulate = player_info["goal"]["color"]
-		player_nodes["goal"]["val"].text = player_info["goal"]["val"]
+		player_nodes["goal"]["icon"].texture = load(player_info["goal_icon"])
+		player_nodes["goal"]["icon"].modulate = Color(player_info["goal_color"])
+		player_nodes["goal"]["val"].text = str(player_info["goal_value"])
 		player_nodes["ability"].text = player_info["ability"]
 	
 	# tween to move display up and show panels
@@ -210,7 +168,7 @@ func _on_next_pressed() -> void:
 func show_popup(player_idx) -> void:
 	# get player information 
 	var role = assn_num_to_role[assns[player_idx-1]]
-	var player_info = all_player_info[role]
+	var player_info = Global.ROLES[role]
 	var text_info = all_player_text[role]
 	# populate information
 	popup_info_nodes["img"].texture = load(player_info["texture"])
@@ -218,8 +176,8 @@ func show_popup(player_idx) -> void:
 	popup_info_nodes["story"].text = text_info["story"]
 	popup_info_nodes["goal"].text = text_info["goal"]
 	popup_info_nodes["ability"].text = text_info["ability"]
-	popup_info_nodes["goal"].modulate = player_info["goal"]["color"]
-	popup_info_nodes["ability"].modulate = player_info["goal"]["color"]
+	popup_info_nodes["goal"].modulate = Color(player_info["goal_color"])
+	popup_info_nodes["ability"].modulate = Color(player_info["goal_color"])
 	# show panel
 	popup_info_nodes["base"].visible = true
 

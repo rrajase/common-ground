@@ -3,13 +3,6 @@ extends Node
 var current_player: String = ""
 var current_player_index: int = 0
 
-const ROLE_NAMES := {
-	"comm": "Community Leader",
-	"econ": "Green Economist",
-	"env": "Environmentalist",
-	"farm": "Local Farmer",
-}
-
 var game_screen
 
 func _ready():
@@ -27,6 +20,6 @@ func _on_proposal_finalized(card_data: LandOptionCardData) -> void:
 	Global.proposals.append({
 		"card_data": card_data,
 		"role_key": current_player,
-		"role_name": ROLE_NAMES.get(current_player, current_player),
+		"role_name": Global.role_name(current_player) if Global.ROLES.has(current_player) else current_player,
 	})
 	get_parent().turn_finished()

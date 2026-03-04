@@ -21,18 +21,18 @@ var button_card_data: Dictionary = {}  # btn.name -> LandOptionCardData
 var tiebreaker = RandomNumberGenerator.new()
 var selected = ""
 var voter = ""
+var voter_key = ""
 var ties = []
 
 var options: Dictionary = {}  # display_key -> vote count
 var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
-var voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
-var using_ability = {"Green Economist": false, "Environmentalist": false}
+var voted = Global.make_voted_dict()
+var using_ability = {"econ": false, "env": false}
+
 
 var vote_counts_per_option: Dictionary = {}  # project_index -> count of votes placed
 
-# Role Color Dictionary
-var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
 
 
 func _ready() -> void:
@@ -105,9 +105,18 @@ func setup_options() -> void:
 		button_card_data[btn.name] = card_data
 		options[display_key] = 0
 
+func _goal_label(key: String) -> String:
+	match key:
+		"comm": return "Community Wellbeing"
+		"env": return "Environment"
+		"econ": return "Economy"
+		"farm": return "Land Value"
+	return ""
+
 func reset() -> void:
 	selected = ""
 	voter = ""
+	voter_key = ""
 	ties = []
 	options = {}
 	button_display_keys = {}
@@ -115,8 +124,8 @@ func reset() -> void:
 	button_card_data = {}
 	metrics_table_ref = null
 	proposal_detail_ref = null
-	voted = {"Community Leader": "", "Environmentalist": "", "Green Economist": "", "Local Farmer": ""}
-	using_ability = {"Green Economist": false, "Environmentalist": false}
+	voted = Global.make_voted_dict()
+	using_ability = {"econ": false, "env": false}
 	vote_counts_per_option = {}
 
 	# Disconnect player button signals and re-disable
@@ -141,6 +150,7 @@ func _available_players() -> void:
 	# Reset selection state for next voter
 	selected = ""
 	voter = ""
+	voter_key = ""
 	# Clear preview
 	if proposal_detail_ref:
 		proposal_detail_ref.visible = false
@@ -155,30 +165,19 @@ func _available_players() -> void:
 	for option_button in option_buttons_list:
 		option_button.disabled = false
 		option_button.focus_mode = 1
-	var role_map = {"comm": "Community Leader", "env": "Environmentalist", "econ": "Green Economist", "farm": "Local Farmer"}
-	for btn_name in role_map:
-		var has_voted = voted[role_map[btn_name]] != ""
+	for btn_name in Global.ROLES:
+		var has_voted = voted[btn_name] != ""
 		player_buttons_ref[btn_name].disabled = has_voted
 		player_buttons_ref[btn_name].modulate = Color(0.4, 0.4, 0.4, 0.7) if has_voted else Color(1, 1, 1, 1)
 
 func choose_player(role: Button) -> void:
-	if role.name == "comm":
-		voter = "Community Leader"
-		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif role.name == "env":
-		voter = "Environmentalist"
-		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif role.name == "econ":
-		voter = "Green Economist"
-		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-	elif role.name == "farm":
-		voter = "Local Farmer"
-		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
-	else: 
+	voter_key = role.name
+	if Global.ROLES.has(voter_key):
+		var role_data = Global.ROLES[voter_key]
+		voter = role_data["name"]
+		goal_and_ability.text = "Goal: %s to %d\n\nAbility: %s" % [_goal_label(voter_key), role_data["goal_value"], role_data["ability"]]
+		goal_and_ability.set("theme_override_colors/font_color", Color(role_data["goal_color"]))
+	else:
 		voter = "player unknown"
 		goal_and_ability.text = "Player unknown"
 	highlight_player_icon(role.name)
@@ -194,7 +193,7 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
-	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [role_colors[voter], voter]
+	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [Global.role_color(voter_key), voter]
 	$cast_vote_text.visible = true
 	# Enable Cast_Vote only if a project was already previewed, otherwise keep disabled
 	$cast_vote_text/Cast_Vote.disabled = (selected == "")
@@ -202,7 +201,7 @@ func choose_player(role: Button) -> void:
 	$cast_vote_text/You_have_selected.text = "You have selected:" if selected == "" else "You have selected: %s" % selected
 
 	#if can't use ability (already used it or is local farmer)
-	if voter == "Local Farmer" or Global.used_ability[voter] == true:
+	if voter_key == "farm" or Global.used_ability[voter_key] == true:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
@@ -240,12 +239,12 @@ func choose_option(project: Button) -> void:
 			metrics_table_ref.show_preview(preview_data)
 
 func _get_ability_modified_card(card_data: LandOptionCardData) -> LandOptionCardData:
-	if voter == "" or not $cast_vote_text/Use_Ability.button_pressed:
+	if voter_key == "" or not $cast_vote_text/Use_Ability.button_pressed:
 		return card_data
 	var modified = card_data.duplicate()
-	if voter == "Environmentalist" and not Global.used_ability["Environmentalist"]:
+	if voter_key == "env" and not Global.used_ability["env"]:
 		modified.env = modified.env * 2
-	elif voter == "Green Economist" and not Global.used_ability["Green Economist"]:
+	elif voter_key == "econ" and not Global.used_ability["econ"]:
 		@warning_ignore("integer_division")
 		modified.cost = modified.cost / 2
 	return modified
@@ -277,12 +276,8 @@ func spawn_vote_icon() -> void:
 	vote_icon.size = Vector2(40, 40)
 
 	# load texture based on who is voting
-	if voter == "Community Leader":
-		vote_icon.texture = load("res://assets/v1-pixel-art/player-comm.png")
-	elif voter == "Environmentalist":
-		vote_icon.texture = load("res://assets/v1-pixel-art/player-env.png")
-	elif voter == "Green Economist":
-		vote_icon.texture = load("res://assets/v1-pixel-art/player-econ.png")
+	if Global.ROLES.has(voter_key):
+		vote_icon.texture = load(Global.ROLES[voter_key]["texture"])
 	else:
 		vote_icon.texture = load("res://assets/v1-pixel-art/player-farm.png")
 
@@ -312,18 +307,18 @@ func _on_cast_vote_pressed() -> void:
 		btn.pivot_offset = Vector2.ZERO
 		btn.scale = Vector2(1.0, 1.0)
 
-	if voter == "Green Economist" and $cast_vote_text/Use_Ability.button_pressed == true:
-		using_ability["Green Economist"] = true
-	if voter == "Environmentalist" and $cast_vote_text/Use_Ability.button_pressed == true:
-		using_ability["Environmentalist"] = true
+	if voter_key == "econ" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["econ"] = true
+	if voter_key == "env" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["env"] = true
 	# if the community leader uses their ability
-	if voter == "Community Leader" and $cast_vote_text/Use_Ability.button_pressed == true:
-		Global.used_ability["Community Leader"] = true
+	if voter_key == "comm" and $cast_vote_text/Use_Ability.button_pressed == true:
+		Global.used_ability["comm"] = true
 		options[selected] += 2
 		spawn_vote_icon()
 	else:
 		options[selected] += 1
-	voted[voter] = selected
+	voted[voter_key] = selected
 
 	# check if all players have voted
 	var all_players_voted = true
@@ -417,17 +412,17 @@ func _store_winning_card_data(winner_key: String) -> void:
 		var role_name: String = proposal["role_name"]
 		var display_key = "%s (%s)" % [card_data.name, role_name]
 		if display_key == winner_key:
-			if using_ability['Environmentalist'] == true and voted["Environmentalist"] == winner_key:
+			if using_ability["env"] == true and voted["env"] == winner_key:
 				card_data.env = card_data.env * 2
-				Global.used_ability["Environmentalist"] = true
+				Global.used_ability["env"] = true
 				Global.double_environment = true
-			if using_ability['Green Economist'] == true and voted["Green Economist"] == winner_key:
+			if using_ability["econ"] == true and voted["econ"] == winner_key:
 				@warning_ignore("integer_division")
 				card_data.cost = card_data.cost / 2
-				Global.used_ability["Green Economist"] = true
+				Global.used_ability["econ"] = true
 				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
-			if voted["Local Farmer"] != winner_key:
+			if voted["farm"] != winner_key:
 				Global.can_veto = true
 			else:
 				Global.can_veto = false
@@ -435,6 +430,7 @@ func _store_winning_card_data(winner_key: String) -> void:
 			
 
 			Global.winning_card_data = card_data
+			Global.winning_role_key = proposal["role_key"]
 			return
 
 

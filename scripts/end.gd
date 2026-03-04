@@ -52,13 +52,13 @@ func _ready() -> void:
 		get_node("Panel/Label2").text = win[1]
 		
 		# Display individual wins
-		if Global.community >= Global.communityLeader_goal:
+		if Global.community >= Global.ROLES["comm"]["goal_value"]:
 			commCrown.visible = true
-		if Global.economy >= Global.greenEconomist_goal:
+		if Global.economy >= Global.ROLES["econ"]["goal_value"]:
 			econCrown.visible = true
-		if Global.environment >= Global.environmentalist_goal:
+		if Global.environment >= Global.ROLES["env"]["goal_value"]:
 			envCrown.visible = true
-		if Global.landvalue >= Global.localFarmer_goal:
+		if Global.landvalue >= Global.ROLES["farm"]["goal_value"]:
 			farmerCrown.visible = true
 	else:
 		# Display lose text, individual wins not possible
@@ -120,12 +120,12 @@ func playAgain() -> void:
 
 	Global.community = 0
 	Global.economy = 0
-	Global.community = 0
+	Global.environment = 0
 	Global.landvalue = 50
 
 	Global.fund = 100
 
-	Global.used_ability = {"Community Leader": false, "Environmentalist": false, "Green Economist": false, "Local Farmer": false}
+	Global.used_ability = Global.make_ability_dict()
 
 	Global.winner = ["", "", ""]
 	Global.chosen = []
@@ -137,6 +137,7 @@ func playAgain() -> void:
 
 	# The winning LandOptionCardData for the current round
 	Global.winning_card_data = null
+	Global.winning_role_key = ""
 	Global.winning_card_land = -1
 
 	# Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
@@ -154,7 +155,7 @@ func playAgain() -> void:
 
 # Show individual labels when each crown is hovered over
 func pressCommCrown() -> void:
-	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\n\nYou prioritized your community\nand improved their metrics to \n"+str(Global.community)+"/"+str(Global.communityLeader_goal)
+	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\n\nYou prioritized your community\nand improved their metrics to \n"+str(Global.community)+"/"+str(Global.ROLES["comm"]["goal_value"])
 	commLabel.visible = true
 	envLabel.visible = false
 	econLabel.visible = false
@@ -162,7 +163,7 @@ func pressCommCrown() -> void:
 
 
 func pressEnvCrown() -> void:
-	$Panel/crowns/env_crown/Panel2/Label.text = "YOU WIN!\n\nYou used your scientific knowledge\nto improve the environment to "+str(Global.environment)+"/"+str(Global.environmentalist_goal)
+	$Panel/crowns/env_crown/Panel2/Label.text = "YOU WIN!\n\nYou used your scientific knowledge\nto improve the environment to "+str(Global.environment)+"/"+str(Global.ROLES["env"]["goal_value"])
 	envLabel.visible = true
 	commLabel.visible = false
 	econLabel.visible = false
@@ -170,7 +171,7 @@ func pressEnvCrown() -> void:
 
 
 func pressEconCrown() -> void:
-	$Panel/crowns/econ_crown/Panel2/Label.text = "YOU WIN!\n\nYou made money-smart choices\nand got the local economy to "+str(Global.economy)+"/"+str(Global.greenEconomist_goal)
+	$Panel/crowns/econ_crown/Panel2/Label.text = "YOU WIN!\n\nYou made money-smart choices\nand got the local economy to "+str(Global.economy)+"/"+str(Global.ROLES["econ"]["goal_value"])
 	econLabel.visible = true
 	commLabel.visible = false
 	envLabel.visible = false
@@ -178,7 +179,7 @@ func pressEconCrown() -> void:
 
 
 func pressFarmCrown() -> void:
-	$Panel/crowns/farmer_crown/Panel2/Label.text = "YOU WIN!\n\nYou made right choices to\nimprove your land value to\n$"+str(Global.landvalue)+"/$"+str(Global.localFarmer_goal)
+	$Panel/crowns/farmer_crown/Panel2/Label.text = "YOU WIN!\n\nYou made right choices to\nimprove your land value to\n$"+str(Global.landvalue)+"/$"+str(Global.ROLES["farm"]["goal_value"])
 	farmerLabel.visible = true
 	commLabel.visible = false
 	envLabel.visible = false

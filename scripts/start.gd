@@ -4,25 +4,17 @@ const MetricsHelper = preload("res://scripts/MetricsTable.gd")
 
 const METRIC_DEFS := [
 	{ "key": "comm", "name": "Community Well-Being",
-	  "icon_path": "res://assets/v1-pixel-art/icon-community.png",
 	  "bg": Color(0.851, 0.918, 0.996), "border": Color(0.204, 0.482, 0.902),
-	  "role_name": "Community Leader", "role_icon": "res://assets/v1-pixel-art/player-comm.png",
-	  "player_role_key": "comm" },
+	  "role_key": "comm" },
 	{ "key": "env", "name": "Environment",
-	  "icon_path": "res://assets/v1-pixel-art/icon-environment.png",
 	  "bg": Color(0.914, 0.961, 0.855), "border": Color(0.078, 0.616, 0.165),
-	  "role_name": "Environmentalist", "role_icon": "res://assets/v1-pixel-art/player-env.png",
-	  "player_role_key": "env" },
+	  "role_key": "env" },
 	{ "key": "econ", "name": "Economy",
-	  "icon_path": "res://assets/v1-pixel-art/icon-economy.png",
 	  "bg": Color(0.980, 0.902, 0.749), "border": Color(0.890, 0.541, 0.086),
-	  "role_name": "Green Economist", "role_icon": "res://assets/v1-pixel-art/player-econ.png",
-	  "player_role_key": "econ" },
+	  "role_key": "econ" },
 	{ "key": "lv", "name": "Farmer's Land Value",
-	  "icon_path": "res://assets/v1-pixel-art/icon-farmvalue.png",
 	  "bg": Color(0.969, 0.863, 0.863), "border": Color(0.678, 0.153, 0.153),
-	  "role_name": "Local Farmer", "role_icon": "res://assets/v1-pixel-art/player-farm.png",
-	  "player_role_key": "farm" },
+	  "role_key": "farm" },
 ]
 
 const FUND_DEF := {
@@ -74,10 +66,10 @@ func _find_player_for_role(role_key: String) -> int:
 
 func _build_metric_rows() -> void:
 	var values := {
-		"comm": {"v": Global.community, "g": Global.community_goal, "rg": Global.communityLeader_goal},
-		"env":  {"v": Global.environment, "g": Global.environment_goal, "rg": Global.environmentalist_goal},
-		"econ": {"v": Global.economy, "g": Global.economy_goal, "rg": Global.greenEconomist_goal},
-		"lv":   {"v": Global.landvalue, "g": Global.landvalue_goal, "rg": Global.localFarmer_goal},
+		"comm": {"v": Global.community, "g": Global.community_goal, "rg": Global.ROLES["comm"]["goal_value"]},
+		"env":  {"v": Global.environment, "g": Global.environment_goal, "rg": Global.ROLES["env"]["goal_value"]},
+		"econ": {"v": Global.economy, "g": Global.economy_goal, "rg": Global.ROLES["econ"]["goal_value"]},
+		"lv":   {"v": Global.landvalue, "g": Global.landvalue_goal, "rg": Global.ROLES["farm"]["goal_value"]},
 	}
 	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
 
@@ -132,7 +124,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.texture = load(def["icon_path"])
+	icon.texture = load(Global.ROLES[def["role_key"]]["goal_icon"])
 	icon.modulate = def["border"]
 	icon_panel.add_child(icon)
 	row.add_child(icon_panel)
@@ -219,7 +211,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	player_avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	player_avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	player_avatar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_avatar.texture = load(def["role_icon"])
+	player_avatar.texture = load(Global.ROLES[def["role_key"]]["texture"])
 	player_avatar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(player_avatar)
 
@@ -560,7 +552,7 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 	_hover_card.add_theme_stylebox_override("panel", sb)
 
 	# Row 1: Overall goal
-	_hc_overall_icon.texture = load(def["icon_path"])
+	_hc_overall_icon.texture = load(Global.ROLES[def["role_key"]]["goal_icon"])
 	_hc_overall_icon.modulate = border_color
 	_hc_overall_check.add_theme_color_override("font_color", Color("#E74C3C"))
 	_hc_overall_label.text = "Overall Goal: %d" % goal
@@ -583,8 +575,8 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 	_hc_overall_icon_panel.add_theme_stylebox_override("panel", icon_sb)
 
 	# Row 2: Role goal
-	_hc_role_icon.texture = load(def["role_icon"])
-	_hc_role_label.text = "%s Goal: %d" % [def["role_name"], role_goal]
+	_hc_role_icon.texture = load(Global.ROLES[def["role_key"]]["texture"])
+	_hc_role_label.text = "%s Goal: %d" % [Global.ROLES[def["role_key"]]["name"], role_goal]
 	_hc_role_label.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
 
 	# Divider color
@@ -592,17 +584,17 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 	_hc_divider.modulate.a = 0.4
 
 	# Row 3: Player info
-	var player_num := _find_player_for_role(def["player_role_key"])
+	var player_num := _find_player_for_role(def["role_key"])
 	var player_text := "Player %d" % player_num if player_num > 0 else "Unassigned"
 	var pct := 0
 	if role_goal > 0:
 		pct = int(float(value) / float(role_goal) * 100.0)
-	_hc_player_icon.texture = load(def["role_icon"])
+	_hc_player_icon.texture = load(Global.ROLES[def["role_key"]]["texture"])
 	_hc_player_label.text = "%s  \u00b7  %d/%d (%d%%)" % [player_text, value, role_goal, pct]
 	_hc_player_label.add_theme_color_override("font_color", border_color.lerp(Color(0.15, 0.15, 0.15), 0.3))
 
 	# Row 4: Ability status
-	var ability_used: bool = Global.used_ability.get(def["role_name"], false)
+	var ability_used: bool = Global.used_ability.get(def["role_key"], false)
 	if ability_used:
 		_hc_ability_label.text = "\u2713 Ability used"
 		_hc_ability_label.add_theme_color_override("font_color", Color(0.4, 0.4, 0.4))

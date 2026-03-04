@@ -56,8 +56,6 @@ var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
 
-# Role color dictionary
-var role_colors = {"Community Leader": "1B4398", "Environmentalist":"388A15", "Green Economist":"A66C09", "Local Farmer": "AD2727"}
 
 # Card resources
 var card_resources: Array = [
@@ -71,13 +69,6 @@ var card_resources: Array = [
 	preload("res://assets/cards/option_cards/data/WetlandRestoration.tres"),
 ]
 
-## Keeping Track of Role Icons
-const ROLE_ICONS := [
-	"res://assets/v1-pixel-art/player-comm.png",
-	"res://assets/v1-pixel-art/player-econ.png",
-	"res://assets/v1-pixel-art/player-env.png",
-	"res://assets/v1-pixel-art/player-farm.png",
-]
 
 func _ready() -> void:
 	# Hide objective
@@ -112,20 +103,12 @@ func _ready() -> void:
 	
 	# Check player name and assign icon + name accordingly
 	for p in range(len(players)):
-		if players[p] == "comm":
-			icons[p].icon = preload(ROLE_ICONS[0])
-			icons[p].name = "comm"
-		elif players[p] == "econ":
-			icons[p].icon = preload(ROLE_ICONS[1])
-			icons[p].name = "econ"
-		elif players[p] == "env":
-			icons[p].icon = preload(ROLE_ICONS[2])
-			icons[p].name = "env"
-		elif players[p] == "farm":
-			icons[p].icon = preload(ROLE_ICONS[3])	
-			icons[p].name = "farm"
-		else: 
-			icons[p].icon = preload("res://assets/v1-pixel-art/player-unknown.png")	
+		var role_key = players[p]
+		if Global.ROLES.has(role_key):
+			icons[p].icon = load(Global.ROLES[role_key]["texture"])
+			icons[p].name = role_key
+		else:
+			icons[p].icon = preload("res://assets/v1-pixel-art/player-unknown.png")
 			icons[p].name = "player unknown"
 		
 	# connect signal for current position
@@ -256,24 +239,6 @@ func update_card_affordability(card, color, border):
 
 # --- Proposal Phase ---
 
-## Keeping Track of Full Name of Roles
-## Global Players are tracked with nickname of roles (see global.gd)
-const ROLE_NAMES := {
-	"comm": "Community Leader",
-	"econ": "Green Economist",
-	"env": "Environmentalist",
-	"farm": "Local Farmer",
-}
-
-## Keeping Track of Index of Roles
-## Icons are in a set order in the Game Screen
-# (from lvairus branch)
-const ROLE_IDX := {
-	"comm": 0,
-	"env": 1,
-	"econ": 2,
-	"farm": 3,
-}
 
 var abstained = true
 
@@ -283,28 +248,19 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	
 	proposal_phase_active = true
 	abstain_button.visible = true
-	var display_name = ROLE_NAMES.get(player_name, player_name)
-	# player_index = ROLE_IDX.get(player_name, player_name) (lvairus branch)
+	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
-		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [role_colors[display_name], display_name]
+		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [Global.role_color(player_name), display_name]
 	else:
 		top_text.text = "Select your proposal. You may also abstain from proposing."
 	top_text.visible = true
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
-	if player_name == "comm":
-		goal_and_ability.text = "Goal: Community Wellbeing to 125\n\nAbility: Double Vote"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.0, 0.243, 0.863, 1.0))
-	elif player_name == "env":
-		goal_and_ability.text = "Goal: Environment to 125\n\nAbility: Double an option's enviromental impact"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.094, 0.306, 0.047, 1.0))
-	elif player_name == "econ":
-		goal_and_ability.text = "Goal: Economy to 125\n\nAbility: Cut cost in half"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.438, 0.312, 0.029, 1.0))
-	elif player_name == "farm":
-		goal_and_ability.text = "Goal: Land Value to 175\n\nAbility: Veto on your land"
-		goal_and_ability.set("theme_override_colors/font_color", Color(0.361, 0.051, 0.051, 1.0))
+	if Global.ROLES.has(player_name):
+		var role_data = Global.ROLES[player_name]
+		goal_and_ability.text = "Goal: %s to %d\n\nAbility: %s" % [_goal_label(player_name), role_data["goal_value"], role_data["ability"]]
+		goal_and_ability.set("theme_override_colors/font_color", Color(role_data["goal_color"]))
 	else:
 		goal_and_ability.text = "ERROR: player unknown"
 		
@@ -541,12 +497,7 @@ func _on_discussion_ended() -> void:
 
 
 func _on_voting_completed() -> void:
-	# Find winning role_key
-	var winning_role_key := ""
-	for proposal in Global.proposals:
-		if proposal["card_data"] == Global.winning_card_data:
-			winning_role_key = proposal["role_key"]
-			break
+	var winning_role_key := Global.winning_role_key
 	
 	# Store winner's grid position for persistence
 	# print(proposal_board_icons)
@@ -670,11 +621,19 @@ func cardbox_extended_to_closed() -> void:
 func _on_position_changed(land_type: int) -> void:
 	
 	if land_type == 2:
-		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which has per-round effects of -1 to community well-being, environment, and economy." % [role_colors["Local Farmer"]]
+		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which has per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("farm")]
 	elif land_type == 3:
-		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [role_colors["Community Leader"]]
+		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("comm")]
 	elif land_type == 4:
-		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [role_colors["Green Economist"]]
+		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [Global.role_color("econ")]
+
+func _goal_label(key: String) -> String:
+	match key:
+		"comm": return "Community Wellbeing"
+		"env": return "Environment"
+		"econ": return "Economy"
+		"farm": return "Land Value"
+	return ""
 
 func _on_start():
 	$Objective.visible = false
