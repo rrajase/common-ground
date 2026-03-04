@@ -99,10 +99,10 @@ func _ready() -> void:
 	_original_fund_settings = fund_value.label_settings
 
 	# Load role goals from Global
-	community_role_goal = Global.communityLeader_goal
-	economy_role_goal = Global.greenEconomist_goal
-	environment_role_goal = Global.environmentalist_goal
-	land_value_role_goal = Global.localFarmer_goal
+	community_role_goal = Global.ROLES["comm"]["goal_value"]
+	economy_role_goal = Global.ROLES["econ"]["goal_value"]
+	environment_role_goal = Global.ROLES["env"]["goal_value"]
+	land_value_role_goal = Global.ROLES["farm"]["goal_value"]
 
 	# Set goals from Global
 	community_goal = Global.community_goal
