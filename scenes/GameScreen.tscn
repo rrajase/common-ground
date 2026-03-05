@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=44 format=3 uid="uid://bvt3jvf1et4ef"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -12,7 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
+[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/orange-label.tres" id="14_fk3qu"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/label-table-header.tres" id="15_qgxpl"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
@@ -85,6 +87,14 @@ load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk6j4"]
+bg_color = Color(0.77254903, 0.7137255, 0.5529412, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk3qu"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
 border_width_left = 2
@@ -97,13 +107,49 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk6j4"]
-bg_color = Color(0.77254903, 0.7137255, 0.5529412, 1)
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gl8f2"]
+draw_center = false
+border_width_left = 20
+border_width_top = 20
+border_width_bottom = 20
+border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgbe"]
+draw_center = false
+border_width_top = 20
+border_width_right = 20
+border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6sp0"]
+draw_center = false
+border_width_left = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ro48"]
+draw_center = false
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.44313726, 0.92156863, 0.5137255, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmwhp"]
+draw_center = false
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.1196, 0.92, 0.8399599, 0.49411765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb8ly"]
+draw_center = false
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.8, 0.6933333, 0, 0.5411765)
 
 [node name="GameScreen3" type="Node2D"]
 script = ExtResource("1_gamescreen")
@@ -449,6 +495,33 @@ offset_bottom = 130.0
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 
+[node name="select_card_panel" type="Panel" parent="Background"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 132.0
+offset_right = 280.0
+offset_bottom = 503.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
+
+[node name="select_card_text" type="Label" parent="Background/select_card_panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = -12.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_font_sizes/font_size = 30
+text = "Select a land repurposing card to see more info"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
 layout_mode = 1
@@ -548,33 +621,6 @@ theme_override_font_sizes/font_size = 29
 text = "Insufficient funds to build"
 autowrap_mode = 2
 
-[node name="select_card_panel" type="Panel" parent="Background"]
-layout_mode = 0
-offset_left = 42.0
-offset_top = 132.0
-offset_right = 280.0
-offset_bottom = 503.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
-
-[node name="select_card_text" type="Label" parent="Background/select_card_panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 5.0
-offset_right = -12.0
-offset_bottom = -6.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
-theme_override_fonts/font = ExtResource("4_lk6j4")
-theme_override_font_sizes/font_size = 30
-text = "Select a land repurposing card to see more info"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
 [node name="RoundLabel" type="Label" parent="Background"]
 layout_mode = 0
 offset_left = 13.0
@@ -590,6 +636,142 @@ position = Vector2(640, 415)
 scale = Vector2(0.7, 0.7)
 
 [node name="GridScene" parent="GridAnchor" instance=ExtResource("7_1agfe")]
+
+[node name="TextureRect" type="TextureRect" parent="GridAnchor/GridScene"]
+offset_left = -128.57141
+offset_top = -128.57144
+offset_right = 125.71423
+offset_bottom = 128.57141
+
+[node name="bigaghighlight" type="Panel" parent="GridAnchor/GridScene"]
+visible = false
+offset_left = -390.0
+offset_top = -391.42856
+offset_right = 120.0
+offset_bottom = -121.42856
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gl8f2")
+
+[node name="Panel" type="Panel" parent="GridAnchor/GridScene/bigaghighlight"]
+layout_mode = 0
+offset_left = 510.0
+offset_right = 781.4286
+offset_bottom = 249.99998
+theme_override_styles/panel = SubResource("StyleBoxFlat_bpgbe")
+
+[node name="Panel2" type="Panel" parent="GridAnchor/GridScene/bigaghighlight"]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 249.99997
+offset_right = 781.4286
+offset_bottom = 525.7143
+theme_override_styles/panel = SubResource("StyleBoxFlat_c6sp0")
+
+[node name="Label" type="Label" parent="GridAnchor/GridScene/bigaghighlight"]
+layout_mode = 0
+offset_left = 247.14291
+offset_top = -28.571426
+offset_right = 530.28577
+offset_bottom = 4.4285736
+theme = ExtResource("14_fk3qu")
+text = "Big Agriculture & Co"
+label_settings = ExtResource("15_qgxpl")
+horizontal_alignment = 1
+
+[node name="localfarmhighlight" type="Panel" parent="GridAnchor/GridScene"]
+visible = false
+offset_left = -391.42853
+offset_top = 117.14282
+offset_right = 392.85718
+offset_bottom = 391.42853
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ro48")
+
+[node name="Label" type="Label" parent="GridAnchor/GridScene/localfarmhighlight"]
+layout_mode = 0
+offset_left = 254.28568
+offset_top = -29.999998
+offset_right = 538.5713
+offset_bottom = 10.000002
+theme = ExtResource("14_fk3qu")
+text = "Local Farmer's Land"
+label_settings = ExtResource("15_qgxpl")
+horizontal_alignment = 1
+
+[node name="abandlandhighlight" type="Panel" parent="GridAnchor/GridScene"]
+visible = false
+offset_left = -391.42853
+offset_top = -138.57143
+offset_right = -117.14282
+offset_bottom = 141.42851
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pmwhp")
+
+[node name="Label" type="Label" parent="GridAnchor/GridScene/abandlandhighlight"]
+layout_mode = 0
+offset_left = 21.285748
+offset_top = -22.857141
+offset_right = 258.57138
+offset_bottom = 10.1428585
+theme = ExtResource("14_fk3qu")
+text = "Abandoned Land"
+label_settings = ExtResource("15_qgxpl")
+horizontal_alignment = 1
+
+[node name="townhighlight" type="Panel" parent="GridAnchor/GridScene"]
+visible = false
+offset_left = -137.14282
+offset_top = -138.57143
+offset_right = 138.57141
+offset_bottom = 141.42851
+theme_override_styles/panel = SubResource("StyleBoxFlat_hb8ly")
+
+[node name="Label" type="Label" parent="GridAnchor/GridScene/townhighlight"]
+layout_mode = 0
+offset_left = 47.99994
+offset_top = -22.857147
+offset_right = 224.2857
+offset_bottom = 10.142853
+theme = ExtResource("14_fk3qu")
+text = "Townsville"
+label_settings = ExtResource("15_qgxpl")
+horizontal_alignment = 1
+
+[node name="localfarmarea" type="Button" parent="GridAnchor/GridScene"]
+offset_left = -385.71423
+offset_top = 127.14276
+offset_right = 382.85718
+offset_bottom = 384.28564
+flat = true
+
+[node name="abandlandarea" type="Button" parent="GridAnchor/GridScene"]
+offset_left = -382.85712
+offset_top = -130.00002
+offset_right = -125.71423
+offset_bottom = 128.57146
+flat = true
+
+[node name="bigagarea" type="Button" parent="GridAnchor/GridScene"]
+offset_left = -382.85712
+offset_top = -379.99997
+offset_right = 380.0
+offset_bottom = -122.85715
+flat = true
+
+[node name="Control" type="Button" parent="GridAnchor/GridScene/bigagarea"]
+layout_mode = 0
+offset_left = 511.42853
+offset_top = 218.57144
+offset_right = 765.71423
+offset_bottom = 504.2857
+flat = true
+
+[node name="townarea" type="Button" parent="GridAnchor/GridScene"]
+offset_left = -132.85713
+offset_top = -134.28572
+offset_right = 132.85716
+offset_bottom = 129.99992
+flat = true
 
 [node name="Grid2" parent="GridAnchor" instance=ExtResource("18_fk3qu")]
 visible = false
@@ -624,6 +806,7 @@ grow_horizontal = 1
 grow_vertical = 1
 
 [node name="Objective" type="RichTextLabel" parent="."]
+visible = false
 offset_left = 200.0
 offset_top = 210.0
 offset_right = 1076.5
@@ -651,7 +834,7 @@ offset_right = -58.5
 offset_bottom = -21.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Start"
+text = "Next"
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
@@ -768,5 +951,15 @@ size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
+[connection signal="mouse_entered" from="GridAnchor/GridScene/localfarmarea" to="." method="_on_localfarmarea_mouse_entered"]
+[connection signal="mouse_exited" from="GridAnchor/GridScene/localfarmarea" to="." method="_on_localfarmarea_mouse_exited"]
+[connection signal="mouse_entered" from="GridAnchor/GridScene/abandlandarea" to="." method="_on_abandlandarea_mouse_entered"]
+[connection signal="mouse_exited" from="GridAnchor/GridScene/abandlandarea" to="." method="_on_abandlandarea_mouse_exited"]
+[connection signal="mouse_entered" from="GridAnchor/GridScene/bigagarea" to="." method="_on_bigagarea_mouse_entered"]
+[connection signal="mouse_exited" from="GridAnchor/GridScene/bigagarea" to="." method="_on_bigagarea_mouse_exited"]
+[connection signal="mouse_entered" from="GridAnchor/GridScene/bigagarea/Control" to="." method="_on_bigagarea_mouse_entered"]
+[connection signal="mouse_exited" from="GridAnchor/GridScene/bigagarea/Control" to="." method="_on_bigagarea_mouse_exited"]
+[connection signal="mouse_entered" from="GridAnchor/GridScene/townarea" to="." method="_on_townarea_mouse_entered"]
+[connection signal="mouse_exited" from="GridAnchor/GridScene/townarea" to="." method="_on_townarea_mouse_exited"]
 [connection signal="pressed" from="Objective/Start" to="." method="_on_start"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]

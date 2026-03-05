@@ -5,22 +5,22 @@ var round_number : int
 @onready var turn_manager := $TurnManager
 var players := []
 var current_player_index := 0
-var objective = true # at start of game, objective not yet seen
-
+var objective = true # at start of game, objective not yet seen	
+	
 func start_round(round_num):
 	round_number = round_num
 	current_player_index = 0
 	players = [Global.player1, Global.player2, Global.player3, Global.player4]
 	Global.proposals = []
 	print("Starting round %d" % round_number)
-	if round_number == 1 and objective:
-		print("Showing game Objective")
-		# Make objective visible in game_screen
-		var objective = get_node("../GameScreen/Objective")
-		var start = get_node("../GameScreen/Objective/Start")
-		objective.visible = true
-		objective = false # no longer need to see objective
-		await start.pressed # Wait for button to start game 
+	#if round_number == 1 and objective:
+		#print("Showing game Objective")
+		## Make objective visible in game_screen
+		#var objective = get_node("../GameScreen/Objective")
+		#var start = get_node("../GameScreen/Objective/Start")
+		#objective.visible = true
+		#objective = false # no longer need to see objective
+		#await start.pressed # Wait for button to start game 
 		
 	start_next_turn()
 	
