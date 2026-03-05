@@ -1,9 +1,10 @@
-[gd_scene load_steps=22 format=4 uid="uid://b6w5osr7cnfl"]
+[gd_scene load_steps=24 format=4 uid="uid://b6w5osr7cnfl"]
 
 [ext_resource type="Script" uid="uid://dpkftdc4m3jpi" path="res://scripts/GridScene.gd" id="1_8dqsq"]
 [ext_resource type="Script" uid="uid://dvxbwc3rcphcb" path="res://scripts/GridManager.gd" id="1_vggu8"]
 [ext_resource type="Texture2D" uid="uid://d15xwlo5bhmba" path="res://assets/map/tiles/Background.png" id="3_1krah"]
 [ext_resource type="Texture2D" uid="uid://dps3t1no8l3ec" path="res://assets/map/tiles/BigAgLand.png" id="4_1krah"]
+[ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="4_34q6k"]
 [ext_resource type="Texture2D" uid="uid://cprm7qr4g7vwg" path="res://assets/map/tiles/LocalLand.png" id="5_ffk87"]
 [ext_resource type="Texture2D" uid="uid://bw1geukfjy6bh" path="res://assets/map/tiles/corpland-river.png" id="5_ufa3s"]
 [ext_resource type="Texture2D" uid="uid://c3djlgd0qgiay" path="res://assets/map/tiles/AbandonedLand.png" id="6_ufa3s"]
@@ -15,9 +16,18 @@ texture = ExtResource("3_1krah")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ixdrp"]
+texture = ExtResource("4_34q6k")
+texture_region_size = Vector2i(124, 124)
+0:0/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+0:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_34q6k"]
 tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_ufa3s")
+sources/2 = SubResource("TileSetAtlasSource_ixdrp")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34q6k"]
 texture = ExtResource("4_1krah")
@@ -71,7 +81,7 @@ script = ExtResource("1_8dqsq")
 script = ExtResource("1_vggu8")
 
 [node name="BackgroundLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAP//AgABAAAAAAAAAAAAAgABAAEAAAD//wAAAgAAAAEAAAD/////AgAAAAAAAAA=")
 tile_set = SubResource("TileSet_34q6k")
 metadata/land_type = 1
 

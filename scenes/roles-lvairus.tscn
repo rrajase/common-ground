@@ -61,14 +61,9 @@ font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 
 [node name="scenes" type="Control"]
 layout_mode = 3
-anchor_left = 0.031000001
-anchor_top = -0.42100003
-anchor_right = 1.031
-anchor_bottom = 0.57900006
-offset_left = -39.68
-offset_top = 303.12003
-offset_right = -39.680054
-offset_bottom = 303.11996
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_0wfyh")

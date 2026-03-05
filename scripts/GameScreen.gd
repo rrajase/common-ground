@@ -8,6 +8,12 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var goal_and_ability_panel: Panel = $Background/goal_and_ability_panel
 @onready var goal_and_ability: Label = $Background/goal_and_ability_panel/goal_and_ability
 
+# Exploration highlighting of lands
+@onready var local_farm_highlight = $GridAnchor/GridScene/localfarmhighlight
+@onready var aband_land_highlight = $GridAnchor/GridScene/abandlandhighlight
+@onready var bigag_highlight = $GridAnchor/GridScene/bigaghighlight
+@onready var town_highlight = $GridAnchor/GridScene/townhighlight
+
 # insufficient funds reference
 @onready var insufficient_funds: Label = $Background/insufficient_funds
 
@@ -31,8 +37,6 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var cancel_button: Button = $Background/CancelButton
 @onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
-
-
 
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
@@ -78,7 +82,6 @@ func _ready() -> void:
 	text_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
 	# Hide objective
 	$Objective.visible = false
-	
 	
 	# Hide timer initially
 	discussion_timer.visible = false
@@ -648,3 +651,27 @@ func _goal_label(key: String) -> String:
 
 func _on_start():
 	$Objective.visible = false
+
+# EXPLORATION
+
+
+# highlighting of land areas
+func _on_localfarmarea_mouse_entered() -> void:
+	local_farm_highlight.visible = true
+func _on_localfarmarea_mouse_exited() -> void:
+	local_farm_highlight.visible = false
+
+func _on_abandlandarea_mouse_entered() -> void:
+	aband_land_highlight.visible = true
+func _on_abandlandarea_mouse_exited() -> void:
+	aband_land_highlight.visible = false
+
+func _on_bigagarea_mouse_entered() -> void:
+	bigag_highlight.visible = true
+func _on_bigagarea_mouse_exited() -> void:
+	bigag_highlight.visible = false
+
+func _on_townarea_mouse_entered() -> void:
+	town_highlight.visible = true
+func _on_townarea_mouse_exited() -> void:
+	town_highlight.visible = false
