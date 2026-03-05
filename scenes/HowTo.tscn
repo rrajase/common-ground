@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_dknyy"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_dknyy"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_0ptfp"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_0ptfp"]
@@ -350,9 +350,10 @@ autowrap_mode = 2
 layout_mode = 0
 offset_left = 30.0
 offset_top = 80.0
-offset_right = 273.0
+offset_right = 349.0
 offset_bottom = 144.0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Objective"
 
@@ -365,11 +366,12 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -610.0
 offset_top = -550.0
-offset_right = -367.0
+offset_right = -291.0
 offset_bottom = -486.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Setup"
 
@@ -382,11 +384,12 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -610.0
 offset_top = -460.0
-offset_right = -367.0
+offset_right = -291.0
 offset_bottom = -396.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Start
 "
@@ -398,10 +401,11 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
 offset_top = -370.0
-offset_right = 273.0
+offset_right = 349.0
 offset_bottom = -306.0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Voting
 "
@@ -413,10 +417,11 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
 offset_top = -280.0
-offset_right = 273.0
+offset_right = 349.0
 offset_bottom = -216.0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Building
 "
@@ -428,10 +433,11 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
 offset_top = -190.0
-offset_right = 273.0
+offset_right = 349.0
 offset_bottom = -126.0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "End
 "
@@ -447,6 +453,7 @@ offset_right = 349.0
 offset_bottom = -36.0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Game Board
 "
@@ -462,6 +469,7 @@ offset_right = 1035.0
 offset_bottom = -36.0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Back to Main Menu
 "

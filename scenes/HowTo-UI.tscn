@@ -1,54 +1,58 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=37 format=3 uid="uid://dw08ikcxn4at0"]
+=======
+[gd_scene load_steps=37 format=3 uid="uid://b08t76b3cv6xy"]
+>>>>>>> Stashed changes
 
-[ext_resource type="Script" uid="uid://dd1mcwyw7m4qp" path="res://scripts/ui_how_to.gd" id="1_iou4i"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="1_tw417"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="2_iou4i"]
-[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_o2b2f"]
-[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_egx3f"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_dxyly"]
-[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="5_6anpv"]
-[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_amt6n"]
-[ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="6_toefl"]
-[ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="7_w2fyf"]
-[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="8_kd7ya"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="8_mybl5"]
-[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="9_3v1nw"]
-[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="9_yjbyk"]
-[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="10_teajg"]
-[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="11_qp4ct"]
-[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="13_lamoi"]
-[ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="14_07owx"]
-[ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="15_ermiu"]
-[ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="16_4ke2q"]
-[ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_tfh10"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="20_toefl"]
-[ext_resource type="Texture2D" uid="uid://bq30e3iicjjxa" path="res://assets/noun-right-arrow-3465498.svg" id="22_6anpv"]
+[ext_resource type="Script" uid="uid://dd1mcwyw7m4qp" path="res://scripts/ui_how_to.gd" id="1_1rhfj"]
+[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="2_byp3e"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="3_ltpa3"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_c87mu"]
+[ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_t13vu"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="6_1qy3a"]
+[ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="7_loi2t"]
+[ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="8_tvwra"]
+[ext_resource type="Texture2D" uid="uid://bo8y3rjf20pmx" path="res://assets/lv-art/player-leader.png" id="9_yhd5w"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="10_yscio"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="11_iplsj"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="12_1p8bo"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_7pj38"]
+[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_w8cdi"]
+[ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="15_ar8ft"]
+[ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="16_jj28o"]
+[ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="17_ugxnl"]
+[ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="18_qygh8"]
+[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="19_dfmfw"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="20_nlun7"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="21_aquch"]
+[ext_resource type="Texture2D" uid="uid://bq30e3iicjjxa" path="res://assets/noun-right-arrow-3465498.svg" id="22_b56cp"]
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="23_l11ao"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_itox2"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(33, 34, 14, 13)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_srnt6"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(65, 1, 14, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hv6d7"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hshbf"]
@@ -97,11 +101,11 @@ corner_radius_top_right = 10
 anti_aliasing = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hshbf"]
-atlas = ExtResource("2_iou4i")
+atlas = ExtResource("3_ltpa3")
 region = Rect2(48, 32, 16, 16)
 
 [node name="GameScreen2" type="Node2D"]
-script = ExtResource("1_iou4i")
+script = ExtResource("1_1rhfj")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -131,7 +135,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 keep_pressed_outside = true
 icon = SubResource("AtlasTexture_itox2")
 clip_text = true
@@ -162,7 +166,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 keep_pressed_outside = true
 icon = SubResource("AtlasTexture_srnt6")
 clip_text = true
@@ -193,7 +197,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 keep_pressed_outside = true
 icon = SubResource("AtlasTexture_hv6d7")
 clip_text = true
@@ -238,7 +242,7 @@ offset_left = 39.5
 offset_top = 17.0
 offset_right = 621.0
 offset_bottom = 100.0
-theme_override_fonts/font = ExtResource("4_dxyly")
+theme_override_fonts/font = ExtResource("4_c87mu")
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
 
@@ -249,7 +253,7 @@ offset_left = 597.5
 offset_top = 69.0
 offset_right = 672.5
 offset_bottom = 110.0
-theme = ExtResource("5_amt6n")
+theme = ExtResource("5_t13vu")
 theme_override_font_sizes/font_size = 24
 text = "Next"
 
@@ -260,7 +264,7 @@ offset_left = 597.5
 offset_top = 69.0
 offset_right = 672.5
 offset_bottom = 110.0
-theme = ExtResource("5_amt6n")
+theme = ExtResource("5_t13vu")
 theme_override_font_sizes/font_size = 24
 text = "Next"
 
@@ -276,7 +280,7 @@ offset_bottom = 326.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jtgoe")
 
-[node name="MetricsTable" parent="Background/metricbox" instance=ExtResource("5_6anpv")]
+[node name="MetricsTable" parent="Background/metricbox" instance=ExtResource("6_1qy3a")]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
@@ -296,11 +300,11 @@ offset_right = -92.5
 offset_bottom = 51.0
 grow_horizontal = 2
 pivot_offset = Vector2(17, 17)
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 theme_override_styles/hover = SubResource("StyleBoxFlat_toggle_btn")
 text = ">"
 
-[node name="DiscussionTimer" parent="Background" instance=ExtResource("6_toefl")]
+[node name="DiscussionTimer" parent="Background" instance=ExtResource("7_loi2t")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -342,7 +346,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 toggle_mode = true
 icon = SubResource("AtlasTexture_hshbf")
 flat = true
@@ -372,29 +376,29 @@ vertical_scroll_mode = 0
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="MiniProjectCard" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="MiniProjectCard2" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard2" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard3" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard3" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard4" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard4" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard5" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard5" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard6" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard6" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard7" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard7" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
-[node name="MiniProjectCard8" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("7_w2fyf")]
+[node name="MiniProjectCard8" parent="Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer" instance=ExtResource("8_tvwra")]
 layout_mode = 2
 
 [node name="players" type="HBoxContainer" parent="Background/cardbox"]
@@ -412,7 +416,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("8_kd7ya")
+texture = ExtResource("9_yhd5w")
 expand_mode = 1
 
 [node name="env_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -421,7 +425,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("9_yjbyk")
+texture = ExtResource("10_yscio")
 expand_mode = 1
 
 [node name="econ_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -430,7 +434,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("10_teajg")
+texture = ExtResource("11_iplsj")
 expand_mode = 1
 
 [node name="farmer_player" type="TextureRect" parent="Background/cardbox/players"]
@@ -439,17 +443,30 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("11_qp4ct")
+texture = ExtResource("12_1p8bo")
 expand_mode = 1
 
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream:scenes/UIHowTo.tscn
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("9_3v1nw")]
+visible = false
+=======
+[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
+>>>>>>> Stashed changes:scenes/HowTo-UI.tscn
+=======
+[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
+>>>>>>> Stashed changes
+=======
+[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
+>>>>>>> Stashed changes
 layout_mode = 0
 offset_left = 42.0
 offset_top = 130.0
 offset_right = 42.0
 offset_bottom = 130.0
 scale = Vector2(0.75, 0.75)
-script = ExtResource("13_lamoi")
+script = ExtResource("14_w8cdi")
 
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
@@ -465,7 +482,7 @@ offset_right = -50.0
 offset_bottom = 99.0
 grow_horizontal = 0
 grow_vertical = 2
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 theme_override_font_sizes/font_size = 32
 text = "Finalize Proposal"
 
@@ -483,7 +500,7 @@ offset_right = -50.0
 offset_bottom = 171.0
 grow_horizontal = 0
 grow_vertical = 2
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
@@ -501,11 +518,11 @@ offset_right = -860.0
 offset_bottom = 50.0
 grow_horizontal = 0
 grow_vertical = 2
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 theme_override_font_sizes/font_size = 32
 text = "Abstain"
 
-[node name="DiscussionUI" parent="Background" instance=ExtResource("14_07owx")]
+[node name="DiscussionUI" parent="Background" instance=ExtResource("15_ar8ft")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
@@ -515,11 +532,11 @@ offset_bottom = 0.0
 position = Vector2(640, 415)
 scale = Vector2(0.7, 0.7)
 
-[node name="GridScene" parent="GridAnchor" instance=ExtResource("15_ermiu")]
+[node name="GridScene" parent="GridAnchor" instance=ExtResource("16_jj28o")]
 
-[node name="VotingUI" parent="." instance=ExtResource("16_4ke2q")]
+[node name="VotingUI" parent="." instance=ExtResource("17_ugxnl")]
 
-[node name="LocalFarmerVeto" parent="." instance=ExtResource("17_tfh10")]
+[node name="LocalFarmerVeto" parent="." instance=ExtResource("18_qygh8")]
 visible = false
 anchors_preset = 0
 anchor_right = 0.0
@@ -563,7 +580,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_tw417")
+theme = ExtResource("2_byp3e")
 toggle_mode = true
 icon = SubResource("AtlasTexture_hshbf")
 flat = true
@@ -597,73 +614,73 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 30
 columns = 5
 
-[node name="ProjectCardScene" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene2" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene2" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene3" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene3" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene4" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene4" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene5" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene5" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene6" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene6" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene7" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene7" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene8" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene8" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene9" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene9" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene10" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene10" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene11" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene11" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="ProjectCardScene12" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("9_3v1nw")]
+[node name="ProjectCardScene12" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_7pj38")]
 custom_minimum_size = Vector2(320, 500)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -682,7 +699,7 @@ offset_right = 1065.5
 offset_bottom = 230.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel7"]
 layout_mode = 1
@@ -692,7 +709,7 @@ anchor_bottom = 1.0
 offset_left = 60.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "See your current metrics in this table. "
 vertical_alignment = 1
@@ -711,7 +728,7 @@ offset_right = -28.5
 offset_bottom = -16.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -728,7 +745,7 @@ offset_right = 117.0
 offset_bottom = 98.734375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel8" type="Panel" parent="."]
 visible = false
@@ -743,7 +760,7 @@ offset_right = 974.5
 offset_bottom = 697.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel8"]
 layout_mode = 1
@@ -756,7 +773,7 @@ offset_right = -52.5
 offset_bottom = -3.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Keep track of the players' turns with these icons. "
 vertical_alignment = 1
@@ -775,7 +792,7 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -792,7 +809,7 @@ offset_right = 117.0
 offset_bottom = 98.734375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel9" type="Panel" parent="."]
 visible = false
@@ -807,7 +824,7 @@ offset_right = 895.5
 offset_bottom = 493.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel9"]
 layout_mode = 1
@@ -817,7 +834,7 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Place projects on your chosen plot of land: "
 vertical_alignment = 1
@@ -836,7 +853,7 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -853,22 +870,30 @@ offset_right = 506.5
 offset_bottom = 295.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel10"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+<<<<<<< Updated upstream
+offset_left = 41.0
+=======
 offset_left = 20.0
 offset_top = 26.0
 offset_right = -124.5
 offset_bottom = -14.0625
+>>>>>>> Stashed changes
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
+<<<<<<< Updated upstream
+text = "Big Farm Corporation, "
+=======
 text = "Big Agriculture and Co., "
+>>>>>>> Stashed changes
 vertical_alignment = 1
 autowrap_mode = 2
 
@@ -885,7 +910,7 @@ offset_right = -19.5
 offset_bottom = -104.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -902,7 +927,7 @@ offset_right = 117.0
 offset_bottom = 177.73438
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel11" type="Panel" parent="."]
 visible = false
@@ -917,20 +942,24 @@ offset_right = 415.5
 offset_bottom = 496.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel11"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+<<<<<<< Updated upstream
+offset_left = 41.0
+=======
 offset_left = 23.0
 offset_top = 19.0
 offset_right = -18.0
 offset_bottom = -69.0625
+>>>>>>> Stashed changes
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Abandoned Land, "
 vertical_alignment = 1
@@ -949,7 +978,7 @@ offset_right = -19.5
 offset_bottom = -19.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -966,7 +995,7 @@ offset_right = 117.0
 offset_bottom = 68.734375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel12" type="Panel" parent="."]
 visible = false
@@ -981,7 +1010,7 @@ offset_right = 1118.5
 offset_bottom = 675.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel12"]
 layout_mode = 1
@@ -992,7 +1021,7 @@ offset_left = 6.0
 offset_right = -35.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "or Local Farmland. "
 horizontal_alignment = 2
@@ -1012,7 +1041,7 @@ offset_right = -232.5
 offset_bottom = -94.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1026,7 +1055,7 @@ offset_top = -42.734375
 offset_right = 47.5
 offset_bottom = 154.73438
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 flip_h = true
 
 [node name="Panel13" type="Panel" parent="."]
@@ -1042,7 +1071,7 @@ offset_right = 537.5
 offset_bottom = 637.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel13"]
 layout_mode = 1
@@ -1052,7 +1081,7 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Click this tab to see your project options. "
 vertical_alignment = 1
@@ -1071,7 +1100,7 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1088,7 +1117,7 @@ offset_right = -283.0
 offset_bottom = 229.73438
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 flip_h = true
 
 [node name="Panel14" type="Panel" parent="."]
@@ -1104,7 +1133,7 @@ offset_right = 901.5
 offset_bottom = 474.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel14"]
 layout_mode = 1
@@ -1114,7 +1143,7 @@ anchor_bottom = 1.0
 offset_left = 41.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Each project card looks like this. "
 vertical_alignment = 1
@@ -1133,12 +1162,24 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream:scenes/UIHowTo.tscn
 [node name="ProjectCardScene" parent="." instance=ExtResource("9_3v1nw")]
+=======
+=======
+>>>>>>> Stashed changes
+[node name="ProjectCardScene" parent="." instance=ExtResource("13_7pj38")]
 visible = false
+>>>>>>> Stashed changes:scenes/HowTo-UI.tscn
+=======
+[node name="ProjectCardScene" parent="." instance=ExtResource("13_7pj38")]
+visible = false
+>>>>>>> Stashed changes
 custom_minimum_size = Vector2(320, 500)
 offset_left = 28.0
 offset_top = 148.0
@@ -1161,7 +1202,7 @@ offset_right = 804.5
 offset_bottom = 342.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel15"]
 layout_mode = 1
@@ -1171,7 +1212,7 @@ anchor_bottom = 1.0
 offset_left = 80.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "It has the title and image,"
 vertical_alignment = 1
@@ -1190,7 +1231,7 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1207,7 +1248,7 @@ offset_right = -422.0
 offset_bottom = 121.4375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 flip_h = true
 
 [node name="Panel16" type="Panel" parent="."]
@@ -1223,7 +1264,7 @@ offset_right = 861.5
 offset_bottom = 524.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel16"]
 layout_mode = 1
@@ -1234,7 +1275,7 @@ offset_left = 24.75
 offset_right = -11.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "Any event protections and metric effects, "
 vertical_alignment = 1
@@ -1253,7 +1294,7 @@ offset_right = -28.5
 offset_bottom = -13.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1270,7 +1311,7 @@ offset_right = -454.0
 offset_bottom = 84.4375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 flip_h = true
 
 [node name="Panel17" type="Panel" parent="."]
@@ -1286,7 +1327,7 @@ offset_right = 840.5
 offset_bottom = 701.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel17"]
 layout_mode = 1
@@ -1299,7 +1340,7 @@ offset_right = -87.5
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "As well as the cost, description, and a link to learn more. "
 vertical_alignment = 1
@@ -1318,7 +1359,7 @@ offset_right = -9.5
 offset_bottom = -66.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1335,7 +1376,7 @@ offset_right = -397.0
 offset_bottom = 33.4375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 flip_h = true
 
 [node name="Panel18" type="Panel" parent="."]
@@ -1351,7 +1392,7 @@ offset_right = 1070.5
 offset_bottom = 576.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel18"]
 layout_mode = 1
@@ -1364,7 +1405,7 @@ offset_right = -15.25
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "During discussion, use this timer to keep track of time, ending early if needed. "
 vertical_alignment = 1
@@ -1383,7 +1424,7 @@ offset_right = -25.5
 offset_bottom = -16.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1400,7 +1441,7 @@ offset_right = 74.0
 offset_bottom = 53.4375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel19" type="Panel" parent="."]
 visible = false
@@ -1415,7 +1456,7 @@ offset_right = 587.5
 offset_bottom = 291.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel19"]
 layout_mode = 1
@@ -1428,7 +1469,7 @@ offset_right = -15.25
 offset_bottom = 0.03125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("20_toefl")
+theme_override_fonts/font = ExtResource("20_nlun7")
 theme_override_font_sizes/font_size = 40
 text = "To know what to do, reference this text box throughout the game. "
 vertical_alignment = 1
@@ -1447,7 +1488,7 @@ offset_right = -34.5
 offset_bottom = -32.0625
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
@@ -1464,10 +1505,9 @@ offset_right = 94.0
 offset_bottom = 10.4375
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("22_6anpv")
+texture = ExtResource("22_b56cp")
 
 [node name="Panel20" type="Panel" parent="."]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -1479,19 +1519,22 @@ offset_right = 937.5
 offset_bottom = 523.0625
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_o2b2f")
+theme = ExtResource("19_dfmfw")
 
 [node name="Label3" type="Label" parent="Panel20"]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -183.0
-offset_top = 22.0
+offset_top = -24.0
 offset_right = 183.0
-offset_bottom = 70.0
+offset_bottom = 24.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_egx3f")
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("23_l11ao")
 theme_override_font_sizes/font_size = 40
 text = "Have fun playing!"
 horizontal_alignment = 1
@@ -1510,32 +1553,10 @@ offset_right = 157.125
 offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("8_mybl5")
+theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Back to How To Play
 "
-
-[node name="Label" type="Button" parent="Panel20"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -166.0
-offset_top = -49.0
-offset_right = 166.0
-offset_bottom = 49.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("8_mybl5")
-theme_override_fonts/font = ExtResource("4_dxyly")
-theme_override_font_sizes/font_size = 30
-text = "If you have more questions,
-feel free to reference
-this document.
-(click here)"
-flat = true
 
 [connection signal="pressed" from="Background/cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]

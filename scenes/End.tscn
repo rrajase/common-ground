@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://byru2fx3mqd1f"]
+[gd_scene load_steps=19 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="2_805va"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://01rab8si1eo8" path="res://assets/map/gridicons_house.svg" id="10_ohvto"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="11_d3ggx"]
 [ext_resource type="Texture2D" uid="uid://cvlgv4y0carot" path="res://assets/map/mdi_environment.svg" id="11_f0sel"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="11_mh60m"]
 [ext_resource type="Texture2D" uid="uid://d1padfe4wx8y0" path="res://assets/map/Vector.svg" id="12_mh60m"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
@@ -390,15 +391,14 @@ size_flags_vertical = 8
 texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/comm_crown"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -126.0
-offset_top = -199.0
+offset_left = -172.488
+offset_top = -240.0
 offset_right = 214.0
 offset_bottom = -31.0
 grow_horizontal = 2
@@ -412,13 +412,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_mh60m")
+theme_override_font_sizes/font_size = 30
 text = "YOU WIN!
 
-You prioritized your community
-and improved their metrics to 
-XX/XX"
+You prioritized your community and improved their metrics to XX/XX"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="TextureRect" type="TextureRect" parent="Panel/crowns/comm_crown/Panel2/Label"]
 layout_mode = 1
@@ -445,15 +446,14 @@ size_flags_vertical = 4
 texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/env_crown"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -126.0
-offset_top = -199.0
+offset_left = -172.488
+offset_top = -240.0
 offset_right = 214.0
 offset_bottom = -31.0
 grow_horizontal = 2
@@ -467,14 +467,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 17
+theme_override_fonts/font = ExtResource("11_mh60m")
+theme_override_font_sizes/font_size = 30
 text = "YOU WIN!
 
-You used your scientific knowledge
-to improve the environment to 
-XX/XX"
+You used your scientific knowledge to improve the environment to XX/XX"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="TextureRect" type="TextureRect" parent="Panel/crowns/env_crown/Panel2/Label"]
 layout_mode = 1
@@ -501,15 +501,14 @@ size_flags_vertical = 4
 texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/econ_crown"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -126.0
-offset_top = -199.0
+offset_left = -172.488
+offset_top = -240.0
 offset_right = 214.0
 offset_bottom = -31.0
 grow_horizontal = 2
@@ -523,13 +522,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_mh60m")
+theme_override_font_sizes/font_size = 30
 text = "YOU WIN!
 
-You made money-smart choices
-and got the local economy to 
-XX/XX"
+You made money-smart choices and got the local economy to XX/XX"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="TextureRect" type="TextureRect" parent="Panel/crowns/econ_crown/Panel2/Label"]
 layout_mode = 1
@@ -561,15 +561,14 @@ size_flags_vertical = 4
 texture = ExtResource("8_oh7lv")
 
 [node name="Panel2" type="Panel" parent="Panel/crowns/farmer_crown"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -126.0
-offset_top = -199.0
+offset_left = -172.488
+offset_top = -240.0
 offset_right = 214.0
 offset_bottom = -31.0
 grow_horizontal = 2
@@ -583,13 +582,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_mh60m")
+theme_override_font_sizes/font_size = 30
 text = "YOU WIN!
 
-You made right choices to 
-improve your land value to
-$XX/$XX"
+You made right choices to improve your land value to $XX/$XX"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="TextureRect" type="TextureRect" parent="Panel/crowns/farmer_crown/Panel2/Label"]
 layout_mode = 1

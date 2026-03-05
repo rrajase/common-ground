@@ -155,7 +155,7 @@ func playAgain() -> void:
 
 # Show individual labels when each crown is hovered over
 func pressCommCrown() -> void:
-	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\n\nYou prioritized your community\nand improved their metrics to \n"+str(Global.community)+"/"+str(Global.ROLES["comm"]["goal_value"])
+	$Panel/crowns/comm_crown/Panel2/Label.text = "YOU WIN!\nYou prioritized your community and improved their metrics to "+str(Global.community)+"/"+str(Global.ROLES["comm"]["goal_value"])
 	commLabel.visible = true
 	envLabel.visible = false
 	econLabel.visible = false
@@ -163,7 +163,7 @@ func pressCommCrown() -> void:
 
 
 func pressEnvCrown() -> void:
-	$Panel/crowns/env_crown/Panel2/Label.text = "YOU WIN!\n\nYou used your scientific knowledge\nto improve the environment to "+str(Global.environment)+"/"+str(Global.ROLES["env"]["goal_value"])
+	$Panel/crowns/env_crown/Panel2/Label.text = "YOU WIN!\nYou used your scientific knowledge to improve the environment to "+str(Global.environment)+"/"+str(Global.ROLES["env"]["goal_value"])
 	envLabel.visible = true
 	commLabel.visible = false
 	econLabel.visible = false
@@ -171,7 +171,7 @@ func pressEnvCrown() -> void:
 
 
 func pressEconCrown() -> void:
-	$Panel/crowns/econ_crown/Panel2/Label.text = "YOU WIN!\n\nYou made money-smart choices\nand got the local economy to "+str(Global.economy)+"/"+str(Global.ROLES["econ"]["goal_value"])
+	$Panel/crowns/econ_crown/Panel2/Label.text = "YOU WIN!\nYou made money-smart choices and got the local economy to "+str(Global.economy)+"/"+str(Global.ROLES["econ"]["goal_value"])
 	econLabel.visible = true
 	commLabel.visible = false
 	envLabel.visible = false
@@ -179,7 +179,7 @@ func pressEconCrown() -> void:
 
 
 func pressFarmCrown() -> void:
-	$Panel/crowns/farmer_crown/Panel2/Label.text = "YOU WIN!\n\nYou made right choices to\nimprove your land value to\n$"+str(Global.landvalue)+"/$"+str(Global.ROLES["farm"]["goal_value"])
+	$Panel/crowns/farmer_crown/Panel2/Label.text = "YOU WIN!\nYou made right choices to improve your land value to $"+str(Global.landvalue)+"/$"+str(Global.ROLES["farm"]["goal_value"])
 	farmerLabel.visible = true
 	commLabel.visible = false
 	envLabel.visible = false

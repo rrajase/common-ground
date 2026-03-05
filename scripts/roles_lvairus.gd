@@ -162,7 +162,7 @@ func roles_decided() -> void:
 	next_button.visible = true
 
 func _on_next_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Objective.tscn")
+	get_tree().change_scene_to_file("res://scenes/start.tscn")
 
 # show longer info popup of corresponding player when they're clicked
 func show_popup(player_idx) -> void:
@@ -239,17 +239,17 @@ func _on_p4_pressed() -> void:
 const all_player_text = {
 	"env": {
 		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water.",
-		"goal": "Goal: Get the environment metric to 125",
+		"goal": "Goal: Get the environment metric to 150",
 		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
 	},
 	"comm": {
 		"story": "You were ecstatic when you could take over the community center for your hometown you love so much. Now it's time to use your authority for good by repurposing land around the town and bringing back spaces for kids to run and people to form connections, just like when you were growing up. We can also help bring back local agricultural culture by getting resources back in the hands of the town.",
-		"goal": "Goal: Get the community well-being metric to 125",
+		"goal": "Goal: Get the community well-being metric to 150",
 		"ability": "Ability: Once per game, your vote counts as two votes",
 	},
 	"econ": {
 		"story": "After graduating with your business degree many years ago, you couldn’t help but feel unease about the lack of focus on sustainability in your courses. Through Townsville’s struggling economy, we can see firsthand how unsustainable practices harm their business model. You firmly believe you can increase the quality of life for the residents by introducing new business and keeping things green.",
-		"goal": "Goal: Get the economy metric to 125",
+		"goal": "Goal: Get the economy metric to 150",
 		"ability": "Ability: Once per game, you can half the cost of a project",
 	},
 	"farm": {

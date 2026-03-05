@@ -1,6 +1,7 @@
-[gd_resource type="Theme" load_steps=6 format=3 uid="uid://0ife60fqxfde"]
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://0ife60fqxfde"]
 
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_iaxlv"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_14hsn"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2wh52"]
 
@@ -41,7 +42,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [resource]
-default_font = ExtResource("1_iaxlv")
+default_font = ExtResource("2_14hsn")
 default_font_size = 40
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_focus_color = Color(0, 0, 0, 1)

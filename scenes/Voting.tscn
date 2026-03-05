@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://bfqwrq6m5wwni"]
+[gd_scene load_steps=27 format=3 uid="uid://bfqwrq6m5wwni"]
 
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
@@ -11,14 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="8_4larv"]
 [ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="9_tbdvt"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="9_vag41"]
-[ext_resource type="Texture2D" uid="uid://dmcry0r3arcmn" path="res://assets/v1-pixel-art/player-farmer.png" id="10_a3ewr"]
 [ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="10_ob2ku"]
-[ext_resource type="Texture2D" uid="uid://do6k5h2iwx4fq" path="res://assets/v1-pixel-art/player-econ.png" id="11_d7d4n"]
+[ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="11_d7d4n"]
 [ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="11_vag41"]
-[ext_resource type="Texture2D" uid="uid://r2nxr1q430qa" path="res://assets/v1-pixel-art/player-env.png" id="12_fesdo"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="12_fesdo"]
 [ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="12_tbdvt"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="13_ob2ku"]
-[ext_resource type="Texture2D" uid="uid://cambcs0oi4dc" path="res://assets/v1-pixel-art/player-comm.png" id="13_xyxsn"]
+[ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="13_xyxsn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
 atlas = ExtResource("1_d0vco")
@@ -288,7 +287,6 @@ offset_top = 561.0
 offset_right = 1140.0
 offset_bottom = 637.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_iyyfv")
-icon = ExtResource("10_a3ewr")
 flat = true
 expand_icon = true
 

@@ -31,7 +31,7 @@ func _on_menu_pressed() -> void:
 
 # Go to UI How To Scene, learn more about Game Screen
 func _on_screen_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/UIHowTo.tscn")
+	get_tree().change_scene_to_file("res://scenes/HowTo-UI.tscn")
 
 # Show the Objective panel, make others invisible
 func _on_obj_pressed() -> void:

@@ -4,18 +4,18 @@ extends Control
 # EXPORTED GOAL VARIABLES (custom goals per metric)
 # -------------------------------------------------------------------
 
-@export var community_goal: int = 100
-@export var economy_goal: int = 100
-@export var environment_goal: int = 100
-@export var land_value_goal: int = 100
+@export var community_goal: int = Global.community_goal
+@export var economy_goal: int = Global.economy_goal
+@export var environment_goal: int = Global.environment_goal
+@export var land_value_goal: int = Global.landvalue_goal
 
 @export var fund_goal: int = 100
 
 # Role goals (bar extends to these values)
-var community_role_goal: int = 125
-var economy_role_goal: int = 125
-var environment_role_goal: int = 125
-var land_value_role_goal: int = 175
+var community_role_goal: int = Global.ROLES["comm"]["goal_value"]
+var economy_role_goal: int = Global.ROLES["econ"]["goal_value"]
+var environment_role_goal: int = Global.ROLES["env"]["goal_value"]
+var land_value_role_goal: int = Global.ROLES["farm"]["goal_value"]
 
 # Bonus zone overlays (semi-transparent dark over bonus portion)
 var community_overlay: Panel

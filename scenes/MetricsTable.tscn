@@ -54,7 +54,6 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-
 [node name="MetricsTable" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -99,7 +98,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 2
-columns = 1
 
 [node name="CommunityCell" type="Panel" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid"]
 custom_minimum_size = Vector2(0, 46)
@@ -179,7 +177,7 @@ grow_vertical = 2
 theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer"]
-modulate = Color(0.890, 0.541, 0.086, 1)
+modulate = Color(0.89, 0.541, 0.086, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
