@@ -1,10 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://b1mn6vuhva7tl"]
+[gd_scene load_steps=10 format=3 uid="uid://b1mn6vuhva7tl"]
 
 [ext_resource type="Script" uid="uid://bliay4s61dc00" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="1_rfud5"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_uvqkm"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_w1k5d"]
-[ext_resource type="Script" path="res://dice.gd" id="6_yun1k"]
 [ext_resource type="Texture2D" uid="uid://dhxddai4mv7ct" path="res://assets/dice/dice.png" id="7_w1k5d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mjef"]
@@ -71,10 +70,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -340.0
+offset_left = -341.0
 offset_top = -154.0
 offset_right = 380.0
-offset_bottom = 126.0
+offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w1k5d")
@@ -86,10 +85,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -336.0
-offset_top = -128.0
+offset_left = -334.0
+offset_top = -141.125
 offset_right = 333.5
-offset_bottom = 122.75
+offset_bottom = 135.875
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_rfud5")
@@ -98,7 +97,6 @@ text = "You've decided to build on land owned by Big Ag & Co. This requires a di
 
 Remember: You need a total of 8 or more to successfully build!"
 horizontal_alignment = 1
-vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="RollButton" type="Button" parent="."]
@@ -131,7 +129,6 @@ metadata/_edit_use_anchors_ = true
 visible = false
 position = Vector2(-87, -4)
 input_pickable = true
-script = ExtResource("6_yun1k")
 
 [node name="faces" type="Node2D" parent="dice1"]
 
@@ -185,7 +182,6 @@ shape = SubResource("RectangleShape2D_oh58f")
 visible = false
 position = Vector2(26, -4)
 input_pickable = true
-script = ExtResource("6_yun1k")
 
 [node name="faces" type="Node2D" parent="dice2"]
 

@@ -147,6 +147,7 @@ func reset() -> void:
 		summary_button.pressed.disconnect(_on_summary_button_pressed)
 
 func _available_players() -> void:
+	var text_reader = top_text.create_tween()
 	# Reset selection state for next voter
 	selected = ""
 	voter = ""
@@ -156,8 +157,10 @@ func _available_players() -> void:
 		proposal_detail_ref.visible = false
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
-	top_text.text = "Click on a player icon to cast their vote."
 	top_text.visible = true
+	top_text.visible_characters = 0
+	top_text.text = "Click on a player icon to cast their vote."
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	$cast_vote_text.visible = false
 	next_button.visible = false
 	summary_button.visible = false
@@ -171,6 +174,7 @@ func _available_players() -> void:
 		player_buttons_ref[btn_name].modulate = Color(0.4, 0.4, 0.4, 0.7) if has_voted else Color(1, 1, 1, 1)
 
 func choose_player(role: Button) -> void:
+	var text_reader = top_text.create_tween()
 	voter_key = role.name
 	if Global.ROLES.has(voter_key):
 		var role_data = Global.ROLES[voter_key]
@@ -193,7 +197,9 @@ func choose_player(role: Button) -> void:
 		option_button.disabled = false
 
 	# set label properties
+	top_text.visible_characters = 0
 	top_text.text = "[color=%s]%s[/color] Vote. Select a project, choose whether to use your ability, and cast your vote." % [Global.role_color(voter_key), voter]
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	$cast_vote_text.visible = true
 	# Enable Cast_Vote only if a project was already previewed, otherwise keep disabled
 	$cast_vote_text/Cast_Vote.disabled = (selected == "")
@@ -332,6 +338,7 @@ func _on_cast_vote_pressed() -> void:
 		all_voted()
 
 func all_voted() -> void:
+	var text_reader = top_text.create_tween()
 	# Clear preview
 	if proposal_detail_ref:
 		proposal_detail_ref.visible = false
@@ -369,7 +376,9 @@ func all_voted() -> void:
 	if tie == false:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
+		top_text.visible_characters = 0
 		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner
+		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		summary_button.visible = true
 	else:
 		if ties.size() == 2:
@@ -378,11 +387,12 @@ func all_voted() -> void:
 			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", and " + ties[2]
 		elif ties.size() == 4:
 			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", " + ties[2] + ", and " + ties[3]
+		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = true
 
 
 func _on_next_button_pressed() -> String:
-
+	var text_reader = top_text.create_tween()
 	if ties.size() > 1:
 		tiebreaker.randomize()
 		var project = tiebreaker.randi_range(0, ties.size()-1)
@@ -391,6 +401,7 @@ func _on_next_button_pressed() -> String:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
 		top_text.text = "And the winner, is %s" % winner
+		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = false
 		# Hide interactive controls but keep board icons and vote markers
 		for btn in player_buttons_ref.values():

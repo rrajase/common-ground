@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="2_1iofb"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_1iofb"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_lk6j4"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
@@ -84,7 +84,6 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
-load_path = "res://.godot/imported/player-farmer.png-a0dfd1e699fd13202f73f3e73d126555.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk3qu"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -515,9 +514,9 @@ offset_bottom = -1.0
 visible = false
 layout_mode = 0
 offset_left = 923.0
-offset_top = 472.0
-offset_right = 1257.0
-offset_bottom = 611.0
+offset_top = 454.0
+offset_right = 1272.0
+offset_bottom = 616.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_fk3qu")
 
 [node name="goal_and_ability" type="Label" parent="Background/goal_and_ability_panel"]
@@ -527,10 +526,10 @@ anchor_left = 0.045
 anchor_top = 0.102000006
 anchor_right = 0.934
 anchor_bottom = 0.85200006
-offset_left = -0.120010376
-offset_top = -0.05600071
-offset_right = 2.1759949
-offset_bottom = 10.943993
+offset_left = -4.7049713
+offset_top = -7.17801
+offset_right = 16.034027
+offset_bottom = 10.944008
 theme_override_fonts/font = ExtResource("4_lk6j4")
 theme_override_font_sizes/font_size = 26
 text = "Goal:

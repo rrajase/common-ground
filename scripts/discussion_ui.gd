@@ -64,6 +64,7 @@ func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics
 
 
 func start() -> void:
+	var text_reader = top_text.create_tween()
 	_discussion_active = true
 	# Lock all board icons to prevent dragging during discussion
 	for role_key in proposal_board_icons:
@@ -71,6 +72,7 @@ func start() -> void:
 		if is_instance_valid(node):
 			node.locked = true
 	top_text.text = "Discussion Time: Convince your teammates that your option is best! Click on a proposed project to learn more about it."
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	top_text.visible = true
 	discussion_timer.visible = true
 	discussion_timer.start_timer()

@@ -138,3 +138,6 @@ var halve_cost = false
 
 # for current land type when placing projects
 #var current_land_type: int = 0
+
+# for scrolling text
+const CHAR_READ_RATE = 0.01
