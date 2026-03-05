@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-[gd_scene load_steps=37 format=3 uid="uid://bvt3jvf1et4ef"]
-=======
 [gd_scene load_steps=44 format=3 uid="uid://bvt3jvf1et4ef"]
->>>>>>> f90b70d4102dc787073f9cb85791989d67a0b091
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -839,12 +835,8 @@ offset_right = -58.5
 offset_bottom = -21.0
 grow_horizontal = 0
 grow_vertical = 0
-<<<<<<< HEAD
 theme_override_fonts/font = ExtResource("20_qv4wl")
 text = "Start"
-=======
-text = "Next"
->>>>>>> f90b70d4102dc787073f9cb85791989d67a0b091
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
