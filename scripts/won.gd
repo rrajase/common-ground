@@ -1,5 +1,4 @@
 extends Control
-const CHAR_READ_RATE = 0.01
 
 @onready var winning_card: Button = $Container/ProposalDetailCard
 @onready var story_label:Label  = $StoryPanel/Story
@@ -38,7 +37,7 @@ func set_text() -> void:
 		story_label.text = "You restore some of the wetlands surrounding Townsville and notice that it provides habitat for local wildlife such as herons, turtles, and frogs.\nIt also helps retain water in the community, providing protection against droughts."
 	 
 	var text_reader = story_label.create_tween()
-	text_reader.tween_property(story_label, "visible_characters", story_label.get_total_character_count(), story_label.text.length()*CHAR_READ_RATE)
+	text_reader.tween_property(story_label, "visible_characters", story_label.get_total_character_count(), story_label.text.length()*Global.CHAR_READ_RATE)
 
 func _on_summary_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")
