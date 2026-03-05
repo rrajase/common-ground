@@ -162,7 +162,7 @@ func roles_decided() -> void:
 	next_button.visible = true
 
 func _on_next_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Objective.tscn")
+	get_tree().change_scene_to_file("res://scenes/start.tscn")
 
 # show longer info popup of corresponding player when they're clicked
 func show_popup(player_idx) -> void:
