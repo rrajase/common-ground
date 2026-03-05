@@ -792,7 +792,7 @@ offset_bottom = 469.0
 grow_horizontal = 2
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-z_index = 0
+z_index = 1001
 
 [node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]
 visible = false
