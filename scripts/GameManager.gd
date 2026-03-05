@@ -14,8 +14,9 @@ func _ready():
 	for area in all_areas:
 		area.visible = false
 	select_card_panel.visible = false
-	await show_objective_and_explore()
-	print("ended obj and explore")
+	if Global.current_round == 1:
+		await show_objective_and_explore()
+		print("ended obj and explore")
 	start_game()
 
 
@@ -33,7 +34,9 @@ func show_objective_and_explore():
 	var round_label = get_node("GameScreen/Background/RoundLabel")
 	var textbox_text = get_node("GameScreen/Background/textbox/top_text")
 	var textbox_next = get_node("GameScreen/Background/textbox/next_button")
+	var abstain_button = get_node("GameScreen/Background/AbstainButton")
 	textbox_next.disabled = false
+	abstain_button.visible = false
 
 	round_label.visible = false # hide round label since it'll say "x out of 4"
 	objective.visible = true
@@ -45,6 +48,8 @@ func show_objective_and_explore():
 	# show explore page
 	const explore_text = "Welcome to Townsville! Hover on the land around your town to explore it. Click 'Next' when you're ready to start the game!"
 	textbox_text.text = explore_text
+	var text_reader = textbox_text.create_tween()
+	text_reader.tween_property(textbox_text, "visible_characters", textbox_text.get_total_character_count(), textbox_text.text.length()*Global.CHAR_READ_RATE)
 	textbox_next.visible = true
 	for area in all_areas:
 		area.visible = true
@@ -57,4 +62,5 @@ func show_objective_and_explore():
 	textbox_next.visible = false 
 	round_label.visible = true 
 	select_card_panel.visible = true
+	abstain_button.visible = true
 	

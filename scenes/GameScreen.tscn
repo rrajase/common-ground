@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-[gd_scene load_steps=37 format=3 uid="uid://bvt3jvf1et4ef"]
-=======
-[gd_scene load_steps=44 format=3 uid="uid://bvt3jvf1et4ef"]
->>>>>>> f90b70d4102dc787073f9cb85791989d67a0b091
+[gd_scene load_steps=44 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
@@ -23,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="18_fk3qu"]
-[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="20_qv4wl"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/orange-white-button.tres" id="21_qgxpl"]
 [ext_resource type="StyleBox" uid="uid://c0au8u7tdsoqq" path="res://assets/themes/Exposition.tres" id="22_gl8f2"]
 
@@ -117,20 +112,20 @@ draw_center = false
 border_width_left = 20
 border_width_top = 20
 border_width_bottom = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgbe"]
 draw_center = false
 border_width_top = 20
 border_width_right = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6sp0"]
 draw_center = false
 border_width_left = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ro48"]
 draw_center = false
@@ -138,7 +133,7 @@ border_width_left = 20
 border_width_top = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.44313726, 0.92156863, 0.5137255, 0.7058824)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmwhp"]
 draw_center = false
@@ -146,7 +141,7 @@ border_width_left = 20
 border_width_top = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.1196, 0.92, 0.8399599, 0.49411765)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb8ly"]
 draw_center = false
@@ -299,11 +294,11 @@ autowrap_mode = 2
 visible = false
 layout_mode = 0
 offset_left = 597.5
-offset_top = 69.0
+offset_top = 73.0
 offset_right = 672.5
-offset_bottom = 110.0
+offset_bottom = 114.0
 theme = ExtResource("2_1iofb")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "Next"
 
 [node name="summary_button" type="Button" parent="Background/textbox"]
@@ -839,12 +834,7 @@ offset_right = -58.5
 offset_bottom = -21.0
 grow_horizontal = 0
 grow_vertical = 0
-<<<<<<< HEAD
-theme_override_fonts/font = ExtResource("20_qv4wl")
-text = "Start"
-=======
 text = "Next"
->>>>>>> f90b70d4102dc787073f9cb85791989d67a0b091
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
