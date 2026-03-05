@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_dknyy"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_0ptfp"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_0ptfp"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="5_0ptfp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -32,6 +32,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1job7")
 
 [node name="Panel" type="Panel" parent="Panel"]
+visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -103,9 +104,9 @@ offset_top = -297.5
 offset_right = 342.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 30
-text = "Work with fellow players to beat them and win by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game, or community fund is depleted...
+text = "Build projects to beat your fellow players by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game...
 EVERYBODY LOSES!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -151,10 +152,11 @@ offset_top = -334.0
 offset_right = 342.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 30
 text = "Assign one player to be the Facilitator to control and click on the game device. 
-Afterwards, each player is assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
+
+Once you begin the game, each player will be assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -195,21 +197,19 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -288.0
-offset_top = -327.0
+offset_top = -331.0
 offset_right = 288.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 30
-text = "The players start the game with a collective fund of 100 coins.Each round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.
-A player may also choose to abstain rater than 
-propose."
+text = "The players start the game with a collective fund of 100 coins. Each round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on. 
+A player may also choose to abstain rather than propose."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Panel5" type="Panel" parent="Panel"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -245,7 +245,7 @@ anchor_bottom = 1.0
 offset_top = -326.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
+theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 30
 text = "Once everyone has made a proposal, the players are given two minutes to discuss. Afterwards, a vote is held. 
 Whichever option has the most votes wins."
