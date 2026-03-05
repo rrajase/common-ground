@@ -23,6 +23,8 @@ var roll2 = 0
 var success
 
 func _ready() -> void:
+	var text_reader = game_text.create_tween()
+	text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 	dice1.visible = false
 	dice2.visible = false
 	_set_start_face()
@@ -73,11 +75,14 @@ func _roll_dice():
 	finished_rolling()
 
 func finished_rolling() -> void:
+	var text_reader = game_text.create_tween()
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
 	
 	game_text_panel.visible = true
+	game_text.visible_characters = 0
 	game_text.text="You rolled a " + str(roll) + " and you had " + str(Global.votes) + " votes \n" + str(roll) + " + " + str(Global.votes) + " = " + str(total) 
+	
 	dice1.position.y += 200
 	dice2.position.y += 200
 	
@@ -100,6 +105,7 @@ func finished_rolling() -> void:
 		game_text.text += "\n\nYou succeed in your negotiations and can build on the land!"
 		next_button.text = "Build Project"
 	
+	text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 	next_button.visible = true
 		
 	

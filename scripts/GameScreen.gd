@@ -32,6 +32,8 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
 
+
+
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
 
@@ -71,8 +73,12 @@ var card_resources: Array = [
 
 
 func _ready() -> void:
+	var objective_text = $Objective
+	var text_reader = objective_text.create_tween()
+	text_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
 	# Hide objective
 	$Objective.visible = false
+	
 	
 	# Hide timer initially
 	discussion_timer.visible = false
@@ -243,6 +249,7 @@ func update_card_affordability(card, color, border):
 var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
+	var text_reader = top_text.create_tween()
 	var round_mgr = get_node("../RoundManager")
 	round_label.text = "Round %d of 4" % round_mgr.round_number
 	
@@ -250,9 +257,12 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	abstain_button.visible = true
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
+		top_text.visible_characters=0
 		top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [Global.role_color(player_name), display_name]
+		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	else:
 		top_text.text = "Select your proposal. You may also abstain from proposing."
+		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	top_text.visible = true
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
@@ -619,14 +629,15 @@ func cardbox_extended_to_closed() -> void:
 	cardbox_shown = false
 	
 func _on_position_changed(land_type: int) -> void:
-	
+	var text_reader = top_text.create_tween()
+	top_text.visible_characters = 0
 	if land_type == 2:
 		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which has per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("farm")]
 	elif land_type == 3:
 		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which has per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("comm")]
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color], which has no per-round effects."  % [Global.role_color("econ")]
-
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 func _goal_label(key: String) -> String:
 	match key:
 		"comm": return "Community Wellbeing"
