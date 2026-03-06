@@ -306,6 +306,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_board_icon.show_glow()
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
 	
@@ -341,6 +342,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_board_icon.show_glow()
 	# Close cardbox carousel
 	if cardbox_shown:
 		toggle_cardbox()
@@ -377,6 +379,7 @@ func _on_finalize_pressed() -> void:
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
+	current_board_icon.hide_glow()
 	current_board_icon.locked = true
 	current_board_icon = null
 	current_card_data = null

@@ -793,7 +793,7 @@ offset_right = 1241.0
 offset_bottom = 474.0
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-z_index = 0
+z_index = 1001
 layout_mode = 0
 
 [node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]

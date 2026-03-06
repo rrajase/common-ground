@@ -32,6 +32,9 @@ var _saved_cancel_layout: Dictionary = {}
 # Phase guard — true only while discussion is running
 var _discussion_active: bool = false
 
+# Glow tracking
+var _glowing_icon: Node2D = null
+
 
 func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics_table: Control,
 		p_grid_scene: Node2D, p_proposal_board_icons: Dictionary, p_finalize_button: Button,
@@ -58,6 +61,7 @@ func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics
 	_editing_card_data = null
 	discussion_detail_visible = false
 	_discussion_active = false
+	_glowing_icon = null
 
 	# Create edit position button as a child of Background (same parent as timer)
 	_create_edit_position_button()
@@ -187,6 +191,14 @@ func _remove_discussion_preview_buttons() -> void:
 
 
 func _on_discussion_preview_pressed(card_data: LandOptionCardData, role_key: String) -> void:
+	# Hide glow on previously glowing icon
+	if _glowing_icon and is_instance_valid(_glowing_icon):
+		_glowing_icon.hide_glow()
+	# Show glow on newly selected icon
+	var icon_info = proposal_board_icons.get(role_key)
+	if icon_info and is_instance_valid(icon_info["node"]):
+		icon_info["node"].show_glow()
+		_glowing_icon = icon_info["node"]
 	# Keep preview buttons so user can click between board icons
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
@@ -205,6 +217,9 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData, role_key: Str
 
 func _dismiss_discussion_detail() -> void:
 	if discussion_detail_visible:
+		if _glowing_icon and is_instance_valid(_glowing_icon):
+			_glowing_icon.hide_glow()
+			_glowing_icon = null
 		proposal_detail.visible = false
 		metrics_table.clear_preview()
 		if edit_position_button and is_instance_valid(edit_position_button):
@@ -378,6 +393,12 @@ func _cancel_position_edit() -> void:
 
 func reset() -> void:
 	_discussion_active = false
+	# Hide all board icon glows
+	for role_key in proposal_board_icons:
+		var node = proposal_board_icons[role_key]["node"]
+		if is_instance_valid(node):
+			node.hide_glow()
+	_glowing_icon = null
 	_dismiss_discussion_detail()
 	_remove_discussion_preview_buttons()
 	if edit_position_button and is_instance_valid(edit_position_button):
