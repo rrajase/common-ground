@@ -19,7 +19,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 5
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 0.15)
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
@@ -33,7 +34,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 5
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 0.15)
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
@@ -47,7 +49,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 5
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 0.15)
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
@@ -67,26 +70,15 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
-shadow_size = 5
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 0.15)
 shadow_offset = Vector2(3, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_effect_panel"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_effect_panel"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(1, 0.95686275, 0.81960785, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.7490196, 0.7490196, 0.7490196, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_size = 4
-shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_ring"]
 bg_color = Color(0.96, 0.93, 0.87, 1.0)
@@ -99,7 +91,8 @@ corner_radius_top_left = 90
 corner_radius_top_right = 90
 corner_radius_bottom_right = 90
 corner_radius_bottom_left = 90
-shadow_size = 3
+shadow_size = 1
+shadow_color = Color(0, 0, 0, 0.15)
 shadow_offset = Vector2(2, 2)
 
 [node name="EventScene" type="Control"]
