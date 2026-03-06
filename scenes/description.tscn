@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dog57kdkvgqmk" path="res://scripts/description.gd" id="2_dipyx"]
 [ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="3_cghun"]
-[ext_resource type="StyleBox" uid="uid://cpqx7fiyru44c" path="res://assets/backBox.tres" id="3_dipyx"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_dipyx"]
+[ext_resource type="StyleBox" uid="uid://cpqx7fiyru44c" path="res://assets/themes/backBox.tres" id="3_dipyx"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_dipyx"]
 [ext_resource type="Texture2D" uid="uid://csulhlr2i53iw" path="res://assets/v1-pixel-art/icon-help.png" id="4_xa87j"]
 
 [sub_resource type="Image" id="Image_gwr0b"]

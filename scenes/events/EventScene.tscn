@@ -1,9 +1,9 @@
 [gd_scene load_steps=17 format=3 uid="uid://cdgh8hmux0lni"]
 
-[ext_resource type="Script" uid="uid://damm8mpkleq5y" path="res://scripts/events/EventScene.gd" id="1_e86ih"]
+[ext_resource type="Script" uid="uid://bniakodg7c5kh" path="res://scripts/events/EventScene.gd" id="1_e86ih"]
 [ext_resource type="StyleBox" uid="uid://d2qps2i3lk5pu" path="res://assets/cards/event_cards/event_box_style.tres" id="1_vtaix"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_fonts"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="3_fonts"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="2_fonts"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="3_fonts"]
 [ext_resource type="Texture2D" uid="uid://bsruyfumnba4h" path="res://assets/cards/event_cards/icons/drought.png" id="3_edhr0"]
 [ext_resource type="Texture2D" uid="uid://btogchthip6hk" path="res://assets/cards/event_cards/icons/flood.png" id="4_kk3b2"]
 [ext_resource type="Texture2D" uid="uid://iu7lkhibhs22" path="res://assets/cards/event_cards/icons/heatwave.png" id="5_edhr0"]

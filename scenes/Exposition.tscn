@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://450vfkf37ct2"]
 
 [ext_resource type="Script" uid="uid://bj2qy15w0yt3p" path="res://scripts/exposition.gd" id="1_ws1qh"]
-[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/orange-white-button.tres" id="2_ws1qh"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="2_ws1qh"]
 [ext_resource type="StyleBox" uid="uid://c0au8u7tdsoqq" path="res://assets/themes/Exposition.tres" id="3_plfbl"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_ws1qh"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_ijmy8"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="3_ws1qh"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="4_ijmy8"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="5_ky5yi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]

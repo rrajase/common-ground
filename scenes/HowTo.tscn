@@ -1,12 +1,12 @@
 [gd_scene load_steps=9 format=3 uid="uid://bvbp5vw53yown"]
 
 [ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
-[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/info-panel-theme.tres" id="2_pi0r6"]
+[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/themes/panel-yellow-brown.tres" id="2_pi0r6"]
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_dknyy"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_0ptfp"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_0ptfp"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="4_0ptfp"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="5_0ptfp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -48,7 +48,7 @@ theme = ExtResource("2_pi0r6")
 
 [node name="Story" type="Label" parent="Panel/Panel"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -93,16 +93,15 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Panel/Panel2"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = -1
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -342.0
-offset_top = -297.5
-offset_right = 342.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_0ptfp")
 theme_override_font_sizes/font_size = 30
 text = "Work with fellow players to beat them and win by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game, or community fund is depleted...
@@ -112,7 +111,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Panel3" type="Panel" parent="Panel"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

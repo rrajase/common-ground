@@ -1,27 +1,27 @@
-[gd_scene load_steps=44 format=3 uid="uid://bvt3jvf1et4ef"]
+[gd_scene load_steps=44 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
-[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_gj13t"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="2_1iofb"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_lk6j4"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
+[ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_fk3qu"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
 [ext_resource type="Texture2D" uid="uid://bex631mdhf70h" path="res://assets/v1-pixel-art/icon-caret.png" id="10_bpgbe"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
-[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/orange-label.tres" id="14_fk3qu"]
+[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="14_fk3qu"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
-[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/label-table-header.tres" id="15_qgxpl"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="15_qgxpl"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="18_fk3qu"]
-[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="20_qv4wl"]
-[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/orange-white-button.tres" id="21_qgxpl"]
-[ext_resource type="StyleBox" uid="uid://c0au8u7tdsoqq" path="res://assets/themes/Exposition.tres" id="22_gl8f2"]
+[ext_resource type="Theme" uid="uid://cxwde1tllp7ir" path="res://scenes/panel-white-orange.tres" id="20_fk3qu"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -30,21 +30,18 @@ bg_color = Color(1, 0.9254902, 0.73333335, 1)
 load_path = "res://.godot/imported/icon-home.png-7450580c94d607950aed78816bfdb3e6.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
-atlas = ExtResource("1_gj13t")
 region = Rect2(33, 34, 14, 13)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qv4wl"]
 load_path = "res://.godot/imported/icon-help.png-d381cf22a3bfcac337fbf089da80d801.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
-atlas = ExtResource("1_gj13t")
 region = Rect2(65, 1, 14, 14)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fk3qu"]
 load_path = "res://.godot/imported/icon-settings.png-8b78d76320b5e5d5bbccdfbdfeaf83db.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
-atlas = ExtResource("1_gj13t")
 region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hshbf"]
@@ -86,8 +83,6 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lk6j4"]
 bg_color = Color(0.77254903, 0.7137255, 0.5529412, 1)
 border_color = Color(0, 0, 0, 1)
@@ -113,20 +108,20 @@ draw_center = false
 border_width_left = 20
 border_width_top = 20
 border_width_bottom = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgbe"]
 draw_center = false
 border_width_top = 20
 border_width_right = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6sp0"]
 draw_center = false
 border_width_left = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.8, 0.28800002, 0.2965332, 0.5882353)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ro48"]
 draw_center = false
@@ -134,7 +129,7 @@ border_width_left = 20
 border_width_top = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.44313726, 0.92156863, 0.5137255, 0.7058824)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmwhp"]
 draw_center = false
@@ -142,7 +137,7 @@ border_width_left = 20
 border_width_top = 20
 border_width_right = 20
 border_width_bottom = 20
-border_color = Color(0.1196, 0.92, 0.8399599, 0.49411765)
+border_color = Color(0.8, 0.69411767, 0, 0.5411765)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb8ly"]
 draw_center = false
@@ -152,7 +147,13 @@ border_width_right = 20
 border_width_bottom = 20
 border_color = Color(0.8, 0.6933333, 0, 0.5411765)
 
-[node name="GameScreen3" type="Node2D"]
+[node name="GameScreen3" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_gamescreen")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -161,8 +162,12 @@ anchor_mode = 0
 [node name="Background" type="Panel" parent="."]
 texture_filter = 1
 clip_contents = true
-offset_right = 1280.0
-offset_bottom = 720.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
@@ -295,11 +300,11 @@ autowrap_mode = 2
 visible = false
 layout_mode = 0
 offset_left = 597.5
-offset_top = 69.0
+offset_top = 73.0
 offset_right = 672.5
-offset_bottom = 110.0
+offset_bottom = 114.0
 theme = ExtResource("2_1iofb")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "Next"
 
 [node name="summary_button" type="Button" parent="Background/textbox"]
@@ -483,7 +488,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = true
-icon = SubResource("CompressedTexture2D_nd405")
+icon = ExtResource("8_fk3qu")
 flat = true
 expand_icon = true
 
@@ -577,7 +582,6 @@ theme_override_font_sizes/font_size = 32
 text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
-visible = false
 layout_mode = 1
 offset_left = -52.0
 offset_top = -1.0
@@ -782,20 +786,19 @@ offset_right = -384.2857
 offset_bottom = -384.2857
 
 [node name="DiscussionTimer" parent="." instance=ExtResource("9_discussion_timer")]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 1100.0
-offset_top = 341.0
-offset_right = 1250.0
-offset_bottom = 469.0
-grow_horizontal = 2
+layout_mode = 0
+offset_left = 1091.0
+offset_top = 346.0
+offset_right = 1241.0
+offset_bottom = 474.0
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
 z_index = 1001
+layout_mode = 0
 
 [node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]
 visible = false
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -806,48 +809,69 @@ offset_bottom = 2056.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="Objective" type="RichTextLabel" parent="."]
+[node name="ObjectiveBox" type="Panel" parent="."]
 visible = false
-offset_left = 200.0
-offset_top = 210.0
-offset_right = 1076.5
-offset_bottom = 621.0
-theme = ExtResource("21_qgxpl")
-theme_override_styles/normal = ExtResource("22_gl8f2")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -425.0
+offset_top = -209.0
+offset_right = 425.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("20_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="ObjectiveBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Objective" type="RichTextLabel" parent="ObjectiveBox/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("21_gl8f2")
+theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "[color=black]Achieve your personal goal by the end of [color=brown]four rounds[/color]. However, keep a careful eye on all of the metrics! If any of them are [color=brown]below 75[/color] at the end of the game, then [color=brown]everybody loses! [/color]
 Also, watch out for [color=brown]floods, droughts, and heatwaves!"
 autowrap_mode = 2
 autowrap_trim_flags = 0
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Start" type="Button" parent="Objective"]
+[node name="Start" type="Button" parent="ObjectiveBox/MarginContainer/Objective"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -205.5
-offset_top = -95.0
-offset_right = -58.5
-offset_bottom = -21.0
+offset_left = -147.0
+offset_top = -74.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("20_qv4wl")
-text = "Start"
+theme = ExtResource("21_qgxpl")
+text = "Next"
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
 texture_filter = 1
+layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 800.0
-offset_right = 1280.0
-offset_bottom = 1535.0
+offset_top = 80.0
+offset_bottom = 930.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
@@ -884,7 +908,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 549.5713
-offset_bottom = 106.42853
+offset_bottom = -7.1428833
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.7, 0.7)
@@ -963,5 +987,5 @@ size_flags_vertical = 0
 [connection signal="mouse_exited" from="GridAnchor/GridScene/bigagarea/Control" to="." method="_on_bigagarea_mouse_exited"]
 [connection signal="mouse_entered" from="GridAnchor/GridScene/townarea" to="." method="_on_townarea_mouse_entered"]
 [connection signal="mouse_exited" from="GridAnchor/GridScene/townarea" to="." method="_on_townarea_mouse_exited"]
-[connection signal="pressed" from="Objective/Start" to="." method="_on_start"]
+[connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]

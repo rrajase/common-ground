@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://c3uak0e7xsqfx" path="res://scripts/choseRoles.gd" id="2_vvjre"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="3_sugp2"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_x88yl"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="3_x88yl"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_0wfyh")

@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3 uid="uid://cay21kys4ak0k"]
 
 [ext_resource type="Script" uid="uid://jmohys5jef12" path="res://scripts/MetricsTable.gd" id="1_script"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
 [ext_resource type="Texture2D" uid="uid://ogm2uf2og00w" path="res://assets/v1-pixel-art/icon-fund.png" id="8_fund_icon"]
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="9_comm_icon"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="10_econ_icon"]

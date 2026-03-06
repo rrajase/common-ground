@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://dpr57kb12tb6h"]
 
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_126kv"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_1uqs1"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_126kv"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="2_1uqs1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbgbm"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
