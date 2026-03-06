@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://15ex3ha241hh"]
 
 [ext_resource type="Script" uid="uid://dae51rrmvs7eu" path="res://scripts/MainMenu.gd" id="1_bqqt6"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_bqqt6"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="2_ow34m"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_bqqt6"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="2_ow34m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)

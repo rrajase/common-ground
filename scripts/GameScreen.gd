@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
@@ -77,11 +77,11 @@ var card_resources: Array = [
 
 
 func _ready() -> void:
-	var objective_text = $Objective
+	var objective_text = $ObjectiveBox/MarginContainer/Objective
 	var text_reader = objective_text.create_tween()
 	text_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
 	# Hide objective
-	$Objective.visible = false
+	$ObjectiveBox.visible = false
 	
 	# Hide timer initially
 	discussion_timer.visible = false
@@ -650,7 +650,7 @@ func _goal_label(key: String) -> String:
 	return ""
 
 func _on_start():
-	$Objective.visible = false
+	$ObjectiveBox.visible = false
 
 # EXPLORATION
 

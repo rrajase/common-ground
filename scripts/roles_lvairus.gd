@@ -13,7 +13,6 @@ const assn_num_to_role = {
 	4: "farm",
 }
 
-
 # get nodes for player info
 @onready var p1_nodes = {
 	"picture": $"4-person-display/player1/img",
@@ -158,8 +157,6 @@ func roles_decided() -> void:
 	
 	# flip bool tracking if players have been assigned yet to activate hovering 
 	players_assigned=true
-	# show next button
-	next_button.visible = true
 
 func _on_next_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/start.tscn")
@@ -180,6 +177,9 @@ func show_popup(player_idx) -> void:
 	popup_info_nodes["ability"].modulate = Color(player_info["goal_color"])
 	# show panel
 	popup_info_nodes["base"].visible = true
+	# show next button, which is originally hidden 
+	# to make them click at least one player card
+	next_button.visible = true
 
 # close the info popup
 func _on_exit_button_pressed() -> void:

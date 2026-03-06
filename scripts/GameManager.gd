@@ -29,8 +29,8 @@ func show_objective_and_explore():
 	# Show objective
 	print("Showing game Objective")
 	# Make objective visible in game_screen
-	var objective = get_node("GameScreen/Objective")
-	var start = get_node("GameScreen/Objective/Start")
+	var objective = get_node("GameScreen/ObjectiveBox")
+	var start = get_node("GameScreen/ObjectiveBox/MarginContainer/Objective/Start")
 	var round_label = get_node("GameScreen/Background/RoundLabel")
 	var textbox_text = get_node("GameScreen/Background/textbox/top_text")
 	var textbox_next = get_node("GameScreen/Background/textbox/next_button")
@@ -40,7 +40,7 @@ func show_objective_and_explore():
 
 	round_label.visible = false # hide round label since it'll say "x out of 4"
 	objective.visible = true
-	objective = false # no longer need to see objective
+	#objective = false # no longer need to see objective
 	# Wait for button to continue
 	await start.pressed  
 	
@@ -63,4 +63,5 @@ func show_objective_and_explore():
 	round_label.visible = true 
 	select_card_panel.visible = true
 	abstain_button.visible = true
+	objective.visible = false
 	

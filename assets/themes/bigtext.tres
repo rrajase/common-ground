@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=2 format=3 uid="uid://c5oqmg8e2a6u6"]
 
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_0p73e"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_0p73e"]
 
 [resource]
 Label/colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)

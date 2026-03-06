@@ -2,13 +2,13 @@
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_peapl"]
 [ext_resource type="Script" uid="uid://c3uak0e7xsqfx" path="res://scripts/choseRoles.gd" id="2_to08y"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="3_funw6"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="3_funw6"]
 [ext_resource type="Texture2D" uid="uid://p0r4fxm4a3o5" path="res://assets/cards/role_cards/streamline-ultimate-color--board-game-dice-1.svg" id="4_3m7tp"]
 [ext_resource type="Texture2D" uid="uid://g2fbyvi0cxyw" path="res://assets/cards/role_cards/file.svg" id="5_hksa8"]
-[ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/table-panel.tres" id="6_3m7tp"]
-[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/label-table-header.tres" id="7_hksa8"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="8_s5k0n"]
-[ext_resource type="Texture2D" uid="uid://c8vv5344cndmo" path="res://assets/v1-pixel-art/player-unknown.png" id="9_hksa8"]
+[ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/themes/table-panel.tres" id="6_3m7tp"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="7_hksa8"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="8_s5k0n"]
+[ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="9_hksa8"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_peapl")
