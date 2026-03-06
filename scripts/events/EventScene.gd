@@ -275,9 +275,11 @@ func _reset_icons() -> void:
 			sb.border_width_top = 5
 			sb.border_width_right = 5
 			sb.border_width_bottom = 5
-			sb.shadow_size = 3
+			sb.shadow_size = 1
+			sb.shadow_color = Color(0, 0, 0, 0.15)
 			icon_panels[i].add_theme_stylebox_override("panel", sb)
 		icon_textures[i].self_modulate = ICON_GRAY
+		icon_panels[i].modulate.a = 1.0
 
 func _highlight_icon(index: int) -> void:
 	_reset_icons()
@@ -294,10 +296,18 @@ func _highlight_icon(index: int) -> void:
 			sb.border_width_right = 8
 			sb.border_width_bottom = 8
 			# Glow effect via larger shadow
-			sb.shadow_size = 10
+			sb.shadow_size = 1
 			sb.shadow_color = Color(ICON_RING_COLORS[index].r, ICON_RING_COLORS[index].g, ICON_RING_COLORS[index].b, 0.4)
 			icon_panels[index].add_theme_stylebox_override("panel", sb)
 		icon_textures[index].self_modulate = ICON_NORMAL
+
+	# Dim non-selected icons hard for accessibility
+	for i in icon_panels.size():
+		if i != index:
+			icon_panels[i].modulate.a = 0.35
+			icon_textures[i].self_modulate = Color(0.5, 0.5, 0.5, 0.5)
+		else:
+			icon_panels[i].modulate.a = 1.0
 
 # -------------------------------------------------------------------
 # STATE 0: START
@@ -415,25 +425,11 @@ func _effects_for_level(level: int) -> Array:
 			]
 
 func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> void:
-	# Clone outer panel StyleBoxFlat so we don't mutate the theme resource
-	var sb := panel.get("theme_override_styles/panel") as StyleBoxFlat
-	if sb != null:
-		sb = sb.duplicate() as StyleBoxFlat
-		if is_active:
-			sb.bg_color     = PANEL_BG_ACTIVE
-			sb.border_color = PANEL_BORDER_ACTIVE
-			sb.border_width_left   = PANEL_BORDER_WIDTH_ACTIVE
-			sb.border_width_top    = PANEL_BORDER_WIDTH_ACTIVE
-			sb.border_width_right  = PANEL_BORDER_WIDTH_ACTIVE
-			sb.border_width_bottom = PANEL_BORDER_WIDTH_ACTIVE
-		else:
-			sb.bg_color     = PANEL_BG_INACTIVE
-			sb.border_color = PANEL_BORDER_INACTIVE
-			sb.border_width_left   = PANEL_BORDER_WIDTH_INACTIVE
-			sb.border_width_top    = PANEL_BORDER_WIDTH_INACTIVE
-			sb.border_width_right  = PANEL_BORDER_WIDTH_INACTIVE
-			sb.border_width_bottom = PANEL_BORDER_WIDTH_INACTIVE
-		panel.add_theme_stylebox_override("panel", sb)
+	# Dim inactive panels via modulate instead of styling the outer panel
+	if is_active:
+		panel.modulate.a = 1.0
+	else:
+		panel.modulate.a = 0.3
 
 	# Update inner metric panels, icons + labels
 	for i in items.size():
