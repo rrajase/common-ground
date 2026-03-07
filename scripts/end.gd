@@ -5,7 +5,7 @@ Script for the Game End Screen: End.tscn
 extends Control
 
 # Text for team winning/losing game
-var win = ["YOU WIN!","Good Job! \n\n Through your strategic planning,\nyou were able to improve the town\nto the required thresholds."]
+var win = ["YOU WIN!","Good Job! \n\n Through your strategic planning,\nyou were able to improve the town\to the required thresholds."]
 var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize all of your metrics.\nPlay again to try!"]
 
 # Get nodes of crowns and individual win labels
@@ -18,6 +18,10 @@ var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize 
 @onready var envLabel: Panel = $Panel/crowns/env_crown/Panel2
 @onready var econLabel: Panel = $Panel/crowns/econ_crown/Panel2
 @onready var farmerLabel: Panel = $Panel/crowns/farmer_crown/Panel2
+
+@onready var win_text: Label = $Panel/win_text
+@onready var explanation_text: Label = $Panel/explanation_panel/explanation
+@onready var text_reader = explanation_text.create_tween()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,9 +51,10 @@ func _ready() -> void:
 	
 	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
+		
 		# Display win text
-		get_node("Panel/Label3").text = win[0]
-		get_node("Panel/Label2").text = win[1]
+		win_text.text = "YOU WIN!"
+		explanation_text.text = "Great job! Through your strategic planning, Townsville will now be a healthy, thriving community for years to come."
 		
 		# Display individual wins
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
@@ -62,9 +67,10 @@ func _ready() -> void:
 			farmerCrown.visible = true
 	else:
 		# Display lose text, individual wins not possible
-		get_node("Panel/Label3").text = lose[0]
-		get_node("Panel/Label2").text = lose[1]
+		win_text.text = "YOU LOSE!"
+		explanation_text.text = "You did not prioritze all of your metrics and now you have to leave your home of Townsville in search of a more sustainable future. Play again to try to win!"
 	
+	text_reader.tween_property(explanation_text, "visible_characters", explanation_text.get_total_character_count(), explanation_text.text.length()*Global.CHAR_READ_RATE)
 	
 	# Animate crowns
 	while true:

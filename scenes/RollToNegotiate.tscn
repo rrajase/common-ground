@@ -96,7 +96,6 @@ theme_override_font_sizes/font_size = 36
 text = "You've decided to build on land owned by Big Ag & Co. This requires a dice roll!
 
 Remember: You need a total of 8 or more to successfully build!"
-horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="RollButton" type="Button" parent="."]
