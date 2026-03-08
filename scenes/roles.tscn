@@ -8,8 +8,8 @@
 [ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="6_c5rti"]
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="7_2134p"]
 [ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="8_fr61y"]
-[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="9_ems3b"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="9_u6kdi"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_5w5yo"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="11_73jt6"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="12_rogaf"]
 
@@ -93,6 +93,58 @@ theme_override_font_sizes/font_size = 32
 text = "Give every player a number, then roll to assign a role to everyone."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -90.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_fh3hk")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 48
+text = "Roll!"
+icon = ExtResource("4_hc06l")
+expand_icon = true
+
+[node name="next" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -90.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_fh3hk")
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 48
+text = "Next"
+expand_icon = true
 
 [node name="table" type="HBoxContainer" parent="."]
 visible = false
@@ -406,17 +458,16 @@ custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 48
 text = "100"
 
 [node name="ability" type="Label" parent="4-person-display/player1/Panel/VBoxContainer"]
 custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
-theme_override_constants/line_spacing = 5
-theme_override_constants/paragraph_spacing = 0
-theme_override_fonts/font = ExtResource("9_ems3b")
-theme_override_font_sizes/font_size = 27
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_2134p")
+theme_override_font_sizes/font_size = 32
 text = "Once per game, double a project's environmental score"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -481,7 +532,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player2/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -489,9 +540,9 @@ text = "30"
 custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
 size_flags_horizontal = 5
-theme_override_constants/line_spacing = 5
-theme_override_fonts/font = ExtResource("9_ems3b")
-theme_override_font_sizes/font_size = 27
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_2134p")
+theme_override_font_sizes/font_size = 32
 text = "Once per game, double a project's environmental score"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -555,7 +606,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player3/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -563,9 +614,9 @@ text = "30"
 custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
 size_flags_horizontal = 5
-theme_override_constants/line_spacing = 5
-theme_override_fonts/font = ExtResource("9_ems3b")
-theme_override_font_sizes/font_size = 27
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_2134p")
+theme_override_font_sizes/font_size = 32
 text = "Veto any project proposal on your land"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -629,7 +680,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player4/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -637,9 +688,9 @@ text = "30"
 custom_minimum_size = Vector2(225, 24)
 layout_mode = 2
 size_flags_horizontal = 5
-theme_override_constants/line_spacing = 5
-theme_override_fonts/font = ExtResource("9_ems3b")
-theme_override_font_sizes/font_size = 27
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("7_2134p")
+theme_override_font_sizes/font_size = 32
 text = "Veto any project proposal on your land"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -702,7 +753,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 28
 text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
 horizontal_alignment = 1
@@ -711,7 +762,7 @@ autowrap_mode = 2
 [node name="goal" type="Label" parent="player_info_popup/panel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 36
 text = "Goal: Get the environment metric to 125"
 horizontal_alignment = 1
@@ -721,7 +772,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("9_ems3b")
+theme_override_fonts/font = ExtResource("10_5w5yo")
 theme_override_font_sizes/font_size = 36
 text = "Ability: Once per game, you can double a  projects’s environmental score."
 horizontal_alignment = 1
@@ -741,58 +792,8 @@ theme_override_fonts/font = ExtResource("12_rogaf")
 text = "x"
 flat = true
 
-[node name="Button" type="Button" parent="."]
-custom_minimum_size = Vector2(300, 80)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -100.0
-offset_right = -20.0
-offset_bottom = -20.0
-grow_horizontal = 0
-grow_vertical = 0
-theme = ExtResource("3_fh3hk")
-theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/h_separation = 4
-theme_override_font_sizes/font_size = 48
-text = "Roll!"
-icon = ExtResource("4_hc06l")
-expand_icon = true
-
-[node name="next" type="Button" parent="."]
-visible = false
-custom_minimum_size = Vector2(300, 80)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -100.0
-offset_right = -20.0
-offset_bottom = -20.0
-grow_horizontal = 0
-grow_vertical = 0
-theme = ExtResource("3_fh3hk")
-theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/h_separation = 4
-theme_override_font_sizes/font_size = 48
-text = "Next"
-expand_icon = true
-
+[connection signal="pressed" from="Button" to="." method="_on_roll"]
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
 [connection signal="mouse_entered" from="4-person-display/player1/img" to="." method="_on_p1_mouse_entered"]
 [connection signal="mouse_exited" from="4-person-display/player1/img" to="." method="_on_p1_mouse_exited"]
 [connection signal="pressed" from="4-person-display/player1/img" to="." method="_on_p1_pressed"]
@@ -819,5 +820,3 @@ expand_icon = true
 [connection signal="pressed" from="4-person-display/player4/Panel" to="." method="_on_p4_pressed"]
 [connection signal="pressed" from="player_info_popup" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="player_info_popup/panel/exit_button" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_roll"]
-[connection signal="pressed" from="next" to="." method="_on_next_pressed"]

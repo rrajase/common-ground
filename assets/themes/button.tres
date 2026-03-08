@@ -1,7 +1,6 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://b2balvbaqvhe7"]
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://b2balvbaqvhe7"]
 
 [ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_8722f"]
-[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="1_idhui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omtq4"]
 bg_color = Color(0.34901962, 0.27450982, 0.078431375, 1)
@@ -71,7 +70,7 @@ Button/colors/icon_hover_color = Color(0.7019608, 0.078431375, 0.078431375, 1)
 Button/colors/icon_hover_pressed_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 Button/colors/icon_normal_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 Button/colors/icon_pressed_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-Button/fonts/font = ExtResource("1_idhui")
+Button/fonts/font = ExtResource("1_8722f")
 Button/styles/disabled = SubResource("StyleBoxFlat_omtq4")
 Button/styles/hover = SubResource("StyleBoxFlat_f8bd6")
 Button/styles/normal = SubResource("StyleBoxFlat_wke1g")

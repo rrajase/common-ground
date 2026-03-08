@@ -1,25 +1,38 @@
-[gd_scene load_steps=18 format=3 uid="uid://bfqwrq6m5wwni"]
+[gd_scene load_steps=27 format=3 uid="uid://bfqwrq6m5wwni"]
 
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="1_d0vco"]
 [ext_resource type="Script" uid="uid://dim3kf5yfl3mk" path="res://scripts/voting.gd" id="1_iyyfv"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_4larv"]
+[ext_resource type="Texture2D" uid="uid://cpl3y77ciusfv" path="res://assets/sprout-lands-ui/Sprite sheet for Basic Pack.png" id="2_e6lpg"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="4_4larv"]
+[ext_resource type="Texture2D" uid="uid://dkyycerfpbud4" path="res://assets/lv-art/player-environmentalist.png" id="4_x06bf"]
+[ext_resource type="Texture2D" uid="uid://2i2rar1tryy1" path="res://assets/lv-art/player-economist.png" id="5_7lprv"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_ob2ku"]
+[ext_resource type="Texture2D" uid="uid://b6qcu61vydkcw" path="res://assets/lv-art/player-farmer.png" id="6_iyyfv"]
+[ext_resource type="Texture2D" uid="uid://d24ehy77whvre" path="res://assets/lv-art/basin.PNG" id="8_4larv"]
+[ext_resource type="Texture2D" uid="uid://c3thk1e7ovn00" path="res://assets/lv-art/facility.PNG" id="9_tbdvt"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="9_vag41"]
-[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="9_x06bf"]
+[ext_resource type="Texture2D" uid="uid://dee4t0mn6465v" path="res://assets/lv-art/rangeland.PNG" id="10_ob2ku"]
 [ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="11_d7d4n"]
+[ext_resource type="Texture2D" uid="uid://yb13uakj62b3" path="res://assets/lv-art/wetland.PNG" id="11_vag41"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="12_fesdo"]
 [ext_resource type="Theme" uid="uid://cbpc1sipvehc8" path="res://assets/themes/button1.tres" id="12_tbdvt"]
+[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="13_ob2ku"]
 [ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="13_xyxsn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
+atlas = ExtResource("1_d0vco")
 region = Rect2(33, 34, 14, 13)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
+atlas = ExtResource("1_d0vco")
 region = Rect2(65, 1, 14, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
+atlas = ExtResource("1_d0vco")
 region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5m38y"]
+atlas = ExtResource("2_e6lpg")
 region = Rect2(11, 59, 26, 28)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iyyfv"]
@@ -217,6 +230,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("4_x06bf")
 expand_mode = 1
 
 [node name="Econ" type="TextureRect" parent="Background/textbox/next_button/players"]
@@ -225,6 +239,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("5_7lprv")
 expand_mode = 1
 
 [node name="Farm" type="TextureRect" parent="Background/textbox/next_button/players"]
@@ -233,6 +248,7 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("6_iyyfv")
 expand_mode = 1
 
 [node name="metricbox" type="NinePatchRect" parent="Background"]
@@ -323,6 +339,7 @@ offset_top = -125.00006
 offset_right = 183.5318
 offset_bottom = 88.09497
 scale = Vector2(0.734375, 0.69921875)
+icon = ExtResource("11_vag41")
 expand_icon = true
 
 [node name="Rangeland" type="Button" parent="option_buttons"]
@@ -332,6 +349,7 @@ offset_top = 181.99994
 offset_right = -62.777832
 offset_bottom = 421.84906
 scale = Vector2(0.5625, 0.62109375)
+icon = ExtResource("10_ob2ku")
 expand_icon = true
 
 [node name="Facility" type="Button" parent="option_buttons"]
@@ -341,6 +359,7 @@ offset_top = 180.99994
 offset_right = 209.0
 offset_bottom = 294.41168
 scale = Vector2(0.6562499, 0.6640628)
+icon = ExtResource("9_tbdvt")
 expand_icon = true
 
 [node name="Basin" type="Button" parent="option_buttons"]
@@ -350,6 +369,7 @@ offset_top = -50.000023
 offset_right = -157.80005
 offset_bottom = 42.15995
 scale = Vector2(0.78125, 0.78125)
+icon = ExtResource("8_4larv")
 expand_icon = true
 
 [node name="cast_vote_text" type="Control" parent="."]
@@ -365,7 +385,6 @@ offset_top = 398.0
 offset_right = 959.0
 offset_bottom = 435.0
 theme = ExtResource("12_tbdvt")
-theme_override_fonts/font = ExtResource("9_x06bf")
 theme_override_font_sizes/font_size = 24
 text = "Use Ability"
 
@@ -385,7 +404,7 @@ offset_left = 814.0
 offset_top = 343.0
 offset_right = 1136.0
 offset_bottom = 395.0
-theme_override_fonts/font = ExtResource("9_x06bf")
+theme_override_fonts/font = ExtResource("13_ob2ku")
 theme_override_font_sizes/font_size = 24
 text = "You have selected: "
 
@@ -395,7 +414,7 @@ offset_left = 818.0
 offset_top = 455.0
 offset_right = 1064.0
 offset_bottom = 536.0
-theme_override_fonts/font = ExtResource("9_x06bf")
+theme_override_fonts/font = ExtResource("13_ob2ku")
 theme_override_font_sizes/font_size = 24
 text = "Goal:
 

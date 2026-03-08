@@ -1,8 +1,9 @@
-[gd_scene load_steps=39 format=3 uid="uid://ck7ilhtbbay4j"]
+[gd_scene load_steps=41 format=3 uid="uid://ck7ilhtbbay4j"]
 
 [ext_resource type="Script" uid="uid://c5avg14vxqxh" path="res://scripts/explore.gd" id="1_p0qfh"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_p0qfh"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="4_3p3w6"]
+[ext_resource type="Texture2D" uid="uid://2onqj6rjiqd7" path="res://assets/sprout-lands-ui/All Icons.png" id="3_kj5u7"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="4_3p3w6"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="5_3xqxl"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="6_aneyo"]
 [ext_resource type="Texture2D" uid="uid://bex631mdhf70h" path="res://assets/v1-pixel-art/icon-caret.png" id="7_6vfcw"]
@@ -17,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="16_r35mi"]
 [ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="17_3p3w6"]
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="17_bsv01"]
+[ext_resource type="Texture2D" uid="uid://c4h28pdv42g7o" path="res://assets/lv-art/bigagcocard.png" id="17_kj5u7"]
 [ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="18_3xqxl"]
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="18_24cq8"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="19_bc8ew"]
@@ -28,18 +30,21 @@ bg_color = Color(1, 0.9254902, 0.73333335, 1)
 load_path = "res://.godot/imported/icon-home.png-7450580c94d607950aed78816bfdb3e6.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1jb3"]
+atlas = ExtResource("3_kj5u7")
 region = Rect2(33, 34, 14, 13)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qv4wl"]
 load_path = "res://.godot/imported/icon-help.png-d381cf22a3bfcac337fbf089da80d801.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xpdqc"]
+atlas = ExtResource("3_kj5u7")
 region = Rect2(65, 1, 14, 14)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fk3qu"]
 load_path = "res://.godot/imported/icon-settings.png-8b78d76320b5e5d5bbccdfbdfeaf83db.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxycf"]
+atlas = ExtResource("3_kj5u7")
 region = Rect2(49, 1, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hshbf"]
@@ -678,6 +683,7 @@ offset_left = 49.0
 offset_top = 159.0
 offset_right = 306.0
 offset_bottom = 596.0
+texture = ExtResource("17_kj5u7")
 expand_mode = 1
 stretch_mode = 4
 

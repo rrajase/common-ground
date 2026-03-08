@@ -291,8 +291,8 @@ offset_right = 652.0
 offset_bottom = 109.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_fonts/normal_font = ExtResource("21_gl8f2")
-theme_override_font_sizes/normal_font_size = 29
+theme_override_fonts/normal_font = ExtResource("4_lk6j4")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 autowrap_mode = 2
 
@@ -521,7 +521,7 @@ offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
-theme_override_fonts/font = ExtResource("21_gl8f2")
+theme_override_fonts/font = ExtResource("4_lk6j4")
 theme_override_font_sizes/font_size = 30
 text = "Select a land repurposing card to see more info"
 horizontal_alignment = 1
@@ -582,7 +582,6 @@ theme_override_font_sizes/font_size = 32
 text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
-visible = false
 layout_mode = 1
 offset_left = -52.0
 offset_top = -1.0
@@ -609,7 +608,7 @@ offset_left = -4.7049713
 offset_top = -7.17801
 offset_right = 16.034027
 offset_bottom = 10.944008
-theme_override_fonts/font = ExtResource("21_gl8f2")
+theme_override_fonts/font = ExtResource("4_lk6j4")
 theme_override_font_sizes/font_size = 26
 text = "Goal:
 Ability:"
@@ -794,6 +793,7 @@ offset_right = 1241.0
 offset_bottom = 474.0
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
+z_index = 1001
 layout_mode = 0
 
 [node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]
