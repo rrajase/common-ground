@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=6 format=3 uid="uid://biosgxm7iot0j"]
 
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_fh684"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_fh684"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n1iao"]
 

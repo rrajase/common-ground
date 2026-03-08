@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://c0ue3vpdsve3y"]
 
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_16i5q"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="1_qsfpi"]
 [ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="2_16i5q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dj4y"]
@@ -18,7 +18,8 @@ anti_aliasing = false
 
 [sub_resource type="LabelSettings" id="LabelSettings_16i5q"]
 line_spacing = -2.0
-font = ExtResource("1_16i5q")
+font = ExtResource("1_qsfpi")
+font_size = 14
 font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kj7p"]
@@ -76,7 +77,7 @@ offset_bottom = 40.0
 grow_horizontal = 2
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("1_16i5q")
+theme_override_fonts/font = ExtResource("1_qsfpi")
 theme_override_font_sizes/font_size = 16
 text = "Stormwater Basin"
 label_settings = SubResource("LabelSettings_16i5q")
@@ -104,8 +105,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("1_16i5q")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("1_qsfpi")
+theme_override_font_sizes/font_size = 21
 text = "10"
 horizontal_alignment = 1
 vertical_alignment = 1

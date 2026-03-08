@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_ni6bt"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_ni6bt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni6bt"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -47,6 +47,7 @@ offset_top = 400.0
 offset_right = 959.0
 offset_bottom = 437.0
 theme = ExtResource("2_ni6bt")
+theme_override_fonts/font = ExtResource("3_ni6bt")
 theme_override_font_sizes/font_size = 24
 text = "Use Ability"
 
@@ -80,7 +81,7 @@ offset_left = 818.0
 offset_top = 291.0
 offset_right = 1136.0
 offset_bottom = 395.0
-theme_override_fonts/font = ExtResource("10_font")
+theme_override_fonts/font = ExtResource("3_ni6bt")
 theme_override_font_sizes/font_size = 24
 text = "You have selected: "
 autowrap_mode = 3
@@ -99,7 +100,7 @@ offset_left = 8.0
 offset_top = 5.0
 offset_right = 323.0
 offset_bottom = 119.0
-theme_override_fonts/font = ExtResource("10_font")
+theme_override_fonts/font = ExtResource("3_ni6bt")
 theme_override_font_sizes/font_size = 24
 text = "Goal:
 Ability:"

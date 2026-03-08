@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_qsl8c"]
 [ext_resource type="Script" uid="uid://ddw0awlctpdd8" path="res://scripts/summary.gd" id="2_7j0oo"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_sp5ps"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_fsem1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_column_panel"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -15,8 +15,8 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_net_panel"]
@@ -30,8 +30,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
@@ -45,8 +45,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
@@ -60,8 +60,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
@@ -75,8 +75,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [node name="Summary" type="Control"]
@@ -161,7 +161,7 @@ color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
 [node name="WinningCardTitle" type="Label" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
@@ -182,7 +182,7 @@ color = Color(0.54901963, 0.2509804, 0.1254902, 0.2)
 [node name="PassivesTitle" type="Label" parent="Background/Content/ColumnsRow/CardPanel/PanelVBox/PassivesSection"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
@@ -225,7 +225,7 @@ color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
 [node name="EventTitle" type="Label" parent="Background/Content/ColumnsRow/EventPanel/PanelVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
@@ -268,7 +268,7 @@ color = Color(0.54901963, 0.2509804, 0.1254902, 0.35)
 [node name="LandTitle" type="Label" parent="Background/Content/ColumnsRow/LandPanel/PanelVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
@@ -315,7 +315,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
@@ -330,7 +330,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_sp5ps")
+theme_override_fonts/font = ExtResource("3_fsem1")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")

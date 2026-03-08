@@ -1,8 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://s0628vbgufy1"]
+[gd_scene load_steps=21 format=3 uid="uid://s0628vbgufy1"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_2ktya"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="2_v44ek"]
 [ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="3_c2skx"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_c2skx"]
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_2ktya"]
@@ -182,7 +181,7 @@ offset_top = 3.0
 offset_right = 273.0
 offset_bottom = 32.0
 theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
-theme_override_fonts/font = ExtResource("2_v44ek")
+theme_override_fonts/font = ExtResource("2_2ktya")
 theme_override_font_sizes/font_size = 28
 text = "flood protection"
 horizontal_alignment = 1
