@@ -13,9 +13,13 @@ var metrics_table_ref: Control = null
 var proposal_detail_ref: Control = null
 var button_card_data: Dictionary = {}  # btn.name -> LandOptionCardData
 
-# references to goal and ability
+
+# specific references
 @onready var goal_and_ability_panel: Panel = $cast_vote_text/goal_and_ability_panel
 @onready var goal_and_ability: Label = $cast_vote_text/goal_and_ability_panel/goal_and_ability
+@onready var revote_button: Button = $revote_button
+@onready var vote_icons = $vote_icons
+@onready var option_buttons = $option_buttons
 
 # global variables
 var tiebreaker = RandomNumberGenerator.new()
@@ -29,6 +33,10 @@ var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
 var voted = Global.make_voted_dict()
 var using_ability = {"econ": false, "env": false}
+var text_reader
+var veto = false
+
+var keep_player_btns_ref
 
 
 var vote_counts_per_option: Dictionary = {}  # project_index -> count of votes placed
@@ -54,6 +62,7 @@ func initialize(p_top_text: RichTextLabel, p_next_button: Button, p_summary_butt
 	metrics_table_ref = p_metrics_table
 	proposal_detail_ref = p_proposal_detail
 	# Set up player buttons from injected references
+	keep_player_btns_ref = p_player_buttons
 	player_buttons_ref = {}
 	for btn in p_player_buttons:
 		player_buttons_ref[btn.name] = btn
@@ -167,7 +176,9 @@ func reset() -> void:
 		summary_button.pressed.disconnect(_on_summary_button_pressed)
 
 func _available_players() -> void:
-	var text_reader = top_text.create_tween()
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
 	# Reset selection state for next voter
 	selected = ""
 	voter = ""
@@ -192,9 +203,11 @@ func _available_players() -> void:
 		var has_voted = voted[btn_name] != ""
 		player_buttons_ref[btn_name].disabled = has_voted
 		player_buttons_ref[btn_name].modulate = Color(0.4, 0.4, 0.4, 0.7) if has_voted else Color(1, 1, 1, 1)
-
+		
 func choose_player(role: Button) -> void:
-	var text_reader = top_text.create_tween()
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
 	voter_key = role.name
 	if Global.ROLES.has(voter_key):
 		var role_data = Global.ROLES[voter_key]
@@ -270,6 +283,7 @@ func choose_option(project: Button) -> void:
 			_glowing_icon = icon_info["node"]
 	# Show card preview and metric preview
 	var card_data = button_card_data.get(project.name)
+
 	if card_data:
 		var preview_data = _get_ability_modified_card(card_data, display_key)
 		if proposal_detail_ref:
@@ -325,7 +339,7 @@ func spawn_vote_icon() -> void:
 	else:
 		vote_icon.texture = load("res://assets/v1-pixel-art/player-farm.png")
 
-	$vote_icons.add_child(vote_icon)
+	vote_icons.add_child(vote_icon)
 
 	# Position at the option button, then offset in a 2-column grid
 	var base_position = $cast_vote_text.global_position
@@ -376,7 +390,9 @@ func _on_cast_vote_pressed() -> void:
 		all_voted()
 
 func all_voted() -> void:
-	var text_reader = top_text.create_tween()
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
 	# Clear preview
 	if proposal_detail_ref:
 		proposal_detail_ref.visible = false
@@ -424,6 +440,7 @@ func all_voted() -> void:
 			_glowing_icon.hide_glow()
 			_glowing_icon.visible = false
 			_glowing_icon = null
+		top_text.visible_characters = 0
 		if ties.size() == 2:
 			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1]
 		elif ties.size() == 3:
@@ -435,7 +452,9 @@ func all_voted() -> void:
 
 
 func _on_next_button_pressed() -> String:
-	var text_reader = top_text.create_tween()
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
 	if ties.size() > 1:
 		tiebreaker.randomize()
 		var project = tiebreaker.randi_range(0, ties.size()-1)
@@ -443,6 +462,7 @@ func _on_next_button_pressed() -> String:
 		Global.winner = winner
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
+		top_text.visible_characters = 0
 		top_text.text = "And the winner, is %s" % winner
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = false
@@ -457,9 +477,22 @@ func _on_next_button_pressed() -> String:
 		summary_button.visible = true
 		return ties[0]
 
-
+func farmer_veto() -> void:
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
+	next_button.visible = false
+	summary_button.visible = false
+	top_text.visible_characters = 0
+	top_text.text = "You tried to build on the Local Farmer's Land without their consent! Try again to vote for a project that benefits everyone!"
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
+	revote_button.visible = true
+	
 func _store_winning_card_data(winner_key: String) -> void:
-
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
+		
 	for proposal in Global.proposals:
 		var card_data: LandOptionCardData = proposal["card_data"]
 
@@ -477,10 +510,7 @@ func _store_winning_card_data(winner_key: String) -> void:
 				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
 			if voted["farm"] != winner_key:
-				Global.can_veto = true
-			else:
-				Global.can_veto = false
-
+				veto = true
 
 
 			Global.winning_card_data = card_data
@@ -527,4 +557,42 @@ func _on_cancel_vote_pressed() -> void:
 	_available_players()
 
 func _on_summary_button_pressed() -> void:
-	voting_completed.emit()
+	if veto == true:
+		farmer_veto()
+	else:
+		voting_completed.emit()
+
+
+func _on_revote_button_pressed() -> void:
+	revote_button.visible = false
+	# reset global variables
+	Global.votes = 0
+	Global.winning_card_data = null
+	Global.winning_role_key = ""
+	Global.winning_card_land = -1
+	Global.veto = false
+	Global.used_ability = {"comm": false, "env": false, "econ": false, "farm": false}
+	
+	selected = ""
+	voter = ""
+	voter_key = ""
+	ties = []
+	options = {}  # display_key -> vote count
+	option_buttons_list = []  # dynamically created Button nodes
+	button_display_keys = {}  # button node name -> display_key
+	voted = Global.make_voted_dict()
+	using_ability = {"econ": false, "env": false}
+	veto = false
+
+	
+	
+	for n in vote_icons.get_children():
+		vote_icons.remove_child(n)
+		n.queue_free()
+	for n in option_buttons.get_children():
+		option_buttons.remove_child(n)
+		n.queue_free()
+	var keep_proposal_detail_ref = proposal_detail_ref
+	var keep_metrics_table_ref = metrics_table_ref
+	reset()
+	initialize(top_text, next_button, summary_button, grid_scene_ref, board_icons_ref, keep_metrics_table_ref, keep_proposal_detail_ref, keep_player_btns_ref)
