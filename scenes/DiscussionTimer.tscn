@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://bagx8mxtncv7l"]
 
 [ext_resource type="Script" uid="uid://cw8m3xdt2y4np" path="res://scripts/DiscussionTimer.gd" id="1_script"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/menu-button.tres" id="3_cn01q"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_font_bold"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="3_cn01q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timer_panel"]
 content_margin_left = 20.0

@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://daiei61uj31fv"]
 
 [ext_resource type="Script" uid="uid://7cps3qdtmrpl" path="res://scripts/GameManager.gd" id="1_7s5hy"]
-[ext_resource type="PackedScene" uid="uid://bvt3jvf1et4ef" path="res://scenes/GameScreen.tscn" id="1_vh257"]
+[ext_resource type="PackedScene" uid="uid://do01w6dqqmri0" path="res://scenes/GameScreen.tscn" id="1_vh257"]
 [ext_resource type="Script" uid="uid://cyqvg0foi81bk" path="res://scripts/RoundManager.gd" id="3_xs4ih"]
 [ext_resource type="Script" uid="uid://cqw8d73w5q44k" path="res://scripts/TurnManager.gd" id="4_6ytau"]
 [ext_resource type="PackedScene" uid="uid://dpr57kb12tb6h" path="res://scenes/RoundSummary.tscn" id="5_7s5hy"]
@@ -10,6 +10,14 @@
 script = ExtResource("1_7s5hy")
 
 [node name="GameScreen" parent="." instance=ExtResource("1_vh257")]
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="RoundManager" type="Node" parent="."]
 script = ExtResource("3_xs4ih")
@@ -31,3 +39,12 @@ anchor_right = 1.462
 anchor_bottom = 1.1650001
 offset_right = 1095.52
 offset_bottom = 609.4
+
+[node name="GameScreen3" parent="." instance=ExtResource("1_vh257")]
+visible = false
+custom_minimum_size = Vector2(1270, 720)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1

@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://c080e6mi6hfba"]
 
 [ext_resource type="Script" uid="uid://bqqx51f0yxlab" path="res://scripts/local_farmer_veto.gd" id="1_8l2ic"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_henaw"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_8l2ic"]
-[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/big-button.tres" id="4_8l2ic"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_henaw"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="2_8l2ic"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_8l2ic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y14qb"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
