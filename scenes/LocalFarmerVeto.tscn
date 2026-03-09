@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://c080e6mi6hfba"]
 
-[ext_resource type="Script" uid="uid://bqqx51f0yxlab" path="res://scripts/local_farmer_veto.gd" id="1_8l2ic"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_henaw"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="2_8l2ic"]
+[ext_resource type="Script" path="res://scripts/local_farmer_veto.gd" id="1_8l2ic"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="1_henaw"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="2_8l2ic"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_8l2ic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y14qb"]
@@ -50,13 +50,13 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -384.0
 offset_top = 25.0
-offset_right = 371.5
-offset_bottom = 247.0
+offset_right = 378.0
+offset_bottom = 322.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("1_henaw")
 theme_override_font_sizes/font_size = 60
-text = "You've decided to build on Local Farmland
+text = "You've decided to build on Local Farmland, but...
 "
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -77,8 +77,7 @@ grow_vertical = 2
 theme = SubResource("Theme_reh5e")
 theme_override_fonts/font = ExtResource("2_8l2ic")
 theme_override_font_sizes/font_size = 36
-text = "The Local Farmer has had this land in their family for generations, so their opinion matters most.
-Do they consent to having their lands repurposed?"
+text = "The Local Farmer has had this land in their family for generations, so their opinion matters most. Because they didn't vote for  "
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
