@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ckakfenqtxc3v"]
 
 [ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="5_omrl0"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_ni6bt"]
 [ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni6bt"]
@@ -46,7 +46,7 @@ offset_left = 816.0
 offset_top = 400.0
 offset_right = 959.0
 offset_bottom = 437.0
-theme = ExtResource("5_omrl0")
+theme = ExtResource("2_ni6bt")
 theme_override_font_sizes/font_size = 24
 text = "Use Ability"
 
@@ -56,7 +56,7 @@ offset_left = 1013.0
 offset_top = 400.0
 offset_right = 1140.0
 offset_bottom = 435.0
-theme = ExtResource("5_omrl0")
+theme = ExtResource("2_ni6bt")
 theme_override_font_sizes/font_size = 24
 text = "Cast Vote"
 
@@ -70,8 +70,8 @@ offset_left = -70.0
 offset_top = -22.00003
 offset_right = 72.0
 offset_bottom = 9.999939
-theme = ExtResource("5_omrl0")
-theme_override_font_sizes/font_size = 35
+theme = ExtResource("2_ni6bt")
+theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
 [node name="You_have_selected" type="Label" parent="cast_vote_text"]

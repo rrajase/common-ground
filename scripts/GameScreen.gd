@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
@@ -57,6 +57,7 @@ var discussion_active: bool = false
 var extended_cardbox_shown = false
 
 # Proposal phase state
+var active_proposal = false
 var current_board_icon: Node2D = null
 var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
@@ -77,11 +78,11 @@ var card_resources: Array = [
 
 
 func _ready() -> void:
-	var objective_text = $Objective
+	var objective_text = $ObjectiveBox/MarginContainer/Objective
 	var text_reader = objective_text.create_tween()
 	text_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
 	# Hide objective
-	$Objective.visible = false
+	$ObjectiveBox.visible = false
 	
 	# Hide timer initially
 	discussion_timer.visible = false
@@ -256,6 +257,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	var round_mgr = get_node("../RoundManager")
 	round_label.text = "Round %d of 4" % round_mgr.round_number
 	
+	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
@@ -283,8 +285,10 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		toggle_cardbox()
 
 func _on_extended_card_pressed(card_index: int) -> void:
-	if not proposal_phase_active:
+	if not proposal_phase_active or active_proposal:
 		return
+	
+	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
 	
@@ -306,6 +310,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_board_icon.show_glow()
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
 	
@@ -318,8 +323,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	insufficient_funds.visible = invalid_card
 
 func _on_mini_card_pressed(card_index: int) -> void:
-	if not proposal_phase_active:
+	if not proposal_phase_active or active_proposal:
 		return
+	
+	active_proposal = true
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
 	proposal_detail.populate(card_data)
@@ -341,6 +348,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_board_icon.show_glow()
 	# Close cardbox carousel
 	if cardbox_shown:
 		toggle_cardbox()
@@ -362,6 +370,7 @@ func _on_finalize_pressed() -> void:
 	# Block finalization if the card is not on a valid grid placement
 	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon):
 		return
+	
 	var card_data = proposal_detail.current_card_data
 	# Store the board icon reference for this player's proposal
 	var turn_mgr = get_node("../RoundManager/TurnManager")
@@ -372,11 +381,13 @@ func _on_finalize_pressed() -> void:
 	}
 	# Reset player icon highlights
 	_reset_player_icons()
+	active_proposal = false
 	proposal_detail.visible = false
 	select_card_panel.visible = true
 	finalize_button.visible = false
 	cancel_button.visible = false
 	abstain_button.visible = true
+	current_board_icon.hide_glow()
 	current_board_icon.locked = true
 	current_board_icon = null
 	current_card_data = null
@@ -392,6 +403,7 @@ func _on_cancel_pressed() -> void:
 		discussion_ui.on_cancel_pressed()
 		return
 	metrics_table.clear_preview()
+	active_proposal = false
 	proposal_detail.visible = false
 	select_card_panel.visible = true
 	finalize_button.visible = false
@@ -650,7 +662,7 @@ func _goal_label(key: String) -> String:
 	return ""
 
 func _on_start():
-	$Objective.visible = false
+	$ObjectiveBox.visible = false
 
 # EXPLORATION
 

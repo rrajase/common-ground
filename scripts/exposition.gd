@@ -26,7 +26,7 @@ func _on_next_pressed() -> void:
 		$Next.text = "Assign Roles"
 	if text_page == 4:
 		#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
-		get_tree().change_scene_to_file("res://scenes/roles-lvairus.tscn")
+		get_tree().change_scene_to_file("res://scenes/roles.tscn")
 	
 func _on_back_pressed() -> void:
 	var text_reader = story_panel.create_tween()

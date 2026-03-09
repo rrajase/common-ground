@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://2soiyek5g2n5"]
+
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="1_typea"]
+
+[resource]
+font = ExtResource("1_typea")
+font_size = 24
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+shadow_color = Color(0.7, 0.38966668, 0.21000001, 0.7294118)
+shadow_offset = Vector2(-1, 1)

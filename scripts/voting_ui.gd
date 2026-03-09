@@ -33,6 +33,10 @@ var using_ability = {"econ": false, "env": false}
 
 var vote_counts_per_option: Dictionary = {}  # project_index -> count of votes placed
 
+# Glow tracking
+var _glowing_icon: Node2D = null
+var _glowing_button: Button = null
+
 
 
 func _ready() -> void:
@@ -96,6 +100,14 @@ func setup_options() -> void:
 			btn.offset_right = relative.x + visual_size.x / 2.0
 			btn.offset_bottom = relative.y + visual_size.y / 2.0
 
+		# Make button fully transparent so it doesn't cover the board icon glow
+		var empty_style = StyleBoxEmpty.new()
+		btn.add_theme_stylebox_override("normal", empty_style)
+		btn.add_theme_stylebox_override("hover", empty_style)
+		btn.add_theme_stylebox_override("pressed", empty_style)
+		btn.add_theme_stylebox_override("disabled", empty_style)
+		btn.add_theme_stylebox_override("focus", empty_style)
+
 		$option_buttons.add_child(btn)
 		btn.focus_mode = 0
 		btn.pressed.connect(choose_option.bind(btn))
@@ -114,6 +126,14 @@ func _goal_label(key: String) -> String:
 	return ""
 
 func reset() -> void:
+	# Hide all board icon glows and re-hide icons
+	for role_key in board_icons_ref:
+		var node = board_icons_ref[role_key]["node"]
+		if is_instance_valid(node):
+			node.hide_glow()
+			node.visible = false
+	_glowing_icon = null
+	_glowing_button = null
 	selected = ""
 	voter = ""
 	voter_key = ""
@@ -211,7 +231,7 @@ func choose_player(role: Button) -> void:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
-		
+
 
 func highlight_player_icon(active_name: String) -> void:
 	# Wait one frame so Godot's layout pass has computed icon sizes
@@ -234,6 +254,20 @@ func choose_option(project: Button) -> void:
 	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
 	# Only enable Cast_Vote when both a voter and an option are selected
 	$cast_vote_text/Cast_Vote.disabled = (voter == "")
+	# Hide all board icons first, then glow only the selected one
+	for rk in board_icons_ref:
+		var node = board_icons_ref[rk]["node"]
+		if is_instance_valid(node):
+			node.hide_glow()
+			node.visible = false
+	_glowing_icon = null
+	var _proposal_index = int(project.name.split("_")[1])
+	if _proposal_index < Global.proposals.size():
+		var role_key = Global.proposals[_proposal_index]["role_key"]
+		var icon_info = board_icons_ref.get(role_key)
+		if icon_info and is_instance_valid(icon_info["node"]):
+			icon_info["node"].show_glow(Color(1.0, 0.84, 0.0, 1.0), true)
+			_glowing_icon = icon_info["node"]
 	# Show card preview and metric preview
 	var card_data = button_card_data.get(project.name)
 	if card_data:
@@ -308,7 +342,7 @@ func _on_cast_vote_pressed() -> void:
 	spawn_vote_icon()
 
 	$cast_vote_text.visible = false
-	
+
 	for btn in player_buttons_ref.values():
 		btn.pivot_offset = Vector2.ZERO
 		btn.scale = Vector2(1.0, 1.0)
@@ -381,6 +415,11 @@ func all_voted() -> void:
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		summary_button.visible = true
 	else:
+		# Hide all glows during tie — winner will be highlighted after tiebreaker
+		if _glowing_icon and is_instance_valid(_glowing_icon):
+			_glowing_icon.hide_glow()
+			_glowing_icon.visible = false
+			_glowing_icon = null
 		if ties.size() == 2:
 			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1]
 		elif ties.size() == 3:
@@ -416,10 +455,10 @@ func _on_next_button_pressed() -> String:
 
 
 func _store_winning_card_data(winner_key: String) -> void:
-		
+
 	for proposal in Global.proposals:
 		var card_data: LandOptionCardData = proposal["card_data"]
-		
+
 		var role_name: String = proposal["role_name"]
 		var display_key = "%s (%s)" % [card_data.name, role_name]
 		if display_key == winner_key:
@@ -438,7 +477,7 @@ func _store_winning_card_data(winner_key: String) -> void:
 			else:
 				Global.can_veto = false
 
-			
+
 
 			Global.winning_card_data = card_data
 			Global.winning_role_key = proposal["role_key"]
@@ -446,10 +485,25 @@ func _store_winning_card_data(winner_key: String) -> void:
 
 
 func _highlight_winning_option(winner_key: String) -> void:
+	# Hide all board icons so adjacent cards don't cover the winner glow
+	for rk in board_icons_ref:
+		var node = board_icons_ref[rk]["node"]
+		if is_instance_valid(node):
+			node.hide_glow()
+			node.visible = false
+	_glowing_icon = null
 	for btn in option_buttons_list:
 		if button_display_keys.get(btn.name) == winner_key:
 			btn.disabled = false
 			btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			# Show persistent glow on the winning board icon
+			var idx = int(btn.name.split("_")[1])
+			if idx < Global.proposals.size():
+				var role_key = Global.proposals[idx]["role_key"]
+				var icon_info = board_icons_ref.get(role_key)
+				if icon_info and is_instance_valid(icon_info["node"]):
+					icon_info["node"].show_glow(Color(1.0, 0.84, 0.0, 1.0), true)
+					_glowing_icon = icon_info["node"]
 			break
 
 func _on_cancel_vote_pressed() -> void:

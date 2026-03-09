@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bnrlyhxu3g4yg"]
+
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_7jxrb"]
+
+[resource]
+font = ExtResource("1_7jxrb")
+font_size = 56
+font_color = Color(0, 0, 0, 1)

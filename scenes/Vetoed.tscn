@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3 uid="uid://c5tfxvivedrhl"]
 
 [ext_resource type="Script" uid="uid://c7aljmxc1hmqn" path="res://scripts/vetoed.gd" id="1_wopar"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="2_q4mow"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://fonts/VT323-Regular.ttf" id="3_a2wbq"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_q4mow"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="3_a2wbq"]
 [ext_resource type="Theme" uid="uid://biosgxm7iot0j" path="res://assets/themes/button2.tres" id="4_odmkm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_na23s"]
