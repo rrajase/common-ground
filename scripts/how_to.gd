@@ -42,7 +42,7 @@ func _on_start_pressed() -> void:
 func _on_dis_vote_pressed() -> void:
 	Title.text = "Discussion and Voting"
 	Text.text = "Once everyone has made a proposal, the players are given two minutes to discuss. This is the time for each player to defend their choice or negotiate.\n\nAfterwards, a vote is held.\nWhichever project has the most votes wins and is subsequentially built."
-	Text.add_theme_font_size_override("font_size", 34)
+	Text.add_theme_font_size_override("font_size", 36)
 
 # Change text to Building Projects
 func _on_build_pressed() -> void:
@@ -54,4 +54,4 @@ func _on_build_pressed() -> void:
 func _on_end_pressed() -> void:
 	Title.text = "Round End"
 	Text.text = "The round ends with a random natural event: drought, flood, or heatwave.\n\nAfter that, the effects from the unrepurposed land, built projects, and latest event are added up. Each round, previously built projects will provide a metric boost, as well. The collective fund and metrics are then updated accordingly.\n\nNow the next round can begin!"
-	Text.add_theme_font_size_override("font_size", 32)
+	Text.add_theme_font_size_override("font_size", 30)

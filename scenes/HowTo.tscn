@@ -74,7 +74,7 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 2
 theme_override_fonts/font = ExtResource("4_7yvnd")
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxEmpty_pi0r6")
@@ -85,7 +85,7 @@ autowrap_mode = 2
 
 [node name="Text" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 2
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_0ptfp")
