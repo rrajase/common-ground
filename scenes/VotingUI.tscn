@@ -114,9 +114,9 @@ offset_bottom = 40.0
 [node name="revote_button" type="Button" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 854.0
+offset_left = 860.0
 offset_top = 72.0
-offset_right = 958.0
+offset_right = 964.0
 offset_bottom = 117.0
 theme = ExtResource("2_ni6bt")
 theme_override_font_sizes/font_size = 36

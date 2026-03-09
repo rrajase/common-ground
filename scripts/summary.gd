@@ -224,7 +224,7 @@ func _ready() -> void:
 func _populate_metric_rows(container: VBoxContainer, defs: Array, values: Dictionary) -> void:
 	#var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
 	var fund_tex = load("res://assets/v1-pixel-art/icon-fund.png")
-	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
 
 	for def in defs:
 		var val: int = values.get(def["key"], 0)
@@ -309,7 +309,7 @@ func _populate_metric_rows(container: VBoxContainer, defs: Array, values: Dictio
 func _populate_metric_chips(container: HBoxContainer, defs: Array, values: Dictionary) -> void:
 	#var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
 	var fund_tex = load("res://assets/v1-pixel-art/icon-fund.png")
-	var font = load("res://fonts/VT323-Regular.ttf")
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
 
 	for def in defs:
 		var val: int = values.get(def["key"], 0)

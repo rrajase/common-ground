@@ -243,7 +243,7 @@ const all_player_text = {
 		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
 	},
 	"comm": {
-		"story": "You were ecstatic when you could take over the community center for your hometown you love so much. Now it's time to use your authority for good by repurposing land around the town and bringing back spaces for kids to run and people to form connections, just like when you were growing up. We can also help bring back local agricultural culture by getting resources back in the hands of the town.",
+		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back spaces for kids to run and people to form connections, just like when you were growing up. We can also help bring back local agricultural culture by getting resources back in the hands of the town.",
 		"goal": "Goal: Get the community well-being metric to 150",
 		"ability": "Ability: Once per game, your vote counts as two votes",
 	},
@@ -253,7 +253,7 @@ const all_player_text = {
 		"ability": "Ability: Once per game, you can half the cost of a project",
 	},
 	"farm": {
-		"story": "You and your family have been here for generations now, and have quite the impressive farm to show for it if you do say so yourself. However, it has been getting a bit harder to get by as Big Farm Co. encroaches more and more on your land and resources. You would love to see a change for the better, and there need to be people who know what it actually means to run a business making these changes.",
+		"story": "You and your family have been here for generations now, and have quite the impressive farm to show for it if you do say so yourself. However, it has been getting a bit harder to get by as Big Ag & Co. encroaches more and more on your land and resources. You would love to see a change for the better, and there need to be people who know what it actually means to run a business making these changes.",
 		"goal": "Goal: Increase your land value to 150",
 		"ability": "Ability: You can veto any land proposal on your land"
 	}

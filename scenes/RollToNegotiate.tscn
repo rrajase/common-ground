@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://b1mn6vuhva7tl"]
 
 [ext_resource type="Script" uid="uid://bliay4s61dc00" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_rfud5"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_uvqkm"]
+[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="3_7rb87"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_w1k5d"]
 [ext_resource type="Texture2D" uid="uid://dhxddai4mv7ct" path="res://assets/dice/dice.png" id="7_w1k5d"]
 
@@ -60,7 +60,7 @@ offset_bottom = -0.2800064
 grow_horizontal = 2
 theme = ExtResource("2_uvqkm")
 theme_override_font_sizes/font_size = 60
-text = "Roll to Negotiate with Big Ag & Co."
+text = "Negotiate with Big Ag & Co."
 horizontal_alignment = 1
 
 [node name="GameTextPanel" type="Panel" parent="."]
@@ -78,7 +78,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w1k5d")
 
-[node name="GameText" type="Label" parent="GameTextPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="GameTextPanel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -91,10 +91,17 @@ offset_right = 331.0
 offset_bottom = 113.125
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_rfud5")
-theme_override_font_sizes/font_size = 36
-text = "You've decided to build on land owned by Big Ag & Co. This requires a dice roll!
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
+[node name="GameText" type="Label" parent="GameTextPanel/MarginContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7rb87")
+theme_override_font_sizes/font_size = 36
+text = "You've decided to build on land owned by Big Ag & Co. This requires successfully negotiating with them!
 Remember: You need a total of 8 or more to successfully build!"
 autowrap_mode = 2
 

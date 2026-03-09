@@ -102,7 +102,7 @@ func _create_edit_position_button() -> void:
 	edit_position_button.name = "EditPositionButton"
 	edit_position_button.text = "Edit Position"
 	edit_position_button.visible = false
-	edit_position_button.theme = load("res://assets/button.tres")
+	edit_position_button.theme = load("res://assets/themes/button.tres")
 	edit_position_button.add_theme_font_size_override("font_size", 32)
 	edit_position_button.pressed.connect(_on_edit_position_pressed)
 	bg.add_child(edit_position_button)

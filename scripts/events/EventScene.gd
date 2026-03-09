@@ -185,7 +185,7 @@ func _load_events() -> void:
 func _build_panel_metrics(stats_grid: GridContainer) -> Array:
 	var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
 	var fund_tex = load("res://assets/v1-pixel-art/icon-fund.png")
-	var font = load("res://fonts/VT323-Regular.ttf")
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
 	var items: Array = []
 
 	for def in METRIC_DEFS:
