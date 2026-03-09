@@ -71,7 +71,7 @@ func _build_metric_rows() -> void:
 		"econ": {"v": Global.economy, "g": Global.economy_goal, "rg": Global.ROLES["econ"]["goal_value"]},
 		"lv":   {"v": Global.landvalue, "g": Global.landvalue_goal, "rg": Global.ROLES["farm"]["goal_value"]},
 	}
-	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
 
 	for def in METRIC_DEFS:
 		var d = values[def["key"]]

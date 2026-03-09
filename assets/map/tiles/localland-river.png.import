@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl5nopdtnthxk"
-path="res://.godot/imported/localfarm-river.png-a252af55a115f1a600d037aa6753a96f.ctex"
+uid="uid://bw1geukfjy6bh"
+path="res://.godot/imported/localland-river.png-273517bf2faf38806800c605285957b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/map/tiles/localfarm-river.png"
-dest_files=["res://.godot/imported/localfarm-river.png-a252af55a115f1a600d037aa6753a96f.ctex"]
+source_file="res://assets/map/tiles/localland-river.png"
+dest_files=["res://.godot/imported/localland-river.png-273517bf2faf38806800c605285957b6.ctex"]
 
 [params]
 

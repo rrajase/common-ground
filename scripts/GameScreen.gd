@@ -57,6 +57,7 @@ var discussion_active: bool = false
 var extended_cardbox_shown = false
 
 # Proposal phase state
+var active_proposal = false
 var current_board_icon: Node2D = null
 var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
@@ -256,6 +257,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	var round_mgr = get_node("../RoundManager")
 	round_label.text = "Round %d of 4" % round_mgr.round_number
 	
+	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
@@ -283,8 +285,10 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		toggle_cardbox()
 
 func _on_extended_card_pressed(card_index: int) -> void:
-	if not proposal_phase_active:
+	if not proposal_phase_active or active_proposal:
 		return
+	
+	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
 	
@@ -319,8 +323,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	insufficient_funds.visible = invalid_card
 
 func _on_mini_card_pressed(card_index: int) -> void:
-	if not proposal_phase_active:
+	if not proposal_phase_active or active_proposal:
 		return
+	
+	active_proposal = true
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
 	proposal_detail.populate(card_data)
@@ -364,6 +370,7 @@ func _on_finalize_pressed() -> void:
 	# Block finalization if the card is not on a valid grid placement
 	if current_board_icon and not grid_scene.is_card_placement_valid(current_board_icon):
 		return
+	
 	var card_data = proposal_detail.current_card_data
 	# Store the board icon reference for this player's proposal
 	var turn_mgr = get_node("../RoundManager/TurnManager")
@@ -374,6 +381,7 @@ func _on_finalize_pressed() -> void:
 	}
 	# Reset player icon highlights
 	_reset_player_icons()
+	active_proposal = false
 	proposal_detail.visible = false
 	select_card_panel.visible = true
 	finalize_button.visible = false
@@ -395,6 +403,7 @@ func _on_cancel_pressed() -> void:
 		discussion_ui.on_cancel_pressed()
 		return
 	metrics_table.clear_preview()
+	active_proposal = false
 	proposal_detail.visible = false
 	select_card_panel.visible = true
 	finalize_button.visible = false
