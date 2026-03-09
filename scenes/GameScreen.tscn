@@ -583,10 +583,8 @@ text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
 layout_mode = 1
-offset_left = -52.0
-offset_top = -1.0
-offset_right = -52.0
-offset_bottom = -1.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="goal_and_ability_panel" type="Panel" parent="Background"]
 visible = false
@@ -793,7 +791,6 @@ offset_right = 1241.0
 offset_bottom = 474.0
 
 [node name="VotingUI" parent="." instance=ExtResource("10_voting_ui")]
-z_index = 1001
 layout_mode = 0
 
 [node name="LocalFarmerVeto" parent="." instance=ExtResource("17_jtgoe")]

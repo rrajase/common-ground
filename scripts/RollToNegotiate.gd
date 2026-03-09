@@ -3,7 +3,7 @@ extends Control
 # create references for the text
 @onready var top_text: Label = $TopText
 @onready var game_text_panel: Panel = $GameTextPanel
-@onready var game_text: Label = $GameTextPanel/GameText
+@onready var game_text: Label = $GameTextPanel/MarginContainer/GameText
 @onready var roll_button: Button = $RollButton
 @onready var next_button: Button = $NextButton
 
