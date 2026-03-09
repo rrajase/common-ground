@@ -5,133 +5,53 @@ Controls which instructions show up depending on which button is clicked
 extends Control
 
 # Get the nodes of each individual information panel
-@onready var Title = $Label
-@onready var panels_control = $Panel/PanelsControl
-@onready var main_panel = $Panel/PanelsControl/MainPanel
-@onready var main_text = $Panel/PanelsControl/MainPanel/Story
-@onready var objective_panel = $Panel/PanelsControl/ObjectivePanel
-@onready var objective_text = $Panel/PanelsControl/ObjectivePanel/ObjectiveText
-@onready var game_setup_panel = $Panel/PanelsControl/GameSetupPanel
-@onready var game_setup_text = $Panel/PanelsControl/GameSetupPanel/GameSetupText
-@onready var round_start_panel = $Panel/PanelsControl/RoundStartPanel
-@onready var round_start_text = $Panel/PanelsControl/RoundStartPanel/RoundStartText
-@onready var discussion_panel = $Panel/PanelsControl/DiscussionPanel
-@onready var discussion_text = $Panel/PanelsControl/DiscussionPanel/DiscussionText
-@onready var build_project_panel = $Panel/PanelsControl/BuildProjectPanel
-@onready var build_project_text = $Panel/PanelsControl/BuildProjectPanel/BuildProjectText
-@onready var round_end_panel = $Panel/PanelsControl/RoundEndPanel
-@onready var round_end_text = $Panel/PanelsControl/RoundEndPanel/RoundEndText
+@onready var Title = $Panel/Panel/MarginContainer/VBoxContainer/Title
+@onready var Text = $Panel/Panel/MarginContainer/VBoxContainer/Text
 
-@onready var text_reader = main_text.create_tween()
 # Set the introduction as visible and everything else as invisible when first entering scene
 func _ready() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	main_text.visible_characters = 0
-	text_reader = main_text.create_tween()
 	Title.visible = true
-	for child in panels_control.get_children(): 
-		if child == main_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(main_text, "visible_characters", main_text.get_total_character_count(), main_text.text.length()*Global.CHAR_READ_RATE)
+	Text.visible = true
 
 # Go back to Main Menu
 func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
 # Go to UI How To Scene, learn more about Game Screen
-func _on_screen_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/HowTo-UI.tscn")
+#func _on_screen_pressed() -> void:
+#	get_tree().change_scene_to_file("res://scenes/HowTo-UI.tscn")
 
- # Show the Objective panel, make others invisible
+# Change text to show Objective
 func _on_obj_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	objective_text.visible_characters = 0
-	text_reader = objective_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == objective_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
+	Title.text = "Objective"
+	Text.text = "Build projects to beat your fellow players by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game...\nEVERYBODY LOSES!"
+	Text.add_theme_font_size_override("font_size", 40)
 
-# Show the Setup panel, make others invisible
+# Change text to show Setup
 func _on_setup_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	game_setup_text.visible_characters = 0
-	text_reader = game_setup_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == game_setup_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(game_setup_text, "visible_characters", game_setup_text.get_total_character_count(), game_setup_text.text.length()*Global.CHAR_READ_RATE)
+	Title.text = "Game Setup"
+	Text.text = "Assign one player to be the Facilitator to control and click on the game device.\n\nOnce you begin the game, each player will be assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
+	Text.add_theme_font_size_override("font_size", 40)
 
-# Show the Round Start panel, make others invisible
+# Change text to Round Start
 func _on_start_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	round_start_text.visible_characters = 0
-	text_reader = round_start_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == round_start_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(round_start_text, "visible_characters", round_start_text.get_total_character_count(), round_start_text.text.length()*Global.CHAR_READ_RATE)
-
-# Show the Discussion + Voting panel, make others invisible
+	Title.text = "Round Start"
+	Text.text = "The players start the game with a collective fund of 100 coins.\nEach round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.\nA player may also choose to abstain rather than propose."
+	Text.add_theme_font_size_override("font_size", 34)
+# Change text to Discussion + Voting
 func _on_dis_vote_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	discussion_text.visible_characters = 0
-	text_reader = discussion_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == discussion_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(discussion_text, "visible_characters", discussion_text.get_total_character_count(), discussion_text.text.length()*Global.CHAR_READ_RATE)
+	Title.text = "Discussion and Voting"
+	Text.text = "Once everyone has made a proposal, the players are given two minutes to discuss. This is the time for each player to defend their choice or negotiate.\n\nAfterwards, a vote is held.\nWhichever project has the most votes wins and is subsequentially built."
+	Text.add_theme_font_size_override("font_size", 36)
 
-# Show the Building Projects panel, make others invisible
+# Change text to Building Projects
 func _on_build_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	build_project_text.visible_characters = 0
-	text_reader = build_project_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == build_project_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(build_project_text, "visible_characters", build_project_text.get_total_character_count(), build_project_text.text.length()*Global.CHAR_READ_RATE)
+	Title.text = "Building a Project"
+	Text.text = "If the winning project is placed on Big Agriculture and Co., it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 8), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 5 would be needed to built it."
+	Text.add_theme_font_size_override("font_size", 30)
 
-# Show the Round End panel, make others invisible
+# Change text to Events
 func _on_end_pressed() -> void:
-	#reset_tween
-	if text_reader:
-		text_reader.kill()
-	round_end_text.visible_characters = 0
-	text_reader = round_end_text.create_tween()
-	Title.visible = false
-	for child in panels_control.get_children(): 
-		if child == round_end_panel:
-			child.visible = true
-		else:
-			child.visible = false
-	text_reader.tween_property(round_end_text, "visible_characters", round_end_text.get_total_character_count(), round_end_text.text.length()*Global.CHAR_READ_RATE)
+	Title.text = "Round End"
+	Text.text = "The round ends with a random natural event: drought, flood, or heatwave.\n\nAfter that, the effects from the unrepurposed land, built projects, and latest event are added up. Each round, previously built projects will provide a metric boost, as well. The collective fund and metrics are then updated accordingly.\n\nNow the next round can begin!"
+	Text.add_theme_font_size_override("font_size", 30)
