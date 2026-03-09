@@ -271,20 +271,22 @@ func choose_option(project: Button) -> void:
 	# Show card preview and metric preview
 	var card_data = button_card_data.get(project.name)
 	if card_data:
-		var preview_data = _get_ability_modified_card(card_data)
+		var preview_data = _get_ability_modified_card(card_data, display_key)
 		if proposal_detail_ref:
 			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
 		if metrics_table_ref:
 			metrics_table_ref.show_preview(preview_data)
 
-func _get_ability_modified_card(card_data: LandOptionCardData) -> LandOptionCardData:
-	if voter_key == "" or not $cast_vote_text/Use_Ability.button_pressed:
-		return card_data
+func _get_ability_modified_card(card_data: LandOptionCardData, project: String) -> LandOptionCardData:
 	var modified = card_data.duplicate()
-	if voter_key == "env" and not Global.used_ability["env"]:
+	if using_ability["env"] == true and project in voted['env']:
 		modified.env = modified.env * 2
-	elif voter_key == "econ" and not Global.used_ability["econ"]:
+	if using_ability["econ"] == true and project in voted['econ']:
+		modified.cost = modified.cost / 2
+	if voter_key == "env" and not Global.used_ability["env"] and $cast_vote_text/Use_Ability.button_pressed:
+		modified.env = modified.env * 2
+	elif voter_key == "econ" and not Global.used_ability["econ"] and $cast_vote_text/Use_Ability.button_pressed:
 		@warning_ignore("integer_division")
 		modified.cost = modified.cost / 2
 	return modified
@@ -294,12 +296,14 @@ func _on_ability_toggled(_toggled: bool) -> void:
 		return
 	# Find the card_data for the currently selected option
 	var card_data: LandOptionCardData = null
+	var display_key
 	for btn_name in button_display_keys:
 		if button_display_keys[btn_name] == selected:
 			card_data = button_card_data[btn_name]
+			display_key = btn_name
 			break
 	if card_data:
-		var preview_data = _get_ability_modified_card(card_data)
+		var preview_data = _get_ability_modified_card(card_data, display_key)
 		if proposal_detail_ref and proposal_detail_ref.visible:
 			proposal_detail_ref.populate(preview_data)
 		if metrics_table_ref:
