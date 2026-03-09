@@ -75,6 +75,7 @@ func start() -> void:
 		var node = proposal_board_icons[role_key]["node"]
 		if is_instance_valid(node):
 			node.locked = true
+	top_text.visible_characters = 0
 	top_text.text = "Discussion Time: Convince your teammates that your option is best! Click on a proposed project to learn more about it."
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	top_text.visible = true

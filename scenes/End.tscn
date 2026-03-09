@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://byru2fx3mqd1f"]
+[gd_scene load_steps=20 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
@@ -21,6 +21,18 @@ default_font_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mh60m"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c6n3"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -57,9 +69,10 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -273.0
-offset_right = -621.9681
-offset_bottom = -215.0
+offset_left = -11.0
+offset_top = -325.0
+offset_right = -632.9681
+offset_bottom = -267.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
@@ -68,15 +81,16 @@ text = "That's The End!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="Panel"]
+[node name="win_text" type="Label" parent="Panel"]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -196.0
-offset_right = -610.9681
-offset_bottom = -138.0
+offset_left = -16.0
+offset_top = -248.0
+offset_right = -626.9681
+offset_bottom = -190.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
@@ -85,24 +99,31 @@ text = "win?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Panel"]
+[node name="explanation_panel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 197.0
+offset_right = 602.0
+offset_bottom = 488.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mh60m")
+
+[node name="explanation" type="Label" parent="Panel/explanation_panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -587.24
-offset_top = -31.0
-offset_right = -21.23999
-offset_bottom = 9.0
+offset_left = -236.0
+offset_top = -117.5
+offset_right = 230.0
+offset_bottom = 122.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_805va")
 theme_override_font_sizes/font_size = 40
-text = "explanation"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "filler text"
+autowrap_mode = 2
 
 [node name="players" type="HBoxContainer" parent="Panel"]
 custom_minimum_size = Vector2(100, 100)
@@ -377,6 +398,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vujvw")
 
 [node name="comm_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -434,6 +456,7 @@ grow_horizontal = 0
 texture = ExtResource("10_ohvto")
 
 [node name="env_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
@@ -489,6 +512,7 @@ grow_horizontal = 0
 texture = ExtResource("11_f0sel")
 
 [node name="econ_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
@@ -544,6 +568,7 @@ grow_horizontal = 0
 texture = ExtResource("12_mh60m")
 
 [node name="farmer_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -610,13 +635,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -77.24005
+offset_left = -100.74005
 offset_top = -69.0
-offset_right = 59.75995
+offset_right = 114.0
 offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_805va")
+theme_override_font_sizes/font_size = 40
 text = "Play Again!"
 
 [connection signal="mouse_entered" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]

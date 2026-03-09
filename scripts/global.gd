@@ -75,7 +75,7 @@ const ROLES := {
 		"goal_icon": "res://assets/v1-pixel-art/icon-farmvalue.png",
 		"goal_value": 150,
 		"goal_color": "#AD2727",
-		"ability": "Veto any project proposal on your land.",
+		"ability": "Nothing can be built on your land without your vote.",
 		"icon_index": 3,
 	},
 }
@@ -126,7 +126,7 @@ var last_event_effects: Dictionary = {}  # { "env": int, "econ": int, "comm": in
 var votes: int = 0
 
 # Vetoed (keeps track of if we are going back bc of a veto)
-var can_veto = false
+var veto = false
 # Unused land on grid for tracking residual effects 
 var open_corp_tiles: int = 0
 var open_local_tiles: int = 0
