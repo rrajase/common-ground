@@ -5,96 +5,53 @@ Controls which instructions show up depending on which button is clicked
 extends Control
 
 # Get the nodes of each individual information panel
-@onready var Title = $Label
-@onready var Panel1 = $Panel/Panel
-@onready var Panel2 = $Panel/Panel2
-@onready var Panel3 = $Panel/Panel3
-@onready var Panel4 = $Panel/Panel4
-@onready var Panel5 = $Panel/Panel5
-@onready var Panel6 = $Panel/Panel6
-@onready var Panel7 = $Panel/Panel7
+@onready var Title = $Panel/Panel/MarginContainer/VBoxContainer/Title
+@onready var Text = $Panel/Panel/MarginContainer/VBoxContainer/Text
 
 # Set the introduction as visible and everything else as invisible when first entering scene
 func _ready() -> void:
 	Title.visible = true
-	Panel1.visible = true
-	Panel2.visible = false
-	Panel3.visible = false
-	Panel4.visible = false
-	Panel5.visible = false
-	Panel6.visible = false
-	Panel7.visible = false
+	Text.visible = true
 
 # Go back to Main Menu
 func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
 # Go to UI How To Scene, learn more about Game Screen
-func _on_screen_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/HowTo-UI.tscn")
+#func _on_screen_pressed() -> void:
+#	get_tree().change_scene_to_file("res://scenes/HowTo-UI.tscn")
 
-# Show the Objective panel, make others invisible
+# Change text to show Objective
 func _on_obj_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = true
-	Panel3.visible = false
-	Panel4.visible = false
-	Panel5.visible = false
-	Panel6.visible = false
-	Panel7.visible = false
+	Title.text = "Objective"
+	Text.text = "Build projects to beat your fellow players by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game...\nEVERYBODY LOSES!"
+	Text.add_theme_font_size_override("font_size", 40)
 
-# Show the Setup panel, make others invisible
+# Change text to show Setup
 func _on_setup_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = false
-	Panel3.visible = true
-	Panel4.visible = false
-	Panel5.visible = false
-	Panel6.visible = false
-	Panel7.visible = false
+	Title.text = "Game Setup"
+	Text.text = "Assign one player to be the Facilitator to control and click on the game device.\n\nOnce you begin the game, each player will be assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
+	Text.add_theme_font_size_override("font_size", 40)
 
-# Show the Round Start panel, make others invisible
+# Change text to Round Start
 func _on_start_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = false
-	Panel3.visible = false
-	Panel4.visible = true
-	Panel5.visible = false
-	Panel6.visible = false
-	Panel7.visible = false
-
-# Show the Discussion + Voting panel, make others invisible
+	Title.text = "Round Start"
+	Text.text = "The players start the game with a collective fund of 100 coins.\nEach round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.\nA player may also choose to abstain rather than propose."
+	Text.add_theme_font_size_override("font_size", 34)
+# Change text to Discussion + Voting
 func _on_dis_vote_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = false
-	Panel3.visible = false
-	Panel4.visible = false
-	Panel5.visible = true
-	Panel6.visible = false
-	Panel7.visible = false
+	Title.text = "Discussion and Voting"
+	Text.text = "Once everyone has made a proposal, the players are given two minutes to discuss. This is the time for each player to defend their choice or negotiate.\n\nAfterwards, a vote is held.\nWhichever project has the most votes wins and is subsequentially built."
+	Text.add_theme_font_size_override("font_size", 36)
 
-# Show the Building Projects panel, make others invisible
+# Change text to Building Projects
 func _on_build_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = false
-	Panel3.visible = false
-	Panel4.visible = false
-	Panel5.visible = false
-	Panel6.visible = true
-	Panel7.visible = false
+	Title.text = "Building a Project"
+	Text.text = "If the winning project is placed on Big Agriculture and Co., it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 8), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 5 would be needed to built it."
+	Text.add_theme_font_size_override("font_size", 30)
 
-# Show the Round End panel, make others invisible
+# Change text to Events
 func _on_end_pressed() -> void:
-	Title.visible = false
-	Panel1.visible = false
-	Panel2.visible = false
-	Panel3.visible = false
-	Panel4.visible = false
-	Panel5.visible = false
-	Panel6.visible = false
-	Panel7.visible = true
+	Title.text = "Round End"
+	Text.text = "The round ends with a random natural event: drought, flood, or heatwave.\n\nAfter that, the effects from the unrepurposed land, built projects, and latest event are added up. Each round, previously built projects will provide a metric boost, as well. The collective fund and metrics are then updated accordingly.\n\nNow the next round can begin!"
+	Text.add_theme_font_size_override("font_size", 30)

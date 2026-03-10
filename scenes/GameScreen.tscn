@@ -297,7 +297,6 @@ bbcode_enabled = true
 autowrap_mode = 2
 
 [node name="next_button" type="Button" parent="Background/textbox"]
-visible = false
 layout_mode = 0
 offset_left = 597.5
 offset_top = 73.0
@@ -313,7 +312,7 @@ layout_mode = 0
 offset_left = 597.5
 offset_top = 69.0
 offset_right = 672.5
-offset_bottom = 110.0
+offset_bottom = 114.0
 theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 36
 text = "Next"

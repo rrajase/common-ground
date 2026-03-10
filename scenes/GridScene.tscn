@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://dpkftdc4m3jpi" path="res://scripts/GridScene.gd" id="1_8dqsq"]
 [ext_resource type="Script" uid="uid://dvxbwc3rcphcb" path="res://scripts/GridManager.gd" id="1_vggu8"]
 [ext_resource type="Texture2D" uid="uid://d15xwlo5bhmba" path="res://assets/map/tiles/Background.png" id="3_1krah"]
-[ext_resource type="Texture2D" uid="uid://dps3t1no8l3ec" path="res://assets/map/tiles/BigAgLand.png" id="4_1krah"]
+[ext_resource type="Texture2D" uid="uid://dps3t1no8l3ec" path="res://assets/map/tiles/LocalLand.png" id="4_1krah"]
 [ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="4_34q6k"]
-[ext_resource type="Texture2D" uid="uid://cprm7qr4g7vwg" path="res://assets/map/tiles/LocalLand.png" id="5_ffk87"]
-[ext_resource type="Texture2D" uid="uid://bw1geukfjy6bh" path="res://assets/map/tiles/corpland-river.png" id="5_ufa3s"]
+[ext_resource type="Texture2D" uid="uid://cprm7qr4g7vwg" path="res://assets/map/tiles/BigAgLand.png" id="5_ffk87"]
+[ext_resource type="Texture2D" uid="uid://bw1geukfjy6bh" path="res://assets/map/tiles/localland-river.png" id="5_ufa3s"]
 [ext_resource type="Texture2D" uid="uid://c3djlgd0qgiay" path="res://assets/map/tiles/AbandonedLand.png" id="6_ufa3s"]
 [ext_resource type="Script" uid="uid://yeqx32vf12v4" path="res://scripts/CardDragController.gd" id="7_1krah"]
-[ext_resource type="Texture2D" uid="uid://07dftr72dank" path="res://assets/map/tiles/localfarm-river.png" id="7_34q6k"]
+[ext_resource type="Texture2D" uid="uid://07dftr72dank" path="res://assets/map/tiles/corpland-river.png" id="7_34q6k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ufa3s"]
 texture = ExtResource("3_1krah")
@@ -29,24 +29,6 @@ tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_ufa3s")
 sources/2 = SubResource("TileSetAtlasSource_ixdrp")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34q6k"]
-texture = ExtResource("4_1krah")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_1rl0x"]
-tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_34q6k")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rl0x"]
-texture = ExtResource("5_ufa3s")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_w1s3m"]
-tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_1rl0x")
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w1s3m"]
 texture = ExtResource("5_ffk87")
 texture_region_size = Vector2i(128, 128)
@@ -64,6 +46,24 @@ texture_region_size = Vector2i(128, 128)
 [sub_resource type="TileSet" id="TileSet_kdc4f"]
 tile_size = Vector2i(128, 128)
 sources/2 = SubResource("TileSetAtlasSource_ulm03")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34q6k"]
+texture = ExtResource("4_1krah")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1rl0x"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_34q6k")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rl0x"]
+texture = ExtResource("5_ufa3s")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_w1s3m"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_1rl0x")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b8t0e"]
 texture = ExtResource("6_ufa3s")
@@ -86,23 +86,23 @@ tile_set = SubResource("TileSet_34q6k")
 metadata/land_type = 1
 
 [node name="CorpLandLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAP3/AAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAA=")
-tile_set = SubResource("TileSet_1rl0x")
+tile_map_data = PackedByteArray("AAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ulm03")
 metadata/land_type = 2
 
 [node name="CorpLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAABABAP//AAAAAAAAABACAP7/AAAAAAAAAAACAP3/AAAAAAAAAAABAP7/AAAAAAAAADABAP3/AAAAAAAAADA=")
-tile_set = SubResource("TileSet_w1s3m")
+tile_map_data = PackedByteArray("AAACAP3/AgAAAAAAAAACAP7/AgAAAAAAAAACAP//AgAAAAAAAAACAAAAAgAAAAAAAAABAP3/AgAAAAAAABABAP7/AgAAAAAAABABAP//AgAAAAAAABABAAAAAgAAAAAAABA=")
+tile_set = SubResource("TileSet_kdc4f")
 metadata/land_type = 2
 
 [node name="LocalLandLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_ulm03")
+tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_1rl0x")
 metadata/land_type = 3
 
 [node name="LocalLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAABAAEAAgAAAAAAABACAAEAAgAAAAAAAAABAAIAAgAAAAAAABACAAIAAgAAAAAAAAA=")
-tile_set = SubResource("TileSet_kdc4f")
+tile_map_data = PackedByteArray("AAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAABAAEAAAAAAAAAABABAAIAAAAAAAAAABA=")
+tile_set = SubResource("TileSet_w1s3m")
 metadata/land_type = 3
 
 [node name="AbandonedLandLayer" type="TileMapLayer" parent="GridManager"]

@@ -7,7 +7,7 @@
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amtwx"]
-bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+bg_color = Color(0.99215685, 0.98039216, 0.9019608, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3

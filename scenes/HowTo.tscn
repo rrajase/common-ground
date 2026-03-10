@@ -1,15 +1,25 @@
-[gd_scene load_steps=9 format=3 uid="uid://bvbp5vw53yown"]
+[gd_scene load_steps=10 format=3 uid="uid://bvbp5vw53yown"]
 
 [ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
-[ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/themes/panel-yellow-brown.tres" id="2_pi0r6"]
-[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="3_7yvnd"]
+[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/orange-label.tres" id="2_7yvnd"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_dknyy"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="4_0ptfp"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="5_0ptfp"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="5_0ptfp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yvnd"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.99607843, 0.7137255, 0.54901963, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pi0r6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ptfp"]
 
 [node name="Exposition" type="Control"]
 layout_mode = 3
@@ -39,432 +49,126 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -830.0
-offset_top = -100.0
-offset_right = -135.0
-offset_bottom = 197.0
+offset_top = -253.0
+offset_right = -34.0
+offset_bottom = 196.0
 grow_horizontal = 0
 grow_vertical = 2
-theme = ExtResource("2_pi0r6")
+theme = ExtResource("2_7yvnd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_7yvnd")
 
-[node name="Story" type="Label" parent="Panel/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Panel"]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_7yvnd")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pi0r6")
+text = "Thank you for playing Common Ground!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Text" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0ptfp")
 text = "Forgot any rules of the game? You're in the right place!
 
 Click on a tab to learn more."
-horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Panel2" type="Panel" parent="Panel"]
-visible = false
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -172.5
-offset_right = 496.0
-offset_bottom = 172.5
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label" type="Label" parent="Panel/Panel2"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 84.5
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Objective"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel2"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = -20.0
-grow_horizontal = 2
+offset_left = 67.0
+offset_top = 91.0
+offset_right = 391.0
+offset_bottom = -72.0
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "Work with fellow players to beat them and win by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game, or community fund is depleted...
-EVERYBODY LOSES!"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 
-[node name="Panel3" type="Panel" parent="Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -172.5
-offset_right = 496.0
-offset_bottom = 206.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label" type="Label" parent="Panel/Panel3"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 84.5
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Game Setup"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel3"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -342.0
-offset_top = -334.0
-offset_right = 342.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "Assign one player to be the Facilitator to control and click on the game device. 
-Afterwards, each player is assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Panel4" type="Panel" parent="Panel"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -182.125
-offset_right = 438.0
-offset_bottom = 198.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label3" type="Label" parent="Panel/Panel4"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 71.125
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Round Start"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel4"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -288.0
-offset_top = -327.0
-offset_right = 288.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "The players start the game with a collective fund of 100 coins.Each round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.
-A player may also choose to abstain rater than 
-propose."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Panel5" type="Panel" parent="Panel"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -182.125
-offset_right = 438.0
-offset_bottom = 198.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label3" type="Label" parent="Panel/Panel5"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 71.125
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Discussion and Voting"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel5"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -326.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "Once everyone has made a proposal, the players are given two minutes to discuss. Afterwards, a vote is held. 
-Whichever option has the most votes wins."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Panel6" type="Panel" parent="Panel"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -276.0
-offset_right = 438.0
-offset_bottom = 198.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label3" type="Label" parent="Panel/Panel6"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 71.125
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Building a Project"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel6"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -424.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "After voting, the winning project is built.
-If the chosen option is planned to be built on Big Agriculture and Co., it requires negotiations held via rolling 2 dice and summing with the votes. If negotiations fail (i.e. the sum is less than 8), the option cannot be built and the round continues with no new project built.
-For example: If 3 people voted for the option, a dice roll of at least 5 would be needed to built it."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Panel7" type="Panel" parent="Panel"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -273.0
-offset_right = 441.0
-offset_bottom = 208.06299
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_pi0r6")
-
-[node name="Label3" type="Label" parent="Panel/Panel7"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 71.125
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_7yvnd")
-theme_override_font_sizes/font_size = 40
-text = "Round End"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel7"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -433.063
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_fonts/font = ExtResource("4_0ptfp")
-theme_override_font_sizes/font_size = 30
-text = "The round ends with a natural event (drought, flood, or heatwave), chosen by a random number generator.
-At the end of the round, the effects from the unrepurposed land, built projects, and events are added up. The farmer’s land value, collective fund, and metrics are then updated accordingly. 
-
-Now the next round can begin!"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Obj" type="Button" parent="Panel"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 80.0
-offset_right = 349.0
-offset_bottom = 144.0
+[node name="Obj" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Objective"
 
-[node name="Setup" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -610.0
-offset_top = -550.0
-offset_right = -291.0
-offset_bottom = -486.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Setup" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Setup"
 
-[node name="Start" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -610.0
-offset_top = -460.0
-offset_right = -291.0
-offset_bottom = -396.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Start" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Start
 "
 
-[node name="DisVote" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -370.0
-offset_right = 349.0
-offset_bottom = -306.0
-grow_vertical = 0
+[node name="DisVote" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Voting
 "
 
-[node name="Build" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -280.0
-offset_right = 349.0
-offset_bottom = -216.0
-grow_vertical = 0
+[node name="Build" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
 text = "Building
 "
 
-[node name="End" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -190.0
-offset_right = 349.0
-offset_bottom = -126.0
-grow_vertical = 0
+[node name="End" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
-text = "End
-"
+text = "Events"
 
-[node name="Screen" type="Button" parent="Panel"]
+[node name="Menu" type="Button" parent="."]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -100.0
-offset_right = 349.0
-offset_bottom = -36.0
-grow_vertical = 0
-theme = ExtResource("5_0ptfp")
-theme_override_fonts/font = ExtResource("3_dknyy")
-theme_override_font_sizes/font_size = 48
-text = "Game Board
-"
-
-[node name="Menu" type="Button" parent="Panel"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 560.0
-offset_top = -100.0
-offset_right = 1035.0
-offset_bottom = -36.0
+offset_left = -444.0
+offset_top = -119.0
+offset_right = -34.0
+offset_bottom = -17.0
+grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
@@ -472,33 +176,10 @@ theme_override_font_sizes/font_size = 48
 text = "Back to Main Menu
 "
 
-[node name="Label" type="Label" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.054
-anchor_right = 0.5
-anchor_bottom = 0.060000002
-offset_left = -190.0
-offset_top = 41.12
-offset_right = 505.0
-offset_bottom = 200.8
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_constants/line_spacing = -30
-theme_override_fonts/font = ExtResource("4_7yvnd")
-theme_override_font_sizes/font_size = 60
-text = "Thank you for playing
-Common Ground!"
-horizontal_alignment = 2
-
-[connection signal="pressed" from="Panel/Obj" to="." method="_on_obj_pressed"]
-[connection signal="pressed" from="Panel/Setup" to="." method="_on_setup_pressed"]
-[connection signal="pressed" from="Panel/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Panel/DisVote" to="." method="_on_dis_vote_pressed"]
-[connection signal="pressed" from="Panel/Build" to="." method="_on_build_pressed"]
-[connection signal="pressed" from="Panel/End" to="." method="_on_end_pressed"]
-[connection signal="pressed" from="Panel/Screen" to="." method="_on_screen_pressed"]
-[connection signal="pressed" from="Panel/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Obj" to="." method="_on_obj_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Setup" to="." method="_on_setup_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/DisVote" to="." method="_on_dis_vote_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Build" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/End" to="." method="_on_end_pressed"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]
