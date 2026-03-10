@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://c0ue3vpdsve3y"]
 
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_16i5q"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="1_16i5q"]
 [ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="2_16i5q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dj4y"]

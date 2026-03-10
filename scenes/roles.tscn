@@ -1,15 +1,14 @@
-[gd_scene load_steps=23 format=3 uid="uid://b23qucuimey37"]
+[gd_scene load_steps=22 format=3 uid="uid://b23qucuimey37"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_i2riu"]
 [ext_resource type="Script" uid="uid://dappi6v04qecn" path="res://scripts/roles_lvairus.gd" id="2_ems3b"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="3_fh3hk"]
 [ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="4_hc06l"]
 [ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/themes/table-panel.tres" id="5_txbhl"]
-[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="6_c5rti"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="7_2134p"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/tomorrow-bold24.tres" id="6_c5rti"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="7_2134p"]
 [ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="8_fr61y"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="9_u6kdi"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="10_5w5yo"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="11_73jt6"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="12_rogaf"]
 
@@ -406,7 +405,7 @@ custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 48
 text = "100"
 
@@ -480,7 +479,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player2/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -554,7 +553,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player3/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -628,7 +627,7 @@ expand_mode = 1
 [node name="value" type="Label" parent="4-person-display/player4/Panel/VBoxContainer/goal"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 48
 text = "30"
 
@@ -701,7 +700,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 28
 text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
 horizontal_alignment = 1
@@ -710,7 +709,7 @@ autowrap_mode = 2
 [node name="goal" type="Label" parent="player_info_popup/panel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 36
 text = "Goal: Get the environment metric to 125"
 horizontal_alignment = 1
@@ -720,7 +719,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("10_5w5yo")
+theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 36
 text = "Ability: Once per game, you can double a  projects’s environmental score."
 horizontal_alignment = 1

@@ -427,7 +427,7 @@ func _create_hover_card() -> PanelContainer:
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(vbox)
 
-	var font = load("res://assets/fonts/VT323/VT323-Regular.ttf")
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
 
 	# Row 1: Overall goal  [metric_icon] "Overall Goal: 100"
 	var row1 := HBoxContainer.new()

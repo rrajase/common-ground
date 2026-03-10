@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bliay4s61dc00" path="res://scripts/RollToNegotiate.gd" id="1_5mjef"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_uvqkm"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="3_7rb87"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_7rb87"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_w1k5d"]
 [ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="5_uvqkm"]
 [ext_resource type="Texture2D" uid="uid://dhxddai4mv7ct" path="res://assets/dice/dice.png" id="7_w1k5d"]

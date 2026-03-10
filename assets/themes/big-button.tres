@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=6 format=3 uid="uid://b2jowo7yd66r7"]
 
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_ifb4d"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="1_ifb4d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omtq4"]
 bg_color = Color(0.9470611, 0.8268258, 0.49150896, 1)

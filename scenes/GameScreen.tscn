@@ -1,8 +1,7 @@
-[gd_scene load_steps=44 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=43 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_lk6j4"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_fk3qu"]
@@ -14,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="14_fk3qu"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
-[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/label-table-header.tres" id="15_qgxpl"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/tomorrow-bold24.tres" id="15_qgxpl"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
@@ -291,10 +290,11 @@ offset_right = 652.0
 offset_bottom = 109.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_fonts/normal_font = ExtResource("4_lk6j4")
+theme_override_fonts/normal_font = ExtResource("21_gl8f2")
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 autowrap_mode = 2
+scroll_active = false
 
 [node name="next_button" type="Button" parent="Background/textbox"]
 layout_mode = 0
@@ -520,7 +520,7 @@ offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
-theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_fonts/font = ExtResource("21_gl8f2")
 theme_override_font_sizes/font_size = 30
 text = "Select a land repurposing card to see more info"
 horizontal_alignment = 1
@@ -605,7 +605,7 @@ offset_left = -4.7049713
 offset_top = -7.17801
 offset_right = 16.034027
 offset_bottom = 10.944008
-theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_fonts/font = ExtResource("21_gl8f2")
 theme_override_font_sizes/font_size = 26
 text = "Goal:
 Ability:"
@@ -618,7 +618,7 @@ offset_left = 935.0
 offset_top = 466.0
 offset_right = 1271.0
 offset_bottom = 588.0
-theme_override_fonts/font = ExtResource("4_lk6j4")
+theme_override_fonts/font = ExtResource("21_gl8f2")
 theme_override_font_sizes/font_size = 29
 text = "Insufficient funds to build"
 autowrap_mode = 2

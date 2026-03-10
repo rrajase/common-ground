@@ -1,6 +1,5 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://0ife60fqxfde"]
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://0ife60fqxfde"]
 
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="1_iaxlv"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_14hsn"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2wh52"]
@@ -50,7 +49,7 @@ Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0, 0, 0, 1)
 Button/font_sizes/font_size = 40
-Button/fonts/font = ExtResource("1_iaxlv")
+Button/fonts/font = ExtResource("2_14hsn")
 Button/styles/focus = SubResource("StyleBoxEmpty_2wh52")
 Button/styles/hover = SubResource("StyleBoxFlat_l72w3")
 Button/styles/normal = SubResource("StyleBoxFlat_ow34m")

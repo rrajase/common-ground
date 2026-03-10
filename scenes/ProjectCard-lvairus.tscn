@@ -1,9 +1,8 @@
-[gd_scene load_steps=19 format=3 uid="uid://bf140m83y5s3e"]
+[gd_scene load_steps=18 format=3 uid="uid://bf140m83y5s3e"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_65pns"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_84g1d"]
 [ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="3_fnfar"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="4_7eipa"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="5_r1uy8"]
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="6_7uxg0"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="7_pyybh"]
@@ -159,7 +158,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
-theme_override_fonts/font = ExtResource("4_7eipa")
+theme_override_fonts/font = ExtResource("2_84g1d")
 theme_override_font_sizes/font_size = 28
 text = "flood protection"
 horizontal_alignment = 1
@@ -608,7 +607,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
-theme_override_fonts/font = ExtResource("4_7eipa")
+theme_override_fonts/font = ExtResource("2_84g1d")
 theme_override_font_sizes/font_size = 28
 text = "flood protection"
 horizontal_alignment = 1

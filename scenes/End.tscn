@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://byru2fx3mqd1f"]
+[gd_scene load_steps=19 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="6_aawgk"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="7_f0sel"]
 [ext_resource type="Texture2D" uid="uid://b8pomej8r2k44" path="res://assets/cards/role_cards/crown.svg" id="8_oh7lv"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="9_vujvw"]
 [ext_resource type="Texture2D" uid="uid://01rab8si1eo8" path="res://assets/map/gridicons_house.svg" id="10_ohvto"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="11_d3ggx"]
 [ext_resource type="Texture2D" uid="uid://cvlgv4y0carot" path="res://assets/map/mdi_environment.svg" id="11_f0sel"]
@@ -200,7 +199,7 @@ offset_top = 20.0
 offset_bottom = 69.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 48
 text = "Totals
 "
@@ -220,7 +219,7 @@ offset_right = 232.69493
 offset_bottom = -72.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "Community Well-Being"
 horizontal_alignment = 1
@@ -240,7 +239,7 @@ offset_bottom = -74.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "/"
 horizontal_alignment = 1
@@ -257,7 +256,7 @@ offset_right = 354.0
 offset_bottom = -10.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "Environment"
 horizontal_alignment = 1
@@ -274,7 +273,7 @@ offset_right = 680.0
 offset_bottom = -10.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "/"
 horizontal_alignment = 1
@@ -291,7 +290,7 @@ offset_right = 354.0
 offset_bottom = 109.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "Farmer's Land Value"
 horizontal_alignment = 1
@@ -308,7 +307,7 @@ offset_right = 680.0
 offset_bottom = 109.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "/"
 horizontal_alignment = 1
@@ -325,7 +324,7 @@ offset_right = 354.0
 offset_bottom = 51.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "Economy"
 horizontal_alignment = 1
@@ -342,7 +341,7 @@ offset_right = 680.0
 offset_bottom = 51.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "/"
 horizontal_alignment = 1
@@ -359,7 +358,7 @@ offset_right = 354.0
 offset_bottom = 167.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "Community Fund"
 horizontal_alignment = 1
@@ -376,7 +375,7 @@ offset_right = 680.0
 offset_bottom = 167.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("9_vujvw")
+theme_override_fonts/font = ExtResource("11_mh60m")
 theme_override_font_sizes/font_size = 40
 text = "/"
 horizontal_alignment = 1

@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_rov4t"]
 [ext_resource type="Script" uid="uid://b5nfsaexf4iqj" path="res://scripts/details.gd" id="2_go23t"]
 [ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="3_rov4t"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_a2y1s"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="4_a2y1s"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="5_rov4t"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="6_go23t"]
 

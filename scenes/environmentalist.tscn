@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_co7qd"]
 [ext_resource type="Script" uid="uid://b5nfsaexf4iqj" path="res://scripts/details.gd" id="2_2bvfp"]
 [ext_resource type="Texture2D" uid="uid://c2skqi0mcm20n" path="res://assets/cards/role_cards/env.svg" id="3_4v6a8"]
-[ext_resource type="FontFile" uid="uid://dg3qdyy0iqyar" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_n6l6m"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="4_n6l6m"]
 [ext_resource type="Texture2D" uid="uid://cvlgv4y0carot" path="res://assets/map/mdi_environment.svg" id="5_gl2ya"]
 [ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="6_2bvfp"]
 

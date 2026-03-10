@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/lv-art/player-environmentalist.png" id="7_im7pp"]
 [ext_resource type="Texture2D" path="res://assets/lv-art/player-economist.png" id="8_uxf71"]
 [ext_resource type="Texture2D" path="res://assets/lv-art/player-farmer.png" id="9_1ds3i"]
-[ext_resource type="FontFile" uid="uid://brncov1ua1xo5" path="res://assets/fonts/VT323-Regular.ttf" id="10_5k4cb"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="10_5k4cb"]
 [ext_resource type="Texture2D" path="res://assets/lv-art/basin-120x120.JPG" id="11_52pqy"]
 [ext_resource type="Script" uid="uid://cyqvg0foi81bk" path="res://scripts/RoundManager.gd" id="12_7hq4w"]
 [ext_resource type="Script" uid="uid://7cps3qdtmrpl" path="res://scripts/GameManager.gd" id="12_d2jmr"]
