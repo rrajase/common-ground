@@ -582,10 +582,8 @@ text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
 layout_mode = 1
-offset_left = -52.0
-offset_top = -1.0
-offset_right = -52.0
-offset_bottom = -1.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="goal_and_ability_panel" type="Panel" parent="Background"]
 visible = false
