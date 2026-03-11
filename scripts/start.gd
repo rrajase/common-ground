@@ -34,6 +34,7 @@ var _bar_overlays: Array[Dictionary] = []
 # Hover card (unified popup below hovered metric row)
 var _hover_card: PanelContainer
 var _hover_card_tween: Tween
+var _hovered_row: Control = null
 var _hc_overall_icon: TextureRect
 var _hc_overall_icon_panel: PanelContainer
 var _hc_overall_check: Label
@@ -94,10 +95,26 @@ func _build_metric_rows() -> void:
 	_metric_rows.append(fund_row)
 
 
-func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role_goal: int) -> HBoxContainer:
+func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role_goal: int) -> PanelContainer:
+	# Wrap the HBox in a PanelContainer so hover highlight has a visible background
+	var wrapper := PanelContainer.new()
+	var wrapper_sb := StyleBoxFlat.new()
+	wrapper_sb.bg_color = Color(0, 0, 0, 0)
+	wrapper_sb.corner_radius_top_left = 6
+	wrapper_sb.corner_radius_top_right = 6
+	wrapper_sb.corner_radius_bottom_right = 6
+	wrapper_sb.corner_radius_bottom_left = 6
+	wrapper_sb.content_margin_left = 4
+	wrapper_sb.content_margin_top = 2
+	wrapper_sb.content_margin_right = 4
+	wrapper_sb.content_margin_bottom = 2
+	wrapper.add_theme_stylebox_override("panel", wrapper_sb)
+	wrapper.mouse_filter = Control.MOUSE_FILTER_STOP
+
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 52)
 	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	# Icon in colored panel
 	var icon_panel := PanelContainer.new()
@@ -118,6 +135,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	sb.content_margin_bottom = 4
 	icon_panel.add_theme_stylebox_override("panel", sb)
 	icon_panel.custom_minimum_size = Vector2(42, 42)
+	icon_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(30, 30)
@@ -137,6 +155,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	name_lbl.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2))
 	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(name_lbl)
 
 	# Value/Goal label
@@ -147,6 +166,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	val_lbl.add_theme_color_override("font_color", def["border"])
 	val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	val_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	val_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(val_lbl)
 
 	# Progress bar
@@ -163,18 +183,23 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	bar_bg.corner_radius_bottom_right = 5
 	bar.add_theme_stylebox_override("background", bar_bg)
 
-	# Piecewise fill: 0→goal = 0→75%, goal→role_goal = 75%→100%
+	# Piecewise fill: 0→goal = 0→75%, goal→role_goal = 75%→90%, overflow = 90%→100%
 	var bar_fill: float
 	if goal <= 0 or role_goal <= 0:
 		bar_fill = 0.0
 	elif value <= goal:
 		bar_fill = (float(value) / float(goal)) * MetricsHelper.GOAL_BAR_RATIO
+	elif value <= role_goal:
+		var bonus_frac := float(value - goal) / float(role_goal - goal)
+		bar_fill = MetricsHelper.GOAL_BAR_RATIO + bonus_frac * (MetricsHelper.ROLE_GOAL_BAR_RATIO - MetricsHelper.GOAL_BAR_RATIO)
 	else:
-		var bonus_frac := clampf(float(value - goal) / float(role_goal - goal), 0.0, 1.0)
-		bar_fill = MetricsHelper.GOAL_BAR_RATIO + bonus_frac * (1.0 - MetricsHelper.GOAL_BAR_RATIO)
+		var overflow_max := role_goal + int(float(role_goal - goal) * 0.5)
+		var overflow_frac := clampf(float(value - role_goal) / float(overflow_max - role_goal), 0.0, 1.0)
+		bar_fill = MetricsHelper.ROLE_GOAL_BAR_RATIO + overflow_frac * (1.0 - MetricsHelper.ROLE_GOAL_BAR_RATIO)
 	var target_val := clampf(bar_fill, 0.0, 1.0) * 100.0
 
 	bar.value = 0
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	MetricsHelper._update_bar_color(bar, value, goal)
 	_progress_bars.append({"bar": bar, "target": target_val})
 	row.add_child(bar)
@@ -213,9 +238,11 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	player_avatar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	player_avatar.texture = load(Global.ROLES[def["role_key"]]["texture"])
 	player_avatar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	player_avatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(player_avatar)
 
-	return row
+	wrapper.add_child(row)
+	return wrapper
 
 
 func _create_bar_marker(bar: ProgressBar, icon_text: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
@@ -256,14 +283,14 @@ func _position_all_bar_extras() -> void:
 		var check: Array = info["check"]
 		var crown: Array = info["crown"]
 
-		# Overlay from GOAL_BAR_RATIO to end
+		# Overlay from GOAL_BAR_RATIO to end of bar (bonus + overflow zone)
 		var x_start := MetricsHelper.GOAL_BAR_RATIO * bar.size.x
 		overlay.position = Vector2(x_start, 0)
 		overlay.size = Vector2(bar.size.x - x_start, bar.size.y)
 
-		# Check at GOAL_BAR_RATIO, crown at 1.0
+		# Check at GOAL_BAR_RATIO, crown at ROLE_GOAL_BAR_RATIO
 		_position_bar_marker(check, bar, MetricsHelper.GOAL_BAR_RATIO)
-		_position_bar_marker(crown, bar, 1.0)
+		_position_bar_marker(crown, bar, MetricsHelper.ROLE_GOAL_BAR_RATIO)
 		crown[0].position.y -= 2  # nudge crown icon up to center in bar
 
 		# Nudge number labels apart if they overlap
@@ -543,6 +570,16 @@ func _create_hover_card() -> PanelContainer:
 
 
 func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, row: Control) -> void:
+	# Highlight hovered row via PanelContainer stylebox
+	if _hovered_row and is_instance_valid(_hovered_row):
+		var old_sb: StyleBoxFlat = _hovered_row.get_theme_stylebox("panel").duplicate()
+		old_sb.bg_color = Color(0, 0, 0, 0)
+		_hovered_row.add_theme_stylebox_override("panel", old_sb)
+	_hovered_row = row
+	var highlight_sb: StyleBoxFlat = row.get_theme_stylebox("panel").duplicate()
+	highlight_sb.bg_color = Color(0.92, 0.86, 0.72, 0.7)
+	row.add_theme_stylebox_override("panel", highlight_sb)
+
 	var border_color: Color = def["border"]
 	var bg_color: Color = def["bg"]
 
@@ -615,6 +652,11 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 
 
 func _hide_hover_card() -> void:
+	if _hovered_row and is_instance_valid(_hovered_row):
+		var old_sb: StyleBoxFlat = _hovered_row.get_theme_stylebox("panel").duplicate()
+		old_sb.bg_color = Color(0, 0, 0, 0)
+		_hovered_row.add_theme_stylebox_override("panel", old_sb)
+		_hovered_row = null
 	if _hover_card_tween and _hover_card_tween.is_valid():
 		_hover_card_tween.kill()
 	_hover_card_tween = create_tween()
