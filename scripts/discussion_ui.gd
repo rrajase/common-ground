@@ -35,6 +35,8 @@ var _discussion_active: bool = false
 # Glow tracking
 var _glowing_icon: Node2D = null
 
+@onready var text_reader
+
 
 func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics_table: Control,
 		p_grid_scene: Node2D, p_proposal_board_icons: Dictionary, p_finalize_button: Button,
@@ -65,10 +67,12 @@ func initialize(p_top_text: RichTextLabel, p_proposal_detail: Control, p_metrics
 
 	# Create edit position button as a child of Background (same parent as timer)
 	_create_edit_position_button()
-
+	text_reader = top_text.create_tween()
 
 func start() -> void:
-	var text_reader = top_text.create_tween()
+	if text_reader:
+		text_reader.kill()
+		text_reader = top_text.create_tween()
 	_discussion_active = true
 	# Lock all board icons to prevent dragging during discussion
 	for role_key in proposal_board_icons:

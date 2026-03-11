@@ -94,7 +94,7 @@ func setup_options() -> void:
 		btn.expand_icon = true
 		if card_data.image:
 			btn.icon = card_data.image
-
+		
 		# Position button dynamically based on where the board icon was placed
 		var role_key = proposal["role_key"]
 		var icon_info = board_icons_ref.get(role_key)
@@ -179,6 +179,7 @@ func _available_players() -> void:
 	if text_reader:
 		text_reader.kill()
 	text_reader = top_text.create_tween()
+	
 	# Reset selection state for next voter
 	selected = ""
 	voter = ""
@@ -188,9 +189,14 @@ func _available_players() -> void:
 		proposal_detail_ref.visible = false
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
+	# add "it's time to vote!" if it's the first time running through this
+	var start_text = "It's time to vote! Click on a player icon to cast their vote."
+	for vote in voted.values():
+		if vote != "":
+			start_text = "Click on a player icon to cast their vote"
 	top_text.visible = true
 	top_text.visible_characters = 0
-	top_text.text = "Click on a player icon to cast their vote."
+	top_text.text = start_text
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	$cast_vote_text.visible = false
 	next_button.visible = false
@@ -237,7 +243,6 @@ func choose_player(role: Button) -> void:
 	# Enable Cast_Vote only if a project was already previewed, otherwise keep disabled
 	$cast_vote_text/Cast_Vote.disabled = (selected == "")
 	$cast_vote_text/Use_Ability.button_pressed = false
-	$cast_vote_text/You_have_selected.text = "You have selected:" if selected == "" else "You have selected: %s" % selected
 
 	#if can't use ability (already used it or is local farmer)
 	if voter_key == "farm" or Global.used_ability[voter_key] == true:
@@ -262,9 +267,14 @@ func highlight_player_icon(active_name: String) -> void:
 			btn.scale = Vector2(1.0, 1.0)
 
 func choose_option(project: Button) -> void:
+	if text_reader:
+		text_reader.kill()
+	text_reader = top_text.create_tween()
 	var display_key = button_display_keys.get(project.name, project.name)
 	selected = display_key
-	$cast_vote_text/You_have_selected.text = "You have selected: %s" % selected
+	top_text.visible_characters = 0
+	top_text.text = "You have selected: %s" % selected
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	# Only enable Cast_Vote when both a voter and an option are selected
 	$cast_vote_text/Cast_Vote.disabled = (voter == "")
 	# Hide all board icons first, then glow only the selected one
@@ -300,7 +310,7 @@ func _get_ability_modified_card(card_data: LandOptionCardData, project: String) 
 		modified.cost = modified.cost / 2
 	if voter_key == "env" and not Global.used_ability["env"] and $cast_vote_text/Use_Ability.button_pressed:
 		modified.env = modified.env * 2
-	elif voter_key == "econ" and not Global.used_ability["econ"] and $cast_vote_text/Use_Ability.button_pressed:
+	if voter_key == "econ" and not Global.used_ability["econ"] and $cast_vote_text/Use_Ability.button_pressed:
 		@warning_ignore("integer_division")
 		modified.cost = modified.cost / 2
 	return modified
@@ -426,6 +436,7 @@ func all_voted() -> void:
 	for option_button in option_buttons_list:
 		option_button.disabled = true
 		option_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		option_button.modulate = Color(1.0, 1.0, 1.0, 0.75)
 
 	if tie == false:
 		_store_winning_card_data(winner)
