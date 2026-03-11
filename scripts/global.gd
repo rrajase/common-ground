@@ -65,7 +65,7 @@ const ROLES := {
 		"goal_icon": "res://assets/v1-pixel-art/icon-economy.png",
 		"goal_value": 150,
 		"goal_color": "#DB900D",
-		"ability": "Once per game, half the cost of a project.",
+		"ability": "Once per game, halve the cost of a project.",
 		"icon_index": 2,
 	},
 	"farm": {

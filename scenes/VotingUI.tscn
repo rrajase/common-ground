@@ -42,22 +42,22 @@ offset_bottom = 80.0
 
 [node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 816.0
-offset_top = 400.0
-offset_right = 959.0
-offset_bottom = 437.0
+offset_left = 801.0
+offset_top = 350.0
+offset_right = 971.0
+offset_bottom = 405.0
 theme = ExtResource("2_ni6bt")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "Use Ability"
 
 [node name="Cast_Vote" type="Button" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 1013.0
-offset_top = 400.0
-offset_right = 1140.0
-offset_bottom = 435.0
+offset_left = 983.0
+offset_top = 350.0
+offset_right = 1153.0
+offset_bottom = 405.0
 theme = ExtResource("2_ni6bt")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "Cast Vote"
 
 [node name="Cancel_Vote" type="Button" parent="cast_vote_text"]
@@ -74,30 +74,19 @@ theme = ExtResource("2_ni6bt")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
-[node name="You_have_selected" type="Label" parent="cast_vote_text"]
-layout_mode = 0
-offset_left = 818.0
-offset_top = 291.0
-offset_right = 1136.0
-offset_bottom = 395.0
-theme_override_fonts/font = ExtResource("10_font")
-theme_override_font_sizes/font_size = 24
-text = "You have selected: "
-autowrap_mode = 3
-
 [node name="goal_and_ability_panel" type="Panel" parent="cast_vote_text"]
 layout_mode = 0
-offset_left = 819.0
-offset_top = 445.0
-offset_right = 1153.0
-offset_bottom = 572.0
+offset_left = 795.0
+offset_top = 414.0
+offset_right = 1150.0
+offset_bottom = 541.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ni6bt")
 
 [node name="goal_and_ability" type="Label" parent="cast_vote_text/goal_and_ability_panel"]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 5.0
-offset_right = 323.0
+offset_right = 350.0
 offset_bottom = 119.0
 theme_override_fonts/font = ExtResource("10_font")
 theme_override_font_sizes/font_size = 24
