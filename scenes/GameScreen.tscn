@@ -495,8 +495,8 @@ expand_icon = true
 layout_mode = 0
 offset_left = 42.0
 offset_top = 130.0
-offset_right = 42.0
-offset_bottom = 130.0
+offset_right = 362.0
+offset_bottom = 630.0
 scale = Vector2(0.75, 0.75)
 script = ExtResource("14_proposal_script")
 

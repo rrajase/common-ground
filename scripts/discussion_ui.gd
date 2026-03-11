@@ -119,6 +119,7 @@ func _save_button_layout(btn: Button) -> Dictionary:
 
 
 func _restore_button_layout(btn: Button, layout: Dictionary) -> void:
+	btn.remove_theme_font_size_override("font_size")
 	if layout.is_empty():
 		return
 	btn.anchors_preset = layout["anchors_preset"]
@@ -135,11 +136,18 @@ func _restore_button_layout(btn: Button, layout: Dictionary) -> void:
 func _show_edit_button() -> void:
 	if not edit_position_button or not is_instance_valid(edit_position_button):
 		return
-	var anchor = _get_button_anchor()
-	edit_position_button.offset_left = anchor["left"]
-	edit_position_button.offset_top = anchor["top"]
-	edit_position_button.offset_right = anchor["right"]
-	edit_position_button.offset_bottom = anchor["top"] + 59.0
+	# Position below the ProposalDetailCard, accounting for scale
+	var bg = get_parent()
+	var bg_pos = bg.global_position
+	var card_global_pos = proposal_detail.global_position
+	var card_rendered_size = proposal_detail.size * proposal_detail.scale
+	var card_center_x = card_global_pos.x + card_rendered_size.x * 0.5 - bg_pos.x
+	var card_bottom = card_global_pos.y + card_rendered_size.y - bg_pos.y
+	var btn_width = 200.0
+	edit_position_button.offset_left = card_center_x - btn_width * 0.5
+	edit_position_button.offset_top = card_bottom + 12.0
+	edit_position_button.offset_right = card_center_x + btn_width * 0.5
+	edit_position_button.offset_bottom = card_bottom + 12.0 + 50.0
 	edit_position_button.visible = true
 
 
@@ -275,12 +283,9 @@ func _on_edit_position_pressed() -> void:
 	_editing_original_pos = icon_info["local_pos"]
 	_editing_position = true
 
-	# Hide detail card and edit button
-	proposal_detail.visible = false
-	metrics_table.clear_preview()
+	# Hide edit button but keep detail card and metrics visible
 	if edit_position_button and is_instance_valid(edit_position_button):
 		edit_position_button.visible = false
-	discussion_detail_visible = false
 
 	# Remove preview buttons so dragging works
 	_remove_discussion_preview_buttons()
@@ -292,26 +297,41 @@ func _on_edit_position_pressed() -> void:
 	_saved_finalize_layout = _save_button_layout(finalize_button)
 	_saved_cancel_layout = _save_button_layout(cancel_button)
 
-	# Position finalize/cancel on the left side of the screen
+	# Position finalize/cancel below the ProposalDetailCard, accounting for scale
+	var bg = get_parent()
+	var bg_pos = bg.global_position
+	var card_global_pos = proposal_detail.global_position
+	var card_rendered_size = proposal_detail.size * proposal_detail.scale
+	var center_x = card_global_pos.x + card_rendered_size.x * 0.5 - bg_pos.x
+	var card_bottom = card_global_pos.y + card_rendered_size.y - bg_pos.y
+	var btn_width = 130.0
+	var btn_height = 36.0
+	var gap = 10.0
+	var btn_top = card_bottom + 12.0
+
 	finalize_button.anchors_preset = 0
 	finalize_button.anchor_left = 0.0
 	finalize_button.anchor_top = 0.0
 	finalize_button.anchor_right = 0.0
 	finalize_button.anchor_bottom = 0.0
-	finalize_button.offset_left = 50.0
-	finalize_button.offset_top = 350.0
-	finalize_button.offset_right = 250.0
-	finalize_button.offset_bottom = 409.0
+	finalize_button.offset_left = center_x - btn_width - gap * 0.5
+	finalize_button.offset_top = btn_top
+	finalize_button.offset_right = center_x - gap * 0.5
+	finalize_button.offset_bottom = btn_top + btn_height
 
 	cancel_button.anchors_preset = 0
 	cancel_button.anchor_left = 0.0
 	cancel_button.anchor_top = 0.0
 	cancel_button.anchor_right = 0.0
 	cancel_button.anchor_bottom = 0.0
-	cancel_button.offset_left = 50.0
-	cancel_button.offset_top = 419.0
-	cancel_button.offset_right = 250.0
-	cancel_button.offset_bottom = 478.0
+	cancel_button.offset_left = center_x + gap * 0.5
+	cancel_button.offset_top = btn_top
+	cancel_button.offset_right = center_x + btn_width + gap * 0.5
+	cancel_button.offset_bottom = btn_top + btn_height
+
+	# Shrink font for edit-mode buttons
+	finalize_button.add_theme_font_size_override("font_size", 22)
+	cancel_button.add_theme_font_size_override("font_size", 22)
 
 	# Show confirm/cancel buttons with edit-mode labels
 	finalize_button.text = "Confirm"
@@ -369,6 +389,9 @@ func _confirm_position_edit() -> void:
 	# Recreate preview buttons at updated positions
 	_create_discussion_preview_buttons()
 
+	# Re-show edit button since the card is still highlighted
+	_show_edit_button()
+
 
 func _cancel_position_edit() -> void:
 	if _editing_role_key != "" and proposal_board_icons.has(_editing_role_key):
@@ -390,6 +413,9 @@ func _cancel_position_edit() -> void:
 
 	# Recreate preview buttons
 	_create_discussion_preview_buttons()
+
+	# Re-show edit button since the card is still highlighted
+	_show_edit_button()
 
 
 func reset() -> void:
