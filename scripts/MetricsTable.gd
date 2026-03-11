@@ -23,16 +23,15 @@ var economy_overlay: Panel
 var environment_overlay: Panel
 var land_value_overlay: Panel
 
-# Goal icon labels (on bar) and number labels (above bar)
-# Each goal marker is [icon_label, number_label]
-var community_check_marker: Array[Label]
-var community_crown_marker: Array[Label]
-var economy_check_marker: Array[Label]
-var economy_crown_marker: Array[Label]
-var environment_check_marker: Array[Label]
-var environment_crown_marker: Array[Label]
-var land_value_check_marker: Array[Label]
-var land_value_crown_marker: Array[Label]
+# Goal icon labels (on bar)
+var community_check_marker: Label
+var community_crown_marker: Label
+var economy_check_marker: Label
+var economy_crown_marker: Label
+var environment_check_marker: Label
+var environment_crown_marker: Label
+var land_value_check_marker: Label
+var land_value_crown_marker: Label
 
 # -------------------------------------------------------------------
 # NODE REFERENCES
@@ -40,41 +39,44 @@ var land_value_crown_marker: Array[Label]
 
 # Community metric nodes
 @onready var community_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell
-@onready var community_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
+@onready var community_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/NameValueRow/ValueLabel
 @onready var community_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var community_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/NameLabel
+@onready var community_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/CommunityCell/HBoxContainer/ValueContainer/NameValueRow/NameLabel
 
 # Economy metric nodes
 @onready var economy_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell
-@onready var economy_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
+@onready var economy_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/NameValueRow/ValueLabel
 @onready var economy_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var economy_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/NameLabel
+@onready var economy_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EconomyCell/HBoxContainer/ValueContainer/NameValueRow/NameLabel
 
 # Environment metric nodes
 @onready var environment_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell
-@onready var environment_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
+@onready var environment_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/NameValueRow/ValueLabel
 @onready var environment_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var environment_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/NameLabel
+@onready var environment_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/EnvironmentCell/HBoxContainer/ValueContainer/NameValueRow/NameLabel
 
 # Land value metric nodes
 @onready var land_value_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell
-@onready var land_value_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/ValueRow/ValueLabel
+@onready var land_value_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/NameValueRow/ValueLabel
 @onready var land_value_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var land_value_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/NameLabel
+@onready var land_value_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/LandValueCell/HBoxContainer/ValueContainer/NameValueRow/NameLabel
 
 # Fund metric nodes
 @onready var fund_cell: Panel = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell
-@onready var fund_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/ValueLabel
+@onready var fund_value: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/NameValueRow/ValueLabel
 @onready var fund_bar: ProgressBar = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/ProgressBar
-@onready var fund_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/NameLabel
+@onready var fund_name: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/NameValueRow/NameLabel
+@onready var fund_coins_label: Label = $PanelBackground/MarginContainer/VBoxContainer/MetricsGrid/FundCell/HBoxContainer/ValueContainer/NameValueRow/CoinsLabel
 
 # Preview state
 var _previewing: bool = false
 var _preview_card: LandOptionCardData = null
 var _original_value_settings: LabelSettings
 var _original_fund_settings: LabelSettings
+var _preview_value_settings: LabelSettings
+var _preview_tween: Tween
 
-const FULL_CELL_SIZE := Vector2(250, 40)
+const FULL_CELL_SIZE := Vector2(250, 36)
 
 # -------------------------------------------------------------------
 # COLOR CONSTANTS
@@ -87,7 +89,9 @@ const COLOR_DEFAULT_LABEL := Color(0.2, 0.2, 0.2)
 
 # Visual position of the general goal check on the bar (0-1).
 # All metrics use the same ratio so check-to-crown distance is consistent.
-const GOAL_BAR_RATIO := 0.75
+const GOAL_BAR_RATIO := 0.60
+# Crown (role goal) sits at 90%, leaving 10% overflow room beyond it.
+const ROLE_GOAL_BAR_RATIO := 0.90
 
 # -------------------------------------------------------------------
 # READY
@@ -97,6 +101,10 @@ func _ready() -> void:
 	# Store original LabelSettings for preview restore
 	_original_value_settings = community_value.label_settings
 	_original_fund_settings = fund_value.label_settings
+
+	# Smaller font for preview text so it fits inline
+	_preview_value_settings = _original_value_settings.duplicate() as LabelSettings
+	_preview_value_settings.font_size = 14
 
 	# Load role goals from Global
 	community_role_goal = Global.ROLES["comm"]["goal_value"]
@@ -116,18 +124,18 @@ func _ready() -> void:
 	environment_overlay = _create_bonus_overlay(environment_bar)
 	land_value_overlay = _create_bonus_overlay(land_value_bar)
 
-	# Create goal markers (icon on bar + number above)
+	# Create goal markers (icon on bar)
 	var check_color := COLOR_RED
 	var crown_color := Color("#B8860B")
 
-	community_check_marker = _create_goal_marker(community_bar, "✓", str(community_goal), check_color)
-	community_crown_marker = _create_goal_marker(community_bar, "♛", str(community_role_goal), crown_color, 18)
-	economy_check_marker = _create_goal_marker(economy_bar, "✓", str(economy_goal), check_color)
-	economy_crown_marker = _create_goal_marker(economy_bar, "♛", str(economy_role_goal), crown_color, 18)
-	environment_check_marker = _create_goal_marker(environment_bar, "✓", str(environment_goal), check_color)
-	environment_crown_marker = _create_goal_marker(environment_bar, "♛", str(environment_role_goal), crown_color, 18)
-	land_value_check_marker = _create_goal_marker(land_value_bar, "✓", str(land_value_goal), check_color)
-	land_value_crown_marker = _create_goal_marker(land_value_bar, "♛", str(land_value_role_goal), crown_color, 18)
+	community_check_marker = _create_goal_marker(community_bar, "✓", check_color)
+	community_crown_marker = _create_goal_marker(community_bar, "♛", crown_color, 18)
+	economy_check_marker = _create_goal_marker(economy_bar, "✓", check_color)
+	economy_crown_marker = _create_goal_marker(economy_bar, "♛", crown_color, 18)
+	environment_check_marker = _create_goal_marker(environment_bar, "✓", check_color)
+	environment_crown_marker = _create_goal_marker(environment_bar, "♛", crown_color, 18)
+	land_value_check_marker = _create_goal_marker(land_value_bar, "✓", check_color)
+	land_value_crown_marker = _create_goal_marker(land_value_bar, "♛", crown_color, 18)
 
 	# Position overlays/dividers/callouts after layout is ready
 	_position_all_overlays.call_deferred()
@@ -137,6 +145,31 @@ func _ready() -> void:
 	economy_bar.resized.connect(_position_all_overlays)
 	environment_bar.resized.connect(_position_all_overlays)
 	land_value_bar.resized.connect(_position_all_overlays)
+
+	# Divider above fund cell
+	var metrics_grid = fund_cell.get_parent()
+	var fund_idx = fund_cell.get_index()
+	# Top spacer above divider
+	var top_spacer := Control.new()
+	top_spacer.custom_minimum_size = Vector2(0, 4)
+	top_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	metrics_grid.add_child(top_spacer)
+	metrics_grid.move_child(top_spacer, fund_idx)
+
+	# Divider line
+	var gold_divider := ColorRect.new()
+	gold_divider.custom_minimum_size = Vector2(0, 3)
+	gold_divider.color = Color(0.506, 0.055, 0.055, 0.8)
+	gold_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	metrics_grid.add_child(gold_divider)
+	metrics_grid.move_child(gold_divider, fund_idx + 1)
+
+	# Bottom spacer below divider
+	var bottom_spacer := Control.new()
+	bottom_spacer.custom_minimum_size = Vector2(0, 4)
+	bottom_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	metrics_grid.add_child(bottom_spacer)
+	metrics_grid.move_child(bottom_spacer, fund_idx + 2)
 
 	# Initialize with Global values
 	_refresh_from_global()
@@ -248,26 +281,32 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 static func _update_metric(label: Label, bar: ProgressBar, value: int, goal: int, role_goal: int) -> void:
 	label.text = str(value)
 
-	# Piecewise fill: 0→goal maps to 0→GOAL_BAR_RATIO, goal→role_goal maps to GOAL_BAR_RATIO→1.0
+	# Piecewise fill:
+	#   0→goal       = 0→GOAL_BAR_RATIO (0.75)
+	#   goal→role_goal = GOAL_BAR_RATIO→ROLE_GOAL_BAR_RATIO (0.90)
+	#   role_goal→(role_goal*1.25) = ROLE_GOAL_BAR_RATIO→1.0 (overflow)
 	var bar_fill: float
 	if goal <= 0 or role_goal <= 0:
 		bar_fill = 0.0
 	elif value <= goal:
 		bar_fill = (float(value) / float(goal)) * GOAL_BAR_RATIO
+	elif value <= role_goal:
+		var bonus_frac := float(value - goal) / float(role_goal - goal)
+		bar_fill = GOAL_BAR_RATIO + bonus_frac * (ROLE_GOAL_BAR_RATIO - GOAL_BAR_RATIO)
 	else:
-		var bonus_frac := clampf(float(value - goal) / float(role_goal - goal), 0.0, 1.0)
-		bar_fill = GOAL_BAR_RATIO + bonus_frac * (1.0 - GOAL_BAR_RATIO)
+		var overflow_max := role_goal + int(float(role_goal - goal) * 0.5)
+		var overflow_frac := clampf(float(value - role_goal) / float(overflow_max - role_goal), 0.0, 1.0)
+		bar_fill = ROLE_GOAL_BAR_RATIO + overflow_frac * (1.0 - ROLE_GOAL_BAR_RATIO)
 	bar.value = clampf(bar_fill, 0.0, 1.0) * 100.0
 
 	_update_bar_color(bar, value, goal)
 
 static func _update_fund_metric(label: Label, bar: ProgressBar, value: int, goal: int) -> void:
-	label.text = "$" + str(value)
+	label.text = str(value)
 
 	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
 	bar.value = percent * 100.0
-
-	_update_bar_color_percent(bar, percent)
+	_apply_fund_bar_color(bar)
 
 static func _update_bar_color(bar: ProgressBar, value: int, goal: int) -> void:
 	var percent := clampf(float(value) / float(goal), 0.0, 1.0) if goal > 0 else 0.0
@@ -294,6 +333,15 @@ static func _update_bar_color_percent(bar: ProgressBar, percent: float) -> void:
 	fill_style.corner_radius_bottom_right = 5
 	bar.add_theme_stylebox_override("fill", fill_style)
 
+static func _apply_fund_bar_color(bar: ProgressBar) -> void:
+	var fill_style := StyleBoxFlat.new()
+	fill_style.bg_color = Color(0.522, 0.035, 0.035, 1)
+	fill_style.corner_radius_top_left = 5
+	fill_style.corner_radius_top_right = 5
+	fill_style.corner_radius_bottom_left = 5
+	fill_style.corner_radius_bottom_right = 5
+	bar.add_theme_stylebox_override("fill", fill_style)
+
 # -------------------------------------------------------------------
 # SEGMENTED BAR HELPERS
 # -------------------------------------------------------------------
@@ -313,8 +361,7 @@ func _create_bonus_overlay(bar: ProgressBar) -> Panel:
 	return overlay
 
 
-func _create_goal_marker(bar: ProgressBar, icon: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
-	# Icon label — sits on the bar
+func _create_goal_marker(bar: ProgressBar, icon: String, color: Color, icon_font_size: int = 14) -> Label:
 	var icon_label := Label.new()
 	icon_label.text = icon
 	icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -328,53 +375,24 @@ func _create_goal_marker(bar: ProgressBar, icon: String, number: String, color: 
 	icon_settings.outline_color = Color(0, 0, 0, 0.7)
 	icon_label.label_settings = icon_settings
 	bar.add_child(icon_label)
-
-	# Number label — sits above the bar
-	var num_label := Label.new()
-	num_label.text = number
-	num_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	num_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	num_label.z_index = 3
-	var num_settings := LabelSettings.new()
-	num_settings.font_size = 12
-	num_settings.font_color = color
-	num_settings.outline_size = 2
-	num_settings.outline_color = Color(0, 0, 0, 0.6)
-	num_label.label_settings = num_settings
-	bar.add_child(num_label)
-
-	bar.clip_contents = false
-	return [icon_label, num_label]
+	return icon_label
 
 func _position_overlay(overlay: Panel, bar: ProgressBar, _general_goal: int, _role_goal: int) -> void:
-	# Overlay starts at the normalized goal position (consistent across all metrics)
+	# Overlay spans from general goal to end of bar (bonus + overflow zone)
 	var x_start := GOAL_BAR_RATIO * bar.size.x
 	overlay.position = Vector2(x_start, 0)
 	overlay.size = Vector2(bar.size.x - x_start, bar.size.y)
 
-func _position_marker(marker: Array[Label], bar: ProgressBar, ratio: float) -> void:
-	var icon_label := marker[0]
-	var num_label := marker[1]
-
-	# Ensure label sizes are computed even before first layout
-	var icon_size := icon_label.get_minimum_size()
-	if icon_label.size.length() > 0:
-		icon_size = icon_label.size
-	var num_size := num_label.get_minimum_size()
-	if num_label.size.length() > 0:
-		num_size = num_label.size
+func _position_marker(marker: Label, bar: ProgressBar, ratio: float) -> void:
+	var icon_size := marker.get_minimum_size()
+	if marker.size.length() > 0:
+		icon_size = marker.size
 
 	var bar_center_y := bar.size.y * 0.5
 	var x := ratio * bar.size.x
 
-	# Icon: centered on bar at the ratio position
-	icon_label.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
-	icon_label.position.x = clampf(icon_label.position.x, 0, bar.size.x - icon_size.x)
-
-	# Number: centered above the icon
-	var num_x := icon_label.position.x + icon_size.x * 0.5 - num_size.x * 0.5
-	num_x = clampf(num_x, 0, bar.size.x - num_size.x)
-	num_label.position = Vector2(num_x, -num_size.y)
+	marker.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
+	marker.position.x = clampf(marker.position.x, 0, bar.size.x - icon_size.x)
 
 func _position_all_overlays() -> void:
 	_position_overlay(community_overlay, community_bar, community_goal, community_role_goal)
@@ -382,27 +400,34 @@ func _position_all_overlays() -> void:
 	_position_overlay(environment_overlay, environment_bar, environment_goal, environment_role_goal)
 	_position_overlay(land_value_overlay, land_value_bar, land_value_goal, land_value_role_goal)
 
-	# Check markers at GOAL_BAR_RATIO, crown markers at end (1.0) — consistent across all metrics
+	# Check markers at GOAL_BAR_RATIO, crown markers at ROLE_GOAL_BAR_RATIO
 	_position_marker(community_check_marker, community_bar, GOAL_BAR_RATIO)
-	_position_marker(community_crown_marker, community_bar, 1.0)
-	community_crown_marker[0].position.y -= 2
+	_position_marker(community_crown_marker, community_bar, ROLE_GOAL_BAR_RATIO)
+	community_crown_marker.position.y -= 2
 	_position_marker(economy_check_marker, economy_bar, GOAL_BAR_RATIO)
-	_position_marker(economy_crown_marker, economy_bar, 1.0)
-	economy_crown_marker[0].position.y -= 2
+	_position_marker(economy_crown_marker, economy_bar, ROLE_GOAL_BAR_RATIO)
+	economy_crown_marker.position.y -= 2
 	_position_marker(environment_check_marker, environment_bar, GOAL_BAR_RATIO)
-	_position_marker(environment_crown_marker, environment_bar, 1.0)
-	environment_crown_marker[0].position.y -= 2
+	_position_marker(environment_crown_marker, environment_bar, ROLE_GOAL_BAR_RATIO)
+	environment_crown_marker.position.y -= 2
 	_position_marker(land_value_check_marker, land_value_bar, GOAL_BAR_RATIO)
-	_position_marker(land_value_crown_marker, land_value_bar, 1.0)
-	land_value_crown_marker[0].position.y -= 2
+	_position_marker(land_value_crown_marker, land_value_bar, ROLE_GOAL_BAR_RATIO)
+	land_value_crown_marker.position.y -= 2
 
 # -------------------------------------------------------------------
 # METRIC PREVIEW
 # -------------------------------------------------------------------
 
 func show_preview(card_data: LandOptionCardData) -> void:
+	# Kill any in-flight preview tween
+	if _preview_tween and _preview_tween.is_valid():
+		_preview_tween.kill()
+
 	_previewing = true
 	_preview_card = card_data
+
+	# Create a single tween for all 5 bar animations in parallel
+	_preview_tween = create_tween()
 
 	# Compute projected values
 	var comm_proj := Global.community + card_data.comm
@@ -411,7 +436,7 @@ func show_preview(card_data: LandOptionCardData) -> void:
 	var lv_proj := Global.landvalue + card_data.land_value
 	var fund_proj := Global.fund - card_data.cost
 
-	# Update the 4 main metrics
+	# Update the 4 main metrics (labels + colors instantly, bars tweened)
 	_apply_metric_preview(
 		community_value, community_bar,
 		Global.community, comm_proj, community_goal, community_role_goal
@@ -430,19 +455,20 @@ func show_preview(card_data: LandOptionCardData) -> void:
 	)
 
 	# Update fund (no goal label — delta is inline)
+	fund_coins_label.visible = false
 	var fund_delta := -card_data.cost
-	var delta_str := "(-$%d)" % card_data.cost if fund_delta < 0 else "(+$%d)" % abs(fund_delta)
+	var delta_str := "(-%d)" % card_data.cost if fund_delta < 0 else "(+%d)" % abs(fund_delta)
 	var fund_settings := _original_fund_settings.duplicate() as LabelSettings
-	if fund_delta == 0:
-		fund_value.text = "$%d" % Global.fund
-	else:
-		fund_value.text = "$%d → $%d %s" % [Global.fund, fund_proj, delta_str]
-		fund_settings.font_color = COLOR_RED if fund_delta < 0 else COLOR_GREEN
+	fund_value.text = "%d → %d %s" % [Global.fund, fund_proj, delta_str]
+	if fund_delta < 0:
+		fund_settings.font_color = COLOR_RED
+	elif fund_delta > 0:
+		fund_settings.font_color = COLOR_GREEN
 	fund_value.label_settings = fund_settings
 
 	var fund_percent := clampf(float(fund_proj) / float(fund_goal), 0.0, 1.0) if fund_goal > 0 else 0.0
-	fund_bar.value = fund_percent * 100.0
-	_update_bar_color_percent(fund_bar, fund_percent)
+	_apply_fund_bar_color(fund_bar)
+	_preview_tween.set_parallel(true).tween_property(fund_bar, "value", fund_percent * 100.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _apply_metric_preview(
@@ -452,10 +478,10 @@ func _apply_metric_preview(
 	var delta := projected - current
 	var color := COLOR_GREEN if delta > 0 else (COLOR_RED if delta < 0 else COLOR_DEFAULT_LABEL)
 
-	# Show current → projected (delta) in value label
-	var sign_str := "+" if delta > 0 else ""
+	# Show current → projected (delta) in value label with smaller font
+	var sign_str := "+" if delta >= 0 else ""
 	value_label.text = "%d → %d (%s%d)" % [current, projected, sign_str, delta]
-	var val_settings := _original_value_settings.duplicate() as LabelSettings
+	var val_settings := _preview_value_settings.duplicate() as LabelSettings
 	val_settings.font_color = color
 	value_label.label_settings = val_settings
 
@@ -465,14 +491,34 @@ func _apply_metric_preview(
 		bar_fill = 0.0
 	elif projected <= goal:
 		bar_fill = (float(projected) / float(goal)) * GOAL_BAR_RATIO
+	elif projected <= role_goal:
+		var bonus_frac := float(projected - goal) / float(role_goal - goal)
+		bar_fill = GOAL_BAR_RATIO + bonus_frac * (ROLE_GOAL_BAR_RATIO - GOAL_BAR_RATIO)
 	else:
-		var bonus_frac := clampf(float(projected - goal) / float(role_goal - goal), 0.0, 1.0)
-		bar_fill = GOAL_BAR_RATIO + bonus_frac * (1.0 - GOAL_BAR_RATIO)
-	bar.value = clampf(bar_fill, 0.0, 1.0) * 100.0
+		var overflow_max := role_goal + int(float(role_goal - goal) * 0.5)
+		var overflow_frac := clampf(float(projected - role_goal) / float(overflow_max - role_goal), 0.0, 1.0)
+		bar_fill = ROLE_GOAL_BAR_RATIO + overflow_frac * (1.0 - ROLE_GOAL_BAR_RATIO)
+
+	# Color updates instantly, bar value tweens
+	var target_value := clampf(bar_fill, 0.0, 1.0) * 100.0
 	_update_bar_color(bar, projected, goal)
+	_preview_tween.set_parallel(true).tween_property(bar, "value", target_value, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func clear_preview() -> void:
+	# Kill any in-flight preview tween
+	if _preview_tween and _preview_tween.is_valid():
+		_preview_tween.kill()
+
+	# Save current bar positions (the preview positions) before restoring
+	var saved_bars := {
+		"community": community_bar.value,
+		"economy": economy_bar.value,
+		"environment": environment_bar.value,
+		"land_value": land_value_bar.value,
+		"fund": fund_bar.value,
+	}
+
 	_previewing = false
 	_preview_card = null
 
@@ -482,6 +528,31 @@ func clear_preview() -> void:
 	environment_value.label_settings = _original_value_settings
 	land_value_value.label_settings = _original_value_settings
 	fund_value.label_settings = _original_fund_settings
+	fund_coins_label.visible = true
 
-	# Restore real values + progress bars
+	# Restore real values + progress bars (sets labels, colors, and bar values instantly)
 	_refresh_from_global()
+
+	# Capture the real target bar values that _refresh_from_global just set
+	var targets := {
+		"community": community_bar.value,
+		"economy": economy_bar.value,
+		"environment": environment_bar.value,
+		"land_value": land_value_bar.value,
+		"fund": fund_bar.value,
+	}
+
+	# Reset bars to their preview positions, then tween to real targets
+	community_bar.value = saved_bars["community"]
+	economy_bar.value = saved_bars["economy"]
+	environment_bar.value = saved_bars["environment"]
+	land_value_bar.value = saved_bars["land_value"]
+	fund_bar.value = saved_bars["fund"]
+
+	_preview_tween = create_tween()
+	_preview_tween.set_parallel(true)
+	_preview_tween.tween_property(community_bar, "value", targets["community"], 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_preview_tween.tween_property(economy_bar, "value", targets["economy"], 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_preview_tween.tween_property(environment_bar, "value", targets["environment"], 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_preview_tween.tween_property(land_value_bar, "value", targets["land_value"], 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_preview_tween.tween_property(fund_bar, "value", targets["fund"], 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
