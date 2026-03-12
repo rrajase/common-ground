@@ -78,3 +78,4 @@ Button/styles/focus = SubResource("StyleBoxEmpty_8722f")
 Button/styles/hover = SubResource("StyleBoxFlat_f8bd6")
 Button/styles/normal = SubResource("StyleBoxFlat_wke1g")
 Button/styles/pressed = SubResource("StyleBoxFlat_2jg6l")
+CheckButton/styles/pressed = null

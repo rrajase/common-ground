@@ -441,8 +441,9 @@ func all_voted() -> void:
 	if tie == false:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
+		var winner_text = winner.split("(")[0]
 		top_text.visible_characters = 0
-		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner
+		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner_text
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		summary_button.visible = true
 	else:
