@@ -32,10 +32,10 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
-const community_goal = 75
-const economy_goal = 75
-const environment_goal = 75
-const landvalue_goal = 75
+const community_goal = 50
+const economy_goal = 50
+const environment_goal = 50
+const landvalue_goal = 50
 
 const ROLES := {
 	"comm": {
@@ -43,7 +43,7 @@ const ROLES := {
 		"color": "1B4398",
 		"texture": "res://assets/v1-pixel-art/player-comm.png",
 		"goal_icon": "res://assets/v1-pixel-art/icon-community.png",
-		"goal_value": 150,
+		"goal_value": 100,
 		"goal_color": "#347BE6",
 		"ability": "Once per game, use an extra vote.",
 		"icon_index": 0,
@@ -53,7 +53,7 @@ const ROLES := {
 		"color": "388A15",
 		"texture": "res://assets/v1-pixel-art/player-env.png",
 		"goal_icon": "res://assets/v1-pixel-art/icon-environment.png",
-		"goal_value": 150,
+		"goal_value": 100,
 		"goal_color": "#388A15",
 		"ability": "Once per game, double a project's environmental score.",
 		"icon_index": 1,
@@ -63,7 +63,7 @@ const ROLES := {
 		"color": "A66C09",
 		"texture": "res://assets/v1-pixel-art/player-econ.png",
 		"goal_icon": "res://assets/v1-pixel-art/icon-economy.png",
-		"goal_value": 150,
+		"goal_value": 100,
 		"goal_color": "#DB900D",
 		"ability": "Once per game, halve the cost of a project.",
 		"icon_index": 2,
@@ -73,7 +73,7 @@ const ROLES := {
 		"color": "AD2727",
 		"texture": "res://assets/v1-pixel-art/player-farm.png",
 		"goal_icon": "res://assets/v1-pixel-art/icon-farmvalue.png",
-		"goal_value": 150,
+		"goal_value": 100,
 		"goal_color": "#AD2727",
 		"ability": "Nothing can be built on your land without your vote.",
 		"icon_index": 3,
