@@ -69,6 +69,21 @@ func _roll_dice():
 	is_rolling = false
 	roll1 = current_index1 + 1
 	roll2 = current_index2 + 1
+	
+	# small animation when dice are done rolling
+	var current_face_1 = faces1.get_child(current_index1)
+	var scale_up1 = current_face_1.create_tween()
+	scale_up1.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_up1.tween_property(current_face_1, "scale", Vector2(6, 6), 1)
+	scale_up1.tween_property(current_face_1, "scale", Vector2(5, 5), 1)
+	
+	var current_face_2 = faces2.get_child(current_index2)
+	var scale_up2 = current_face_2.create_tween()
+	scale_up2.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_up2.tween_property(current_face_2, "scale", Vector2(6, 6), 1)
+	scale_up2.tween_property(current_face_2, "scale", Vector2(5, 5), 1)
+	
+	
 	await get_tree().create_timer(2.0).timeout
 	dice1.visible = false
 	dice2.visible = false

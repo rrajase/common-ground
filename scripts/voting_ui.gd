@@ -262,9 +262,13 @@ func highlight_player_icon(active_name: String) -> void:
 			btn.pivot_offset = Vector2(btn.size.x / 2.0, btn.size.y)
 			btn.scale = Vector2(1.3, 1.3)
 		else:
-			btn.disabled = true
+			btn.pressed.connect(choose_player.bind(btn))
 			btn.pivot_offset = Vector2.ZERO
 			btn.scale = Vector2(1.0, 1.0)
+
+func cancel_from_player(btn: Button) -> void:
+	btn.pressed.disconnect(cancel_from_player.bind(btn))
+	_on_cancel_vote_pressed()
 
 func choose_option(project: Button) -> void:
 	if text_reader:
