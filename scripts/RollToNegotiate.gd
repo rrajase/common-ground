@@ -6,7 +6,7 @@ extends Control
 @onready var game_text: Label = $GameTextPanel/GameText
 @onready var roll_button: Button = $RollButton
 @onready var next_button: Button = $NextButton
-
+@onready var addition_text: Label = $GameTextPanel/AdditionText
 
 # create references for the dice
 @onready var dice1: StaticBody2D = $dice1
@@ -27,6 +27,7 @@ func _ready() -> void:
 	text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 	dice1.visible = false
 	dice2.visible = false
+	addition_text.visible = false
 	_set_start_face()
 
 
@@ -91,15 +92,27 @@ func _roll_dice():
 
 func finished_rolling() -> void:
 	var text_reader = game_text.create_tween()
+	
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
 	
 	game_text_panel.visible = true
 	game_text.visible_characters = 0
-	game_text.text="You rolled a " + str(roll) + " and you had " + str(Global.votes) + " votes \n" + str(roll) + " + " + str(Global.votes) + " = " + str(total) 
+	game_text.text="You rolled a " + str(roll) + " and you had " + str(Global.votes) + " votes \n\n"
 	
-	dice1.position.y += 200
-	dice2.position.y += 200
+	# read top text
+	text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
+	await text_reader.finished
+	
+	# read the addition
+	var addition_reader = addition_text.create_tween()
+	addition_text.visible = true
+	addition_text.visible_characters = 0
+	addition_text.text = str(roll) + " + " + str(Global.votes) + " = " + str(total)
+	addition_reader.tween_property(addition_text, "visible_characters", addition_text.get_total_character_count(), addition_text.text.length()*Global.CHAR_READ_RATE)
+	
+	text_reader.kill()
+	text_reader = game_text.create_tween()
 	
 	if total < 8:
 		success = false;
@@ -107,6 +120,7 @@ func finished_rolling() -> void:
 		game_text.text += "\n\nYou unfortunately do not succeed in negotiations, so you cannot build on the land right now :("
 		Global.winning_card_data = null
 		Global.winning_card_land = -1
+		text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 		
 		# remove the placed card from the grid
 		# It was placed last, so we access the last item
@@ -118,9 +132,10 @@ func finished_rolling() -> void:
 		success = true;
 		top_text.text = "Success!"
 		game_text.text += "\n\nYou succeed in your negotiations and can build on the land!"
+		text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.text = "Build Project"
 	
-	text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
+	
 	next_button.visible = true
 		
 	

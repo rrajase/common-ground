@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckakfenqtxc3v"]
+[gd_scene load_steps=10 format=3 uid="uid://ckakfenqtxc3v"]
 
 [ext_resource type="Script" uid="uid://bwdd1q7ld053g" path="res://scripts/voting_ui.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_ni6bt"]
@@ -56,6 +56,19 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 expand_margin_left = 5.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8s2v4"]
+bg_color = Color(0.34901962, 0.27450982, 0.078431375, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.007843138, 0.007843138, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni6bt"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
 border_width_left = 2
@@ -104,6 +117,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_hgn75")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bcyby")
 theme_override_styles/hover = SubResource("StyleBoxFlat_omrl0")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_d4wkq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8s2v4")
 text = "Use Ability"
 icon_alignment = 1
 
