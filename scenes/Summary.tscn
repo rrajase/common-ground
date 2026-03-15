@@ -15,8 +15,8 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_net_panel"]
@@ -30,8 +30,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
@@ -45,8 +45,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
@@ -60,8 +60,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
@@ -75,8 +75,8 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
-shadow_size = 1
 shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
 shadow_offset = Vector2(3, 3)
 
 [node name="Summary" type="Control"]
