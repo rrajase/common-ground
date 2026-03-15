@@ -8,11 +8,11 @@ var text_page = 1
 @onready var text_reader = story.create_tween()
 
 func _ready() -> void:
-	next_button.visible = false
+	#next_button.visible = false
 	back_button.visible = false
 	text_reader.tween_property(story, "visible_characters", story.get_total_character_count(), story.text.length()*Global.CHAR_READ_RATE)
-	await text_reader.finished
-	next_button.visible = true
+	#await text_reader.finished
+	#next_button.visible = true
 
 func _on_next_pressed() -> void:
 	# reset tween
@@ -20,7 +20,7 @@ func _on_next_pressed() -> void:
 		text_reader.kill()
 		text_reader = story.create_tween()
 	text_page += 1
-	next_button.visible = false
+	#next_button.visible = false
 	back_button.visible = true
 	if text_page == 2:
 		story.visible_characters = 0
@@ -35,8 +35,8 @@ func _on_next_pressed() -> void:
 	if text_page == 4:
 		#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
 		get_tree().change_scene_to_file("res://scenes/roles.tscn")
-	await text_reader.finished
-	next_button.visible = true
+	#await text_reader.finished
+	#next_button.visible = true
 	
 func _on_back_pressed() -> void:
 	# reset tween

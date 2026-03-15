@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=42 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="14_fk3qu"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
-[ext_resource type="LabelSettings" path="res://assets/themes/label-table-header.tres" id="15_qgxpl"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
@@ -677,7 +676,6 @@ offset_right = 530.28577
 offset_bottom = 4.4285736
 theme = ExtResource("14_fk3qu")
 text = "Big Agriculture & Co"
-label_settings = ExtResource("15_qgxpl")
 horizontal_alignment = 1
 
 [node name="localfarmhighlight" type="Panel" parent="GridAnchor/GridScene"]
@@ -697,7 +695,6 @@ offset_right = 538.5713
 offset_bottom = 10.000002
 theme = ExtResource("14_fk3qu")
 text = "Local Farmer's Land"
-label_settings = ExtResource("15_qgxpl")
 horizontal_alignment = 1
 
 [node name="abandlandhighlight" type="Panel" parent="GridAnchor/GridScene"]
@@ -717,7 +714,6 @@ offset_right = 258.57138
 offset_bottom = 10.1428585
 theme = ExtResource("14_fk3qu")
 text = "Abandoned Land"
-label_settings = ExtResource("15_qgxpl")
 horizontal_alignment = 1
 
 [node name="townhighlight" type="Panel" parent="GridAnchor/GridScene"]
@@ -736,7 +732,6 @@ offset_right = 224.2857
 offset_bottom = 10.142853
 theme = ExtResource("14_fk3qu")
 text = "Townsville"
-label_settings = ExtResource("15_qgxpl")
 horizontal_alignment = 1
 
 [node name="localfarmarea" type="Button" parent="GridAnchor/GridScene"]

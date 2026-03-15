@@ -262,7 +262,8 @@ func highlight_player_icon(active_name: String) -> void:
 			btn.pivot_offset = Vector2(btn.size.x / 2.0, btn.size.y)
 			btn.scale = Vector2(1.3, 1.3)
 		else:
-			btn.pressed.connect(choose_player.bind(btn))
+			
+			#btn.pressed.connect(choose_player.bind(btn))
 			btn.pivot_offset = Vector2.ZERO
 			btn.scale = Vector2(1.0, 1.0)
 
