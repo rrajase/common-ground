@@ -85,8 +85,12 @@ func _ready() -> void:
 	var objective_text = $ObjectiveBox/MarginContainer/Objective
 	var objective_reader = objective_text.create_tween()
 	objective_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
+	
 	# Hide objective
 	$ObjectiveBox.visible = false
+	
+	# Hide Tutorial
+	$Tut01.visible = false
 	
 	# Hide timer initially
 	discussion_timer.visible = false

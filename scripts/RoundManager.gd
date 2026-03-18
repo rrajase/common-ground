@@ -5,7 +5,8 @@ var round_number : int
 @onready var turn_manager := $TurnManager
 var players := []
 var current_player_index := 0
-var objective = true # at start of game, objective not yet seen	
+var objective = true # at start of game, objective not yet seen
+var tutorial = true # at start of game, tutorial not yet seen
 	
 func start_round(round_num):
 	round_number = round_num
