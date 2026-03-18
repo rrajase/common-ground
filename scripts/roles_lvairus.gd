@@ -63,6 +63,7 @@ const assn_num_to_role = {
 	"name": $player_info_popup/panel/VBoxContainer/HBoxContainer/name,
 	"story": $player_info_popup/panel/VBoxContainer/story,
 	"goal": $player_info_popup/panel/VBoxContainer/goal,
+	"goalIcon": $player_info_popup/panel/VBoxContainer/goal/MarginContainer/goalIcon,
 	"ability": $player_info_popup/panel/VBoxContainer/ability
 }
 
@@ -172,6 +173,7 @@ func show_popup(player_idx) -> void:
 	popup_info_nodes["name"].text = player_info["name"]
 	popup_info_nodes["story"].text = text_info["story"]
 	popup_info_nodes["goal"].text = text_info["goal"]
+	popup_info_nodes["goalIcon"].texture = load(player_info["goal_icon"])
 	popup_info_nodes["ability"].text = text_info["ability"]
 	popup_info_nodes["goal"].modulate = Color(player_info["goal_color"])
 	popup_info_nodes["ability"].modulate = Color(player_info["goal_color"])
