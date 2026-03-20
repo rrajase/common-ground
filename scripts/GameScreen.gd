@@ -64,6 +64,7 @@ var active_proposal = false
 var current_board_icon: Node2D = null
 var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
+var tutorial: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
 
 
@@ -85,9 +86,10 @@ func _ready() -> void:
 	var objective_text = $ObjectiveBox/MarginContainer/Objective
 	var objective_reader = objective_text.create_tween()
 	objective_reader.tween_property(objective_text, "visible_characters", objective_text.get_total_character_count(), objective_text.text.length()*Global.CHAR_READ_RATE)
+	
 	# Hide objective
 	$ObjectiveBox.visible = false
-	
+		
 	# Hide timer initially
 	discussion_timer.visible = false
 
@@ -127,6 +129,25 @@ func _ready() -> void:
 		
 	# connect signal for current position
 	grid_scene.card_drag_controller.current_land_type.connect(_on_position_changed)
+	
+	# Hide Tutorial
+	$Tut01.visible = false
+	
+	# Animation for tutorial text
+	for n in 5:
+		# Create Tween Object
+		var tutTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		# Pulse out
+		tutTween.tween_property($Tut01, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		await get_tree().create_timer(0.5).timeout # wait for animation
+		# Reset the tween object
+		tutTween.kill()
+		tutTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
+		# Pulse in
+		tutTween.tween_property($Tut01, "scale", Vector2.ONE, 0.4) # get smaller
+		await get_tree().create_timer(0.5).timeout # wait for animation
+		# Reset the tween object
+		tutTween.kill()
 
 func populate_mini_cardbox() -> void:
 	# populate cardbox with all projects
@@ -264,9 +285,17 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	var round_mgr = get_node("../RoundManager")
 	round_label.text = "Round %d of 4" % round_mgr.round_number
 	
+	if round_mgr.round_number == 1 and round_mgr.current_player_index == 0:
+		tutorial = true # show tutorial at beginning of game
+	
 	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
+	
+	if tutorial:
+		abstain_button.visible = false # do not allow abstaining on first turn
+		$Tut01.visible = true
+		
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
 		top_text.visible_characters=0
@@ -291,7 +320,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	if not cardbox_shown:
 		toggle_cardbox()
 
-func _on_extended_card_pressed(card_index: int) -> void:
+func _on_extended_card_pressed(card_index: int) -> void:	
 	if not proposal_phase_active or active_proposal:
 		return
 	
@@ -591,6 +620,10 @@ func toggle_cardbox() -> void:
 # tweening to hide/show cardbox scroll
 # hide normal cardbox and show extended carbox display
 func _on_card_box_tab_pressed() -> void:
+	# Extended card pressed, first tutorial text box is closed
+	tutorial = false
+	$Tut01.visible = false
+	
 	# only allow extending cardbox when minicardbox is shown
 	if voting_active or discussion_active:
 		return

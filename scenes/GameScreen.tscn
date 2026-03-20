@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=43 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -17,7 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="18_fk3qu"]
-[ext_resource type="Theme" uid="uid://cxwde1tllp7ir" path="res://scenes/panel-white-orange.tres" id="20_fk3qu"]
+[ext_resource type="Theme" uid="uid://ccynrswtkyosd" path="res://scenes/panel-white-orange.tres" id="20_fk3qu"]
+[ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="21_fk3qu"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
 
@@ -296,13 +297,19 @@ scroll_active = false
 autowrap_mode = 2
 
 [node name="next_button" type="Button" parent="Background/textbox"]
-layout_mode = 0
-offset_left = 597.5
-offset_top = 73.0
-offset_right = 672.5
-offset_bottom = 114.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -41.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
 theme = ExtResource("2_1iofb")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 text = "Next"
 
 [node name="summary_button" type="Button" parent="Background/textbox"]
@@ -563,6 +570,7 @@ theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
 [node name="AbstainButton" type="Button" parent="Background"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.99300003
@@ -580,6 +588,7 @@ theme_override_font_sizes/font_size = 32
 text = "Abstain"
 
 [node name="DiscussionUI" parent="Background" instance=ExtResource("18_discussion_ui")]
+visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
@@ -833,7 +842,7 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("21_gl8f2")
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = "[color=black]Achieve your personal goal by the end of [color=brown]four rounds[/color]. However, keep a careful eye on all of the metrics! If any of them are [color=brown]below 75[/color] at the end of the game, then [color=brown]everybody loses! [/color]
+text = "[color=black]Achieve your personal goal by the end of [color=brown]four rounds[/color]. However, keep a careful eye on all of the metrics! If any of them are [color=brown]below 50[/color] at the end of the game, then [color=brown]everybody loses! [/color]
 Also, watch out for [color=brown]floods, droughts, and heatwaves!"
 autowrap_mode = 2
 autowrap_trim_flags = 0
@@ -852,6 +861,38 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("21_qgxpl")
 text = "Next"
+
+[node name="Tut01" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -376.0
+offset_right = 393.0
+offset_bottom = -226.0
+grow_vertical = 0
+theme = ExtResource("20_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut01"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut01/MarginContainer"]
+layout_mode = 2
+text = "Click the ▲ tab to view each expanded project card."
+label_settings = ExtResource("21_fk3qu")
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001

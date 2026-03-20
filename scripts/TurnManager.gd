@@ -2,6 +2,7 @@ extends Node
 
 var current_player: String = ""
 var current_player_index: int = 0
+var tutorial = true # tutorial only shows for first player
 
 var game_screen
 
@@ -10,6 +11,9 @@ func _ready():
 	game_screen.proposal_finalized.connect(_on_proposal_finalized)
 
 func start_turn(player_name: String, player_index: int = 0) -> void:
+	if get_parent().round_number == 1 and tutorial:
+		
+		tutorial = false
 	current_player = player_name
 	current_player_index = player_index
 	print("%s is taking their turn" % player_name)
