@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://b6nccmdnccagf"]
 
 [ext_resource type="Script" uid="uid://bjvtfls3wibp8" path="res://scripts/exposition_lvairus.gd" id="1_ps23s"]
-[ext_resource type="Theme" uid="uid://cxwde1tllp7ir" path="res://scenes/panel-white-orange.tres" id="2_ps23s"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="2_ps23s"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_t0iw6"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="5_qgtho"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="6_7g1hw"]
