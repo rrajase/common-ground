@@ -2,17 +2,12 @@ extends Control
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
+@onready var layer_highlighter = $GridAnchor/GridScene/LayerHighlighter
 # Round label reference
 @onready var round_label: Label = $Background/RoundLabel
 # goal and ability reference
 @onready var goal_and_ability_panel: Panel = $Background/goal_and_ability_panel
 @onready var goal_and_ability: Label = $Background/goal_and_ability_panel/goal_and_ability
-
-# Exploration highlighting of lands
-@onready var local_farm_highlight = $GridAnchor/GridScene/localfarmhighlight
-@onready var aband_land_highlight = $GridAnchor/GridScene/abandlandhighlight
-@onready var bigag_highlight = $GridAnchor/GridScene/bigaghighlight
-@onready var town_highlight = $GridAnchor/GridScene/townhighlight
 
 # insufficient funds reference
 @onready var insufficient_funds: Label = $Background/insufficient_funds
@@ -66,7 +61,6 @@ var current_card_data: LandOptionCardData = null
 var proposal_phase_active: bool = false
 var tutorial: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
-
 
 # Card resources
 var card_resources: Array = [
@@ -704,27 +698,4 @@ func _goal_label(key: String) -> String:
 
 func _on_start():
 	$ObjectiveBox.visible = false
-
-# EXPLORATION
-
-
-# highlighting of land areas
-func _on_localfarmarea_mouse_entered() -> void:
-	local_farm_highlight.visible = true
-func _on_localfarmarea_mouse_exited() -> void:
-	local_farm_highlight.visible = false
-
-func _on_abandlandarea_mouse_entered() -> void:
-	aband_land_highlight.visible = true
-func _on_abandlandarea_mouse_exited() -> void:
-	aband_land_highlight.visible = false
-
-func _on_bigagarea_mouse_entered() -> void:
-	bigag_highlight.visible = true
-func _on_bigagarea_mouse_exited() -> void:
-	bigag_highlight.visible = false
-
-func _on_townarea_mouse_entered() -> void:
-	town_highlight.visible = true
-func _on_townarea_mouse_exited() -> void:
-	town_highlight.visible = false
+	layer_highlighter.set_hover_enabled(true)

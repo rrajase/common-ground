@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://bphl4vy1xmfh8"]
+
+[ext_resource type="Texture2D" uid="uid://dcjk6lfsrhnn1" path="res://assets/v1-pixel-art/nut_tree_crops.png" id="1_g6tvi"]
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_l7kfd"]
+
+[resource]
+script = ExtResource("1_l7kfd")
+name = "Big Ag & Co."
+description = "Owned by a large company that prioritizes profits, depletes groundwater, and pollutes the environment via pesticides"
+image = ExtResource("1_g6tvi")
+cropName = "nut trees"
+landSpecifics = "You must negotiate with the corporation to build here. You are more likely to succeed with more votes on your side."
+env = -1
+comm = -1
+econ = -1
+metadata/_custom_type_script = "uid://dw8hgvh1ea8i6"

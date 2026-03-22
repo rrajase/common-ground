@@ -1,78 +1,100 @@
-[gd_scene load_steps=24 format=4 uid="uid://b6w5osr7cnfl"]
+[gd_scene load_steps=30 format=4 uid="uid://b6w5osr7cnfl"]
 
 [ext_resource type="Script" uid="uid://dpkftdc4m3jpi" path="res://scripts/GridScene.gd" id="1_8dqsq"]
 [ext_resource type="Script" uid="uid://dvxbwc3rcphcb" path="res://scripts/GridManager.gd" id="1_vggu8"]
-[ext_resource type="Texture2D" uid="uid://d15xwlo5bhmba" path="res://assets/map/tiles/Background.png" id="3_1krah"]
+[ext_resource type="Texture2D" uid="uid://bg6oa7vgbccbm" path="res://assets/v1-pixel-art/border_townsville.png" id="3_1rl0x"]
 [ext_resource type="Texture2D" uid="uid://dps3t1no8l3ec" path="res://assets/map/tiles/LocalLand.png" id="4_1krah"]
-[ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="4_34q6k"]
 [ext_resource type="Texture2D" uid="uid://cprm7qr4g7vwg" path="res://assets/map/tiles/BigAgLand.png" id="5_ffk87"]
-[ext_resource type="Texture2D" uid="uid://bw1geukfjy6bh" path="res://assets/map/tiles/localland-river.png" id="5_ufa3s"]
 [ext_resource type="Texture2D" uid="uid://c3djlgd0qgiay" path="res://assets/map/tiles/AbandonedLand.png" id="6_ufa3s"]
+[ext_resource type="Texture2D" uid="uid://cbityapndavxy" path="res://assets/v1-pixel-art/border_nut_tree_crops.png" id="6_w1s3m"]
 [ext_resource type="Script" uid="uid://yeqx32vf12v4" path="res://scripts/CardDragController.gd" id="7_1krah"]
-[ext_resource type="Texture2D" uid="uid://07dftr72dank" path="res://assets/map/tiles/corpland-river.png" id="7_34q6k"]
+[ext_resource type="Texture2D" uid="uid://itc0srdgakhf" path="res://assets/v1-pixel-art/border_floodplain-restoration.png" id="7_ulm03"]
+[ext_resource type="Texture2D" uid="uid://cap8bc8omw62b" path="res://assets/v1-pixel-art/border_fruits_veggies_crops.png" id="9_b8t0e"]
+[ext_resource type="Texture2D" uid="uid://cn6stky3db2g8" path="res://assets/v1-pixel-art/border_land-dirt.png" id="11_ixdrp"]
+[ext_resource type="Script" uid="uid://bqysv12f1vp57" path="res://scripts/LayerHighlighter.gd" id="11_w1s3m"]
+[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="13_b8t0e"]
+[ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/tomorrow-bold24.tres" id="14_ixdrp"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ufa3s"]
-texture = ExtResource("3_1krah")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ulm03"]
+texture = ExtResource("3_1rl0x")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ixdrp"]
-texture = ExtResource("4_34q6k")
-texture_region_size = Vector2i(124, 124)
-0:0/0 = 0
 1:0/0 = 0
-1:1/0 = 0
 0:1/0 = 0
+1:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_34q6k"]
 tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_ufa3s")
-sources/2 = SubResource("TileSetAtlasSource_ixdrp")
+sources/1 = SubResource("TileSetAtlasSource_ulm03")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w1s3m"]
 texture = ExtResource("5_ffk87")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_ulm03"]
-tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_w1s3m")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ulm03"]
-texture = ExtResource("7_34q6k")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kdc4f"]
+texture = ExtResource("6_w1s3m")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
+[sub_resource type="TileSet" id="TileSet_ulm03"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_w1s3m")
+sources/1 = SubResource("TileSetAtlasSource_kdc4f")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_icxw8"]
+texture = ExtResource("7_ulm03")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_kdc4f"]
 tile_size = Vector2i(128, 128)
-sources/2 = SubResource("TileSetAtlasSource_ulm03")
+sources/0 = SubResource("TileSetAtlasSource_icxw8")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34q6k"]
 texture = ExtResource("4_1krah")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_1rl0x"]
-tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_34q6k")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rl0x"]
-texture = ExtResource("5_ufa3s")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pttqj"]
+texture = ExtResource("9_b8t0e")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
+[sub_resource type="TileSet" id="TileSet_1rl0x"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_34q6k")
+sources/2 = SubResource("TileSetAtlasSource_pttqj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mefwy"]
+texture = ExtResource("7_ulm03")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_w1s3m"]
 tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_1rl0x")
+sources/1 = SubResource("TileSetAtlasSource_mefwy")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b8t0e"]
 texture = ExtResource("6_ufa3s")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tkyil"]
+texture = ExtResource("11_ixdrp")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_ixdrp"]
 tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_b8t0e")
+sources/1 = SubResource("TileSetAtlasSource_tkyil")
 
 [node name="GridScene" type="Node2D"]
 script = ExtResource("1_8dqsq")
@@ -81,32 +103,32 @@ script = ExtResource("1_8dqsq")
 script = ExtResource("1_vggu8")
 
 [node name="BackgroundLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAAAAP//AgABAAAAAAAAAAAAAgABAAEAAAD//wAAAgAAAAEAAAD/////AgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD/////AQAAAAAAAAAAAP//AQABAAAAAAD//wAAAQAAAAEAAAAAAAAAAQABAAEAAAA=")
 tile_set = SubResource("TileSet_34q6k")
 metadata/land_type = 1
 
 [node name="CorpLandLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAD///7/AQAAAAAAAAD+//7/AQAAAAAAAAD9//7/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_ulm03")
 metadata/land_type = 2
 
 [node name="CorpLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAACAP3/AgAAAAAAAAACAP7/AgAAAAAAAAACAP//AgAAAAAAAAACAAAAAgAAAAAAAAABAP3/AgAAAAAAABABAP7/AgAAAAAAABABAP//AgAAAAAAABABAAAAAgAAAAAAABA=")
+tile_map_data = PackedByteArray("AAABAP3/AAAAAAAAAAABAP//AAAAAAAAAAACAP3/AAABAAAAAAACAP//AAABAAAAAAABAAAAAAAAAAEAAAABAP7/AAAAAAEAAAACAP7/AAABAAEAAAACAAAAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_kdc4f")
 metadata/land_type = 2
 
 [node name="LocalLandLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAIAAgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_1rl0x")
 metadata/land_type = 3
 
 [node name="LocalLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAABAAEAAAAAAAAAABABAAIAAAAAAAAAABA=")
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAACAAEAAQABAAAAAAABAAIAAQAAAAEAAAACAAIAAQABAAEAAAA=")
 tile_set = SubResource("TileSet_w1s3m")
 metadata/land_type = 3
 
 [node name="AbandonedLandLayer" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAD9////AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9////AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_ixdrp")
 metadata/land_type = 4
 
@@ -114,3 +136,76 @@ metadata/land_type = 4
 
 [node name="CardDragController" type="Node2D" parent="."]
 script = ExtResource("7_1krah")
+
+[node name="LayerHighlighter" type="Node2D" parent="." node_paths=PackedStringArray("grid_manager")]
+script = ExtResource("11_w1s3m")
+grid_manager = NodePath("../GridManager")
+
+[node name="CorpLandLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = -270.0
+offset_top = -413.0
+offset_right = 13.142853
+offset_bottom = -380.0
+theme = ExtResource("13_b8t0e")
+text = "Big Agriculture & Co"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="BackgroundLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = -88.0
+offset_top = -157.0
+offset_right = 88.28577
+offset_bottom = -124.0
+theme = ExtResource("13_b8t0e")
+text = "Townsville"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="AbandonedLandLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = -375.0
+offset_top = -157.0
+offset_right = -137.71437
+offset_bottom = -124.0
+theme = ExtResource("13_b8t0e")
+text = "Abandoned Land"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="LocalLandLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = -269.99997
+offset_top = 92.0
+offset_right = 14.285645
+offset_bottom = 132.0
+theme = ExtResource("13_b8t0e")
+text = "Local Farmer's Land"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="CorpLandRiverLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = 103.0
+offset_top = -413.0
+offset_right = 404.0
+offset_bottom = -380.0
+theme = ExtResource("13_b8t0e")
+text = "Corporate-owned River"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="LocalLandRiverLabel" type="Label" parent="LayerHighlighter"]
+visible = false
+offset_left = 122.0
+offset_top = 99.0
+offset_right = 389.0
+offset_bottom = 132.0
+theme = ExtResource("13_b8t0e")
+text = "Local-owned River"
+label_settings = ExtResource("14_ixdrp")
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)

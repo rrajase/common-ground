@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://014vh0mwkanl"]
+
+[ext_resource type="Texture2D" uid="uid://cwubqqovsyb8p" path="res://assets/v1-pixel-art/floodplain-restoration.png" id="1_hbj3m"]
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_jftiw"]
+
+[resource]
+script = ExtResource("1_jftiw")
+name = "Corporate River"
+description = "River owned by a large company that prioritizes profits, depletes groundwater, and pollutes the environment via pesticides"
+image = ExtResource("1_hbj3m")
+cropName = "river"
+landSpecifics = "You must negotiate with the corporation to build here. You are more likely to succeed with more votes on your side."
+env = -1
+comm = -1
+econ = -1
+metadata/_custom_type_script = "uid://dw8hgvh1ea8i6"

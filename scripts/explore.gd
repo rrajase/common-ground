@@ -1,51 +1,86 @@
 extends Node2D
 
 @onready var top_text: Label = $Background/textbox/top_text
-@onready var explore_card = $exploreCard
+@onready var layer_highlighter = $GridAnchor/GridScene/LayerHighlighter
+@onready var grid_scene = $GridAnchor/GridScene
 
-@onready var local_farm_highlight = $GridAnchor/Grid2/localfarmhighlight
-@onready var aband_land_highlight = $GridAnchor/Grid2/abandlandhighlight
-@onready var bigag_highlight = $GridAnchor/Grid2/bigaghighlight
-@onready var town_highlight = $GridAnchor/Grid2/townhighlight
-# Called when the node enters the scene tree for the first time.
+@onready var card_container = $CardContainer
+
+var grid_manager: GridManager     
+
+# LandTypeCardData resource for layers (assigned in inspector)
+@export var corp_land_data:      LandTypeCardData
+@export var corp_river_data:     LandTypeCardData
+@export var local_land_data:     LandTypeCardData
+@export var local_river_data:    LandTypeCardData
+@export var abandoned_land_data: LandTypeCardData
+
+const LAND_TYPE_CARD_SCENE = preload("res://scenes/LandTypeCard.tscn")
+
+var card_instance = null
+var layer_data_map = {}
+
+
 func _ready() -> void:
-	local_farm_highlight.visible = false
-	aband_land_highlight.visible = false
-	bigag_highlight.visible = false
-	town_highlight.visible = false
-	explore_card.visible = false
-	
 	top_text.text = "Explore your community and the land surrounding it!"
 	top_text.visible = true
+	layer_highlighter.set_hover_enabled(true)
+
+	grid_manager = grid_scene.get_node("GridManager")
 	
+	if not grid_manager:
+		push_error("Explore: grid_manager is not assigned.")
+		return
+
+	layer_data_map = {
+		"CorpLandLayer":      corp_land_data,
+		"CorpLandRiver":      corp_river_data,
+		"LocalLandLayer":     local_land_data,
+		"LocalLandRiver":     local_river_data,
+		"AbandonedLandLayer": abandoned_land_data,
+	}
+
+	card_instance = LAND_TYPE_CARD_SCENE.instantiate()
+	card_container.add_child(card_instance)
+	card_container.visible = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _input(event: InputEvent):
+	if not grid_manager:
+		return
 
-# highlighting of land areas
-func _on_localfarmarea_mouse_entered() -> void:
-	local_farm_highlight.visible = true
+	if not (event is InputEventMouseButton and event.pressed):
+		return
 
-func _on_localfarmarea_mouse_exited() -> void:
-	local_farm_highlight.visible = false
+	var mouse_pos = get_global_mouse_position()
+	var clicked_layer = get_clicked_layer(mouse_pos)
 
-func _on_abandlandarea_mouse_entered() -> void:
-	aband_land_highlight.visible = true
-
-func _on_abandlandarea_mouse_exited() -> void:
-	aband_land_highlight.visible = false
-
-func _on_bigagarea_mouse_entered() -> void:
-	bigag_highlight.visible = true
-
-func _on_bigagarea_mouse_exited() -> void:
-	bigag_highlight.visible = false
+	if clicked_layer:
+		open_popup(clicked_layer)
+	else:
+		close_popup()
 
 
-func _on_townarea_mouse_entered() -> void:
-	town_highlight.visible = true
+func get_clicked_layer(mouse_pos: Vector2) -> TileMapLayer:
+	for i in range(grid_manager.layers.size()):
+		var layer = grid_manager.layers[i]
+		var tile_pos = layer.local_to_map(layer.to_local(mouse_pos))
+		if layer.get_cell_source_id(tile_pos) != -1:
+			return layer
+	return null
 
-func _on_townarea_mouse_exited() -> void:
-	town_highlight.visible = false
+
+func open_popup(layer):
+	# townsville card is currently unimplemented
+	if layer.get_meta("land_type") == 1:
+		return
+	
+	var data = layer_data_map.get(layer.name, null)
+	if not data:
+		push_warning("Explore: no LandTypeCardData assigned for layer: " + layer.name)
+		return
+	card_instance.populate(data)
+	card_container.visible = true
+
+func close_popup():
+	card_container.visible = false

@@ -1,0 +1,421 @@
+[gd_scene load_steps=19 format=3 uid="uid://djo4jq7mlidut"]
+
+[ext_resource type="Script" uid="uid://dsrxjl23wokar" path="res://scripts/LandTypeCard.gd" id="1_xftc5"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_aawm3"]
+[ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="3_848um"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_nskol"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_b1xm0"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="6_3y0d2"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="7_v307f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
+bg_color = Color(1, 0.9137255, 0.6901961, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhetf"]
+line_spacing = -2.0
+font_size = 32
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu7dl"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_txbwd"]
+bg_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kftwl"]
+bg_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxmnk"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kulb5"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ipgx"]
+bg_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_se57r"]
+bg_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpfok"]
+bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vfhcv"]
+bg_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+draw_center = false
+border_width_right = 4
+border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+
+[node name="LandTypeCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xftc5")
+
+[node name="cardBase" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="landName" type="Label" parent="cardBase"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 308.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("2_aawm3")
+theme_override_font_sizes/font_size = 32
+text = "Stormwater Basin"
+label_settings = SubResource("LabelSettings_uhetf")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="pictureFrame" type="Panel" parent="cardBase"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 71.0
+offset_right = 229.0
+offset_bottom = 213.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="picture" type="TextureRect" parent="cardBase/pictureFrame"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.5
+offset_top = -66.0
+offset_right = 64.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_848um")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="metricsContainer" type="GridContainer" parent="cardBase"]
+texture_filter = 1
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 0
+offset_left = 15.0
+offset_top = 232.0
+offset_right = 307.0
+offset_bottom = 282.0
+theme_override_constants/h_separation = 4
+columns = 4
+
+[node name="envBox" type="Panel" parent="cardBase/metricsContainer"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_txbwd")
+
+[node name="Label" type="Label" parent="cardBase/metricsContainer/envBox"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="cardBase/metricsContainer/envBox"]
+custom_minimum_size = Vector2(25, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 36.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kftwl")
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/metricsContainer/envBox/Panel"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.5
+offset_top = -12.0
+offset_right = 12.5
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_nskol")
+
+[node name="commBox" type="Panel" parent="cardBase/metricsContainer"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fxmnk")
+
+[node name="Label" type="Label" parent="cardBase/metricsContainer/commBox"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="cardBase/metricsContainer/commBox"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 36.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kulb5")
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/metricsContainer/commBox/Panel"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -11.0
+offset_right = 11.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_b1xm0")
+
+[node name="econBox" type="Panel" parent="cardBase/metricsContainer"]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ipgx")
+
+[node name="Label" type="Label" parent="cardBase/metricsContainer/econBox"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="cardBase/metricsContainer/econBox"]
+custom_minimum_size = Vector2(36, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 36.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_se57r")
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/metricsContainer/econBox/Panel"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_3y0d2")
+
+[node name="landBox" type="Panel" parent="cardBase/metricsContainer"]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cpfok")
+
+[node name="Label" type="Label" parent="cardBase/metricsContainer/landBox"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="cardBase/metricsContainer/landBox"]
+custom_minimum_size = Vector2(36, 50)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 36.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vfhcv")
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/metricsContainer/landBox/Panel"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_v307f")
+
+[node name="desc" type="Label" parent="cardBase"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 29.0
+offset_top = 293.0
+offset_right = 296.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("2_aawm3")
+theme_override_font_sizes/font_size = 19
+text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="landSpecifics" type="Label" parent="cardBase"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 29.0
+offset_top = 381.0
+offset_right = 296.0
+offset_bottom = 482.0
+theme_override_colors/font_color = Color(0.8746796, 0.102089755, 0.09744582, 1)
+theme_override_constants/line_spacing = -3
+theme_override_fonts/font = ExtResource("2_aawm3")
+theme_override_font_sizes/font_size = 19
+text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LinkButton" type="LinkButton" parent="cardBase"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -40.0
+offset_right = -17.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_colors/font_focus_color = Color(0.71455014, 0.065981984, 0.0654118, 1)
+theme_override_colors/font_pressed_color = Color(0.9907498, 0.37745833, 0.32132712, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.06666667, 0.06666667, 1)
+text = "read more"
+
+[node name="PerRound" type="Label" parent="cardBase"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 199.0
+offset_right = 307.0
+offset_bottom = 241.0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_font_sizes/font_size = 26
+text = "Per round effects of:"
+horizontal_alignment = 1
+
+[node name="cropName" type="Label" parent="cardBase"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 50.0
+offset_right = 314.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_font_sizes/font_size = 22
+text = "Nut Trees"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="cardBase/LinkButton" to="." method="_on_link_button_pressed"]

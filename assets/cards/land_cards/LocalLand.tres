@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://cbjiutek5cxtr"]
+
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_dcsjr"]
+[ext_resource type="Texture2D" uid="uid://dysmnpgfupyst" path="res://assets/v1-pixel-art/fruits_veggies_crops.png" id="1_o77ph"]
+
+[resource]
+script = ExtResource("1_dcsjr")
+name = "Local Farmer's Land"
+description = "Crops grown by the local farmer. Uses some excess water and polluting pesticides, but provides healthy food for the community."
+image = ExtResource("1_o77ph")
+cropName = "fruits & vegetables"
+landSpecifics = "You must get the local farmer's vote to build on here."
+env = -1
+comm = 1
+econ = 1
+land_value = 1
+metadata/_custom_type_script = "uid://dw8hgvh1ea8i6"
