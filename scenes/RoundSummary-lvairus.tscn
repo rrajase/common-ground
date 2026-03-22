@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="4_pcm3k"]
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_1tsbx"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="5_7ix8n"]
+[ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="5_vj077"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_7lni4"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="6_swrsr"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="7_1tsbx"]
@@ -15,29 +16,13 @@
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="8_td4lu"]
 [ext_resource type="PackedScene" uid="uid://bxpn1s5i61wb0" path="res://scenes/Grid2.tscn" id="9_7ix8n"]
 [ext_resource type="Texture2D" uid="uid://ogm2uf2og00w" path="res://assets/v1-pixel-art/icon-fund.png" id="9_vj077"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="13_refxv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_td4lu"]
-font = ExtResource("7_1tsbx")
-font_size = 32
-font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj077"]
 bg_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0q8hr"]
-bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_refxv"]
 bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
@@ -138,6 +123,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="WinnerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
@@ -158,27 +144,27 @@ layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(300, 70)
+[node name="ProjectButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme = ExtResource("3_0hfkl")
 toggle_mode = true
 text = "Project"
 
-[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(300, 70)
+[node name="WeatherButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme = ExtResource("3_0hfkl")
 text = "Weather"
 
-[node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(300, 70)
+[node name="LandButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 theme = ExtResource("3_0hfkl")
 text = "Unrepurposed"
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(1000, 50)
+custom_minimum_size = Vector2(1100, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_pcm3k")
@@ -196,19 +182,23 @@ theme_override_constants/margin_right = 20
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Panel/MarginContainer"]
 layout_mode = 2
 text = "You built a Water Treatment Facility on Big Ag & Co. land."
-label_settings = SubResource("LabelSettings_td4lu")
+label_settings = ExtResource("5_vj077")
 horizontal_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HboxInfo" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 360)
 layout_mode = 2
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="Control" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(400, 400)
+[node name="GridAnchor" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+custom_minimum_size = Vector2(320, 320)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_vj077")
 
-[node name="Grid2" parent="MarginContainer/VBoxContainer/HBoxContainer2/Control" instance=ExtResource("9_7ix8n")]
+[node name="Grid2" parent="MarginContainer/VBoxContainer/HboxInfo/GridAnchor" instance=ExtResource("9_7ix8n")]
 custom_minimum_size = Vector2(769, 768)
 layout_mode = 1
 anchors_preset = 8
@@ -216,58 +206,63 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -191.0
-offset_top = -190.0
-offset_right = 578.0
-offset_bottom = 578.0
+offset_left = -153.0
+offset_top = -153.0
+offset_right = 616.0
+offset_bottom = 615.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.4, 0.4)
 
-[node name="Project" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="StoryPanel" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+custom_minimum_size = Vector2(450, 320)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme = ExtResource("4_pcm3k")
 
-[node name="StoryPanel" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project"]
-custom_minimum_size = Vector2(400, 250)
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_0q8hr")
-
-[node name="Story" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/StoryPanel"]
+[node name="Margin" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.091000006
-anchor_top = 0.1
-anchor_right = 0.091000006
-anchor_bottom = 0.1
-offset_left = -9.397007
-offset_top = -8.600002
-offset_right = 304.603
-offset_bottom = 302.4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Story" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("7_1tsbx")
 theme_override_font_sizes/font_size = 26
-text = "Filler text"
+text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water. The facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
 autowrap_mode = 3
 autowrap_trim_flags = 0
 
-[node name="effects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project"]
+[node name="effects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
 layout_mode = 2
+size_flags_vertical = 10
 
-[node name="metricsBoxes" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects"]
+[node name="metricsBoxes" type="GridContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects"]
 texture_filter = 1
 custom_minimum_size = Vector2(170, 30)
 layout_mode = 2
-columns = 4
+columns = 5
 
-[node name="commBox" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes"]
+[node name="commBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_refxv")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/commBox"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/commBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -279,11 +274,11 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/commBox/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/commBox/MarginContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/commBox/MarginContainer/HBoxContainer"]
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/commBox/MarginContainer/HBoxContainer"]
 modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(25, 25)
@@ -293,7 +288,7 @@ size_flags_vertical = 4
 texture = ExtResource("5_1tsbx")
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/commBox/MarginContainer/HBoxContainer"]
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/commBox/MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
@@ -302,14 +297,14 @@ text = "12"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="envBox" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes"]
+[node name="envBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_px5ox")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/envBox"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/envBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -321,10 +316,10 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/envBox/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/envBox/MarginContainer"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/envBox/MarginContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/envBox/MarginContainer/HBoxContainer"]
 modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(25, 25)
@@ -334,7 +329,7 @@ size_flags_vertical = 4
 texture = ExtResource("6_swrsr")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/envBox/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/envBox/MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
@@ -343,14 +338,14 @@ text = "15"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="econBox" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes"]
+[node name="econBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_0vht8")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/econBox"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/econBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -362,11 +357,11 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/econBox/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/econBox/MarginContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/econBox/MarginContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/econBox/MarginContainer/HBoxContainer"]
 modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(25, 25)
@@ -376,7 +371,7 @@ size_flags_vertical = 4
 texture = ExtResource("7_pcm3k")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/econBox/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/econBox/MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
@@ -385,14 +380,14 @@ text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="landBox" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes"]
+[node name="landBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes"]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_ae2b1")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/landBox"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/landBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -405,11 +400,11 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/landBox/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/landBox/MarginContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/landBox/MarginContainer/HBoxContainer"]
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/landBox/MarginContainer/HBoxContainer"]
 modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
 texture_filter = 1
 custom_minimum_size = Vector2(25, 25)
@@ -419,7 +414,7 @@ size_flags_vertical = 4
 texture = ExtResource("8_td4lu")
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/metricsBoxes/landBox/MarginContainer/HBoxContainer"]
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/landBox/MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
@@ -428,14 +423,38 @@ text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="fundBox" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/HBoxContainer"]
+modulate = Color(0.6392157, 0.25490198, 0.19607843, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_vj077")
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/metricsBoxes/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6392157, 0.25490198, 0.19607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "-12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="fundBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects"]
+visible = false
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_0hv86")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/fundBox"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/effects/fundBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -447,31 +466,33 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/fundBox/MarginContainer"]
+[node name="StoryAndEffects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo"]
+visible = false
 layout_mode = 2
-alignment = 1
+theme_override_constants/separation = 20
 
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/fundBox/MarginContainer/HBoxContainer"]
-modulate = Color(0.6392157, 0.25490198, 0.19607843, 1)
-texture_filter = 1
-custom_minimum_size = Vector2(25, 25)
+[node name="MetricBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+custom_minimum_size = Vector2(300, 350)
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("9_vj077")
-stretch_mode = 5
+theme = ExtResource("4_pcm3k")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/Project/effects/fundBox/MarginContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/MetricBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MetricsTable" parent="MarginContainer/VBoxContainer/HboxInfo/MetricBox/MarginContainer" instance=ExtResource("13_refxv")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.6392157, 0.25490198, 0.19607843, 1)
-theme_override_font_sizes/font_size = 24
-text = "12"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Next" type="Button" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(250, 80)
+custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 10
