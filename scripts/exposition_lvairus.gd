@@ -2,7 +2,7 @@ extends Control
 
 
 var text_page = 1
-@onready var story_panel = $textbox/MarginContainer/text
+@onready var story_panel = $textbox/MarginContainer/VBoxContainer/text
 
 
 func _ready() -> void:

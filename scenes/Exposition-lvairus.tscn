@@ -1,9 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://b6nccmdnccagf"]
+[gd_scene load_steps=10 format=3 uid="uid://b6nccmdnccagf"]
 
 [ext_resource type="Script" uid="uid://bjvtfls3wibp8" path="res://scripts/exposition_lvairus.gd" id="1_ps23s"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="2_ps23s"]
+[ext_resource type="Texture2D" uid="uid://dd1tolvvx3y7m" path="res://assets/v1-pixel-art/icon-arrow.png" id="4_b20op"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_t0iw6"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="5_3odn7"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="5_qgtho"]
+[ext_resource type="LabelSettings" path="res://assets/themes/grotesque48.tres" id="6_3odn7"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="6_7g1hw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
@@ -34,10 +37,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -512.0
+offset_left = -500.0
 offset_top = -225.0
-offset_right = 512.0
-offset_bottom = 225.0
+offset_right = 450.0
+offset_bottom = 235.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_ps23s")
@@ -54,17 +57,86 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
-[node name="text" type="RichTextLabel" parent="textbox/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="textbox/MarginContainer"]
 layout_mode = 2
+
+[node name="text" type="RichTextLabel" parent="textbox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("5_qgtho")
-theme_override_font_sizes/normal_font_size = 40
-theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 36
 bbcode_enabled = true
 text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.
 
 However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
 autowrap_mode = 2
 autowrap_trim_flags = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="textbox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 1
+
+[node name="BackButton" type="Button" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 2
+theme = ExtResource("5_3odn7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer/BackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="TextureRect" type="TextureRect" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer/BackButton/MarginContainer"]
+modulate = Color(0.8745098, 0.34117648, 0.09019608, 1)
+layout_mode = 2
+texture = ExtResource("4_b20op")
+stretch_mode = 5
+flip_h = true
+
+[node name="Label" type="Label" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "x/4"
+label_settings = ExtResource("6_3odn7")
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("5_3odn7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer/NextButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="TextureRect" type="TextureRect" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer/NextButton/MarginContainer"]
+modulate = Color(0.8745098, 0.34117648, 0.09019608, 1)
+layout_mode = 2
+texture = ExtResource("4_b20op")
+stretch_mode = 5
 
 [node name="Next" type="Button" parent="."]
 custom_minimum_size = Vector2(300, 80)

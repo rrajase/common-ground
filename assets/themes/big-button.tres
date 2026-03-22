@@ -34,7 +34,7 @@ shadow_offset = Vector2(0, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wke1g"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
+bg_color = Color(1, 0.8781667, 0.57, 1)
 border_width_left = 6
 border_width_top = 6
 border_width_right = 6
