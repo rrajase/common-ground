@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dpmdew4edju3s"]
+
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="1_j4jx0"]
+
+[resource]
+font = ExtResource("1_j4jx0")
+font_size = 48
+font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
