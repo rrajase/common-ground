@@ -313,6 +313,7 @@ text = "4 + 4 = 8"
 horizontal_alignment = 1
 
 [node name="Speech" type="TextureRect" parent="."]
+visible = false
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 1000.0
