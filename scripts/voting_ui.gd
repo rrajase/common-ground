@@ -329,7 +329,7 @@ func _on_ability_toggled(_toggled: bool) -> void:
 	for btn_name in button_display_keys:
 		if button_display_keys[btn_name] == selected:
 			card_data = button_card_data[btn_name]
-			display_key = btn_name
+			display_key = button_display_keys[btn_name]
 			break
 	if card_data:
 		var preview_data = _get_ability_modified_card(card_data, display_key)

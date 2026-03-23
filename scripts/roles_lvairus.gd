@@ -252,7 +252,7 @@ const all_player_text = {
 	"econ": {
 		"story": "After graduating with your business degree many years ago, you couldn’t help but feel unease about the lack of focus on sustainability in your courses. Through Townsville’s struggling economy, we can see firsthand how unsustainable practices harm their business model. You firmly believe you can increase the quality of life for the residents by introducing new business and keeping things green.",
 		"goal": "Goal: Get the economy metric to 150",
-		"ability": "Ability: Once per game, you can half the cost of a project",
+		"ability": "Ability: Once per game, you can halve the cost of a project",
 	},
 	"farm": {
 		"story": "You and your family have been here for generations now, and have quite the impressive farm to show for it if you do say so yourself. However, it has been getting a bit harder to get by as Big Ag & Co. encroaches more and more on your land and resources. You would love to see a change for the better, and there need to be people who know what it actually means to run a business making these changes.",
