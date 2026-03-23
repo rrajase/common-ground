@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bs0n1487v272h"]
+[gd_scene load_steps=10 format=3 uid="uid://bs0n1487v272h"]
 
+[ext_resource type="Script" uid="uid://xy5qwx1u0xfi" path="res://scripts/how_to_lvairus.gd" id="1_ale6a"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="2_jm2ck"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_hc0el"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_wfsap"]
+[ext_resource type="ButtonGroup" uid="uid://bg4opautllddu" path="res://assets/HowTo-ButtonGroup.tres" id="4_bqvux"]
 [ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="4_hc0el"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="5_hc0el"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="6_k70ib"]
@@ -16,6 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ale6a")
 
 [node name="Background" type="Panel" parent="."]
 layout_mode = 1
@@ -41,62 +45,81 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Tabs" type="VBoxContainer" parent="Display"]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 2
 
 [node name="Obj" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Objective"
 
 [node name="Setup" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Setup"
 
 [node name="Start" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Start
 "
 
 [node name="DisVote" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Voting
 "
 
 [node name="Build" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Building
 "
 
 [node name="Event" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource("6_k70ib")
+theme = ExtResource("2_jm2ck")
 theme_override_fonts/font = ExtResource("3_wfsap")
 theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_bqvux")
 text = "Event"
 
 [node name="Board" type="Button" parent="Display/Tabs"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 2
 theme = ExtResource("6_k70ib")
@@ -110,7 +133,7 @@ custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 
 [node name="InfoPanel" type="Panel" parent="Display"]
-custom_minimum_size = Vector2(800, 300)
+custom_minimum_size = Vector2(800, 500)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -123,10 +146,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Display/InfoPanel/Margin"]
 layout_mode = 2
@@ -155,7 +178,7 @@ label_settings = ExtResource("5_hc0el")
 autowrap_mode = 3
 
 [node name="Menu" type="Button" parent="."]
-custom_minimum_size = Vector2(400, 80)
+custom_minimum_size = Vector2(500, 90)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
