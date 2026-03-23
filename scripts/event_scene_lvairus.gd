@@ -47,14 +47,14 @@ var protection_count: int = 0
 
 @onready var loading_box: Control      = $Background/Content/LoadingBox
 @onready var chosen_box: Control       = $Background/Content/ChosenBox
-@onready var effects_box: Control      = $Background/Content/EffectsBox
+@onready var effects_box: Control      = $"Background/Content/EffectsBox-lvairus"
 @onready var start_box: Control        = $Background/Content/StartBox
 
 @onready var loading_label: Label      = $Background/Content/LoadingBox/VBox/LoadingLabel
 @onready var shuffle_label: Label      = $Background/Content/LoadingBox/VBox/ShuffleLabel
 @onready var event_name_label: Label   = $Background/Content/ChosenBox/VBox/EventCardPanel/EventNameLabel
 @onready var chosen_desc: Label        = $Background/Content/ChosenBox/VBox/EventCardPanel/ChosenDesc
-@onready var protection_label: Label   = $Background/Content/EffectsBox/VBox/Protection/ProtectionLabel
+@onready var protection_label: Label   = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/Protection/ProtectionLabel"
 
 @onready var start_button: Button      = $Background/Content/StartBox/StartButton
 @onready var chosen_next_btn: Button   = $Background/Content/ChosenBox/VBox/NextButton
