@@ -15,7 +15,7 @@
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
-[ext_resource type="Theme" uid="uid://ccynrswtkyosd" path="res://scenes/panel-white-orange.tres" id="20_fk3qu"]
+[ext_resource type="Theme" uid="uid://ccynrswtkyosd" path="res://assets/themes/panel-white-orange.tres" id="20_fk3qu"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="21_fk3qu"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
@@ -249,6 +249,7 @@ theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 scroll_active = false
 autowrap_mode = 2
+visible_characters_behavior = 1
 
 [node name="next_button" type="Button" parent="Background/textbox"]
 layout_mode = 1

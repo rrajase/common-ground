@@ -73,6 +73,7 @@ text = "[color=black]You currently live in [color=brown]Townsville[/color], a sm
 However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led to unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
 autowrap_mode = 2
 autowrap_trim_flags = 0
+visible_characters_behavior = 1
 
 [node name="Next" type="Button" parent="."]
 custom_minimum_size = Vector2(300, 80)

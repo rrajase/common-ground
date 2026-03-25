@@ -90,6 +90,7 @@ theme_override_fonts/font = ExtResource("3_7rb87")
 theme_override_font_sizes/font_size = 36
 text = "You've decided to build on land owned by Big Ag & Co. This requires successfully negotiating with them! You negotiate by rolling dice. Your total will be the dice roll plus number of votes the proposal has. You need a total of 8 or more to successfully build!"
 autowrap_mode = 2
+visible_characters_behavior = 1
 
 [node name="AdditionText" type="Label" parent="GameTextPanel"]
 visible = false
@@ -108,6 +109,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
 theme_override_font_sizes/font_size = 60
 text = "4 + 4 = 8"
+visible_characters_behavior = 1
 
 [node name="RollButton" type="Button" parent="."]
 custom_minimum_size = Vector2(250, 80)
