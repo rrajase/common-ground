@@ -127,7 +127,8 @@ func _ready() -> void:
 	# Hide Tutorial
 	$Tut01.visible = false
 	$Tut02.visible = false
-	$Tut03.visible = true
+	$Tut03.visible = false
+	$Background/Tut04.visible = false
 
 func populate_mini_cardbox() -> void:
 	# populate cardbox with all projects
@@ -302,8 +303,6 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 
 func _on_extended_card_pressed(card_index: int) -> void:	
 	var round_mgr = get_node("../RoundManager")
-	if round_mgr.round_number == 1 and round_mgr.current_player_index == 0:
-		tutorial = true # show tutorial at beginning of game
 	
 	if not proposal_phase_active or active_proposal:
 		return
@@ -392,6 +391,11 @@ func _on_mini_card_pressed(card_index: int) -> void:
 
 
 func _on_finalize_pressed() -> void:
+	$Background/Tut04.visible = false
+	if tutorial:
+		$Tut05.visible = true
+		tutorial = false
+	
 	if discussion_active:
 		discussion_ui.on_finalize_pressed()
 		return
@@ -427,6 +431,11 @@ func _on_finalize_pressed() -> void:
 
 
 func _on_cancel_pressed() -> void:
+	$Background/Tut04.visible = false
+	if tutorial:
+		$Tut05.visible = true
+		tutorial = false
+	
 	if discussion_active:
 		discussion_ui.on_cancel_pressed()
 		return
@@ -613,7 +622,6 @@ func toggle_cardbox() -> void:
 # hide normal cardbox and show extended carbox display
 func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
-	tutorial = false
 	$Tut01.visible = false
 	
 	# only allow extending cardbox when minicardbox is shown
@@ -674,6 +682,11 @@ func cardbox_extended_to_closed() -> void:
 	cardbox_shown = false
 	
 func _on_position_changed(land_type: int) -> void:
+	$Tut03.visible = false
+	if tutorial:
+		$Background/Tut04.visible = true
+		$Background/goal_and_ability_panel.visible = false
+	
 	# reset tween
 	if text_reader:
 		text_reader.kill()
@@ -751,3 +764,12 @@ func _on_next7_pressed() -> void:
 	$Tut02.visible = false
 	$GridAnchor.visible = true
 	$Tut03.visible = true
+
+
+func _on_close_pressed() -> void:
+	$Exposition.visible = false
+
+
+func _on_help_button_pressed() -> void:
+	$Exposition.visible = true
+	$Tut05.visible = false

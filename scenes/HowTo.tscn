@@ -1,10 +1,10 @@
 [gd_scene load_steps=10 format=3 uid="uid://bvbp5vw53yown"]
 
 [ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/how_to.gd" id="1_dyln5"]
-[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/orange-label.tres" id="2_7yvnd"]
+[ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="2_7yvnd"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_dknyy"]
-[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
-[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/button.tres" id="5_0ptfp"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="4_7yvnd"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="5_0ptfp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
