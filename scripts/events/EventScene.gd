@@ -1,6 +1,7 @@
 extends Control
 
 const DATA_PATH := "res://assets/cards/event_cards/data/"
+const CARD_DATA_PATH := "res://assets/cards/option_cards/data/"
 
 # -------------------------------------------------------------------
 # METRIC DEFINITIONS (matches ProjectCard / LandOptionCard style)
@@ -29,9 +30,19 @@ const METRIC_DEFS := [
 	  "icon_tex": "res://assets/v1-pixel-art/icon-fund.png" },
 ]
 
-const METRIC_BG_INACTIVE     := Color(0.93, 0.93, 0.93)
-const METRIC_BORDER_INACTIVE := Color(0.78, 0.78, 0.78)
-const METRIC_TEXT_INACTIVE   := Color(0.60, 0.60, 0.60)
+# -------------------------------------------------------------------
+# VISUAL CONSTANTS
+# -------------------------------------------------------------------
+
+const HEADER_COLOR_ACTIVE   := Color("#DF5718")
+const HEADER_COLOR_INACTIVE := Color(0.4, 0.4, 0.4, 1)
+
+# Event icon textures for the EffectsBox-lvairus display
+const EVENT_ICON_PATHS := [
+	"res://assets/v1-pixel-art/event-drought.png",   # icon_index 0
+	"res://assets/v1-pixel-art/event-flood.png",      # icon_index 1
+	"res://assets/v1-pixel-art/event-heatwave.png",   # icon_index 2
+]
 
 # -------------------------------------------------------------------
 # DATA
@@ -47,93 +58,48 @@ var protection_count: int = 0
 
 @onready var loading_box: Control      = $Background/Content/LoadingBox
 @onready var chosen_box: Control       = $Background/Content/ChosenBox
-@onready var effects_box: Control      = $Background/Content/EffectsBox
+@onready var effects_box: Control      = $"Background/Content/EffectsBox-lvairus"
+@onready var effects_box_old: Control  = $Background/Content/EffectsBox
 @onready var start_box: Control        = $Background/Content/StartBox
 
 @onready var loading_label: Label      = $Background/Content/LoadingBox/VBox/LoadingLabel
 @onready var shuffle_label: Label      = $Background/Content/LoadingBox/VBox/ShuffleLabel
 @onready var event_name_label: Label   = $Background/Content/ChosenBox/VBox/EventCardPanel/EventNameLabel
 @onready var chosen_desc: Label        = $Background/Content/ChosenBox/VBox/EventCardPanel/ChosenDesc
-@onready var protection_label: Label   = $Background/Content/EffectsBox/VBox/Protection/ProtectionLabel
+
+# EffectsBox-lvairus nodes
+@onready var protection_label: Label   = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/Protection/ProtectionLabel"
+@onready var event_icon_texture: TextureRect = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/EventAndCards/Icon0Texture"
 
 @onready var start_button: Button      = $Background/Content/StartBox/StartButton
 @onready var chosen_next_btn: Button   = $Background/Content/ChosenBox/VBox/NextButton
-@onready var effects_next_btn: Button  = $Background/Content/EffectsBox/VBox/NextButton
-
-@onready var effects_row: HBoxContainer = $Background/Content/EffectsBox/VBox/EffectsRow
-@onready var panel0: Panel             = $Background/Content/EffectsBox/VBox/EffectsRow/Panel0
-@onready var panel1: Panel             = $Background/Content/EffectsBox/VBox/EffectsRow/Panel1
-@onready var panel2: Panel             = $Background/Content/EffectsBox/VBox/EffectsRow/Panel2
-
-# Header labels for effect panels
-@onready var header0: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header0
-@onready var header1: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header1
-@onready var header2: Label = $Background/Content/EffectsBox/VBox/HeadersRow/Header2
 
 @onready var main_timer: Timer         = $MainTimer
 @onready var shuffle_timer: Timer      = $ShuffleTimer
 
-# Icon row (bottom)
-@onready var icons_row: HBoxContainer = $Background/Content/IconsRow
-@onready var icon_panels: Array = [
-	$Background/Content/IconsRow/Icon0,
-	$Background/Content/IconsRow/Icon1,
-	$Background/Content/IconsRow/Icon2,
-]
-
+# Icon rows
+@onready var icons_row_old: HBoxContainer = $Background/Content/IconsRow
+@onready var icons_row: HBoxContainer = $Background/Content/IconsRowNew
 @onready var icon_textures: Array = [
-	$Background/Content/IconsRow/Icon0/Icon0Texture,
-	$Background/Content/IconsRow/Icon1/Icon1Texture,
-	$Background/Content/IconsRow/Icon2/Icon2Texture,
+	$Background/Content/IconsRowNew/TextureRect,
+	$Background/Content/IconsRowNew/TextureRect2,
+	$Background/Content/IconsRowNew/TextureRect3,
 ]
 
-# -------------------------------------------------------------------
-# VISUAL CONSTANTS
-# -------------------------------------------------------------------
-
-const ICON_GRAY      := Color(0.75, 0.75, 0.75, 1.0)  # lighter gray for inactive icons
-const ICON_NORMAL    := Color(1, 1, 1, 1)
-
-const ICON_RING_COLORS := [
-	Color("#8C4020"),  # drought
-	Color("#3FB9FF"),  # flood
-	Color("#E77A3A"),  # heatwave
-]
-
-# Light tint fills for selected icon circles (colored fill + glow)
-const ICON_RING_FILLS := [
-	Color(0.55, 0.25, 0.12, 0.25),  # drought — warm brown tint
-	Color(0.25, 0.72, 1.0, 0.25),   # flood — soft blue tint
-	Color(0.91, 0.48, 0.23, 0.25),  # heatwave — soft orange tint
-]
-
-const ICON_RING_BG_DEFAULT    := Color(0.96, 0.93, 0.87, 1.0)
-const ICON_RING_BORDER_DEFAULT := Color(0.82, 0.76, 0.66, 1.0)
-
-const PANEL_BG_ACTIVE      := Color("#FFF3C4")  # yellow
-const PANEL_BG_INACTIVE    := Color("#E6E6E6")  # gray
-const PANEL_BORDER_ACTIVE  := Color("#DF5718")  # orange
-const PANEL_BORDER_INACTIVE:= Color("#BEBEBE")
-
-const PANEL_BORDER_WIDTH_ACTIVE   := 6
-const PANEL_BORDER_WIDTH_INACTIVE := 3
-
-const HEADER_COLOR_ACTIVE   := Color("#DF5718")  # orange
-const HEADER_COLOR_INACTIVE := Color(0.4, 0.4, 0.4, 1)  # gray
-
-const TEXT_ACTIVE   := Color(0.15, 0.15, 0.15)
-const TEXT_INACTIVE := Color(0.65, 0.65, 0.65)
-
-const ICON_FULL  := Color(1, 1, 1, 1)
-const ICON_FADED := Color(1, 1, 1, 0.55)
+# Protection card nodes in EffectsBox-lvairus
+@onready var prot_card_1: Control = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/EventAndCards/Control/HBoxContainer/ProjectCard"
+@onready var prot_card_2: Control = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/EventAndCards/Control/HBoxContainer/ProjectCard2"
 
 # -------------------------------------------------------------------
-# EFFECT PANEL STRUCTURE
-# panel_items[i] = Array of { "icon", "label", "panel_container", "stylebox", "def" }
+# LVAIRUS EFFECTS: prot column nodes and cached value labels
 # -------------------------------------------------------------------
 
-var effect_panels: Array = []
-var panel_items: Array = []
+# prot_columns[i] = VBoxContainer node for prot0/1/2
+var prot_columns: Array = []
+# prot_header_labels[i] = Label (the header "0 protections" etc.)
+var prot_header_labels: Array = []
+# prot_metric_labels[i] = Array of 5 Labels in order: [env, econ, comm, lv, fund]
+var prot_metric_labels: Array = []
 
 # -------------------------------------------------------------------
 # READY
@@ -143,18 +109,47 @@ func _ready() -> void:
 	randomize()
 	_load_events()
 
-	# Cache effect panels
-	effect_panels = [panel0, panel1, panel2]
+	# Hide old UI elements permanently
+	effects_box_old.visible = false
+	icons_row_old.visible = false
 
-	# For each panel, build color-coded metric UI programmatically
-	for panel in effect_panels:
-		var stats_node: GridContainer = panel.get_node("Stats")
-		panel_items.append(_build_panel_metrics(stats_node))
+	# Cache lvairus prot column references
+	var metric_effects: HBoxContainer = $"Background/Content/EffectsBox-lvairus/MarginContainer/VBoxContainer/MetricEffects"
+	for prot_name in ["prot0", "prot1", "prot2"]:
+		var col: VBoxContainer = metric_effects.get_node(prot_name)
+		prot_columns.append(col)
+		prot_header_labels.append(col.get_node("Label"))
+		prot_metric_labels.append(_cache_prot_labels(col))
 
-	# Set up bottom icons array colors
+	# Set up bottom icon colors
 	_reset_icons()
-
 	_show_start_state()
+
+# -------------------------------------------------------------------
+# CACHE METRIC VALUE LABELS FROM A PROT COLUMN
+# Returns Array of 5 Labels in order: [env, econ, comm, lv, fund]
+# -------------------------------------------------------------------
+
+func _cache_prot_labels(col: VBoxContainer) -> Array:
+	var metrics_grid: GridContainer = col.get_node("metricsBoxes")
+	var fund_box: Panel = col.get_node("fundBox")
+
+	# Scene order in metricsBoxes: commBox(idx 2), envBox(idx 0), econBox(idx 1), landBox(idx 3)
+	# We need to map to effects array order: env=0, econ=1, comm=2, lv=3, fund=4
+	var comm_label: Label = _get_value_label(metrics_grid.get_node("commBox"))
+	var env_label: Label  = _get_value_label(metrics_grid.get_node("envBox"))
+	var econ_label: Label = _get_value_label(metrics_grid.get_node("econBox"))
+	var land_label: Label = _get_value_label(metrics_grid.get_node("landBox"))
+	var fund_label: Label = _get_value_label(fund_box)
+
+	# Return in effects array order: [env, econ, comm, lv, fund]
+	return [env_label, econ_label, comm_label, land_label, fund_label]
+
+func _get_value_label(box: Panel) -> Label:
+	# Each box has MarginContainer/HBoxContainer/<last Label child>
+	var hbox: HBoxContainer = box.get_node("MarginContainer/HBoxContainer")
+	# The value label is the last child (Label or Label2)
+	return hbox.get_child(hbox.get_child_count() - 1) as Label
 
 # -------------------------------------------------------------------
 # LOAD EVENT DATA
@@ -171,143 +166,30 @@ func _load_events() -> void:
 	dir.list_dir_begin()
 	var file_name := dir.get_next()
 	while file_name != "":
-		if file_name.ends_with(".tres"):
-			var resource := load(DATA_PATH + file_name)
+		if file_name.ends_with(".tres") or file_name.ends_with(".tres.remap"):
+			var load_path: String = file_name.replace(".remap", "")
+			var resource := load(DATA_PATH + load_path)
 			if resource != null:
 				all_events.append(resource)
 		file_name = dir.get_next()
 	dir.list_dir_end()
 
 # -------------------------------------------------------------------
-# BUILD METRIC UI
-# -------------------------------------------------------------------
-
-func _build_panel_metrics(stats_grid: GridContainer) -> Array:
-	var atlas = load("res://assets/sprout-lands-ui/All Icons.png")
-	var fund_tex = load("res://assets/v1-pixel-art/icon-fund.png")
-	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
-	var items: Array = []
-
-	for def in METRIC_DEFS:
-		# --- PanelContainer with StyleBoxFlat ---
-		var pc := PanelContainer.new()
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = def["bg"]
-		sb.border_width_left = 2
-		sb.border_width_top = 2
-		sb.border_width_right = 2
-		sb.border_width_bottom = 2
-		sb.border_color = def["border"]
-		sb.corner_radius_top_left = 6
-		sb.corner_radius_top_right = 6
-		sb.corner_radius_bottom_right = 6
-		sb.corner_radius_bottom_left = 6
-		sb.content_margin_left = 6
-		sb.content_margin_top = 2
-		sb.content_margin_right = 6
-		sb.content_margin_bottom = 2
-		pc.add_theme_stylebox_override("panel", sb)
-		pc.size_flags_horizontal = Control.SIZE_FILL + Control.SIZE_EXPAND
-		pc.size_flags_vertical = Control.SIZE_FILL + Control.SIZE_EXPAND
-
-		# --- HBoxContainer ---
-		var hbox := HBoxContainer.new()
-		hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-		hbox.add_theme_constant_override("separation", 6)
-		pc.add_child(hbox)
-
-		# --- Icon TextureRect ---
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(30, 30)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-
-		var region: Rect2 = def["atlas_region"]
-		if region.position.x >= 0:
-			# Use atlas texture
-			var at := AtlasTexture.new()
-			at.atlas = atlas
-			at.region = region
-			icon.texture = at
-			icon.texture = load(def["icon_tex"])
-			icon.modulate = def["icon_color"]
-		else:
-			# Use fund.png
-			icon.texture = fund_tex
-			icon.modulate = def["icon_color"]
-
-		hbox.add_child(icon)
-
-		# --- Value Label ---
-		var lbl := Label.new()
-		lbl.add_theme_font_override("font", font)
-		lbl.add_theme_font_size_override("font_size", 28)
-		lbl.add_theme_color_override("font_color", def["border"])
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.size_flags_horizontal = Control.SIZE_FILL + Control.SIZE_EXPAND
-		hbox.add_child(lbl)
-
-		stats_grid.add_child(pc)
-
-		items.append({
-			"icon": icon,
-			"label": lbl,
-			"panel_container": pc,
-			"stylebox": sb,
-			"def": def,
-		})
-
-	return items
-
-# -------------------------------------------------------------------
-# HELPERS
+# ICON HELPERS (bottom icon row)
 # -------------------------------------------------------------------
 
 func _reset_icons() -> void:
-	for i in icon_panels.size():
-		var sb := icon_panels[i].get("theme_override_styles/panel") as StyleBoxFlat
-		if sb != null:
-			sb = sb.duplicate() as StyleBoxFlat
-			sb.bg_color = ICON_RING_BG_DEFAULT
-			sb.border_color = ICON_RING_BORDER_DEFAULT
-			sb.border_width_left = 5
-			sb.border_width_top = 5
-			sb.border_width_right = 5
-			sb.border_width_bottom = 5
-			sb.shadow_size = 1
-			sb.shadow_color = Color(0, 0, 0, 0.15)
-			icon_panels[i].add_theme_stylebox_override("panel", sb)
-		icon_textures[i].self_modulate = ICON_GRAY
-		icon_panels[i].modulate.a = 1.0
+	for i in icon_textures.size():
+		icon_textures[i].modulate = Color(0.4, 0.4, 0.4, 0.5)
 
 func _highlight_icon(index: int) -> void:
 	_reset_icons()
-	if index >= 0 and index < icon_panels.size():
-		var sb := icon_panels[index].get("theme_override_styles/panel") as StyleBoxFlat
-		if sb != null:
-			sb = sb.duplicate() as StyleBoxFlat
-			# Colored fill: blend event tint onto cream background
-			sb.bg_color = ICON_RING_BG_DEFAULT.blend(ICON_RING_FILLS[index])
-			# Thicker border in full event color
-			sb.border_color = ICON_RING_COLORS[index]
-			sb.border_width_left = 8
-			sb.border_width_top = 8
-			sb.border_width_right = 8
-			sb.border_width_bottom = 8
-			# Glow effect via larger shadow
-			sb.shadow_size = 1
-			sb.shadow_color = Color(ICON_RING_COLORS[index].r, ICON_RING_COLORS[index].g, ICON_RING_COLORS[index].b, 0.4)
-			icon_panels[index].add_theme_stylebox_override("panel", sb)
-		icon_textures[index].self_modulate = ICON_NORMAL
-
-	# Dim non-selected icons hard for accessibility
-	for i in icon_panels.size():
-		if i != index:
-			icon_panels[i].modulate.a = 0.35
-			icon_textures[i].self_modulate = Color(0.5, 0.5, 0.5, 0.5)
+	# Highlight the selected icon with full color, dim the rest
+	for i in icon_textures.size():
+		if i == index:
+			icon_textures[i].modulate = Color(1, 1, 1, 1)
 		else:
-			icon_panels[i].modulate.a = 1.0
+			icon_textures[i].modulate = Color(0.4, 0.4, 0.4, 0.35)
 
 # -------------------------------------------------------------------
 # STATE 0: START
@@ -323,11 +205,11 @@ func _show_start_state() -> void:
 	shuffle_timer.stop()
 
 	icons_row.visible = true
-	loading_label.text = "Deciding..."
+	loading_label.text = "Townsville will have a..."
 	shuffle_label.text = ""
 	_reset_icons()
 
-# Button signal: Start
+# Button signal: Start / Roll
 func _on_StartButton_pressed() -> void:
 	_show_loading_state()
 
@@ -345,7 +227,7 @@ func _show_loading_state() -> void:
 	chosen_box.modulate.a  = 0.0
 	effects_box.modulate.a = 0.0
 
-	loading_label.text = "Deciding..."
+	loading_label.text = "Townsville will have a..."
 	shuffle_label.text = ""
 
 	main_timer.wait_time   = 4.0
@@ -362,7 +244,7 @@ func _on_ShuffleTimer_timeout() -> void:
 	var ev: EventCardData = all_events[randi() % all_events.size()]
 	shuffle_label.text = ev.name
 
-	var idx := randi() % icon_panels.size()
+	var idx := randi() % icon_textures.size()
 	_highlight_icon(idx)
 
 # Main timer: stop shuffle, pick final event
@@ -384,8 +266,6 @@ func _on_MainTimer_timeout() -> void:
 
 func _populate_chosen_screen() -> void:
 	event_name_label.text = chosen_event.name
-	# If you ever want a description, set chosen_desc.text here.
-	# chosen_desc.text = chosen_event.description
 
 # Button signal: "Next" from chosen screen
 func _on_ChosenNextButton_pressed() -> void:
@@ -393,11 +273,11 @@ func _on_ChosenNextButton_pressed() -> void:
 	await _fade_between(chosen_box, effects_box)
 
 # -------------------------------------------------------------------
-# STATE 3: EFFECTS SCREEN
+# STATE 3: EFFECTS SCREEN (lvairus UI)
 # -------------------------------------------------------------------
 
 func _effects_for_level(level: int) -> Array:
-	# Order must match METRIC_DEFS: Env, Econ, Comm, LandValue, Money
+	# Order: Env, Econ, Comm, LandValue, Money
 	match level:
 		0:
 			return [
@@ -424,42 +304,34 @@ func _effects_for_level(level: int) -> Array:
 				chosen_event.money2,
 			]
 
-func _fill_panel(panel: Panel, items: Array, values: Array, is_active: bool) -> void:
-	# Dim inactive panels via modulate instead of styling the outer panel
-	if is_active:
-		panel.modulate.a = 1.0
-	else:
-		panel.modulate.a = 0.3
+func _populate_effects_screen() -> void:
+	icons_row.visible = false
 
-	# Update inner metric panels, icons + labels
-	for i in items.size():
-		var item: Dictionary = items[i]
-		var icon: CanvasItem = item["icon"]
-		var label: Label     = item["label"]
-		var metric_sb: StyleBoxFlat = item["stylebox"]
-		var def: Dictionary  = item["def"]
+	# Set protection label text
+	var event_name_lower := chosen_event.name.to_lower()
+	protection_label.text = "Townsville has %d %s protection(s)." % [
+		protection_count,
+		event_name_lower
+	]
 
-		label.text = str(values[i])
+	# Set event icon in the lvairus effects box
+	if chosen_event.icon_index >= 0 and chosen_event.icon_index < EVENT_ICON_PATHS.size():
+		event_icon_texture.texture = load(EVENT_ICON_PATHS[chosen_event.icon_index])
 
-		var icon_color: Color = def["icon_color"]
-		if is_active:
-			metric_sb.bg_color = def["bg"]
-			metric_sb.border_color = def["border"]
-			label.add_theme_color_override("font_color", def["border"])
-			icon.modulate = icon_color
-		else:
-			# Keep a faint tint of original color so metrics are still distinguishable
-			metric_sb.bg_color = def["bg"].lerp(METRIC_BG_INACTIVE, 0.65)
-			metric_sb.border_color = def["border"].lerp(METRIC_BORDER_INACTIVE, 0.65)
-			label.add_theme_color_override("font_color", def["border"].lerp(METRIC_TEXT_INACTIVE, 0.55))
-			icon.modulate = Color(icon_color.r, icon_color.g, icon_color.b, 0.55)
+	# Populate all three prot columns with real values
+	_populate_prot_columns()
 
-func _update_header_labels() -> void:
-	var headers := [header0, header1, header2]
+	# Set up protection cards (colored if placed, gray if not)
+	_setup_protection_cards()
+
+func _populate_prot_columns() -> void:
 	var base_texts := ["No Protection", "1 Protection", "2+ Protections"]
 
-	for i in headers.size():
+	for i in 3:
+		var values := _effects_for_level(i)
+		var labels: Array = prot_metric_labels[i]
 		var is_active: bool
+
 		if i == 0:
 			is_active = protection_count == 0
 		elif i == 1:
@@ -467,36 +339,56 @@ func _update_header_labels() -> void:
 		else:
 			is_active = protection_count >= 2
 
+		# Set metric value labels: [env, econ, comm, lv, fund]
+		for j in labels.size():
+			labels[j].text = str(values[j])
+
+		# Highlight active column, dim inactive
 		if is_active:
-			headers[i].text = base_texts[i] + " (You)"
-			headers[i].add_theme_color_override("font_color", HEADER_COLOR_ACTIVE)
+			prot_columns[i].modulate.a = 1.0
+			prot_header_labels[i].text = base_texts[i] + " (You)"
+			prot_header_labels[i].add_theme_color_override("font_color", HEADER_COLOR_ACTIVE)
 		else:
-			headers[i].text = base_texts[i]
-			headers[i].add_theme_color_override("font_color", HEADER_COLOR_INACTIVE)
+			prot_columns[i].modulate.a = 0.3
+			prot_header_labels[i].text = base_texts[i]
+			prot_header_labels[i].add_theme_color_override("font_color", HEADER_COLOR_INACTIVE)
 
-func _populate_effect_panels() -> void:
-	var values0 := _effects_for_level(0)
-	var values1 := _effects_for_level(1)
-	var values2 := _effects_for_level(2)
+func _setup_protection_cards() -> void:
+	# Load all project cards and find the 2 that protect against this event
+	var matching_cards: Array = []
+	var dir := DirAccess.open(CARD_DATA_PATH)
+	if dir:
+		dir.list_dir_begin()
+		var file_name := dir.get_next()
+		while file_name != "":
+			if file_name.ends_with(".tres") or file_name.ends_with(".tres.remap"):
+				var load_path: String = file_name.replace(".remap", "")
+				var card: LandOptionCardData = load(CARD_DATA_PATH + load_path)
+				if card and card.protection.to_lower() == chosen_event.name.to_lower():
+					matching_cards.append(card)
+			file_name = dir.get_next()
+		dir.list_dir_end()
 
-	_fill_panel(effect_panels[0], panel_items[0], values0, protection_count == 0)
-	_fill_panel(effect_panels[1], panel_items[1], values1, protection_count == 1)
-	_fill_panel(effect_panels[2], panel_items[2], values2, protection_count >= 2)
+	var card_nodes := [prot_card_1, prot_card_2]
+	for i in card_nodes.size():
+		if i < matching_cards.size():
+			var card_data: LandOptionCardData = matching_cards[i]
+			card_nodes[i].visible = true
+			card_nodes[i].populate(card_data)
 
-	_update_header_labels()
+			# Check if this card has been placed by the player
+			var is_placed := false
+			for entry in Global.placed_cards:
+				if entry["card_data"].name == card_data.name:
+					is_placed = true
+					break
 
-func _populate_effects_screen() -> void:
-	icons_row.visible = false
-
-	var event_name_lower := chosen_event.name.to_lower()
-
-	protection_label.text = "Townsville has %d %s protection(s)." % [
-		protection_count,
-		event_name_lower
-	]
-	protection_label.modulate = Color(0.1, 0.1, 0.1)
-
-	_populate_effect_panels()
+			if is_placed:
+				card_nodes[i].modulate = Color(1, 1, 1, 1)
+			else:
+				card_nodes[i].modulate = Color(0.5, 0.5, 0.5, 1)
+		else:
+			card_nodes[i].visible = false
 
 # Button signal: "Next" from effects screen
 func _on_EffectsNextButton_pressed() -> void:
@@ -523,7 +415,6 @@ func _calculate_protection() -> void:
 
 func _apply_event_effects() -> void:
 	var values := _effects_for_level(clampi(protection_count, 0, 2))
-	# Order: Env, Econ, Comm, LandValue, Money
 	Global.environment += values[0]
 	Global.economy += values[1]
 	Global.community += values[2]
@@ -532,7 +423,6 @@ func _apply_event_effects() -> void:
 
 # -------------------------------------------------------------------
 # FADING HELPERS
-# (simple cross-fade, no movement)
 # -------------------------------------------------------------------
 
 func _fade_between(from: CanvasItem, to: CanvasItem) -> void:
