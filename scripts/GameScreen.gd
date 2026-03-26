@@ -127,6 +127,7 @@ func _ready() -> void:
 	# Hide Tutorial
 	$Tut01.visible = false
 	$Tut02.visible = false
+	$Tut03.visible = true
 
 func populate_mini_cardbox() -> void:
 	# populate cardbox with all projects
@@ -320,11 +321,13 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	cancel_button.visible = true
 	abstain_button.visible = false
 	
-	if not tutorial:
-		# Spawn BoardIcon on the grid at a center position
-		var center_pos = grid_scene.global_position
-		var river_required = card_data.name == "Wetland Restoration" || card_data.name == "Floodplain Restoration"
-		grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
+	# Spawn BoardIcon on the grid at a center position
+	var center_pos = grid_scene.global_position
+	var river_required = card_data.name == "Wetland Restoration" || card_data.name == "Floodplain Restoration"
+	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
+	
+	if tutorial:
+		$GridAnchor.visible = false
 	
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
@@ -345,6 +348,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	
 	if tutorial:
 		$Tut02.visible = true
+		$Tut02/Panel1.visible = true
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active or active_proposal:
@@ -694,7 +698,56 @@ func _on_start():
 	$ObjectiveBox.visible = false
 	layer_highlighter.set_hover_enabled(true)
 
+func _on_next1_pressed() -> void:
+	$Tut02/Panel1.visible = false
+	$Tut02/Panel2.visible = true
 
-func _on_tut_02_pressed() -> void:
+func _on_back2_pressed() -> void:
+	$Tut02/Panel1.visible = true
+	$Tut02/Panel2.visible = false
+
+func _on_next2_pressed() -> void:
+	$Tut02/Panel2.visible = false
+	$Tut02/Panel3.visible = true
+
+func _on_back3_pressed() -> void:
+	$Tut02/Panel2.visible = true
+	$Tut02/Panel3.visible = false
+
+func _on_next3_pressed() -> void:
+	$Tut02/Panel3.visible = false
+	$Tut02/Panel4.visible = true
+
+func _on_back4_pressed() -> void:
+	$Tut02/Panel3.visible = true
+	$Tut02/Panel4.visible = false
+
+func _on_next4_pressed() -> void:
+	$Tut02/Panel4.visible = false
+	$Tut02/Panel5.visible = true
+
+func _on_back5_pressed() -> void:
+	$Tut02/Panel4.visible = true
+	$Tut02/Panel5.visible = false
+
+func _on_next5_pressed() -> void:
+	$Tut02/Panel5.visible = false
+	$Tut02/Panel6.visible = true
+
+func _on_back6_pressed() -> void:
+	$Tut02/Panel5.visible = true
+	$Tut02/Panel6.visible = false
+
+func _on_next6_pressed() -> void:
+	$Tut02/Panel6.visible = false
+	$Tut02/Panel7.visible = true
+
+func _on_back7_pressed() -> void:
+	$Tut02/Panel6.visible = true
+	$Tut02/Panel7.visible = false
+	
+
+func _on_next7_pressed() -> void:
 	$Tut02.visible = false
-	tutorial = false
+	$GridAnchor.visible = true
+	$Tut03.visible = true
