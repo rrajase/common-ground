@@ -22,14 +22,17 @@ func initialize_grid_globals():
 	# If this isn't the first round, then we've already set the grid globals
 	if Global.current_round != 1:
 		return
+	Global.open_corp_tiles = 0
+	Global.open_local_tiles = 0
+	Global.open_abandoned_tiles = 0
 	for layer in layers:
 		match layer.get_meta("land_type"):
 			CORP_META:
-				Global.open_corp_tiles = layer.get_used_cells().size()
-			LOCAL_META: 
-				Global.open_local_tiles = layer.get_used_cells().size()
+				Global.open_corp_tiles += layer.get_used_cells().size()
+			LOCAL_META:
+				Global.open_local_tiles += layer.get_used_cells().size()
 			ABANDONED_META:
-				Global.open_abandoned_tiles = layer.get_used_cells().size()
+				Global.open_abandoned_tiles += layer.get_used_cells().size()
 			_:
 				pass
 	
