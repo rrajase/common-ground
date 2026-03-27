@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://b1kbcts2qcx31"]
+[gd_scene load_steps=25 format=3 uid="uid://b1kbcts2qcx31"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_53dg0"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_8utvy"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dbgk5c6xfbmi7" path="res://assets/v1-pixel-art/water-facility.png" id="8_wucqc"]
 [ext_resource type="Texture2D" uid="uid://dyybyla0o36av" path="res://assets/v1-pixel-art/wetland-restoration.png" id="10_otymq"]
 [ext_resource type="Texture2D" uid="uid://dd1tolvvx3y7m" path="res://assets/v1-pixel-art/icon-arrow.png" id="11_06cds"]
+[ext_resource type="Texture2D" uid="uid://d1iam7jxni4g7" path="res://assets/v1-pixel-art/icon-flip.png" id="11_wucqc"]
 [ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="12_aq1lr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
@@ -627,6 +628,7 @@ theme_override_font_sizes/font_size = 16
 text = "read more"
 
 [node name="cardBase2" type="Panel" parent="."]
+visible = false
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 380.0
@@ -2114,7 +2116,7 @@ vertical_alignment = 1
 modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
-texture = ExtResource("11_06cds")
+texture = ExtResource("11_wucqc")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="cardBase4/MarginContainer/VBoxContainer/CostAndLink"]

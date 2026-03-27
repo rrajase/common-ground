@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=4 uid="uid://b6w5osr7cnfl"]
+[gd_scene load_steps=33 format=4 uid="uid://b6w5osr7cnfl"]
 
 [ext_resource type="Script" uid="uid://dpkftdc4m3jpi" path="res://scripts/GridScene.gd" id="1_8dqsq"]
 [ext_resource type="Script" uid="uid://dvxbwc3rcphcb" path="res://scripts/GridManager.gd" id="1_vggu8"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://itc0srdgakhf" path="res://assets/v1-pixel-art/border_floodplain-restoration.png" id="7_ulm03"]
 [ext_resource type="Texture2D" uid="uid://cap8bc8omw62b" path="res://assets/v1-pixel-art/border_fruits_veggies_crops.png" id="9_b8t0e"]
 [ext_resource type="Texture2D" uid="uid://cn6stky3db2g8" path="res://assets/v1-pixel-art/border_land-dirt.png" id="11_ixdrp"]
+[ext_resource type="Texture2D" uid="uid://dtnq14dynts7d" path="res://assets/v1-pixel-art/clinic-tileset.png" id="11_kdc4f"]
 [ext_resource type="Script" uid="uid://bqysv12f1vp57" path="res://scripts/LayerHighlighter.gd" id="11_w1s3m"]
 [ext_resource type="Theme" uid="uid://bc71isiuh3no1" path="res://assets/themes/orange-label.tres" id="13_b8t0e"]
 [ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/tomorrow-bold24.tres" id="14_ixdrp"]
@@ -50,9 +51,57 @@ texture_region_size = Vector2i(128, 128)
 0:1/0 = 0
 1:1/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ixdrp"]
+texture = ExtResource("11_kdc4f")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_kdc4f"]
 tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_icxw8")
+sources/1 = SubResource("TileSetAtlasSource_ixdrp")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_34q6k"]
 texture = ExtResource("4_1krah")
@@ -69,6 +118,53 @@ tile_size = Vector2i(128, 128)
 sources/0 = SubResource("TileSetAtlasSource_34q6k")
 sources/2 = SubResource("TileSetAtlasSource_pttqj")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qkx3k"]
+texture = ExtResource("11_kdc4f")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mefwy"]
 texture = ExtResource("7_ulm03")
 texture_region_size = Vector2i(128, 128)
@@ -80,6 +176,7 @@ texture_region_size = Vector2i(128, 128)
 [sub_resource type="TileSet" id="TileSet_w1s3m"]
 tile_size = Vector2i(128, 128)
 sources/1 = SubResource("TileSetAtlasSource_mefwy")
+sources/0 = SubResource("TileSetAtlasSource_qkx3k")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b8t0e"]
 texture = ExtResource("6_ufa3s")
@@ -113,7 +210,7 @@ tile_set = SubResource("TileSet_ulm03")
 metadata/land_type = 2
 
 [node name="CorpLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAABAP3/AAAAAAAAAAABAP//AAAAAAAAAAACAP3/AAABAAAAAAACAP//AAABAAAAAAABAAAAAAAAAAEAAAABAP7/AAAAAAEAAAACAP7/AAABAAEAAAACAAAAAAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAABAP3/AQAEAAIAAAABAP7/AQAEAAIAAAABAP//AQAEAAIAAAABAAAAAQAEAAIAAAACAP3/AQADAAEAAAACAP7/AQADAAEAAAACAP//AQADAAEAAAACAAAAAQADAAEAAAA=")
 tile_set = SubResource("TileSet_kdc4f")
 metadata/land_type = 2
 
@@ -123,11 +220,12 @@ tile_set = SubResource("TileSet_1rl0x")
 metadata/land_type = 3
 
 [node name="LocalLandRiver" type="TileMapLayer" parent="GridManager"]
-tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAACAAEAAQABAAAAAAABAAIAAQAAAAEAAAACAAIAAQABAAEAAAA=")
+tile_map_data = PackedByteArray("AAABAAEAAAACAAIAAAACAAEAAAADAAEAAAABAAIAAAACAAIAAAACAAIAAAADAAEAAAA=")
 tile_set = SubResource("TileSet_w1s3m")
 metadata/land_type = 3
 
 [node name="AbandonedLandLayer" type="TileMapLayer" parent="GridManager"]
+modulate = Color(0.88, 0.73509336, 0.42240003, 1)
 tile_map_data = PackedByteArray("AAD9////AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_ixdrp")
 metadata/land_type = 4

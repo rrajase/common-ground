@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=34 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -11,11 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
-[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="14_proposal_script"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
 [ext_resource type="PackedScene" uid="uid://c3qf8rnx2dp7k" path="res://scenes/DiscussionUI.tscn" id="18_discussion_ui"]
-[ext_resource type="Theme" uid="uid://ccynrswtkyosd" path="res://scenes/panel-white-orange.tres" id="20_fk3qu"]
+[ext_resource type="Theme" uid="uid://ccynrswtkyosd" path="res://assets/themes/panel-white-orange.tres" id="20_fk3qu"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="21_fk3qu"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
@@ -451,21 +450,12 @@ icon = ExtResource("8_fk3qu")
 flat = true
 expand_icon = true
 
-[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
-layout_mode = 0
-offset_left = 42.0
-offset_top = 130.0
-offset_right = 362.0
-offset_bottom = 630.0
-scale = Vector2(0.75, 0.75)
-script = ExtResource("14_proposal_script")
-
 [node name="select_card_panel" type="Panel" parent="Background"]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 132.0
-offset_right = 280.0
-offset_bottom = 503.0
+offset_left = 50.0
+offset_top = 146.0
+offset_right = 328.0
+offset_bottom = 497.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
 
 [node name="select_card_text" type="Label" parent="Background/select_card_panel"]
@@ -486,6 +476,15 @@ text = "Select a land repurposing card to see more info"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(310, 390)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 146.0
+offset_right = 360.0
+offset_bottom = 536.0
+scale = Vector2(0.9, 0.9)
 
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
@@ -678,6 +677,7 @@ theme = ExtResource("21_qgxpl")
 text = "Next"
 
 [node name="Tut01" type="Panel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -754,11 +754,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 549.5713
-offset_bottom = -7.1428833
+offset_right = 140.00012
+offset_bottom = -188.8888
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.9, 0.9)
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
@@ -772,53 +772,53 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 30
-columns = 5
+theme_override_constants/v_separation = 10
+columns = 4
 
 [node name="ProjectCardScene" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene2" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene3" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene4" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene5" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene6" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene7" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
 [node name="ProjectCardScene8" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_yna37")
-name = "Solar Panels & Energy Storage"
+name = "Solar Panels"
 description = "Generates renewable energy and improves local grid reliability, especially during heat events."
 image = ExtResource("1_lgmxr")
 env = 10

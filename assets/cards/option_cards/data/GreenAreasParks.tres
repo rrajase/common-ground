@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_810f0")
 name = "Green Areas / Parks"
-description = "Creates shared public green space that improves mental health, recreation, and local cooling."
+description = "A shared public green space that improves mental health, recreation, and local cooling."
 image = ExtResource("1_fify4")
 env = 20
 comm = 60

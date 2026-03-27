@@ -187,55 +187,23 @@ func populate_mini_cardbox() -> void:
 			update_card_affordability(cost_circle, Color(1, 0.2, 0.2), true)
 			cost_label.add_theme_color_override("font_color", Color(1, 0.2, 0.2))
 			
+# Populate ProjectCards in ExtendedCardbox from card_resources
 func populate_extended_cardbox() -> void:
-	# Populate ProjectCards in ExtendedCardbox from card_resources
 	var extended_card_container = $extendedCardbox/MarginContainer/ScrollContainer/GridContainer
 	var extended_cards = extended_card_container.get_children()
 	for i in range(extended_cards.size()):
 		if i < card_resources.size():
 			var card = extended_cards[i]
 			var card_data: LandOptionCardData = card_resources[i]
-			# get references to each part of card
-			var proj_name = card.get_node("cardBase/projectName")
-			var picture = card.get_node("cardBase/pictureFrame/picture")
-			var prot = card.get_node("cardBase/protectionBox/protectionLabel")
-			var env = card.get_node("cardBase/metricsContainer/envBox/Label")
-			var comm = card.get_node("cardBase/metricsContainer/commBox/Label")
-			var econ = card.get_node("cardBase/metricsContainer/econBox/Label")
-			var land = card.get_node("cardBase/metricsContainer/landBox/Label")
-			var desc = card.get_node("cardBase/desc")
-			var cost = card.get_node("cardBase/costCircle/costLabel")
-			#var link = card.get_node("cardBase/LinkButton")
-			# Populate the ProjectCard display
-			proj_name.text = card_data.name
-			picture.texture = card_data.image
-			if card_data.protection:
-				prot.text = card_data.protection + " protection"
-			else:
-				prot.text = "no protection"
-			env.text = str(card_data.env)
-			comm.text = str(card_data.comm)
-			econ.text = str(card_data.econ)
-			land.text = str(card_data.land_value)
-			desc.text = card_data.description
-			cost.text = str(card_data.cost)
-			if card_data.grid_size == Vector2i(2,2):
-				picture.size = Vector2(150,150)
-				picture.position = Vector2(-2,-13)
-			elif card_data.grid_size == Vector2i(2,1):
-				picture.size = Vector2(200,100)
-				picture.position = Vector2(-27.5,21)
-			elif card_data.grid_size == Vector2i(1,1):
-				picture.size = Vector2(100,100)
-				picture.position = Vector2(22.5,21)
-			highlight_image(picture)
+			card.populate(card_data)
+	
 			# Make child controls pass mouse events through to the Button
 			_set_mouse_passthrough(card)
 			# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
 			card.pressed.connect(_on_extended_card_pressed.bind(i))
 			
 			var card_base = card.get_node("cardBase")
-			var cost_circle = card_base.get_node("costCircle")
+			var cost_circle = card_base.get_node("MarginContainer/VBoxContainer/CostAndLink/costCircle")
 			var cost_label = cost_circle.get_node("costLabel")
 			# disable and color card out if it is not affordable
 			if card_data.cost > Global.fund:
@@ -250,12 +218,13 @@ func _set_mouse_passthrough(node: Control) -> void:
 			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_set_mouse_passthrough(child)
 
+# draw a brown border around input image
 func highlight_image(img: TextureRect) -> void:
 	img.queue_redraw()
 	img.draw.connect(func():
 		var rect = Rect2(Vector2.ZERO, img.size)
 		img.draw_rect(rect, "#810E0E", false, 3))
-	
+
 func update_card_affordability(card, color, border):
 	var stylebox = card.get("theme_override_styles/panel")
 	var new = stylebox.duplicate()
