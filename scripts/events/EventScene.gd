@@ -56,6 +56,7 @@ var protection_count: int = 0
 # NODES
 # -------------------------------------------------------------------
 
+@onready var story_text: Label = $Background/Content/StartBox/textBox/MarginContainer/VBoxContainer/Text
 @onready var loading_box: Control      = $Background/Content/LoadingBox
 @onready var chosen_box: Control       = $Background/Content/ChosenBox
 @onready var effects_box: Control      = $"Background/Content/EffectsBox-lvairus"
@@ -108,6 +109,10 @@ var prot_metric_labels: Array = []
 func _ready() -> void:
 	randomize()
 	_load_events()
+	var text_reader = story_text.create_tween()
+	#next_button.visible = false
+	story_text.visible_characters = 0
+	text_reader.tween_property(story_text, "visible_characters", story_text.get_total_character_count(), story_text.text.length()*Global.CHAR_READ_RATE)
 
 	# Hide old UI elements permanently
 	effects_box_old.visible = false

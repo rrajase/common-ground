@@ -241,6 +241,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
+	next_button_voting.visible = false
 	
 	if tutorial:
 		abstain_button.visible = false # do not allow abstaining on first turn
