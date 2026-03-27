@@ -13,7 +13,7 @@
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_7lni4"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="6_swrsr"]
 [ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="7_0hv86"]
-[ext_resource type="PackedScene" uid="uid://b1kbcts2qcx31" path="res://scenes/CardProject.tscn" id="7_0vht8"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="7_0vht8"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="7_1tsbx"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="7_pcm3k"]
 [ext_resource type="Texture2D" uid="uid://iu7lkhibhs22" path="res://assets/cards/event_cards/icons/heatwave.png" id="8_0hv86"]

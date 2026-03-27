@@ -9,7 +9,7 @@
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="7_f6cbb"]
 [ext_resource type="Texture2D" uid="uid://1u244msfhnv8" path="res://assets/v1-pixel-art/event-flood.png" id="8_5d5lj"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="8_xxrik"]
-[ext_resource type="PackedScene" uid="uid://b1kbcts2qcx31" path="res://scenes/CardProject.tscn" id="9_2cn8o"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="9_2cn8o"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="9_iyirn"]
 [ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="10_iyirn"]
 [ext_resource type="LabelSettings" uid="uid://di5hdrfmt8kr" path="res://assets/themes/grotesque24.tres" id="10_kowh0"]
