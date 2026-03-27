@@ -1112,7 +1112,6 @@ offset_top = 130.0
 offset_right = 362.0
 offset_bottom = 630.0
 scale = Vector2(0.75, 0.75)
-script = ExtResource("14_proposal_script")
 
 [node name="Tut03" type="Panel" parent="."]
 visible = false
