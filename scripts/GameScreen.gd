@@ -26,7 +26,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var summary_button: Button = $Background/textbox/summary_button
 
 # Proposal detail card
-@onready var proposal_detail: Control = $Background/ProposalDetailCard
+@onready var proposal_detail: Control = $ProposalDetailCard
 @onready var select_card_panel: Panel = $Background/select_card_panel
 @onready var finalize_button: Button = $Background/FinalizeButton
 @onready var cancel_button: Button = $Background/CancelButton
@@ -40,12 +40,12 @@ const COMPACT_HEIGHT: float = 220.0
 @onready var text_reader = top_text.create_tween()
 
 # Cardbox nodes
-@onready var cardbox = get_node("Background/cardbox")
-@onready var cardbox_players = get_node("Background/cardbox/players")
-@onready var cardbox_player1 = get_node("Background/cardbox/players/Player1")
-@onready var cardbox_player2 = get_node("Background/cardbox/players/Player2")
-@onready var cardbox_player3 = get_node("Background/cardbox/players/Player3")
-@onready var cardbox_player4 = get_node("Background/cardbox/players/Player4")
+@onready var cardbox = get_node("cardbox")
+@onready var cardbox_players = get_node("cardbox/players")
+@onready var cardbox_player1 = get_node("cardbox/players/Player1")
+@onready var cardbox_player2 = get_node("cardbox/players/Player2")
+@onready var cardbox_player3 = get_node("cardbox/players/Player3")
+@onready var cardbox_player4 = get_node("cardbox/players/Player4")
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
@@ -126,26 +126,13 @@ func _ready() -> void:
 	
 	# Hide Tutorial
 	$Tut01.visible = false
-	
-	# Animation for tutorial text
-	for n in 5:
-		# Create Tween Object
-		var tutTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-		# Pulse out
-		tutTween.tween_property($Tut01, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		await get_tree().create_timer(0.5).timeout # wait for animation
-		# Reset the tween object
-		tutTween.kill()
-		tutTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-		# Pulse in
-		tutTween.tween_property($Tut01, "scale", Vector2.ONE, 0.4) # get smaller
-		await get_tree().create_timer(0.5).timeout # wait for animation
-		# Reset the tween object
-		tutTween.kill()
+	$Tut02.visible = false
+	$Tut03.visible = false
+	$Background/Tut04.visible = false
 
 func populate_mini_cardbox() -> void:
 	# populate cardbox with all projects
-	var card_container = $Background/cardbox/MarginContainer/ScrollContainer/HBoxContainer
+	var card_container = $cardbox/MarginContainer/ScrollContainer/HBoxContainer
 	var mini_project_card_scene = preload("res://scenes/MiniProjectCard.tscn")
 	for i in range(card_resources.size()):
 		# instantiate new miniprojectcard scene in the cardbox
@@ -284,9 +271,11 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		toggle_cardbox()
 
 func _on_extended_card_pressed(card_index: int) -> void:	
+	var round_mgr = get_node("../RoundManager")
+	
 	if not proposal_phase_active or active_proposal:
 		return
-	
+		
 	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
@@ -304,6 +293,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	var center_pos = grid_scene.global_position
 	var river_required = card_data.name == "Wetland Restoration" || card_data.name == "Floodplain Restoration"
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
+	
+	if tutorial:
+		$GridAnchor.visible = false
+	
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
 	if cards.size() > 0:
@@ -320,6 +313,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	goal_and_ability_panel.visible = !invalid_card
 	finalize_button.disabled = invalid_card
 	insufficient_funds.visible = invalid_card
+	
+	if tutorial:
+		$Tut02.visible = true
+		$Tut02/Panel1.visible = true
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active or active_proposal:
@@ -363,6 +360,11 @@ func _on_mini_card_pressed(card_index: int) -> void:
 
 
 func _on_finalize_pressed() -> void:
+	$Background/Tut04.visible = false
+	if tutorial:
+		$Tut05.visible = true
+		tutorial = false
+	
 	if discussion_active:
 		discussion_ui.on_finalize_pressed()
 		return
@@ -398,6 +400,11 @@ func _on_finalize_pressed() -> void:
 
 
 func _on_cancel_pressed() -> void:
+	$Background/Tut04.visible = false
+	if tutorial:
+		$Tut05.visible = true
+		tutorial = false
+	
 	if discussion_active:
 		discussion_ui.on_cancel_pressed()
 		return
@@ -584,7 +591,6 @@ func toggle_cardbox() -> void:
 # hide normal cardbox and show extended carbox display
 func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
-	tutorial = false
 	$Tut01.visible = false
 	
 	# only allow extending cardbox when minicardbox is shown
@@ -645,6 +651,11 @@ func cardbox_extended_to_closed() -> void:
 	cardbox_shown = false
 	
 func _on_position_changed(land_type: int) -> void:
+	$Tut03.visible = false
+	if tutorial:
+		$Background/Tut04.visible = true
+		$Background/goal_and_ability_panel.visible = false
+	
 	# reset tween
 	if text_reader:
 		text_reader.kill()
@@ -668,3 +679,66 @@ func _goal_label(key: String) -> String:
 func _on_start():
 	$ObjectiveBox.visible = false
 	layer_highlighter.set_hover_enabled(true)
+
+func _on_next1_pressed() -> void:
+	$Tut02/Panel1.visible = false
+	$Tut02/Panel2.visible = true
+
+func _on_back2_pressed() -> void:
+	$Tut02/Panel1.visible = true
+	$Tut02/Panel2.visible = false
+
+func _on_next2_pressed() -> void:
+	$Tut02/Panel2.visible = false
+	$Tut02/Panel3.visible = true
+
+func _on_back3_pressed() -> void:
+	$Tut02/Panel2.visible = true
+	$Tut02/Panel3.visible = false
+
+func _on_next3_pressed() -> void:
+	$Tut02/Panel3.visible = false
+	$Tut02/Panel4.visible = true
+
+func _on_back4_pressed() -> void:
+	$Tut02/Panel3.visible = true
+	$Tut02/Panel4.visible = false
+
+func _on_next4_pressed() -> void:
+	$Tut02/Panel4.visible = false
+	$Tut02/Panel5.visible = true
+
+func _on_back5_pressed() -> void:
+	$Tut02/Panel4.visible = true
+	$Tut02/Panel5.visible = false
+
+func _on_next5_pressed() -> void:
+	$Tut02/Panel5.visible = false
+	$Tut02/Panel6.visible = true
+
+func _on_back6_pressed() -> void:
+	$Tut02/Panel5.visible = true
+	$Tut02/Panel6.visible = false
+
+func _on_next6_pressed() -> void:
+	$Tut02/Panel6.visible = false
+	$Tut02/Panel7.visible = true
+
+func _on_back7_pressed() -> void:
+	$Tut02/Panel6.visible = true
+	$Tut02/Panel7.visible = false
+	
+
+func _on_next7_pressed() -> void:
+	$Tut02.visible = false
+	$GridAnchor.visible = true
+	$Tut03.visible = true
+
+
+func _on_close_pressed() -> void:
+	$Exposition.visible = false
+
+
+func _on_help_button_pressed() -> void:
+	$Exposition.visible = true
+	$Tut05.visible = false

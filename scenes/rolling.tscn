@@ -78,7 +78,6 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
-load_path = "res://.godot/imported/player-farmer.png-a0dfd1e699fd13202f73f3e73d126555.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y5gi7"]
 animations = [{

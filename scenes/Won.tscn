@@ -130,5 +130,6 @@ theme_override_font_sizes/font_size = 26
 text = "Filler text"
 autowrap_mode = 2
 autowrap_trim_flags = 0
+visible_characters_behavior = 1
 
 [connection signal="pressed" from="Summary" to="." method="_on_summary_pressed"]

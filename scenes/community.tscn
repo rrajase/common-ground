@@ -1,11 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://b7ng087eyjlsc"]
+[gd_scene load_steps=9 format=3 uid="uid://0easkkpijxqt"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_xhgtm"]
 [ext_resource type="Script" uid="uid://b5nfsaexf4iqj" path="res://scripts/details.gd" id="2_uihwk"]
 [ext_resource type="Texture2D" uid="uid://cvaaptrheq35k" path="res://assets/cards/role_cards/comm.svg" id="3_hhpwn"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_tidej"]
 [ext_resource type="Texture2D" uid="uid://01rab8si1eo8" path="res://assets/map/gridicons_house.svg" id="4_uihwk"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="6_xhgtm"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_xhgtm")
@@ -151,7 +150,6 @@ offset_right = -12.0
 offset_bottom = -9.0
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("6_xhgtm")
 theme_override_font_sizes/font_size = 48
 text = "Back"
 expand_icon = true

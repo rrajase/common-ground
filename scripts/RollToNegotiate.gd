@@ -96,6 +96,11 @@ func finished_rolling() -> void:
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
 	
+	if total < 8:
+		top_text.text = "Oh no!"
+	else:
+		top_text.text = "Success!"
+	
 	game_text_panel.visible = true
 	game_text.visible_characters = 0
 	game_text.text="You rolled a " + str(roll) + " and you had " + str(Global.votes) + " votes \n\n"
@@ -116,7 +121,6 @@ func finished_rolling() -> void:
 	
 	if total < 8:
 		success = false;
-		top_text.text = "Oh no!"
 		game_text.text += "\n\nYou unfortunately do not succeed in negotiations, so you cannot build on the land right now :("
 		Global.winning_card_data = null
 		Global.winning_card_land = -1
@@ -130,7 +134,6 @@ func finished_rolling() -> void:
 		
 	else:
 		success = true;
-		top_text.text = "Success!"
 		game_text.text += "\n\nYou succeed in your negotiations and can build on the land!"
 		text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.text = "Build Project"

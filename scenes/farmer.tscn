@@ -1,11 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bejbexnjg7w4g"]
+[gd_scene load_steps=9 format=3 uid="uid://bejbexnjg7w4g"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_rov4t"]
 [ext_resource type="Script" uid="uid://b5nfsaexf4iqj" path="res://scripts/details.gd" id="2_go23t"]
 [ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="3_rov4t"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="4_a2y1s"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="5_rov4t"]
-[ext_resource type="Theme" uid="uid://brjaxdeg6p3xr" path="res://assets/button.tres" id="6_go23t"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_rov4t")
@@ -153,7 +152,6 @@ offset_right = -18.0
 offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("6_go23t")
 theme_override_font_sizes/font_size = 48
 text = "Back"
 expand_icon = true
