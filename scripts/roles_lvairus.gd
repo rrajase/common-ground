@@ -72,6 +72,9 @@ const assn_num_to_role = {
 @onready var roll_button = $Button
 @onready var player_display = $"4-person-display"
 @onready var next_button = $next
+@onready var player_story = $player_info_popup/panel/VBoxContainer/story
+
+var text_reader
 
 var players_assigned: bool = false
 var assns = all_assignments.pick_random()
@@ -82,6 +85,7 @@ var script_queue = ["Give each player a number and then roll to assign roles!",
 					
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	text_reader = player_story.create_tween()
 	# "give each player a number and roll"
 	top_label.text = script_queue.pop_front()
 	# hide character info panels
@@ -164,6 +168,10 @@ func _on_next_pressed() -> void:
 
 # show longer info popup of corresponding player when they're clicked
 func show_popup(player_idx) -> void:
+	if text_reader:
+		text_reader.kill()
+		text_reader = player_story.create_tween()
+	player_story.visible_characters = 0
 	# get player information 
 	var role = assn_num_to_role[assns[player_idx-1]]
 	var player_info = Global.ROLES[role]
@@ -181,6 +189,7 @@ func show_popup(player_idx) -> void:
 	popup_info_nodes["base"].visible = true
 	# show next button, which is originally hidden 
 	# to make them click at least one player card
+	text_reader.tween_property(player_story, "visible_characters", player_story.get_total_character_count(), player_story.text.length()*Global.CHAR_READ_RATE)
 	next_button.visible = true
 
 # close the info popup
@@ -241,22 +250,22 @@ func _on_p4_pressed() -> void:
 const all_player_text = {
 	"env": {
 		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water.",
-		"goal": "Goal: Get the environment metric to 150",
+		"goal": "Goal: Get the environment metric to 100",
 		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
 	},
 	"comm": {
 		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back spaces for kids to run and people to form connections, just like when you were growing up. We can also help bring back local agricultural culture by getting resources back in the hands of the town.",
-		"goal": "Goal: Get the community well-being metric to 150",
+		"goal": "Goal: Get the community well-being metric to 100",
 		"ability": "Ability: Once per game, your vote counts as two votes",
 	},
 	"econ": {
 		"story": "After graduating with your business degree many years ago, you couldn’t help but feel unease about the lack of focus on sustainability in your courses. Through Townsville’s struggling economy, we can see firsthand how unsustainable practices harm their business model. You firmly believe you can increase the quality of life for the residents by introducing new business and keeping things green.",
-		"goal": "Goal: Get the economy metric to 150",
+		"goal": "Goal: Get the economy metric to 100",
 		"ability": "Ability: Once per game, you can halve the cost of a project",
 	},
 	"farm": {
 		"story": "You and your family have been here for generations now, and have quite the impressive farm to show for it if you do say so yourself. However, it has been getting a bit harder to get by as Big Ag & Co. encroaches more and more on your land and resources. You would love to see a change for the better, and there need to be people who know what it actually means to run a business making these changes.",
-		"goal": "Goal: Increase your land value to 150",
+		"goal": "Goal: Increase your land value to 100",
 		"ability": "Ability: You can veto any land proposal on your land"
 	}
 }

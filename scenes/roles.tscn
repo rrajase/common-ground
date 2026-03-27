@@ -708,6 +708,7 @@ theme_override_font_sizes/font_size = 28
 text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
 horizontal_alignment = 1
 autowrap_mode = 2
+visible_characters_behavior = 1
 
 [node name="goal" type="Label" parent="player_info_popup/panel/VBoxContainer"]
 layout_mode = 2
