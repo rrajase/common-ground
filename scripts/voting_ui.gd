@@ -530,21 +530,22 @@ func _store_winning_card_data(winner_key: String) -> void:
 		var role_name: String = proposal["role_name"]
 		var display_key = "%s (%s)" % [card_data.name, role_name]
 		if display_key == winner_key:
+			# Duplicate the card so ability mutations don't corrupt the cached .tres resource
+			var winning_card := card_data.duplicate()
 			if using_ability["env"] == true and voted["env"] == winner_key:
-				card_data.env = card_data.env * 2
+				winning_card.env = winning_card.env * 2
 				Global.used_ability["env"] = true
 				Global.double_environment = true
 			if using_ability["econ"] == true and voted["econ"] == winner_key:
 				@warning_ignore("integer_division")
-				card_data.cost = card_data.cost / 2
+				winning_card.cost = winning_card.cost / 2
 				Global.used_ability["econ"] = true
 				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
 			if voted["farm"] != winner_key:
 				veto = true
 
-
-			Global.winning_card_data = card_data
+			Global.winning_card_data = winning_card
 			Global.winning_role_key = proposal["role_key"]
 			return
 

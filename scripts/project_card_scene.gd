@@ -2,16 +2,16 @@ extends Control
 
 var park_resource = preload("res://assets/cards/option_cards/data/GreenAreasParks.tres")
 var basin_resource = preload("res://assets/cards/option_cards/data/StormwaterBasin.tres")
-@onready var proj_name = get_node("cardBase/projectName")
-@onready var picture = get_node("cardBase/pictureFrame/picture")
-@onready var prot = get_node("cardBase/protectionBox/protectionLabel")
-@onready var env = get_node("cardBase/metricsContainer/envBox/Label")
-@onready var comm = get_node("cardBase/metricsContainer/commBox/Label")
-@onready var econ = get_node("cardBase/metricsContainer/econBox/Label")
-@onready var land = get_node("cardBase/metricsContainer/landBox/Label")
-@onready var desc = get_node("cardBase/desc")
-@onready var cost = get_node("cardBase/costCircle/costLabel")
-@onready var link = get_node("cardBase/LinkButton")
+@onready var proj_name = get_node("cardBase/MarginContainer/VBoxContainer/projectName")
+@onready var picture = get_node("cardBase/MarginContainer/VBoxContainer/picture")
+@onready var prot = get_node("cardBase/MarginContainer/VBoxContainer/protectionBox/protectionLabel")
+@onready var env = get_node("cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/Label")
+@onready var comm = get_node("cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/Label2")
+@onready var econ = get_node("cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/Label")
+@onready var land = get_node("cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/landBox/MarginContainer/HBoxContainer/Label2")
+@onready var desc = get_node("cardBase/MarginContainer/VBoxContainer/desc")
+@onready var cost = get_node("cardBase/MarginContainer/VBoxContainer/CostAndLink/costCircle/costLabel")
+@onready var link = get_node("cardBase/MarginContainer/VBoxContainer/CostAndLink/LinkButton")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,10 +28,12 @@ func _on_link_button_pressed() -> void:
 
 
 func populate(card_data: LandOptionCardData) -> void:
-	#var card = extended_cards[i]
-	#var card_data: LandOptionCardData = card_resources[i]
-	#var link = card.get_node("cardBase/LinkButton")
-	# Populate the ProjectCard display
+	# Hide all other cardBase variants so only cardBase is visible
+	for child in get_children():
+		if child.name != "cardBase" and child.name.begins_with("cardBase"):
+			child.visible = false
+	get_node("cardBase").visible = true
+
 	proj_name.text = card_data.name
 	picture.texture = card_data.image
 	if card_data.protection:
