@@ -1,6 +1,6 @@
 extends Control
 
-@onready var winning_card: Button = $Container/ProposalDetailCard
+@onready var winning_card: Button = $Container/WinningCard
 @onready var story_label:Label  = $StoryPanel/Story
 @onready var land_label: Label = $LandLabel
 

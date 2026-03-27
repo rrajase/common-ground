@@ -40,7 +40,7 @@ func _ready() -> void:
 	"CorpLandRiver":      $CorpLandRiverLabel,
 	"LocalLandLayer":     $LocalLandLabel,
 	"LocalLandRiver":     $LocalLandRiverLabel,
-	"AbandonedLandLayer": $AbandonedLandLabel
+	"AbandonedLandLayer": $AbandonedLandLabel,
 }
 
 # Border drawing

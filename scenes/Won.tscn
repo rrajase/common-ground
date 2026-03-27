@@ -1,9 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://ds1wu4pk3t760"]
+[gd_scene load_steps=9 format=3 uid="uid://ds1wu4pk3t760"]
 
 [ext_resource type="Script" uid="uid://cr7et3g1w07wa" path="res://scripts/won.gd" id="1_p0dvq"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_0tvld"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="3_bw3rt"]
-[ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="4_0q8hr"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="4_bw3rt"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_bw3rt"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="7_bw3rt"]
@@ -40,24 +39,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
-
-[node name="Container" type="Container" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.314
-anchor_top = 0.467
-anchor_right = 0.43500003
-anchor_bottom = 0.5
-offset_left = -40.920013
-offset_top = -213.23999
-offset_right = 127.19995
-offset_bottom = 180.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ProposalDetailCard" parent="Container" instance=ExtResource("3_bw3rt")]
-layout_mode = 2
-script = ExtResource("4_0q8hr")
 
 [node name="LandLabel" type="Label" parent="."]
 layout_mode = 1
@@ -108,11 +89,28 @@ theme = ExtResource("6_bw3rt")
 theme_override_font_sizes/font_size = 48
 text = "Event"
 
+[node name="Container" type="Container" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.314
+anchor_top = 0.467
+anchor_right = 0.43500003
+anchor_bottom = 0.5
+offset_left = -121.92001
+offset_top = -178.23999
+offset_right = 31.199951
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinningCard" parent="Container" instance=ExtResource("3_bw3rt")]
+layout_mode = 2
+
 [node name="StoryPanel" type="Panel" parent="."]
 layout_mode = 0
-offset_left = 699.0
+offset_left = 635.0
 offset_top = 168.0
-offset_right = 1066.0
+offset_right = 1002.0
 offset_bottom = 534.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_0q8hr")
 

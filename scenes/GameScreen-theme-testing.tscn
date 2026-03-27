@@ -1,10 +1,11 @@
-[gd_scene load_steps=43 format=3 uid="uid://b06rmushv2j3c"]
+[gd_scene load_steps=44 format=3 uid="uid://b06rmushv2j3c"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_yoyop"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_ebq4y"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_b8grj"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="4_k3538"]
 [ext_resource type="Texture2D" uid="uid://bex631mdhf70h" path="res://assets/v1-pixel-art/icon-caret.png" id="5_7ylrr"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="5_sc38p"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_sylc6"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="7_e75tv"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_cq1k2"]
@@ -347,6 +348,7 @@ offset_left = 350.0
 offset_right = 639.0
 offset_bottom = 326.0
 grow_horizontal = 2
+theme = ExtResource("5_sc38p")
 theme_override_styles/panel = SubResource("StyleBoxFlat_k3538")
 
 [node name="MetricsTable" parent="Background/metricbox" instance=ExtResource("4_k3538")]
@@ -800,7 +802,6 @@ offset_right = -384.2857
 offset_bottom = -384.2857
 
 [node name="DiscussionTimer" parent="." instance=ExtResource("16_ixtg7")]
-modulate = Color(1.7560499, 1.7560499, 1.7560499, 1)
 layout_mode = 0
 offset_left = 1091.0
 offset_top = 346.0

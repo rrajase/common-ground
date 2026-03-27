@@ -6,11 +6,15 @@
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="4_t0iw6"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="5_3odn7"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="5_qgtho"]
-[ext_resource type="LabelSettings" path="res://assets/themes/grotesque48.tres" id="6_3odn7"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="6_7g1hw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b20op"]
+font = ExtResource("5_qgtho")
+font_size = 40
+font_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
 
 [node name="Exposition" type="Control"]
 layout_mode = 3
@@ -109,7 +113,7 @@ flip_h = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "x/4"
-label_settings = ExtResource("6_3odn7")
+label_settings = SubResource("LabelSettings_b20op")
 horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="textbox/MarginContainer/VBoxContainer/HBoxContainer"]
