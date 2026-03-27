@@ -75,8 +75,15 @@ func play_speech_animation() -> void:
 	await get_tree().create_timer(0.5).timeout
 	# BigAg Y/N
 	# if statement to get texture
-	var speech_final_texture = load("res://assets/v1-pixel-art/speech-yes.png") # or speech-no.png
+	var speech_final_texture
+
+	var total = roll1 + roll2 + Global.votes
+	if total < 8:
+		speech_final_texture = load("res://assets/v1-pixel-art/speech-no.png") # or speech-no.png
+	else:
+		speech_final_texture = load("res://assets/v1-pixel-art/speech-yes.png")
 	await tween_speech(Vector2(1000, 420), speech_final_texture, false, true)
+	
 	# persist answer
 	speech.position = Vector2(1000, 340)
 	speech.modulate.a = 1.0
@@ -153,6 +160,12 @@ func _roll_dice():
 	await get_tree().create_timer(2.0).timeout
 	dice1.visible = false
 	dice2.visible = false
+	var roll = roll1 + roll2
+	var total = roll + Global.votes
+	if total >= 8:
+		success = true
+	else:
+		success = false
 	finished_rolling()
 
 func finished_rolling() -> void:
@@ -160,6 +173,11 @@ func finished_rolling() -> void:
 	
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
+	
+	if success == false:
+		top_text.text = "Oh no!"
+	else:
+		top_text.text = "Success!"
 	
 	game_text_panel.visible = true
 	game_text.visible_characters = 0
@@ -179,9 +197,7 @@ func finished_rolling() -> void:
 	text_reader.kill()
 	text_reader = game_text.create_tween()
 	
-	if total < 8:
-		success = false;
-		top_text.text = "Oh no!"
+	if success == false:
 		game_text.text += "\n\nYou unfortunately do not succeed in negotiations, so you cannot build on the land right now :("
 		Global.winning_card_data = null
 		Global.winning_card_land = -1
@@ -194,8 +210,6 @@ func finished_rolling() -> void:
 		
 		
 	else:
-		success = true;
-		top_text.text = "Success!"
 		game_text.text += "\n\nYou succeed in your negotiations and can build on the land!"
 		text_reader.tween_property(game_text, "visible_characters", game_text.get_total_character_count(), game_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.text = "Build Project"
