@@ -32,7 +32,7 @@ var options: Dictionary = {}  # display_key -> vote count
 var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
 var voted = Global.make_voted_dict()
-var using_ability = {"econ": false, "env": false}
+var using_ability = {"econ": false, "env": false, "comm": true}
 var text_reader
 var veto = false
 
@@ -154,7 +154,7 @@ func reset() -> void:
 	metrics_table_ref = null
 	proposal_detail_ref = null
 	voted = Global.make_voted_dict()
-	using_ability = {"econ": false, "env": false}
+	using_ability = {"econ": false, "env": false, "comm":false}
 	vote_counts_per_option = {}
 
 	# Disconnect player button signals and re-disable
@@ -338,7 +338,7 @@ func _on_ability_toggled(_toggled: bool) -> void:
 		if metrics_table_ref:
 			metrics_table_ref.show_preview(preview_data)
 
-func spawn_vote_icon() -> void:
+func spawn_vote_icon(double_vote: bool) -> void:
 	var project_index = -1
 	for i in range(button_display_keys.values().size()):
 		if button_display_keys.values()[i] == selected:
@@ -360,10 +360,22 @@ func spawn_vote_icon() -> void:
 	var base_position = $cast_vote_text.global_position
 	if project_index != -1:
 		base_position = option_buttons_list[project_index].global_position
-
+	
 	var count = vote_counts_per_option.get(project_index, 0)
 	vote_icon.global_position = base_position + Vector2((count % 2) * 40, (count / 2) * 40)
 	vote_counts_per_option[project_index] = count + 1
+	
+	if double_vote == true:
+		print("here")
+		var vote_icon2 = TextureRect.new()
+		vote_icon2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		vote_icon2.size = Vector2(40, 40)
+		vote_icon2.texture = vote_icon.texture
+		vote_icons.add_child(vote_icon2)
+		print(vote_icon.global_position)
+		vote_icon2.global_position = vote_icon.global_position + Vector2(10, 0)#
+		print(vote_icon2.global_position)
+
 
 
 func _on_cast_vote_pressed() -> void:
@@ -372,7 +384,8 @@ func _on_cast_vote_pressed() -> void:
 		proposal_detail_ref.visible = false
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
-	spawn_vote_icon()
+	if voter_key != "comm" or $cast_vote_text/Use_Ability.button_pressed != true:
+		spawn_vote_icon(false)
 
 	$cast_vote_text.visible = false
 
@@ -386,9 +399,10 @@ func _on_cast_vote_pressed() -> void:
 		using_ability["env"] = true
 	# if the community leader uses their ability
 	if voter_key == "comm" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["comm"] = true
 		Global.used_ability["comm"] = true
 		options[selected] += 2
-		spawn_vote_icon()
+		spawn_vote_icon(true)
 	else:
 		options[selected] += 1
 	voted[voter_key] = selected
