@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=39 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/themes/panel-yellow-brown.tres" id="13_fk3qu"]
+[ext_resource type="PackedScene" uid="uid://ck7ilhtbbay4j" path="res://scenes/Explore.tscn" id="13_gl8f2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
@@ -505,6 +506,10 @@ offset_right = 863.9
 offset_bottom = 2056.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="ExploreScreen" parent="." node_paths=PackedStringArray("grid_scene") instance=ExtResource("13_gl8f2")]
+visible = false
+grid_scene = NodePath("../GridAnchor/GridScene")
 
 [node name="ObjectiveBox" type="Panel" parent="."]
 visible = false

@@ -679,7 +679,6 @@ func _goal_label(key: String) -> String:
 
 func _on_start():
 	$ObjectiveBox.visible = false
-	layer_highlighter.set_hover_enabled(true)
 
 func _on_next1_pressed() -> void:
 	$Tut02/Panel1.visible = false

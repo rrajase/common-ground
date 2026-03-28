@@ -96,7 +96,7 @@ func finished_rolling() -> void:
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
 	
-	if total < 8:
+	if total < 7:
 		top_text.text = "Oh no!"
 	else:
 		top_text.text = "Success!"
@@ -119,7 +119,7 @@ func finished_rolling() -> void:
 	text_reader.kill()
 	text_reader = game_text.create_tween()
 	
-	if total < 8:
+	if total < 7:
 		success = false;
 		game_text.text += "\n\nYou unfortunately do not succeed in negotiations, so you cannot build on the land right now :("
 		Global.winning_card_data = null
