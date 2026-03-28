@@ -47,6 +47,7 @@ theme = ExtResource("2_ow34m")
 text = "Start Game"
 
 [node name="HowToPlay" type="Button" parent="VBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_ow34m")

@@ -297,6 +297,8 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	
 	if tutorial:
 		$GridAnchor.visible = false
+		$Background/FinalizeButton.visible = false
+		$Background/CancelButton.visible = false
 	
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
@@ -732,6 +734,8 @@ func _on_back7_pressed() -> void:
 func _on_next7_pressed() -> void:
 	$Tut02.visible = false
 	$GridAnchor.visible = true
+	$Background/FinalizeButton.visible = true
+	$Background/CancelButton.visible = true
 	$Tut03.visible = true
 
 
