@@ -238,10 +238,24 @@ func _on_project_button_pressed() -> void:
 	# Subtitle and story
 	if _card:
 		subtitle.text = "You built %s on %s land" % [_card.name, _land_type_name]
-		story.text = _card.description
-	else:
-		subtitle.text = "No project was built this round"
-		story.text = "The town council could not agree on a project. No changes were made to the community this round."
+		if _card.name == "Agroecology Practices":
+			story.text = "You start to implement more sustainable farming practices in Townsville and immediately see a difference in the community and its residents. \nThe air quality is better with reduced pesticides and the soil is richer and more nutrient filled from the compost you laid down, leading to healthier crops."
+		elif _card.name == "Floodplain Restoration":
+			story.text = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. However, that doesn’t mean the area isn’t still prone to flooding.\nRestoring this floodplain improves water security and proves a buffer for any potential floods!"
+		elif _card.name == "Green Areas / Parks":
+			story.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home.\nThis leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
+		elif _card.name == "Rangeland":
+			story.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community.\nBecause you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
+		elif _card.name == "Solar Panels & Energy Storage":
+			story.text = "Community solar panels in the sunny Central Valley creates more affordable and more sustainable energy for the community in Townsville.\nThe shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
+		elif _card.name == "Stormwater Basin":
+			story.text = "Building a stormwater basin in Townsville allows you to capture water when it does rain and releases the water at a slower rate.\nNot only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods do happen."
+		elif _card.name == "Water Treatment Facility":
+			story.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water.\nThe facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
+		elif _card.name == "Wetland Restoration":
+			story.text = "You restore some of the wetlands surrounding Townsville and notice that it provides habitat for local wildlife such as herons, turtles, and frogs.\nIt also helps retain water in the community, providing protection against droughts."
+		else:
+			story.text = "The town council could not agree on a project. No changes were made to the community this round."
 
 	# Text scroll on first visit
 	if project_visited:
@@ -254,7 +268,7 @@ func _on_project_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: start_values -> after_project
-	_animate_to_snapshot(after_project)
+	_animate_to_snapshot(start_values, after_project)
 
 
 func _on_weather_button_pressed() -> void:
@@ -300,7 +314,7 @@ func _on_weather_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: after_project -> after_weather
-	_animate_to_snapshot(after_weather)
+	_animate_to_snapshot(after_project, after_weather)
 
 
 func _on_land_button_pressed() -> void:
@@ -329,7 +343,7 @@ func _on_land_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: after_weather -> after_land
-	_animate_to_snapshot(after_land)
+	_animate_to_snapshot(after_weather, after_land)
 
 
 # =============================================================================
@@ -348,12 +362,8 @@ func _on_summary_pressed() -> void:
 # Helpers
 # =============================================================================
 
-func _animate_to_snapshot(snapshot: Dictionary) -> void:
-	metrics_table.animate_metric_change("community", snapshot["comm"], 0.5)
-	metrics_table.animate_metric_change("economy", snapshot["econ"], 0.5)
-	metrics_table.animate_metric_change("environment", snapshot["env"], 0.5)
-	metrics_table.animate_metric_change("land_value", snapshot["lv"], 0.5)
-	metrics_table.animate_metric_change("fund", snapshot["fund"], 0.5)
+func _animate_to_snapshot(from_snap: Dictionary, to_snap: Dictionary) -> void:
+	metrics_table.animate_metrics_with_delta(from_snap, to_snap, 0.5)
 
 
 func _scroll_text(node: Label, which: String) -> void:

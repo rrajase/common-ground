@@ -1,7 +1,6 @@
-[gd_scene load_steps=31 format=3 uid="uid://ci8imcvyxlo1u"]
+[gd_scene load_steps=30 format=3 uid="uid://ci8imcvyxlo1u"]
 
 [ext_resource type="Script" uid="uid://ddw0awlctpdd8" path="res://scripts/summary.gd" id="1_swrsr"]
-[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="2_tlepj"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="3_0hfkl"]
 [ext_resource type="Script" uid="uid://cg3low8wsnypk" path="res://scripts/ProposalDetailCard.gd" id="3_l6ewv"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="4_0hfkl"]
@@ -621,7 +620,7 @@ theme = ExtResource("6_7lni4")
 theme_override_font_sizes/font_size = 48
 text = "Next"
 
-[node name="ProposalDetailCard" parent="." instance=ExtResource("2_tlepj")]
+[node name="ProposalDetailCard" parent="." instance=ExtResource("7_0vht8")]
 visible = false
 layout_mode = 0
 offset_left = 361.0

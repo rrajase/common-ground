@@ -274,6 +274,48 @@ func animate_metric_change(metric_name: String, new_value: int, duration: float 
 			duration
 		)
 
+
+func animate_metrics_with_delta(from_values: Dictionary, to_values: Dictionary, duration: float = 0.5) -> void:
+	# Reuses _apply_metric_preview (label formatting + bar tween) and the
+	# existing fund preview pattern from show_preview().
+	_preview_tween = create_tween()
+
+	# 4 main metrics — delegate to _apply_metric_preview
+	_apply_metric_preview(
+		community_value, community_bar,
+		from_values["comm"], to_values["comm"], community_goal, community_role_goal
+	)
+	_apply_metric_preview(
+		economy_value, economy_bar,
+		from_values["econ"], to_values["econ"], economy_goal, economy_role_goal
+	)
+	_apply_metric_preview(
+		environment_value, environment_bar,
+		from_values["env"], to_values["env"], environment_goal, environment_role_goal
+	)
+	_apply_metric_preview(
+		land_value_value, land_value_bar,
+		from_values["lv"], to_values["lv"], land_value_goal, land_value_role_goal
+	)
+
+	# Fund — same pattern as show_preview()
+	var fund_from: int = from_values["fund"]
+	var fund_to: int = to_values["fund"]
+	var fund_delta := fund_to - fund_from
+	var sign_str := "+" if fund_delta >= 0 else ""
+	fund_coins_label.visible = false
+	var fund_settings := _original_fund_settings.duplicate() as LabelSettings
+	fund_value.text = "%d → %d (%s%d)" % [fund_from, fund_to, sign_str, fund_delta]
+	if fund_delta < 0:
+		fund_settings.font_color = COLOR_RED
+	elif fund_delta > 0:
+		fund_settings.font_color = COLOR_GREEN
+	fund_value.label_settings = fund_settings
+
+	var fund_percent := clampf(float(fund_to) / float(fund_goal), 0.0, 1.0) if fund_goal > 0 else 0.0
+	_apply_fund_bar_color(fund_bar)
+	_preview_tween.set_parallel(true).tween_property(fund_bar, "value", fund_percent * 100.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 # -------------------------------------------------------------------
 # INTERNAL HELPERS
 # -------------------------------------------------------------------

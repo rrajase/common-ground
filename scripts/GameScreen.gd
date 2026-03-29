@@ -665,9 +665,9 @@ func _on_position_changed(land_type: int) -> void:
 		text_reader = top_text.create_tween()
 	top_text.visible_characters = 0
 	if land_type == 2:
-		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which would remove current per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("farm")]
+		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which would remove current per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("comm")]
 	elif land_type == 3:
-		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which would remove per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("comm")]
+		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which would remove per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("farm")]
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color]. This land has no per-round effects."  % [Global.role_color("econ")]
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)

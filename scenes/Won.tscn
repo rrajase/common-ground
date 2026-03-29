@@ -40,37 +40,48 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
 
-[node name="LandLabel" type="Label" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = -1
+anchor_right = 1.0020001
 anchor_bottom = 1.0
-offset_left = -199.0
-offset_top = -84.0
-offset_right = 199.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_top = 18.0
+offset_right = -0.5600586
+offset_bottom = -97.0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+
+[node name="WinnerLabel" type="Label" parent="VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("2_0tvld")
+theme_override_font_sizes/font_size = 60
+text = "You've built"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(310, 390)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="WinningCard" parent="VBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource("3_bw3rt")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="LandLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
 theme = ExtResource("4_bw3rt")
 theme_override_font_sizes/font_size = 45
 text = "on xx Land"
 horizontal_alignment = 1
-
-[node name="WinnerLabel" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -300.0
-offset_top = 39.0
-offset_right = 330.0
-offset_bottom = 117.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
-theme_override_fonts/font = ExtResource("2_0tvld")
-theme_override_font_sizes/font_size = 60
-text = "And the winner is..."
 
 [node name="Summary" type="Button" parent="."]
 layout_mode = 1
@@ -89,24 +100,8 @@ theme = ExtResource("6_bw3rt")
 theme_override_font_sizes/font_size = 48
 text = "Event"
 
-[node name="Container" type="Container" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.314
-anchor_top = 0.467
-anchor_right = 0.43500003
-anchor_bottom = 0.5
-offset_left = -121.92001
-offset_top = -178.23999
-offset_right = 31.199951
-offset_bottom = 188.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="WinningCard" parent="Container" instance=ExtResource("3_bw3rt")]
-layout_mode = 2
-
 [node name="StoryPanel" type="Panel" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 635.0
 offset_top = 168.0
