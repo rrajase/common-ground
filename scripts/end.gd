@@ -14,6 +14,11 @@ var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize 
 @onready var econCrown: TextureRect = $Panel/crowns/econ_crown
 @onready var farmerCrown: TextureRect = $Panel/crowns/farmer_crown
 
+@onready var commCrown2: TextureRect = $Panel/crowns/comm_crown2
+@onready var envCrown2: TextureRect = $Panel/crowns/env_crown2
+@onready var econCrown2: TextureRect = $Panel/crowns/econ_crown2
+@onready var farmerCrown2: TextureRect = $Panel/crowns/farmer_crown2
+
 @onready var commLabel: Panel = $Panel/crowns/comm_crown/Panel2
 @onready var envLabel: Panel = $Panel/crowns/env_crown/Panel2
 @onready var econLabel: Panel = $Panel/crowns/econ_crown/Panel2
@@ -43,6 +48,10 @@ func _ready() -> void:
 	envCrown.visible = false
 	econCrown.visible = false
 	farmerCrown.visible = false
+	commCrown2.visible = false
+	envCrown2.visible = false
+	econCrown2.visible = false
+	farmerCrown2.visible = false
 	
 	commLabel.visible = false
 	envLabel.visible = false
@@ -59,12 +68,16 @@ func _ready() -> void:
 		# Display individual wins
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
 			commCrown.visible = true
+			commCrown2.visible = true
 		if Global.economy >= Global.ROLES["econ"]["goal_value"]:
 			econCrown.visible = true
+			econCrown2.visible = true
 		if Global.environment >= Global.ROLES["env"]["goal_value"]:
 			envCrown.visible = true
+			envCrown2.visible = true
 		if Global.landvalue >= Global.ROLES["farm"]["goal_value"]:
 			farmerCrown.visible = true
+			farmerCrown2.visible = true
 	else:
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE!"
@@ -81,10 +94,10 @@ func _ready() -> void:
 		var farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		
 		# Pulse out
-		commTween.tween_property(commCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		envTween.tween_property(envCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		econTween.tween_property(econCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		farmTween.tween_property(farmerCrown, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		commTween.tween_property(commCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		envTween.tween_property(envCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		econTween.tween_property(econCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
+		farmTween.tween_property(farmerCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
 		
 		await get_tree().create_timer(0.5).timeout # wait for animation
 		
@@ -99,10 +112,10 @@ func _ready() -> void:
 		farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		
 		# Pulse in
-		commTween.tween_property(commCrown, "scale", Vector2.ONE, 0.4) # get smaller
-		envTween.tween_property(envCrown, "scale", Vector2.ONE, 0.4) # get smaller
-		econTween.tween_property(econCrown, "scale", Vector2.ONE, 0.4) # get smaller
-		farmTween.tween_property(farmerCrown, "scale", Vector2.ONE, 0.4) # get smaller
+		commTween.tween_property(commCrown2, "scale", Vector2.ONE, 0.4) # get smaller
+		envTween.tween_property(envCrown2, "scale", Vector2.ONE, 0.4) # get smaller
+		econTween.tween_property(econCrown2, "scale", Vector2.ONE, 0.4) # get smaller
+		farmTween.tween_property(farmerCrown2, "scale", Vector2.ONE, 0.4) # get smaller
 		
 		await get_tree().create_timer(0.5).timeout # wait for animation
 		
