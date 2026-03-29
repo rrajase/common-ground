@@ -268,7 +268,7 @@ func _on_project_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: start_values -> after_project
-	_animate_to_snapshot(after_project)
+	_animate_to_snapshot(start_values, after_project)
 
 
 func _on_weather_button_pressed() -> void:
@@ -314,7 +314,7 @@ func _on_weather_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: after_project -> after_weather
-	_animate_to_snapshot(after_weather)
+	_animate_to_snapshot(after_project, after_weather)
 
 
 func _on_land_button_pressed() -> void:
@@ -343,7 +343,7 @@ func _on_land_button_pressed() -> void:
 		_check_next_button()
 
 	# Animate metrics: after_weather -> after_land
-	_animate_to_snapshot(after_land)
+	_animate_to_snapshot(after_weather, after_land)
 
 
 # =============================================================================
@@ -362,12 +362,8 @@ func _on_summary_pressed() -> void:
 # Helpers
 # =============================================================================
 
-func _animate_to_snapshot(snapshot: Dictionary) -> void:
-	metrics_table.animate_metric_change("community", snapshot["comm"], 0.5)
-	metrics_table.animate_metric_change("economy", snapshot["econ"], 0.5)
-	metrics_table.animate_metric_change("environment", snapshot["env"], 0.5)
-	metrics_table.animate_metric_change("land_value", snapshot["lv"], 0.5)
-	metrics_table.animate_metric_change("fund", snapshot["fund"], 0.5)
+func _animate_to_snapshot(from_snap: Dictionary, to_snap: Dictionary) -> void:
+	metrics_table.animate_metrics_with_delta(from_snap, to_snap, 0.5)
 
 
 func _scroll_text(node: Label, which: String) -> void:
