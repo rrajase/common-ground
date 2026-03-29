@@ -7,6 +7,7 @@
 script = ExtResource("1_etyki")
 name = "Floodplain Restoration"
 description = "Restores natural river overflow zones to absorb flooding and improve ecological function."
+story = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. However, that doesn’t mean the area isn’t still prone to flooding. Restoring this floodplain improves water security and provides a buffer for any potential floods!"
 image = ExtResource("1_x53tt")
 env = 40
 comm = 20

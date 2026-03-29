@@ -7,6 +7,7 @@
 script = ExtResource("1_v3xga")
 name = "Water Treatment Facility"
 description = "Processes and recycles water to support public health and industrial/commercial demand."
+story = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water.\\nThe facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
 image = ExtResource("1_v8q8s")
 env = 10
 comm = 60
