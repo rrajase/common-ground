@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
-[ext_resource type="LabelSettings" uid="uid://di5hdrfmt8kr" path="res://assets/themes/grotesque24.tres" id="6_qgxpl"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_fk3qu"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
@@ -70,6 +69,8 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qgxpl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk3qu"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -343,10 +344,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 284.0
-offset_top = 145.0
-offset_right = 617.0
-offset_bottom = 300.0
+offset_left = 296.0
+offset_top = 63.0
+offset_right = 624.0
+offset_bottom = 302.0
 grow_horizontal = 2
 theme = ExtResource("13_fk3qu")
 
@@ -365,11 +366,20 @@ theme_override_constants/margin_bottom = 30
 [node name="HowTo" type="Label" parent="Background/Tut04/Panel/MarginContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
-text = "After placing your project, you can either finalize your proposal or cancel to choose another project card."
-label_settings = ExtResource("6_qgxpl")
+text = "After placing your project, you can finalize or cancel your proposal. Let's cancel to explore other project cards."
+label_settings = ExtResource("21_fk3qu")
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
+
+[node name="BlockFinalize" type="Panel" parent="Background/Tut04"]
+z_index = 5
+layout_mode = 0
+offset_left = 950.0
+offset_top = 324.0
+offset_right = 1228.0
+offset_bottom = 390.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qgxpl")
 
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
