@@ -49,6 +49,7 @@ const COMPACT_HEIGHT: float = 220.0
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
+
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false

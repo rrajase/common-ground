@@ -26,7 +26,9 @@ func show_objective_and_explore():
 	var abstain_button = get_node("GameScreen/Background/AbstainButton")
 	var explore = get_node("GameScreen/ExploreScreen")
 	var layer_highlighter = get_node("GameScreen/GridAnchor/GridScene/LayerHighlighter")
+	var cardboxtab = get_node("GameScreen/cardbox/tab")
 	
+	cardboxtab.visible = false
 	textbox_next.disabled = false
 	abstain_button.visible = false
 
@@ -50,6 +52,7 @@ func show_objective_and_explore():
 	await textbox_next.pressed
 	print("textbox_next pressed")
 	# hide and show the right things
+	cardboxtab.visible = true
 	explore.visible = false
 	textbox_next.visible = false 
 	round_label.visible = true 
