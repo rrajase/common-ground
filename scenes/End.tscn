@@ -123,6 +123,7 @@ theme = ExtResource("2_805va")
 theme_override_font_sizes/font_size = 40
 text = "filler text"
 autowrap_mode = 2
+visible_characters_behavior = 1
 
 [node name="players" type="HBoxContainer" parent="Panel"]
 custom_minimum_size = Vector2(100, 100)
