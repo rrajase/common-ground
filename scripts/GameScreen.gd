@@ -730,9 +730,9 @@ func _on_next7_pressed() -> void:
 
 
 func _on_close_pressed() -> void:
-	$Exposition.visible = false
+	$How.visible = false
 
 
 func _on_help_button_pressed() -> void:
-	$Exposition.visible = true
+	$How.visible = true
 	$Tut05.visible = false
