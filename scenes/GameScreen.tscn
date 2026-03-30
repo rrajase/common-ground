@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=40 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -102,6 +102,21 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgxpl"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_top = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gl8f2"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+anti_aliasing = false
 
 [node name="GameScreen3" type="Control"]
 layout_mode = 3
@@ -633,11 +648,21 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_1iofb")
 toggle_mode = true
-icon = ExtResource("10_bpgbe")
 flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="cardbox/tab/cardBoxTab"]
+modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_bpgbe")
+stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="cardbox"]
 layout_mode = 1
@@ -1106,12 +1131,13 @@ text = "Next"
 
 [node name="ProposalDetailCard" parent="." instance=ExtResource("13_project_card")]
 visible = false
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 0
-offset_left = 42.0
-offset_top = 130.0
-offset_right = 362.0
-offset_bottom = 630.0
-scale = Vector2(0.75, 0.75)
+offset_left = 50.0
+offset_top = 146.00002
+offset_right = 360.0
+offset_bottom = 536.0
+scale = Vector2(0.9, 0.9)
 
 [node name="Tut03" type="Panel" parent="."]
 visible = false
@@ -1298,6 +1324,28 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_yxycf")
 expand_mode = 1
 
+[node name="Exposition" parent="." instance=ExtResource("23_gl8f2")]
+visible = false
+layout_mode = 1
+
+[node name="Close" type="Button" parent="Exposition"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -444.0
+offset_top = -119.0
+offset_right = -34.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_1iofb")
+theme_override_fonts/font = ExtResource("21_gl8f2")
+theme_override_font_sizes/font_size = 48
+text = "Back to Game"
+
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
 texture_filter = 1
@@ -1310,7 +1358,7 @@ offset_top = 80.0
 offset_bottom = 930.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_itox2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_qgxpl")
 
 [node name="extendedTab" type="Panel" parent="extendedCardbox"]
 show_behind_parent = true
@@ -1320,7 +1368,7 @@ offset_left = 34.0
 offset_top = -36.0
 offset_right = 114.0
 offset_bottom = 4.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
+theme_override_styles/panel = SubResource("StyleBoxFlat_gl8f2")
 
 [node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab"]
 custom_minimum_size = Vector2(10, 10)
@@ -1332,22 +1380,33 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_1iofb")
 toggle_mode = true
-icon = ExtResource("10_bpgbe")
 flat = true
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab"]
+modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_bpgbe")
+stretch_mode = 5
+flip_v = true
 
 [node name="MarginContainer" type="MarginContainer" parent="extendedCardbox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 549.5713
-offset_bottom = -7.1428833
+offset_right = 140.00012
+offset_bottom = -188.8888
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.9, 0.9)
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
@@ -1359,13 +1418,13 @@ horizontal_scroll_mode = 0
 
 [node name="GridContainer" type="GridContainer" parent="extendedCardbox/MarginContainer/ScrollContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 30
-columns = 5
+size_flags_horizontal = 6
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 4
 
 [node name="ProjectCardScene" parent="extendedCardbox/MarginContainer/ScrollContainer/GridContainer" instance=ExtResource("13_project_card")]
-custom_minimum_size = Vector2(320, 500)
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
@@ -1412,28 +1471,6 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
-[node name="Exposition" parent="." instance=ExtResource("23_gl8f2")]
-visible = false
-layout_mode = 1
-
-[node name="Close" type="Button" parent="Exposition"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -444.0
-offset_top = -119.0
-offset_right = -34.0
-offset_bottom = -17.0
-grow_horizontal = 0
-grow_vertical = 0
-theme = ExtResource("2_1iofb")
-theme_override_fonts/font = ExtResource("21_gl8f2")
-theme_override_font_sizes/font_size = 48
-text = "Back to Game"
-
 [connection signal="pressed" from="Background/menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]
 [connection signal="pressed" from="cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
@@ -1451,5 +1488,5 @@ text = "Back to Game"
 [connection signal="pressed" from="Tut02/Panel7/MarginContainer/Back" to="." method="_on_back7_pressed"]
 [connection signal="pressed" from="Tut02/Panel7/MarginContainer/Next" to="." method="_on_next7_pressed"]
 [connection signal="pressed" from="menu-buttons2/help_button" to="." method="_on_help_button_pressed"]
-[connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]
 [connection signal="pressed" from="Exposition/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]

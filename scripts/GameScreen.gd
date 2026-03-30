@@ -143,21 +143,7 @@ func populate_mini_cardbox() -> void:
 		var name_label = mini_project_card.get_node("cardBase/projectName")
 		var cost_label = mini_project_card.get_node("cardBase/costCircle/cost")
 		var picture_rect = mini_project_card.get_node("cardBase/pictureBox/TextureRect")
-		if name_label:
-			name_label.text = card_data.name
-		if cost_label:
-			cost_label.text = str(card_data.cost)
-		if picture_rect and card_data.image:
-			picture_rect.texture = card_data.image
-		if card_data.grid_size == Vector2i(2,2):
-			picture_rect.size = Vector2(70,70)
-			picture_rect.position = Vector2(-5,-5)
-		elif card_data.grid_size == Vector2i(2,1):
-			picture_rect.size = Vector2(100,50)
-			picture_rect.position = Vector2(-20,5)
-		else:
-			picture_rect.size = Vector2(50,50)
-			picture_rect.position = Vector2(5,5)
+		mini_project_card.populate(card_data)
 		highlight_image(picture_rect)
 		# Make child controls pass mouse events through to the Button
 		_set_mouse_passthrough(mini_project_card)
