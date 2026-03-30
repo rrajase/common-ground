@@ -7,6 +7,7 @@
 script = ExtResource("1_y7by3")
 name = "Stormwater Basin"
 description = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+story = "Building a stormwater basin in Townsville allows you to capture water when it does rain and releases the water at a slower rate.\\nNot only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods do happen."
 image = ExtResource("1_k3diy")
 env = 30
 comm = 10

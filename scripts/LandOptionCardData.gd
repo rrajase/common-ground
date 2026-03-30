@@ -3,6 +3,7 @@ class_name LandOptionCardData
 
 @export var name : String
 @export var description : String
+@export var story : String
 @export var image : Texture2D
 
 # Metrics

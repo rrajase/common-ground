@@ -7,12 +7,14 @@ extends Control
 # --- Node references ---
 @onready var metrics_table: Control = $MarginContainer/VBoxContainer/HboxInfo/MetricBox/MarginContainer/MetricsTable
 @onready var weather_icon: TextureRect = $MarginContainer/VBoxContainer/HboxInfo/WeatherIcon
-@onready var grid_anchor: Panel = $MarginContainer/VBoxContainer/HboxInfo/GridAnchor
-@onready var project_card: Control = $MarginContainer/VBoxContainer/HboxInfo/ProjectCard
+@onready var grid_border: Panel = $MarginContainer/VBoxContainer/HboxInfo/GridBorder
+@onready var grid_anchor: MarginContainer = $MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer
+@onready var project_anchor: Control = $MarginContainer/VBoxContainer/HboxInfo/ProjectAnchor
+@onready var project_card: Control = $MarginContainer/VBoxContainer/HboxInfo/ProjectAnchor/ProjectCard
 @onready var subtitle: Label = $MarginContainer/VBoxContainer/Subtitle/MarginContainer/Label
 @onready var story: Label = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/Story
 @onready var next_button: Button = $MarginContainer/VBoxContainer/Next
-@onready var grid2: Control = $MarginContainer/VBoxContainer/HboxInfo/GridAnchor/Grid
+@onready var grid: Control = $MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer/GridAnchor/Grid
 @onready var story_container: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox
 
 # --- Constants ---
@@ -229,34 +231,21 @@ func _ready() -> void:
 
 func _on_project_button_pressed() -> void:
 	# Show/hide visuals
-	project_card.visible = _card != null
+	project_anchor.visible = _card != null
 	weather_icon.visible = false
-	grid_anchor.visible = false
+	grid_border.visible = false
 	story.visible = true
 	_hide_land_effects_ui()
 
 	# Subtitle and story
 	if _card:
 		subtitle.text = "You built %s on %s land" % [_card.name, _land_type_name]
-		if _card.name == "Agroecology Practices":
-			story.text = "You start to implement more sustainable farming practices in Townsville and immediately see a difference in the community and its residents. \nThe air quality is better with reduced pesticides and the soil is richer and more nutrient filled from the compost you laid down, leading to healthier crops."
-		elif _card.name == "Floodplain Restoration":
-			story.text = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. However, that doesn’t mean the area isn’t still prone to flooding.\nRestoring this floodplain improves water security and proves a buffer for any potential floods!"
-		elif _card.name == "Green Areas / Parks":
-			story.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home.\nThis leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
-		elif _card.name == "Rangeland":
-			story.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community.\nBecause you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
-		elif _card.name == "Solar Panels & Energy Storage":
-			story.text = "Community solar panels in the sunny Central Valley creates more affordable and more sustainable energy for the community in Townsville.\nThe shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
-		elif _card.name == "Stormwater Basin":
-			story.text = "Building a stormwater basin in Townsville allows you to capture water when it does rain and releases the water at a slower rate.\nNot only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods do happen."
-		elif _card.name == "Water Treatment Facility":
-			story.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water.\nThe facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
-		elif _card.name == "Wetland Restoration":
-			story.text = "You restore some of the wetlands surrounding Townsville and notice that it provides habitat for local wildlife such as herons, turtles, and frogs.\nIt also helps retain water in the community, providing protection against droughts."
-		else:
-			story.text = "The town council could not agree on a project. No changes were made to the community this round."
-
+		story.text = _card.story
+	else:
+		subtitle.text = "No project was built this round"
+		story.text = "The town council could not agree on a project. No changes were made to the community this round."
+		#TODO or negotiations failed?
+	
 	# Text scroll on first visit
 	if project_visited:
 		subtitle.visible_characters = -1
@@ -273,9 +262,9 @@ func _on_project_button_pressed() -> void:
 
 func _on_weather_button_pressed() -> void:
 	# Show/hide visuals
-	project_card.visible = false
+	project_anchor.visible = false
 	weather_icon.visible = true
-	grid_anchor.visible = false
+	grid_border.visible = false
 	story.visible = true
 	_hide_land_effects_ui()
 
@@ -319,15 +308,15 @@ func _on_weather_button_pressed() -> void:
 
 func _on_land_button_pressed() -> void:
 	# Show/hide visuals
-	project_card.visible = false
+	project_anchor.visible = false
 	weather_icon.visible = false
-	grid_anchor.visible = true
+	grid_border.visible = true
 
 	# Hide story text label, show formatted land effects instead
 	story.visible = false
 	_show_land_effects_ui()
 
-	# Replace Grid2 with actual GridScene rendered via SubViewport
+	# Replace Grid with actual GridScene rendered via SubViewport
 	_show_grid_viewport()
 
 	# Calculate total open tiles
@@ -552,7 +541,7 @@ func _hide_land_effects_ui() -> void:
 
 func _show_grid_viewport() -> void:
 	# Hide the static Grid2
-	grid2.visible = false
+	grid.visible = false
 
 	# Reuse if already created
 	if _grid_viewport_container and is_instance_valid(_grid_viewport_container):
@@ -637,7 +626,7 @@ func _show_land_effects_ui() -> void:
 		header.text = "%d tiles of %s" % [count, lt["name"]]
 		header.add_theme_font_override("font", font)
 		header.add_theme_font_size_override("font_size", 30)
-		header.add_theme_color_override("font_color", lt["color"])
+		#header.add_theme_color_override("font_color", lt["color"])
 		section.add_child(header)
 
 		# Effects chips row

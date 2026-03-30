@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://ci8imcvyxlo1u"]
+[gd_scene load_steps=32 format=3 uid="uid://ci8imcvyxlo1u"]
 
 [ext_resource type="Script" uid="uid://ddw0awlctpdd8" path="res://scripts/summary.gd" id="1_swrsr"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="3_0hfkl"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_1tsbx"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="5_7ix8n"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="5_vj077"]
+[ext_resource type="Texture2D" uid="uid://dd1tolvvx3y7m" path="res://assets/v1-pixel-art/icon-arrow.png" id="5_vuchq"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_7lni4"]
 [ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="6_swrsr"]
 [ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="7_0hv86"]
@@ -24,6 +25,9 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vuchq"]
+draw_center = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqvrb"]
 bg_color = Color(0.96, 0.93, 0.87, 1)
@@ -160,7 +164,7 @@ layout_mode = 2
 
 [node name="EffectTypes" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="ProjectButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
@@ -170,7 +174,14 @@ theme = ExtResource("3_0hfkl")
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("4_0vht8")
-text = "Project"
+text = "1. Project"
+
+[node name="Arrow1" type="TextureRect" parent="MarginContainer/VBoxContainer/EffectTypes"]
+modulate = Color(0.5058824, 0.05882353, 0.05490196, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("5_vuchq")
+stretch_mode = 5
 
 [node name="WeatherButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
 custom_minimum_size = Vector2(300, 60)
@@ -178,7 +189,14 @@ layout_mode = 2
 theme = ExtResource("3_0hfkl")
 toggle_mode = true
 button_group = ExtResource("4_0vht8")
-text = "Weather"
+text = "2. Weather"
+
+[node name="Arrow2" type="TextureRect" parent="MarginContainer/VBoxContainer/EffectTypes"]
+modulate = Color(0.5058824, 0.05882353, 0.05490196, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("5_vuchq")
+stretch_mode = 5
 
 [node name="LandButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
 custom_minimum_size = Vector2(300, 60)
@@ -186,7 +204,7 @@ layout_mode = 2
 theme = ExtResource("3_0hfkl")
 toggle_mode = true
 button_group = ExtResource("4_0vht8")
-text = "Unrepurposed"
+text = "3. Unrepurposed"
 
 [node name="Subtitle" type="Panel" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(1100, 50)
@@ -281,9 +299,19 @@ layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="ProjectCard" parent="MarginContainer/VBoxContainer/HboxInfo" instance=ExtResource("7_0vht8")]
+[node name="ProjectAnchor" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
 custom_minimum_size = Vector2(300, 375)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vuchq")
+
+[node name="ProjectCard" parent="MarginContainer/VBoxContainer/HboxInfo/ProjectAnchor" instance=ExtResource("7_0vht8")]
+custom_minimum_size = Vector2(310, 390)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 313.0
+offset_bottom = 392.0
+scale = Vector2(0.95, 0.95)
 
 [node name="WeatherIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo"]
 visible = false
@@ -308,7 +336,7 @@ layout_mode = 2
 texture = ExtResource("8_0hv86")
 stretch_mode = 5
 
-[node name="GridAnchor" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+[node name="GridBorder" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
 visible = false
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
@@ -316,7 +344,22 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_vj077")
 
-[node name="Grid" parent="MarginContainer/VBoxContainer/HboxInfo/GridAnchor" instance=ExtResource("9_7ix8n")]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/GridBorder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridAnchor" type="Control" parent="MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer"]
+layout_mode = 2
+
+[node name="Grid" parent="MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer/GridAnchor" instance=ExtResource("9_7ix8n")]
 custom_minimum_size = Vector2(769, 768)
 layout_mode = 1
 anchors_preset = 8

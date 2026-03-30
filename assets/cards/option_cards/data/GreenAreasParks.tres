@@ -7,6 +7,7 @@
 script = ExtResource("1_810f0")
 name = "Green Areas / Parks"
 description = "A shared public green space that improves mental health, recreation, and local cooling."
+story = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home.\\nThis leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
 image = ExtResource("1_fify4")
 env = 20
 comm = 60

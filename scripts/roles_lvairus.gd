@@ -59,12 +59,12 @@ const assn_num_to_role = {
 # player info panel nodes
 @onready var popup_info_nodes = {
 	"base": $player_info_popup,
-	"img": $player_info_popup/panel/VBoxContainer/HBoxContainer/TextureRect,
-	"name": $player_info_popup/panel/VBoxContainer/HBoxContainer/name,
-	"story": $player_info_popup/panel/VBoxContainer/story,
-	"goal": $player_info_popup/panel/VBoxContainer/goal,
-	"goalIcon": $player_info_popup/panel/VBoxContainer/goal/MarginContainer/goalIcon,
-	"ability": $player_info_popup/panel/VBoxContainer/ability
+	"player_img": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/TextureRect,
+	"name": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/name,
+	"story": $player_info_popup/panel/MarginContainer/VBoxContainer/story,
+	"goal": $player_info_popup/panel/MarginContainer/VBoxContainer/goal,
+	"goal_icon": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/goalIcon,
+	"ability": $player_info_popup/panel/MarginContainer/VBoxContainer/ability
 }
 
 # other nodes
@@ -72,7 +72,7 @@ const assn_num_to_role = {
 @onready var roll_button = $Button
 @onready var player_display = $"4-person-display"
 @onready var next_button = $next
-@onready var player_story = $player_info_popup/panel/VBoxContainer/story
+@onready var player_story = $player_info_popup/panel/MarginContainer/VBoxContainer/story
 
 var text_reader
 
@@ -82,7 +82,7 @@ var assns = all_assignments.pick_random()
 var script_queue = ["Give each player a number and then roll to assign roles!",
 					"Assigning...",
 					"Roles assigned! Click on a player to learn more about them."]
-					
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	text_reader = player_story.create_tween()
@@ -177,13 +177,14 @@ func show_popup(player_idx) -> void:
 	var player_info = Global.ROLES[role]
 	var text_info = all_player_text[role]
 	# populate information
-	popup_info_nodes["img"].texture = load(player_info["texture"])
+	popup_info_nodes["player_img"].texture = load(player_info["texture"])
 	popup_info_nodes["name"].text = player_info["name"]
 	popup_info_nodes["story"].text = text_info["story"]
 	popup_info_nodes["goal"].text = text_info["goal"]
-	popup_info_nodes["goalIcon"].texture = load(player_info["goal_icon"])
+	popup_info_nodes["goal_icon"].texture = load(player_info["goal_icon"])
 	popup_info_nodes["ability"].text = text_info["ability"]
 	popup_info_nodes["goal"].modulate = Color(player_info["goal_color"])
+	popup_info_nodes["goal_icon"].modulate = Color(player_info["goal_color"])
 	popup_info_nodes["ability"].modulate = Color(player_info["goal_color"])
 	# show panel
 	popup_info_nodes["base"].visible = true

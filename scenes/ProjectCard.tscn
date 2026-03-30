@@ -228,8 +228,8 @@ corner_radius_bottom_left = 50
 anti_aliasing = false
 
 [node name="ProjectCard" type="Button"]
-offset_right = 300.0
-offset_bottom = 375.0
+offset_right = 310.0
+offset_bottom = 390.0
 flat = true
 script = ExtResource("1_uhetf")
 

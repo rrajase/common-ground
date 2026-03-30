@@ -7,6 +7,7 @@
 script = ExtResource("1_qtsgb")
 name = "Agroecology Practices"
 description = "Integrates ecological farming practices to strengthen soil, food security, and community stewardship."
+story = "You start to implement more sustainable farming practices in Townsville and immediately see a difference in the community and its residents. \\nThe air quality is better with reduced pesticides and the soil is richer and more nutrient filled from the compost you laid down, leading to healthier crops."
 image = ExtResource("1_n42k7")
 env = 40
 comm = 10
