@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://b23qucuimey37"]
+[gd_scene load_steps=26 format=3 uid="uid://b23qucuimey37"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_i2riu"]
 [ext_resource type="Script" uid="uid://dappi6v04qecn" path="res://scripts/roles_lvairus.gd" id="2_ems3b"]
@@ -11,9 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://bci5phiny1yj2" path="res://assets/v1-pixel-art/player-unknown.png" id="8_fr61y"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="9_u6kdi"]
 [ext_resource type="Texture2D" uid="uid://dxmfhfratfb2f" path="res://assets/map/game-icons_farmer.svg" id="11_73jt6"]
-[ext_resource type="Texture2D" uid="uid://cvlgv4y0carot" path="res://assets/map/mdi_environment.svg" id="11_i2riu"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="12_rogaf"]
 [ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="14_fh3hk"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="14_hc06l"]
+[ext_resource type="Texture2D" uid="uid://brnmckwyft0l3" path="res://assets/v1-pixel-art/icon-x.png" id="15_hc06l"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_i2riu")
@@ -752,99 +753,93 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_bc8bs")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="player_info_popup/panel"]
+[node name="MarginContainer" type="MarginContainer" parent="player_info_popup/panel"]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_right = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
-alignment = 1
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="player_info_popup/panel/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="player_info_popup/panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="player_info_popup/panel/VBoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = SubResource("CompressedTexture2D_st1mn")
 expand_mode = 1
+stretch_mode = 5
 
-[node name="name" type="Label" parent="player_info_popup/panel/VBoxContainer/HBoxContainer"]
+[node name="name" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "Environmentalist"
 label_settings = SubResource("LabelSettings_22maj")
 horizontal_alignment = 1
 
-[node name="story" type="Label" parent="player_info_popup/panel/VBoxContainer"]
-custom_minimum_size = Vector2(100, 0)
+[node name="MarginContainer" type="MarginContainer" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("7_2134p")
-theme_override_font_sizes/font_size = 28
-text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
-horizontal_alignment = 1
-autowrap_mode = 2
-visible_characters_behavior = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="goal" type="Label" parent="player_info_popup/panel/VBoxContainer"]
+[node name="goalIcon" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
+layout_mode = 2
+texture = ExtResource("14_hc06l")
+stretch_mode = 5
+
+[node name="goal" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 36
 text = "Goal: Get the environment metric to 125"
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="player_info_popup/panel/VBoxContainer/goal"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 341.0
-offset_top = -48.5
-offset_right = 431.0
-offset_bottom = 41.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="goalIcon" type="TextureRect" parent="player_info_popup/panel/VBoxContainer/goal/MarginContainer"]
-layout_mode = 2
-texture = ExtResource("11_i2riu")
-
-[node name="ability" type="Label" parent="player_info_popup/panel/VBoxContainer"]
+[node name="ability" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 36
 text = "Ability: Once per game, you can double a  projects’s environmental score."
-horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="exit_button" type="Button" parent="player_info_popup/panel"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -100.0
-offset_bottom = 83.0
-grow_horizontal = 0
+[node name="story" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_2134p")
+theme_override_font_sizes/font_size = 28
+text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
+autowrap_mode = 2
+visible_characters_behavior = 1
+
+[node name="exit_button" type="Button" parent="player_info_popup/panel/MarginContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
 theme = ExtResource("3_fh3hk")
 theme_override_fonts/font = ExtResource("12_rogaf")
-text = "x"
+icon = ExtResource("15_hc06l")
 flat = true
+expand_icon = true
 
 [connection signal="mouse_entered" from="4-person-display/player1/img" to="." method="_on_p1_mouse_entered"]
 [connection signal="mouse_exited" from="4-person-display/player1/img" to="." method="_on_p1_mouse_exited"]
@@ -873,4 +868,4 @@ flat = true
 [connection signal="pressed" from="Button" to="." method="_on_roll"]
 [connection signal="pressed" from="next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="player_info_popup" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="player_info_popup/panel/exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="player_info_popup/panel/MarginContainer/exit_button" to="." method="_on_exit_button_pressed"]
