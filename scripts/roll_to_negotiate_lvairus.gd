@@ -78,7 +78,7 @@ func play_speech_animation() -> void:
 	var speech_final_texture
 
 	var total = roll1 + roll2 + Global.votes
-	if total < 8:
+	if total < 7:
 		speech_final_texture = load("res://assets/v1-pixel-art/speech-no.png") # or speech-no.png
 	else:
 		speech_final_texture = load("res://assets/v1-pixel-art/speech-yes.png")
@@ -162,7 +162,7 @@ func _roll_dice():
 	dice2.visible = false
 	var roll = roll1 + roll2
 	var total = roll + Global.votes
-	if total >= 8:
+	if total >= 7:
 		success = true
 	else:
 		success = false

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
-[ext_resource type="LabelSettings" uid="uid://di5hdrfmt8kr" path="res://assets/themes/grotesque24.tres" id="6_qgxpl"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_fk3qu"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
@@ -12,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ckakfenqtxc3v" path="res://scenes/VotingUI.tscn" id="10_voting_ui"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="13_5ro48"]
 [ext_resource type="Theme" uid="uid://ctf8tksgwdnhv" path="res://assets/themes/panel-yellow-brown.tres" id="13_fk3qu"]
+[ext_resource type="PackedScene" uid="uid://ck7ilhtbbay4j" path="res://scenes/Explore.tscn" id="13_gl8f2"]
 [ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/ProjectCard.tscn" id="13_project_card"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="16_hla2o"]
 [ext_resource type="PackedScene" uid="uid://c080e6mi6hfba" path="res://scenes/LocalFarmerVeto.tscn" id="17_jtgoe"]
@@ -69,6 +69,8 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qgxpl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk3qu"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -344,6 +346,7 @@ autowrap_mode = 2
 
 [node name="Tut04" type="Panel" parent="Background"]
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -356,10 +359,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 284.0
-offset_top = 145.0
-offset_right = 617.0
-offset_bottom = 300.0
+offset_left = 296.0
+offset_top = 63.0
+offset_right = 624.0
+offset_bottom = 302.0
 grow_horizontal = 2
 theme = ExtResource("13_fk3qu")
 
@@ -378,14 +381,24 @@ theme_override_constants/margin_bottom = 30
 [node name="HowTo" type="Label" parent="Background/Tut04/Panel/MarginContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
-text = "After placing your project, you can either finalize your proposal or cancel to choose another project card."
-label_settings = ExtResource("6_qgxpl")
+text = "After placing your project, you can finalize or cancel your proposal. Let's cancel to explore other project cards."
+label_settings = ExtResource("21_fk3qu")
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="BlockFinalize" type="Panel" parent="Background/Tut04"]
+z_index = 5
+layout_mode = 0
+offset_left = 950.0
+offset_top = 324.0
+offset_right = 1228.0
+offset_bottom = 390.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qgxpl")
+
 [node name="FinalizeButton" type="Button" parent="Background"]
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -404,6 +417,7 @@ text = "Finalize Proposal"
 
 [node name="CancelButton" type="Button" parent="Background"]
 visible = false
+z_index = 5
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -520,6 +534,10 @@ offset_right = 863.9
 offset_bottom = 2056.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="ExploreScreen" parent="." node_paths=PackedStringArray("grid_scene") instance=ExtResource("13_gl8f2")]
+visible = false
+grid_scene = NodePath("../GridAnchor/GridScene")
 
 [node name="ObjectiveBox" type="Panel" parent="."]
 visible = false
@@ -795,9 +813,9 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 312.0
+offset_left = 360.0
 offset_top = -421.0
-offset_right = 705.0
+offset_right = 753.0
 offset_bottom = -363.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -835,10 +853,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
-offset_top = -595.0
-offset_right = 697.0
-offset_bottom = -493.0
+offset_left = 360.0
+offset_top = -610.0
+offset_right = 755.0
+offset_bottom = -508.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
 
@@ -885,9 +903,9 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
+offset_left = 360.0
 offset_top = -546.0
-offset_right = 619.0
+offset_right = 677.0
 offset_bottom = -444.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -935,10 +953,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
-offset_top = -472.0
-offset_right = 724.0
-offset_bottom = -344.0
+offset_left = 360.0
+offset_top = -485.0
+offset_right = 782.0
+offset_bottom = -357.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
 
@@ -985,10 +1003,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
-offset_top = -414.0
-offset_right = 653.0
-offset_bottom = -286.0
+offset_left = 360.0
+offset_top = -444.0
+offset_right = 711.0
+offset_bottom = -316.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
 
@@ -1035,10 +1053,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
-offset_top = -340.0
-offset_right = 653.0
-offset_bottom = -251.0
+offset_left = 360.0
+offset_top = -360.0
+offset_right = 711.0
+offset_bottom = -271.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
 
@@ -1085,9 +1103,9 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 302.0
+offset_left = 360.0
 offset_top = -293.0
-offset_right = 653.0
+offset_right = 711.0
 offset_bottom = -165.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -1470,6 +1488,29 @@ custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
+
+[node name="Exposition" parent="." instance=ExtResource("23_gl8f2")]
+visible = false
+z_index = 4096
+layout_mode = 1
+
+[node name="Close" type="Button" parent="Exposition"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -444.0
+offset_top = -119.0
+offset_right = -34.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_1iofb")
+theme_override_fonts/font = ExtResource("21_gl8f2")
+theme_override_font_sizes/font_size = 48
+text = "Back to Game"
 
 [connection signal="pressed" from="Background/menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]

@@ -223,9 +223,9 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 40
 theme_override_font_sizes/bold_font_size = 40
 bbcode_enabled = true
-text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.
+text = "[color=black]You currently live in [color=indigo]Townsville[/color], a small community in California’s Central Valley. [color=indigo]Agriculture[/color] currently dominates the local industry.
 
-However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led to unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
+However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led to unlivable air quality and a severe lack of water. You and your community [color=indigo]cannot sustainably live[/color] under these conditions.[/color]\""
 autowrap_mode = 2
 autowrap_trim_flags = 0
 visible_characters_behavior = 1

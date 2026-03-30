@@ -1,4 +1,5 @@
 extends Node2D
+class_name GridScene
 
 var card_scene = preload("res://scenes/BoardIcon.tscn")
 @onready var card_drag_controller: Node2D = $CardDragController

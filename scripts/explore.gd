@@ -1,12 +1,10 @@
 extends Node2D
 
-@onready var top_text: Label = $Background/textbox/top_text
-@onready var layer_highlighter = $GridAnchor/GridScene/LayerHighlighter
-@onready var grid_scene = $GridAnchor/GridScene
-
+@export var grid_scene : GridScene
 @onready var card_container = $CardContainer
 
-var grid_manager: GridManager     
+var grid_manager: GridManager   
+var layer_highlighter : LayerHighlighter
 
 # LandTypeCardData resource for layers (assigned in inspector)
 @export var corp_land_data:      LandTypeCardData
@@ -22,15 +20,19 @@ var layer_data_map = {}
 
 
 func _ready() -> void:
-	top_text.text = "Explore your community and the land surrounding it!"
-	top_text.visible = true
-	layer_highlighter.set_hover_enabled(true)
 
 	grid_manager = grid_scene.get_node("GridManager")
+	layer_highlighter = grid_scene.get_node("LayerHighlighter")
 	
 	if not grid_manager:
 		push_error("Explore: grid_manager is not assigned.")
 		return
+		
+	if not layer_highlighter:
+		push_error("Explore: layer_highlighter is not assigned.")
+		return
+		
+	layer_highlighter.set_hover_enabled(true)
 
 	layer_data_map = {
 		"CorpLandLayer":      corp_land_data,

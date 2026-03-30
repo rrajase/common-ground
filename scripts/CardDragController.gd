@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var grid_manager = get_parent().get_node("GridManager")
+@onready var layer_highlighter = get_parent().get_node("LayerHighlighter")
 
 var current_layers_under_card
 var initial_pos = Vector2.ZERO
@@ -54,6 +55,7 @@ func _input(event: InputEvent):
 		if event.pressed:
 			var card = raycast_check_for_card()
 			if card:
+				layer_highlighter.set_hover_enabled(false)
 				dragged_card = card
 				initial_pos = card.global_position
 				# Lift effect — scale up slightly
@@ -72,6 +74,7 @@ func try_drop_card():
 	if _lift_tween and _lift_tween.is_valid():
 		_lift_tween.kill()
 	_lift_tween = null
+	
 	if not grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card):
 		# Invalid — rubber-band snap-back
 		var card = dragged_card
@@ -106,8 +109,11 @@ func try_drop_card():
 		var tween = card.create_tween()
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_property(card, "scale", _original_scale, 0.3)
+	
 	# reset card being dragged
 	dragged_card = null
+	# enable highlighting now that we dropped the card
+	layer_highlighter.set_hover_enabled(true)
 			
 func raycast_check_for_card():
 	# Raycast logic found in the documentation and Barry's Dev Hell video

@@ -366,7 +366,6 @@ func spawn_vote_icon(double_vote: bool) -> void:
 	vote_counts_per_option[project_index] = count + 1
 	
 	if double_vote == true:
-		print("here")
 		var vote_icon2 = TextureRect.new()
 		vote_icon2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		vote_icon2.size = Vector2(40, 40)

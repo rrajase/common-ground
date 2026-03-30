@@ -49,6 +49,7 @@ const COMPACT_HEIGHT: float = 220.0
 @onready var gameboardBox = get_node("GridAnchor")
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
+
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false
@@ -227,6 +228,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
+	next_button_voting.visible = false
 	
 	if tutorial:
 		abstain_button.visible = false # do not allow abstaining on first turn
@@ -282,6 +284,8 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	
 	if tutorial:
 		$GridAnchor.visible = false
+		$Background/FinalizeButton.visible = false
+		$Background/CancelButton.visible = false
 	
 	# Store reference to the last spawned card
 	var cards = grid_scene.get_node("CardContainer").get_children()
@@ -648,9 +652,9 @@ func _on_position_changed(land_type: int) -> void:
 		text_reader = top_text.create_tween()
 	top_text.visible_characters = 0
 	if land_type == 2:
-		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which would remove current per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("farm")]
+		top_text.text = "Currently placed on [color=%s]Big Ag & Co. Land[/color], which would remove current per-round effects of -1 to community well-being, environment, and economy." % [Global.role_color("comm")]
 	elif land_type == 3:
-		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which would remove per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("comm")]
+		top_text.text = "Currently placed on [color=%s]Local Farmland[/color], which would remove per-round effects of -1 to environment and +1 to community well-being and land value." % [Global.role_color("farm")]
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color]. This land has no per-round effects."  % [Global.role_color("econ")]
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
@@ -664,7 +668,6 @@ func _goal_label(key: String) -> String:
 
 func _on_start():
 	$ObjectiveBox.visible = false
-	layer_highlighter.set_hover_enabled(true)
 
 func _on_next1_pressed() -> void:
 	$Tut02/Panel1.visible = false
@@ -718,6 +721,8 @@ func _on_back7_pressed() -> void:
 func _on_next7_pressed() -> void:
 	$Tut02.visible = false
 	$GridAnchor.visible = true
+	$Background/FinalizeButton.visible = true
+	$Background/CancelButton.visible = true
 	$Tut03.visible = true
 
 
