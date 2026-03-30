@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 func populate(card_data: LandTypeCardData) -> void:
 	land_name.text = card_data.name
 	picture.texture = card_data.image
+	highlight_image(picture)
 	env.text = str(card_data.env)
 	comm.text = str(card_data.comm)
 	econ.text = str(card_data.econ)
@@ -35,3 +36,10 @@ func populate(card_data: LandTypeCardData) -> void:
 	desc.text = card_data.description
 	crop.text = card_data.cropName
 	land_specifics.text = card_data.landSpecifics
+
+# draw a brown border around input image
+func highlight_image(img: TextureRect) -> void:
+	img.queue_redraw()
+	img.draw.connect(func():
+		var rect = Rect2(Vector2.ZERO, img.size)
+		img.draw_rect(rect, "#810E0E", false, 3))

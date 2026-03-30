@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://014vh0mwkanl"]
 
-[ext_resource type="Texture2D" uid="uid://cwubqqovsyb8p" path="res://assets/v1-pixel-art/floodplain-restoration.png" id="1_hbj3m"]
+[ext_resource type="Texture2D" uid="uid://t7mpwe6s4ncv" path="res://assets/v1-pixel-art/river_trees.png" id="1_hbj3m"]
 [ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_jftiw"]
 
 [resource]

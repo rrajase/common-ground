@@ -264,6 +264,7 @@ size_flags_vertical = 2
 text = "The climate surrounding Townsville has been getting harsher. Each year the town faces either a drought, heatwave, or flood. Roll to find out what severe weather event will befall Townsville this year..."
 label_settings = ExtResource("8_xxrik")
 autowrap_mode = 3
+visible_characters_behavior = 1
 
 [node name="SelectedEvent" type="Label" parent="Background/Content/StartBox/textBox/MarginContainer/VBoxContainer"]
 visible = false
