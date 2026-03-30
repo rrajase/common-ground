@@ -12,6 +12,7 @@ var layer_highlighter : LayerHighlighter
 @export var local_land_data:     LandTypeCardData
 @export var local_river_data:    LandTypeCardData
 @export var abandoned_land_data: LandTypeCardData
+@export var townsville_land_data: LandTypeCardData
 
 const LAND_TYPE_CARD_SCENE = preload("res://scenes/LandTypeCard.tscn")
 
@@ -40,6 +41,7 @@ func _ready() -> void:
 		"LocalLandLayer":     local_land_data,
 		"LocalLandRiver":     local_river_data,
 		"AbandonedLandLayer": abandoned_land_data,
+		"BackgroundLayer": townsville_land_data,
 	}
 
 	card_instance = LAND_TYPE_CARD_SCENE.instantiate()
@@ -74,8 +76,8 @@ func get_clicked_layer(mouse_pos: Vector2) -> TileMapLayer:
 
 func open_popup(layer):
 	# townsville card is currently unimplemented
-	if layer.get_meta("land_type") == 1:
-		return
+	#if layer.get_meta("land_type") == 1:
+		#return
 	
 	var data = layer_data_map.get(layer.name, null)
 	if not data:

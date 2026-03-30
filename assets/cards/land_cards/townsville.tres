@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://b6gkt3hi6ljhj"]
+
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_cqfdt"]
+[ext_resource type="Texture2D" uid="uid://blpbc0fdps783" path="res://assets/v1-pixel-art/townsville.png" id="1_cs2x6"]
+
+[resource]
+script = ExtResource("1_cqfdt")
+name = "Townsville"
+description = "The town you all grew up in. It’s suffering from water insecurity and pollution due to the surrounding cropland. Repurpose it to help it thrive again!"
+image = ExtResource("1_cs2x6")
+metadata/_custom_type_script = "uid://dw8hgvh1ea8i6"

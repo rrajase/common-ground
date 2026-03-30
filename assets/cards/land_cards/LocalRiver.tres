@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://c5a25y6a7urc0"]
 
 [ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_1a5dx"]
-[ext_resource type="Texture2D" uid="uid://cwubqqovsyb8p" path="res://assets/v1-pixel-art/floodplain-restoration.png" id="1_vw8ix"]
+[ext_resource type="Texture2D" uid="uid://buuk6wokhd7tr" path="res://assets/v1-pixel-art/river_fruits.png" id="1_vw8ix"]
 
 [resource]
 script = ExtResource("1_1a5dx")
