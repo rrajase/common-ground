@@ -7,7 +7,7 @@
 script = ExtResource("1_yna37")
 name = "Solar Panels"
 description = "Generates renewable energy and improves local grid reliability, especially during heat events."
-story = "Community solar panels in the sunny Central Valley creates more affordable and more sustainable energy for the community in Townsville.\\nThe shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
+story = "Community solar panels in the sunny Central Valley creates more affordable and more sustainable energy for the community in Townsville. The shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
 image = ExtResource("1_lgmxr")
 env = 10
 comm = 20
