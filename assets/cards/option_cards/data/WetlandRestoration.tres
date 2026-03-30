@@ -7,7 +7,7 @@
 script = ExtResource("1_4q776")
 name = "Wetland Restoration"
 description = "Rebuilds natural wetlands to improve biodiversity, water filtration, and drought buffering."
-story = "You restore some of the wetlands surrounding Townsville and notice that it provides habitat for local wildlife such as herons, turtles, and frogs.\\nIt also helps retain water in the community, providing protection against droughts."
+story = "You restore some of the wetlands surrounding Townsville and notice that it provides habitat for local wildlife such as herons, turtles, and frogs. It also helps retain water in the community, providing protection against droughts."
 image = ExtResource("1_xot7j")
 env = 40
 comm = 10

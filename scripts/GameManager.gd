@@ -16,7 +16,7 @@ func start_game():
 
 func show_objective_and_explore():
 	# Show objective
-	print("Showing game Objective")
+	#print("Showing game Objective")
 	# Make objective visible in game_screen
 	var objective = get_node("GameScreen/ObjectiveBox")
 	var start = get_node("GameScreen/ObjectiveBox/MarginContainer/Objective/Start")
@@ -33,11 +33,11 @@ func show_objective_and_explore():
 	abstain_button.visible = false
 
 	round_label.visible = false # hide round label since it'll say "x out of 4"
-	objective.visible = true
+	#objective.visible = true
 	layer_highlighter.set_hover_enabled(false)
 	#objective = false # no longer need to see objective
 	# Wait for button to continue
-	await start.pressed  
+	#await start.pressed  
 	
 	print("in Explore phase")
 	explore.visible = true

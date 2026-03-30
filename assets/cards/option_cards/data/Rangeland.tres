@@ -7,7 +7,7 @@
 script = ExtResource("1_5bxpt")
 name = "Rangeland"
 description = "Low-intensity grazing lands that support habitat and drought-resistant cultural landscapes."
-story = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community.\\nBecause you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
+story = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community. Because you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
 image = ExtResource("1_yln70")
 env = 10
 comm = 10
