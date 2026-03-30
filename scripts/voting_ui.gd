@@ -371,9 +371,7 @@ func spawn_vote_icon(double_vote: bool) -> void:
 		vote_icon2.size = Vector2(40, 40)
 		vote_icon2.texture = vote_icon.texture
 		vote_icons.add_child(vote_icon2)
-		print(vote_icon.global_position)
 		vote_icon2.global_position = vote_icon.global_position + Vector2(10, 0)#
-		print(vote_icon2.global_position)
 
 
 
@@ -541,7 +539,12 @@ func _store_winning_card_data(winner_key: String) -> void:
 				Global.used_ability["econ"] = true
 				Global.halve_cost = true
 			# Local Farmer can't veto if they voted for the project
-			if voted["farm"] != winner_key:
+			var role_key = proposal["role_key"]
+			print(role_key)
+			print(board_icons_ref)
+			var icon_info = board_icons_ref.get(role_key)
+			var land_type = grid_scene_ref.get_land_type(icon_info["node"])
+			if voted["farm"] != winner_key and land_type == 3:
 				veto = true
 
 			Global.winning_card_data = winning_card
