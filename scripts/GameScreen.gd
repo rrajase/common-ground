@@ -731,8 +731,11 @@ func _on_next7_pressed() -> void:
 
 func _on_close_pressed() -> void:
 	$How.visible = false
-
+	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
+	# var how_scene = preload("res://scenes/HowTo.tscn")
+	# var how = how_scene.instantiate()
+	# $".".add_child(how)
 	$How.visible = true
 	$Tut05.visible = false
