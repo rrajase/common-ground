@@ -270,11 +270,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
-	
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
-	metrics_table.show_preview(card_data)
+	metrics_table.show_preview(card_data, 3)
 	finalize_button.visible = true
 	finalize_button.disabled = false
 	cancel_button.visible = true
@@ -321,7 +320,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
-	metrics_table.show_preview(card_data)
+	metrics_table.show_preview(card_data, 3)
 	finalize_button.visible = true
 	cancel_button.visible = true
 	abstain_button.visible = false
@@ -418,7 +417,17 @@ func _on_cancel_pressed() -> void:
 	# only toggle cardbox if we canceled via button, not tab
 	if not extended_cardbox_shown:
 		toggle_cardbox()
-		
+	
+	if text_reader:
+		text_reader.kill()
+		text_reader = top_text.create_tween()
+	top_text.visible_characters = 0
+	var turn_mgr = get_node("../RoundManager/TurnManager")
+	var player_name = turn_mgr.current_player
+	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
+	top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [Global.role_color(player_name), display_name]
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
+	
 func _on_abstain_pressed() -> void:
 	var turn_mgr = get_node("../RoundManager/TurnManager")
 	var role_key = turn_mgr.current_player
@@ -661,6 +670,10 @@ func _on_position_changed(land_type: int) -> void:
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color]. This land has no per-round effects."  % [Global.role_color("econ")]
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
+
+	if current_card_data != null:
+		metrics_table.show_preview(current_card_data, land_type)
+
 func _goal_label(key: String) -> String:
 	match key:
 		"comm": return "Community Wellbeing"

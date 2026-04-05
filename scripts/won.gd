@@ -27,7 +27,7 @@ func set_text() -> void:
 		story_label.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home.\nThis leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
 	elif card_data.name == "Rangeland":
 		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community.\nBecause you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
-	elif card_data.name == "Solar Panels & Energy Storage":
+	elif card_data.name == "Solar Panels":
 		story_label.text = "Community solar panels in the sunny Central Valley creates more affordable and more sustainable energy for the community in Townsville.\nThe shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
 	elif card_data.name == "Stormwater Basin":
 		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it does rain and releases the water at a slower rate.\nNot only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods do happen."

@@ -460,7 +460,7 @@ func _position_all_overlays() -> void:
 # METRIC PREVIEW
 # -------------------------------------------------------------------
 
-func show_preview(card_data: LandOptionCardData) -> void:
+func show_preview(card_data: LandOptionCardData, land_type: int) -> void:
 	# Kill any in-flight preview tween
 	if _preview_tween and _preview_tween.is_valid():
 		_preview_tween.kill()
@@ -475,7 +475,9 @@ func show_preview(card_data: LandOptionCardData) -> void:
 	var comm_proj := Global.community + card_data.comm
 	var econ_proj := Global.economy + card_data.econ
 	var env_proj := Global.environment + card_data.env
-	var lv_proj := Global.landvalue + card_data.land_value
+	var lv_proj := Global.landvalue
+	if land_type == 3:
+		lv_proj += card_data.land_value
 	var fund_proj := Global.fund - card_data.cost
 
 	# Update the 4 main metrics (labels + colors instantly, bars tweened)
