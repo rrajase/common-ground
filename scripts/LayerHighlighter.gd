@@ -26,7 +26,6 @@ var border_color = Color(0.955, 0.798, 0.274, 0.85)
 
 
 func set_hover_enabled(enabled):
-	print("set_hover_enabled(", enabled, ") on: ", get_path(), " from: ", get_stack())
 	hover_enabled = enabled
 	if not enabled:
 		clear_highlight()

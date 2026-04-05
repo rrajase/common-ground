@@ -61,6 +61,8 @@ func _ready() -> void:
 	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
 		
+		AudioManager.play("power_up")
+		
 		# Display win text
 		win_text.text = "YOU WIN!"
 		explanation_text.text = "Great job! Through your strategic planning, Townsville will now be a healthy, thriving community for years to come."
@@ -79,6 +81,7 @@ func _ready() -> void:
 			farmerCrown.visible = true
 			farmerCrown2.visible = true
 	else:
+		AudioManager.play("fail")
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE!"
 		explanation_text.text = "You did not prioritze all of your metrics and now you have to leave your home of Townsville in search of a more sustainable future. Play again to try to win!"

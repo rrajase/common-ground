@@ -404,7 +404,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="CancelButton" type="Button" parent="Background"]
+[node name="CancelButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 z_index = 5
 layout_mode = 1
@@ -423,7 +423,7 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
-[node name="AbstainButton" type="Button" parent="Background"]
+[node name="AbstainButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -870,7 +870,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -920,7 +920,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -970,7 +970,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1020,7 +1020,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1070,7 +1070,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1120,7 +1120,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8

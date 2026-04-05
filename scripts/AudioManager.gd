@@ -10,6 +10,7 @@ extends Node
 @onready var button_hover = $ButtonHover
 @onready var power_up = $PowerUp
 @onready var dice_roll = $DiceRoll
+@onready var fail = $Fail
 
 var sounds = {}
 
@@ -18,6 +19,7 @@ var connected_buttons = []
 func _ready():
 	#assign any new sounds here
 	sounds = {
+		"no_sound": null,
 		"button_click": button_click,
 		"button_click_back": button_click_back,
 		"panel_maximize": panel_maximize,
@@ -26,7 +28,8 @@ func _ready():
 		"boardicon_drop": boardicon_drop,
 		"button_hover": button_hover,
 		"power_up": power_up,
-		"dice_roll": dice_roll
+		"dice_roll": dice_roll,
+		"fail": fail
 	} 
 		
 	get_tree().node_added.connect(_on_node_added)

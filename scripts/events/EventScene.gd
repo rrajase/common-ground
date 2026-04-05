@@ -357,6 +357,10 @@ func _populate_prot_columns() -> void:
 			prot_columns[i].modulate.a = 0.3
 			prot_header_labels[i].text = base_texts[i]
 			prot_header_labels[i].add_theme_color_override("font_color", HEADER_COLOR_INACTIVE)
+	if protection_count > 0:
+		AudioManager.play("power_up")
+	else:
+		AudioManager.play("fail")
 
 func _setup_protection_cards() -> void:
 	# Load all project cards and find the 2 that protect against this event
