@@ -150,7 +150,7 @@ layout_mode = 0
 offset_left = 795.0
 offset_top = 414.0
 offset_right = 1150.0
-offset_bottom = 541.0
+offset_bottom = 566.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ni6bt")
 
 [node name="goal_and_ability" type="Label" parent="cast_vote_text/goal_and_ability_panel"]
@@ -158,7 +158,7 @@ layout_mode = 0
 offset_left = 8.0
 offset_top = 5.0
 offset_right = 350.0
-offset_bottom = 119.0
+offset_bottom = 141.0
 theme_override_fonts/font = ExtResource("10_font")
 theme_override_font_sizes/font_size = 24
 text = "Goal:
