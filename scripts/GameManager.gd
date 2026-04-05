@@ -26,6 +26,7 @@ func show_objective_and_explore():
 	var grayed_card = get_node("GameScreen/Background/select_card_panel/select_card_text")
 	var abstain_button = get_node("GameScreen/Background/AbstainButton")
 	var explore = get_node("GameScreen/ExploreScreen")
+	var grid_scene = get_node("GameScreen/GridAnchor/GridScene")
 	var layer_highlighter = get_node("GameScreen/GridAnchor/GridScene/LayerHighlighter")
 	var cardboxtab = get_node("GameScreen/cardbox/tab")
 	
@@ -35,13 +36,13 @@ func show_objective_and_explore():
 
 	round_label.visible = false # hide round label since it'll say "x out of 4"
 	#objective.visible = true
-	layer_highlighter.set_hover_enabled(false)
 	#objective = false # no longer need to see objective
 	# Wait for button to continue
 	#await start.pressed  
 	
 	print("in Explore phase")
 	explore.visible = true
+	explore.set_explore_active(true)
 	layer_highlighter.set_hover_enabled(true)
 	# show explore page
 	const explore_text = "Welcome to Townsville! Hover and click on the land around your town to explore it. Click 'Next' when you're ready to start the game!"
@@ -54,6 +55,7 @@ func show_objective_and_explore():
 	await textbox_next.pressed
 	print("textbox_next pressed")
 	# hide and show the right things
+	explore.set_explore_active(false)
 	cardboxtab.visible = true
 	explore.visible = false
 	textbox_next.visible = false 

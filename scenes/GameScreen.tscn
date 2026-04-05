@@ -645,7 +645,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
 
-[node name="cardBoxTab" type="Button" parent="cardbox/tab"]
+[node name="cardBoxTab" type="Button" parent="cardbox/tab" groups=["panel_maximize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -1355,7 +1355,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gl8f2")
 
-[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab"]
+[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab" groups=["panel_minimize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -1370,7 +1370,7 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab"]
+[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab" groups=["panel_minimize"]]
 modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
 layout_mode = 1
 anchors_preset = 15

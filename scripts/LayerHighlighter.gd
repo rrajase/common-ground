@@ -12,6 +12,8 @@ const LAYER_COLORS = {
 	"AbandonedLandLayer": Color(0.487, 0.319, 0.065, 0.85),
 }
 
+var first_highlight = true
+
 var LAYER_LABELS = {}
 
 const BORDER_WIDTH = 8.0
@@ -24,6 +26,7 @@ var border_color = Color(0.955, 0.798, 0.274, 0.85)
 
 
 func set_hover_enabled(enabled):
+	print("set_hover_enabled(", enabled, ") on: ", get_path(), " from: ", get_stack())
 	hover_enabled = enabled
 	if not enabled:
 		clear_highlight()
@@ -86,7 +89,9 @@ func compute_border_segments(layer):
 # #########################
 
 func _process(_delta: float):
-	if not grid_manager or not hover_enabled:
+	if not grid_manager:
+		return
+	if not hover_enabled:
 		return
 	update_hover()
 
@@ -106,6 +111,10 @@ func update_hover():
 		queue_redraw()
 
 	highlighted_layer = hovered
+	if first_highlight:
+		first_highlight = false
+	else:
+		AudioManager.play("button_hover")
 
 func get_hovered_layer(mouse_pos):
 	for i in range(grid_manager.layers.size() - 1, -1, -1):

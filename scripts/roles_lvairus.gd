@@ -121,6 +121,7 @@ func roll_characters() -> void:
 
 func roles_decided() -> void:
 	# text: "roles decided!"
+	AudioManager.play("power_up")
 	top_label.text = script_queue.pop_front()
 	
 	# get random role assignments
