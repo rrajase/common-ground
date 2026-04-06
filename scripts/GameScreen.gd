@@ -185,6 +185,20 @@ func populate_extended_cardbox() -> void:
 				update_card_affordability(card_base, Color(0.6, 0.6, 0.6))
 				update_card_affordability(cost_circle, Color(0.7, 0.2, 0.1))
 				cost_label.add_theme_color_override("font_color", Color(0.7, 0.2, 0.1))
+				
+	#Do the same for tutorial card
+	var extended_card_tut = $extendedCardbox/Tutorial/MarginContainer2/ScrollContainer/ProjectCardScene
+	var card_data: LandOptionCardData = card_resources[5]
+	extended_card_tut.populate(card_data)
+	
+	# Make child controls pass mouse events through to the Button
+	_set_mouse_passthrough(extended_card_tut)
+	# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
+	extended_card_tut.pressed.connect(_on_extended_card_pressed.bind(5))
+			
+	var card_base = extended_card_tut.get_node("cardBase")
+	var cost_circle = card_base.get_node("MarginContainer/VBoxContainer/CostAndLink/costCircle")
+	var cost_label = cost_circle.get_node("costLabel")
 
 func _set_mouse_passthrough(node: Control) -> void:
 	for child in node.get_children():
@@ -309,6 +323,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if tutorial:
 		$Tut02.visible = true
 		$Tut02/Panel1.visible = true
+		$extendedCardbox/Tutorial.visible = false
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active or active_proposal:
@@ -595,6 +610,10 @@ func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
 	$Tut01.visible = false
 	
+	# Show one card if tutorial
+	if tutorial:
+		$extendedCardbox/Tutorial.visible = true
+	
 	# only allow extending cardbox when minicardbox is shown
 	if voting_active or discussion_active:
 		return
@@ -744,8 +763,11 @@ func _on_next7_pressed() -> void:
 
 func _on_close_pressed() -> void:
 	$How.visible = false
-
+	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
-	$How.visible = true
+	#var how_scene = preload("res://scenes/HowTo.tscn")
+	#var how = how_scene.instantiate()
+	#$".".add_child(how)
+	#$How.visible = true
 	$Tut05.visible = false
