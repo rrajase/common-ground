@@ -272,6 +272,12 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		goal_and_ability.text = "ERROR: player unknown"
 		
 	
+	# Reset extended cardbox from previous turn
+	if extended_cardbox_shown:
+		extendedCardbox.position = Vector2(0, 800)
+		extended_cardbox_shown = false
+		cardbox_shown = false  # mini was off-screen when extended was open
+
 	# Open cardbox if not already shown
 	if not cardbox_shown:
 		toggle_cardbox()
@@ -620,6 +626,7 @@ func _on_card_box_tab_pressed() -> void:
 	if voting_active or discussion_active:
 		return
 	extended_cardbox_shown = true
+	cardbox_shown = false  # mini is being hidden
 	# hide mini cardbox
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -672,7 +679,8 @@ func cardbox_extended_to_closed() -> void:
 	game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
 	game_size_tween.tween_property(gameboardBox, "position", Vector2(640,415), 0.5)
 	cardbox_shown = false
-	
+	extended_cardbox_shown = false
+
 func _on_position_changed(land_type: int) -> void:
 	$Tut03.visible = false
 	if tutorial:
