@@ -5,7 +5,7 @@ var basin_resource = preload("res://assets/cards/option_cards/data/StormwaterBas
 var water_resource = preload("res://assets/cards/option_cards/data/WaterTreatmentFacility.tres")
 var wetland_resource = preload("res://assets/cards/option_cards/data/WetlandRestoration.tres")
 var solar_resource = preload("res://assets/cards/option_cards/data/SolarPanelsEnergyStorage.tres")
-@onready var proj_name = $cardBase/MarginContainer/VBoxContainer/projectName #get_node("cardBase/projectName")
+@onready var projName = $cardBase/MarginContainer/VBoxContainer/projectName #get_node("cardBase/projectName")
 @onready var picture = $cardBase/MarginContainer/VBoxContainer/picture #get_node("cardBase/pictureFrame/picture")
 @onready var protBox = $cardBase/MarginContainer/VBoxContainer/protectionBox #get_node("cardBase/protectionBox/protectionLabel")
 @onready var prot = $cardBase/MarginContainer/VBoxContainer/protectionBox/protectionLabel #get_node("cardBase/protectionBox/protectionLabel")
@@ -17,8 +17,26 @@ var solar_resource = preload("res://assets/cards/option_cards/data/SolarPanelsEn
 @onready var cost = $cardBase/MarginContainer/VBoxContainer/CostAndLink/costCircle/costLabel #get_node("cardBase/costCircle/costLabel")
 @onready var link = $cardBase/MarginContainer/VBoxContainer/CostAndLink/LinkButton #get_node("cardBase/LinkButton")
 @onready var sizeLabel = $cardBase/MarginContainer/VBoxContainer/picture/sizeBox/size
+@onready var cardFront = $cardBase/MarginContainer/VBoxContainer
+@onready var cardBase = $cardBase
+# back of card nodes
+@onready var cardBack = $cardBase/MarginContainer/VBoxBack
+@onready var projNameBack = $cardBase/MarginContainer/VBoxBack/projectName
+@onready var costBack = $cardBase/MarginContainer/VBoxBack/CostAndLink/costCircle/costLabel
+@onready var linkBack = $cardBase/MarginContainer/VBoxBack/CostAndLink/LinkButton
+@onready var perComm = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/commLabel
+@onready var perEnv = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/envLabel
+@onready var perEcon = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/econLabel
+@onready var buildInfo = $cardBase/MarginContainer/VBoxBack/buildingInfo
 
 var current_card_data: LandOptionCardData
+
+var buildInfoTypes = {
+	"land": "Building Requirements: \nThis project may only be built on dry land. It cannot be built on top of rivers",
+	"river": "Building Requirements: \nThis project may only be built on rivers. It cannot be built on top of dry land",
+	"both": "Building Requirements: \nThis project may be built on both dry land and rivers.",
+}
+
 
 func _on_link_button_pressed() -> void:
 	OS.shell_open("https://sustainablestormwater.org/2009/05/28/stormwater-101-detention-and-retention-basins/") # Replace with function body.
@@ -26,7 +44,8 @@ func _on_link_button_pressed() -> void:
 func populate(card_data: LandOptionCardData) -> void:
 	current_card_data = card_data
 	# Populate the ProjectCard display
-	proj_name.text = card_data.name
+	projName.text = card_data.name
+	projNameBack.text = card_data.name
 	picture.texture = card_data.image
 	highlight_image(picture)
 	if card_data.grid_size == Vector2i(2,2):
@@ -42,12 +61,27 @@ func populate(card_data: LandOptionCardData) -> void:
 		protBox.modulate.a = 1
 	else:
 		protBox.modulate.a = 0
+	# metrics
 	comm.text = str(card_data.comm)
 	env.text = str(card_data.env)
 	econ.text = str(card_data.econ)
 	land.text = str(card_data.land_value)
+	# description and cost
 	desc.text = card_data.description
 	cost.text = str(card_data.cost)
+	costBack.text = str(card_data.cost)
+	# per round effects
+	perComm.text = str(card_data.per_round_comm)
+	perEnv.text = str(card_data.per_round_env)
+	perEcon.text = str(card_data.per_round_econ)
+	# building info
+	buildInfo.text = buildInfoTypes[card_data.build_info]
+
+func _ready() -> void:
+	cardFront.visible = true
+	cardBack.visible = false
+	# set pivot to center so the flipping animation is centered
+	cardBase.pivot_offset = size / 2
 
 # draw a brown border around input image
 func highlight_image(img: TextureRect) -> void:
@@ -56,19 +90,32 @@ func highlight_image(img: TextureRect) -> void:
 		var rect = Rect2(Vector2.ZERO, img.size)
 		img.draw_rect(rect, "#810E0E", false, 3))
 
+
+func flip_card() -> void:
+	var tween = create_tween()
+	# scale x to 0 to look like flipping 
+	tween.tween_property(cardBase, "scale:x", 0.0, 0.15)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+	# change front/back visibility 
+	tween.tween_callback(func():
+		cardFront.visible = !cardFront.visible
+		cardBack.visible = !cardBack.visible
+		cardBase.scale.x = 0.0 )
+	# scale x back to 1 
+	tween.tween_property(cardBase, "scale:x", 1.0, 0.15)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)
+
+
+# testing different card resources
 func _on_park_button_pressed() -> void:
 	populate(park_resource)
-
-
 func _on_basin_button_pressed() -> void:
 	populate(basin_resource)
-
 func _on_water_button_pressed() -> void:
 	populate(water_resource)
-
 func _on_wetland_button_pressed() -> void:
 	populate(wetland_resource)
-
-
 func _on_solar_button_pressed() -> void:
 	populate(solar_resource)
