@@ -21,3 +21,4 @@ class_name LandOptionCardData
 @export var per_round_econ : int = 0
 @export var combos: Array[String] = []
 @export var addons: Array[String] = []
+@export var build_info: String # can be either land, river, or both
