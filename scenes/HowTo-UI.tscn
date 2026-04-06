@@ -441,20 +441,7 @@ size_flags_vertical = 4
 texture = ExtResource("12_1p8bo")
 expand_mode = 1
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream:scenes/UIHowTo.tscn
-[node name="ProposalDetailCard" parent="Background" instance=ExtResource("9_3v1nw")]
-visible = false
-=======
 [node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
->>>>>>> Stashed changes:scenes/HowTo-UI.tscn
-=======
-[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
->>>>>>> Stashed changes
-=======
-[node name="ProposalDetailCard" parent="Background" instance=ExtResource("13_7pj38")]
->>>>>>> Stashed changes
 layout_mode = 0
 offset_left = 42.0
 offset_top = 130.0
@@ -872,23 +859,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-<<<<<<< Updated upstream
-offset_left = 41.0
-=======
 offset_left = 20.0
 offset_top = 26.0
 offset_right = -124.5
 offset_bottom = -14.0625
->>>>>>> Stashed changes
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_c87mu")
 theme_override_font_sizes/font_size = 40
-<<<<<<< Updated upstream
-text = "Big Farm Corporation, "
-=======
 text = "Big Agriculture and Co., "
->>>>>>> Stashed changes
 vertical_alignment = 1
 autowrap_mode = 2
 
@@ -944,14 +923,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-<<<<<<< Updated upstream
-offset_left = 41.0
-=======
 offset_left = 23.0
 offset_top = 19.0
 offset_right = -18.0
 offset_bottom = -69.0625
->>>>>>> Stashed changes
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_c87mu")
@@ -1161,20 +1136,8 @@ theme = ExtResource("21_aquch")
 theme_override_font_sizes/font_size = 40
 text = "Next"
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream:scenes/UIHowTo.tscn
-[node name="ProjectCardScene" parent="." instance=ExtResource("9_3v1nw")]
-=======
-=======
->>>>>>> Stashed changes
 [node name="ProjectCardScene" parent="." instance=ExtResource("13_7pj38")]
 visible = false
->>>>>>> Stashed changes:scenes/HowTo-UI.tscn
-=======
-[node name="ProjectCardScene" parent="." instance=ExtResource("13_7pj38")]
-visible = false
->>>>>>> Stashed changes
 custom_minimum_size = Vector2(320, 500)
 offset_left = 28.0
 offset_top = 148.0
