@@ -106,7 +106,11 @@ func _ready() -> void:
 		card_delta["comm"] = _card.comm
 		card_delta["econ"] = _card.econ
 		card_delta["env"] = _card.env
-		card_delta["lv"] = _card.land_value
+		# only increase land value if it's on the local farmer's land
+		if _land_type == 3 or Global.add_land_value == true:
+			card_delta["lv"] = _card.land_value
+		else:
+			card_delta["lv"] = 0
 		card_delta["fund"] = -_card.cost
 
 	# 3. Event delta: already applied by EventScene, stored in Global
@@ -153,6 +157,7 @@ func _ready() -> void:
 	# Reversing would permanently corrupt the .tres resource across rounds.
 	Global.halve_cost = false
 	Global.double_environment = false
+	Global.add_land_value = false
 
 	# -------------------------------------------------------------------------
 	# Compute snapshots (working backwards from final Global values)
@@ -240,7 +245,24 @@ func _on_project_button_pressed() -> void:
 	# Subtitle and story
 	if _card:
 		subtitle.text = "You built %s on %s land" % [_card.name, _land_type_name]
-		story.text = _card.story
+		
+		#story.text = _card.story
+	if _card.name == "Agroecology Practices":
+		story.text = "Due to the new implementation of more sustainable farming practices in Townsville, the soil is richer and the crops are healthier."
+	elif _card.name == "Floodplain Restoration":
+		story.text = "Restoring the historic floodplain adjacent to Townsville brings habitat for animals, natural beauty, and a natural buffer against flooding."
+	elif _card.name == "Green Areas / Parks":
+		story.text = "The new park in your community provides a community space, as well as a good source of shade in the hot summer months!"
+	elif _card.name == "Rangeland":
+		story.text = "As a cheap and sustainable way to feed livestock, this non-irrigated rangeland allows you to reserve more water in case of drought."
+	elif _card.name == "Solar Panels":
+		story.text = "Community solar panels create a more affordable and sustainable energy source for your town!"
+	elif _card.name == "Stormwater Basin":
+		story.text = "The stormwater basin captures water when it rains in Townsville and helps recharge some of the groundwater in the community."
+	elif _card.name == "Water Treatment Facility":
+		story.text = "This new facility creates cleaner drinking water and new job opportunities for the residents of Townsville, expanding opportunities in the community!"
+	elif _card.name== "Wetland Restoration":
+		story.text = "Restoring wetlands helps retain some of the water around your community, providing protection against droughts."
 	else:
 		subtitle.text = "No project was built this round"
 		story.text = "The town council could not agree on a project. No changes were made to the community this round."

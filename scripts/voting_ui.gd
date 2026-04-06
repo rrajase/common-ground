@@ -32,7 +32,7 @@ var options: Dictionary = {}  # display_key -> vote count
 var option_buttons_list: Array = []  # dynamically created Button nodes
 var button_display_keys: Dictionary = {}  # button node name -> display_key
 var voted = Global.make_voted_dict()
-var using_ability = {"econ": false, "env": false, "comm": true}
+var using_ability = {"econ": false, "env": false, "comm": false, "farm": false}
 var text_reader
 var veto = false
 
@@ -134,6 +134,14 @@ func _goal_label(key: String) -> String:
 		"farm": return "Land Value"
 	return ""
 
+func _role_label(key: String) -> String:
+	match key:
+		"Community Leader)": return "comm"
+		"Environmentalist)": return "env"
+		"Green Economist)": return "econ"
+		"Local Farmer)": return "farm"
+	return ""
+
 func reset() -> void:
 	# Hide all board icon glows and re-hide icons
 	for role_key in board_icons_ref:
@@ -154,7 +162,7 @@ func reset() -> void:
 	metrics_table_ref = null
 	proposal_detail_ref = null
 	voted = Global.make_voted_dict()
-	using_ability = {"econ": false, "env": false, "comm":false}
+	using_ability = {"econ": false, "env": false, "comm":false, "farm": false}
 	vote_counts_per_option = {}
 
 	# Disconnect player button signals and re-disable
@@ -245,7 +253,7 @@ func choose_player(role: Button) -> void:
 	$cast_vote_text/Use_Ability.button_pressed = false
 
 	#if can't use ability (already used it or is local farmer)
-	if voter_key == "farm" or Global.used_ability[voter_key] == true:
+	if Global.used_ability[voter_key] == true:
 		$cast_vote_text/Use_Ability.disabled = true
 	else:
 		$cast_vote_text/Use_Ability.disabled = false
@@ -298,17 +306,38 @@ func choose_option(project: Button) -> void:
 			_glowing_icon = icon_info["node"]
 	# Show card preview and metric preview
 	var card_data = button_card_data.get(project.name)
-
+	
+	var role_key = Global.proposals[_proposal_index]["role_key"]
+	var icon_info = board_icons_ref.get(role_key)
+	var card_land_type = grid_scene_ref.get_land_type(icon_info["node"])
+		
+	if voter_key == "farm":
+		if card_land_type == 3:
+			$cast_vote_text/Use_Ability.disabled = true
+		elif Global.used_ability["farm"] == false:
+			$cast_vote_text/Use_Ability.disabled = false
+			
 	if card_data:
-		var preview_data = _get_ability_modified_card(card_data, display_key)
+		var preview_data = _get_ability_modified_card(card_data, display_key, card_land_type)
 		if proposal_detail_ref:
 			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
 		if metrics_table_ref:
-			metrics_table_ref.show_preview(preview_data)
+			if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
+				# update metrics for local farmer ability
+				metrics_table_ref.show_preview(preview_data, 3)
+			elif using_ability["farm"] == true and selected in voted['farm']:
+				metrics_table_ref.show_preview(preview_data, 3)
+			else:
+				metrics_table_ref.show_preview(preview_data, card_land_type)
 
-func _get_ability_modified_card(card_data: LandOptionCardData, project: String) -> LandOptionCardData:
+func _get_ability_modified_card(card_data: LandOptionCardData, project: String, card_land_type: int) -> LandOptionCardData:
 	var modified = card_data.duplicate()
+	if card_land_type != 3:
+		if using_ability["farm"] == false or project not in voted['farm']:
+			modified.land_value = 0
+		if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
+			modified.land_value = card_data.land_value
 	if using_ability["env"] == true and project in voted['env']:
 		modified.env = modified.env * 2
 	if using_ability["econ"] == true and project in voted['econ']:
@@ -332,11 +361,22 @@ func _on_ability_toggled(_toggled: bool) -> void:
 			display_key = button_display_keys[btn_name]
 			break
 	if card_data:
-		var preview_data = _get_ability_modified_card(card_data, display_key)
+		var proposal_role = selected.split("(")[1]
+		var proposal_role_label = _role_label(proposal_role)
+		var icon_info = board_icons_ref.get(proposal_role_label)
+		var card_land_type = grid_scene_ref.get_land_type(icon_info["node"])
+		var preview_data = _get_ability_modified_card(card_data, display_key, card_land_type)
 		if proposal_detail_ref and proposal_detail_ref.visible:
 			proposal_detail_ref.populate(preview_data)
 		if metrics_table_ref:
-			metrics_table_ref.show_preview(preview_data)
+			if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
+				# update metrics for local farmer ability
+				metrics_table_ref.show_preview(preview_data, 3)
+			elif using_ability["farm"] == true and selected in voted['farm']:
+				metrics_table_ref.show_preview(preview_data, 3)
+			else:
+				metrics_table_ref.show_preview(preview_data, card_land_type)
+			
 
 func spawn_vote_icon(double_vote: bool) -> void:
 	var project_index = -1
@@ -371,9 +411,7 @@ func spawn_vote_icon(double_vote: bool) -> void:
 		vote_icon2.size = Vector2(40, 40)
 		vote_icon2.texture = vote_icon.texture
 		vote_icons.add_child(vote_icon2)
-		print(vote_icon.global_position)
 		vote_icon2.global_position = vote_icon.global_position + Vector2(10, 0)#
-		print(vote_icon2.global_position)
 
 
 
@@ -402,6 +440,8 @@ func _on_cast_vote_pressed() -> void:
 		Global.used_ability["comm"] = true
 		options[selected] += 2
 		spawn_vote_icon(true)
+	if voter_key == "farm" and $cast_vote_text/Use_Ability.button_pressed == true:
+		using_ability["farm"] = true
 	else:
 		options[selected] += 1
 	voted[voter_key] = selected
@@ -540,8 +580,14 @@ func _store_winning_card_data(winner_key: String) -> void:
 				winning_card.cost = winning_card.cost / 2
 				Global.used_ability["econ"] = true
 				Global.halve_cost = true
+			if using_ability["farm"] == true and voted["farm"] == winner_key:
+					Global.used_ability["farm"] = true
+					Global.add_land_value = true
 			# Local Farmer can't veto if they voted for the project
-			if voted["farm"] != winner_key:
+			var role_key = proposal["role_key"]
+			var icon_info = board_icons_ref.get(role_key)
+			var land_type = grid_scene_ref.get_land_type(icon_info["node"])
+			if voted["farm"] != winner_key and land_type == 3:
 				veto = true
 
 			Global.winning_card_data = winning_card

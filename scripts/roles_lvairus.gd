@@ -267,6 +267,6 @@ const all_player_text = {
 	"farm": {
 		"story": "You and your family have been here for generations and, and have quite the impressive farm to show for it. Much to your displeasure, Big Ag & Co. has been encroaching more and more on your land and resources. You would love to see a change for the better!",
 		"goal": "Goal: Increase your land value to 100",
-		"ability": "Ability: You can veto any land proposal on your land"
+		"ability": "Ability: Once per game, increase the land value on land that isn't yours."
 	}
 }
