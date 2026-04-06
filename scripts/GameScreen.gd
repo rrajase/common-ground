@@ -250,6 +250,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	if tutorial:
 		abstain_button.visible = false # do not allow abstaining on first turn
 		$Tut01.visible = true
+		$cardbox/Tutorial.visible = true
 		
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
@@ -609,6 +610,7 @@ func toggle_cardbox() -> void:
 func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
 	$Tut01.visible = false
+	$cardbox/Tutorial.visible = false
 	
 	# Show one card if tutorial
 	if tutorial:
@@ -766,8 +768,5 @@ func _on_close_pressed() -> void:
 	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
-	#var how_scene = preload("res://scenes/HowTo.tscn")
-	#var how = how_scene.instantiate()
-	#$".".add_child(how)
-	#$How.visible = true
+	$How.visible = true
 	$Tut05.visible = false

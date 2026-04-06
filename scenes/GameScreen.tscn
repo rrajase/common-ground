@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=43 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -103,6 +103,9 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6sp0"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgxpl"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -857,6 +860,33 @@ icon = ExtResource("8_fk3qu")
 flat = true
 expand_icon = true
 
+[node name="Tutorial" type="Panel" parent="cardbox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c6sp0")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardbox/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MiniProjectCard" parent="cardbox/Tutorial/MarginContainer" instance=ExtResource("6_mfff6")]
+layout_mode = 2
+size_flags_vertical = 4
+
 [node name="Tut02" type="Panel" parent="."]
 visible = false
 layout_mode = 1
@@ -1208,14 +1238,13 @@ text = "Next"
 
 [node name="Tutorial" type="Panel" parent="Tut02"]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 782.0
-offset_top = -720.0
-offset_right = 1153.0
-offset_bottom = -597.0
-grow_vertical = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_right = 177.0
+offset_bottom = 104.0
+grow_horizontal = 2
 theme = ExtResource("13_fk3qu")
 
 [node name="MarginContainer" type="MarginContainer" parent="Tut02/Tutorial"]
@@ -1250,6 +1279,7 @@ offset_bottom = 536.0
 scale = Vector2(0.9, 0.9)
 
 [node name="Tut03" type="Panel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
