@@ -153,6 +153,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
+z_index = 2
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -1380,8 +1381,8 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel9/MarginContainer"]
 layout_mode = 2
-text = "The backside of the card has the
-project building
+theme_override_constants/line_spacing = -3
+text = "The backside of the card has the project building 
 requirements,"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
@@ -1432,8 +1433,8 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel10/MarginContainer"]
 layout_mode = 2
-text = "and the per-round metric changes
-the project
+theme_override_constants/line_spacing = -3
+text = "and the per-round metric changesthe project
 provides."
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
