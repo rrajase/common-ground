@@ -1,8 +1,8 @@
 [gd_scene load_steps=12 format=3 uid="uid://c27bf31r0p8h2"]
 
 [ext_resource type="Script" uid="uid://b5dicfkyvvpy7" path="res://scripts/AudioManager.gd" id="1_muqnj"]
-[ext_resource type="AudioStream" uid="uid://bd805ixnvoakd" path="res://assets/audio/button.wav" id="2_5jw7j"]
-[ext_resource type="AudioStream" uid="uid://3vi4w12do18r" path="res://assets/audio/back.wav" id="3_qtie0"]
+[ext_resource type="AudioStream" uid="uid://bb3j6qcq801br" path="res://assets/audio/button_click.wav" id="2_5jw7j"]
+[ext_resource type="AudioStream" uid="uid://b1yegedwhapac" path="res://assets/audio/button_click_back.wav" id="3_qtie0"]
 [ext_resource type="AudioStream" uid="uid://bhpcm86f5s0vw" path="res://assets/audio/maximize.wav" id="4_3uvv3"]
 [ext_resource type="AudioStream" uid="uid://becfddt22d3mq" path="res://assets/audio/minimize.wav" id="5_jtlmv"]
 [ext_resource type="AudioStream" uid="uid://crg6kao0borhl" path="res://assets/audio/drag.wav" id="6_buqc2"]
