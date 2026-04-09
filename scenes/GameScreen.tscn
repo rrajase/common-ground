@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=45 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -82,6 +82,8 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bpgbe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itox2"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -700,6 +702,39 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="Skip" type="Panel" parent="Tut01"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -585.0
+offset_right = 817.0
+offset_bottom = -533.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut01/Skip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Skip" type="Button" parent="Tut01/Skip/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bpgbe")
+text = "Press here to skip."
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
 [node name="cardbox" type="Panel" parent="."]
 z_index = 1
 texture_filter = 1
@@ -1245,7 +1280,6 @@ text = "> > >
 "
 
 [node name="Tutorial" type="Panel" parent="Tut02"]
-visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1934,6 +1968,7 @@ text = "Back to Game"
 
 [connection signal="pressed" from="Background/menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]
+[connection signal="pressed" from="Tut01/Skip/MarginContainer/Skip" to="." method="_on_skip_pressed"]
 [connection signal="pressed" from="cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
 [connection signal="pressed" from="Tut02/Panel1/MarginContainer/Next" to="." method="_on_next1_pressed"]
 [connection signal="pressed" from="Tut02/Panel2/MarginContainer/Back" to="." method="_on_back2_pressed"]
