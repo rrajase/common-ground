@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bs0fjbxqlljsh"]
 
-[ext_resource type="Script" uid="uid://byamxrh0obmd7" path="res://assets/cards/event_cards/test_event_card_scene.gd" id="1_ci4d0"]
+[ext_resource type="Script" uid="uid://byamxrh0obmd7" path="res://scripts/events/test_event_card_scene.gd" id="1_ci4d0"]
 
 [node name="TestEventCardScene" type="Control"]
 layout_mode = 3

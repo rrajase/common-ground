@@ -628,7 +628,6 @@ theme_override_font_sizes/font_size = 16
 text = "read more"
 
 [node name="cardBase2" type="Panel" parent="."]
-visible = false
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 380.0
@@ -1124,7 +1123,6 @@ theme_override_font_sizes/font_size = 16
 text = "read more"
 
 [node name="cardBase3" type="Panel" parent="."]
-visible = false
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 380.0
@@ -1627,7 +1625,6 @@ theme_override_font_sizes/font_size = 16
 text = "read more"
 
 [node name="cardBase4" type="Panel" parent="."]
-visible = false
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 380.0
