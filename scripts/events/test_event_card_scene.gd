@@ -1,7 +1,8 @@
 extends Control
 
 const DATA_PATH := "res://assets/cards/event_cards/data/"
-const EVENT_CARD_SCENE := preload("res://assets/cards/event_cards/EventCard.tscn")
+const EVENT_CARD_SCENE := preload("res://scenes/events/EventCard.tscn")
+
 
 func _ready():
 	# Create a container to hold all the cards
