@@ -12,6 +12,23 @@ extends Node
 @onready var dice_roll = $DiceRoll
 @onready var fail = $Fail
 
+# Voiceovers
+@onready var exposition1 = $Exposition1
+@onready var exposition2 = $Exposition2
+@onready var exposition3 = $Exposition3
+@onready var community_leader_bio = $CommunityLeaderBio
+@onready var local_farmer_bio = $LocalFarmerBio
+@onready var green_economist_bio = $GreenEconomistBio
+@onready var environmentalist_bio = $EnvironmentalistBio
+@onready var agroecology_practices = $AgroecologyPractices
+@onready var floodplain_restoration = $FloodplainRestoration
+@onready var green_areas_parks = $GreenAreasParks
+@onready var rangeland = $Rangeland
+@onready var solar_panels = $SolarPanels
+@onready var stormwater_basin = $StormwaterBasin
+@onready var water_treatment_facility = $WaterTreatmentFacility
+@onready var wetland_restoration = $WetlandRestoration
+
 var sounds = {}
 
 var connected_buttons = []
@@ -29,8 +46,23 @@ func _ready():
 		"button_hover": button_hover,
 		"power_up": power_up,
 		"dice_roll": dice_roll,
-		"fail": fail
-	} 
+		"fail": fail,
+		"exposition1": exposition1,
+		"exposition2": exposition2,
+		"exposition3": exposition3,
+		"community_leader_bio": community_leader_bio,
+		"local_farmer_bio": local_farmer_bio,
+		"green_economist_bio": green_economist_bio,
+		"environmentalist_bio": environmentalist_bio,
+		"agroecology_practices": agroecology_practices,
+		"floodplain_restoration": floodplain_restoration,
+		"green_areas_parks": green_areas_parks,
+		"rangeland": rangeland,
+		"solar_panels": solar_panels,
+		"stormwater_basin": stormwater_basin,
+		"water_treatment_facility": water_treatment_facility,
+		"wetland_restoration": wetland_restoration
+	}
 		
 	get_tree().node_added.connect(_on_node_added)
 	# apparently there's some funky loading order stuff, so 
@@ -66,3 +98,8 @@ func play(group):
 	if node:
 		node.stop()
 		node.play()
+
+func stop():
+	for sound in sounds.keys():
+		if sound != "no_sound":
+			sounds[sound].stop()

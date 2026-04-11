@@ -193,9 +193,20 @@ func show_popup(player_idx) -> void:
 	# to make them click at least one player card
 	text_reader.tween_property(player_story, "visible_characters", player_story.get_total_character_count(), player_story.text.length()*Global.CHAR_READ_RATE)
 	next_button.visible = true
+	
+	AudioManager.stop()
+	if role == "comm":
+		AudioManager.play("community_leader_bio")
+	elif role == "farm":
+		AudioManager.play("local_farmer_bio")
+	elif role == "env":
+		AudioManager.play("environmentalist_bio")
+	else:
+		AudioManager.play("green_economist_bio")
 
 # close the info popup
 func _on_exit_button_pressed() -> void:
+	AudioManager.stop()
 	popup_info_nodes["base"].visible = false
 
 
