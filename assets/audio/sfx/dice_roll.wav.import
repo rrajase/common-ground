@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bhpcm86f5s0vw"
-path="res://.godot/imported/maximize.wav-64c2d54c6465026a80fbd05521f45d54.sample"
+uid="uid://c03ondymfhup5"
+path="res://.godot/imported/dice_roll.wav-93bf6616b403c77bd4e533b4b33f8ed9.sample"
 
 [deps]
 
-source_file="res://assets/audio/maximize.wav"
-dest_files=["res://.godot/imported/maximize.wav-64c2d54c6465026a80fbd05521f45d54.sample"]
+source_file="res://assets/audio/sfx/dice_roll.wav"
+dest_files=["res://.godot/imported/dice_roll.wav-93bf6616b403c77bd4e533b4b33f8ed9.sample"]
 
 [params]
 

@@ -751,6 +751,7 @@ func _on_next7_pressed() -> void:
 
 
 func _on_close_pressed() -> void:
+	AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
 	layer_highlighter.set_hover_enabled(true)
 	explore_scene.set_explore_active(true)
 	$How.visible = false

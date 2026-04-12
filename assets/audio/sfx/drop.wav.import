@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dd7ba20rq05q7"
-path="res://.godot/imported/hover.wav-25a24c73e5be73a911e0e882535a5773.sample"
+uid="uid://coej7e8c4ysp3"
+path="res://.godot/imported/drop.wav-781aad1f4b572d25023081838e987d8d.sample"
 
 [deps]
 
-source_file="res://assets/audio/hover.wav"
-dest_files=["res://.godot/imported/hover.wav-25a24c73e5be73a911e0e882535a5773.sample"]
+source_file="res://assets/audio/sfx/drop.wav"
+dest_files=["res://.godot/imported/drop.wav-781aad1f4b572d25023081838e987d8d.sample"]
 
 [params]
 

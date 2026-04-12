@@ -7,6 +7,7 @@ extends Control
 var card_data = Global.winning_card_data
 
 func _ready() -> void:
+	AudioManager.play_music(AudioManager.SUMMARY_MUSIC)
 	winning_card.populate(card_data)
 	set_text()
 	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
@@ -39,7 +40,7 @@ func set_text() -> void:
 		AudioManager.play("stormwater_basin")
 		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it does rain and releases the water at a slower rate.\nNot only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods do happen."
 	elif card_data.name == "Water Treatment Facility":
-		AudioManager.play("water_treatmeant_facility")
+		AudioManager.play("water_treatment_facility")
 		story_label.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water.\nThe facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
 	elif card_data.name == "Wetland Restoration":
 		AudioManager.play("wetland_restoration")
@@ -49,4 +50,5 @@ func set_text() -> void:
 	text_reader.tween_property(story_label, "visible_characters", story_label.get_total_character_count(), story_label.text.length()*Global.CHAR_READ_RATE)
 
 func _on_summary_pressed() -> void:
+	AudioManager.stop()
 	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")

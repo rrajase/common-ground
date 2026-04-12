@@ -259,6 +259,14 @@ func _on_MainTimer_timeout() -> void:
 		return
 
 	chosen_event = all_events[randi() % all_events.size()]
+	if chosen_event.name == "Flood":
+		AudioManager.play("flood")
+	elif chosen_event.name == "Drought":
+		# replace with heatwave sound
+		pass
+	else:
+		AudioManager.play("heatwave")
+	
 	_calculate_protection()
 
 	_highlight_icon(chosen_event.icon_index)

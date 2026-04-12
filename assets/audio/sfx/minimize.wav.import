@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://tj471o1kavwj"
-path="res://.godot/imported/powerup.wav-7591bd6e852991381dd14f8488ca481b.sample"
+uid="uid://becfddt22d3mq"
+path="res://.godot/imported/minimize.wav-b61894d95b7b2f393002e0758359bee7.sample"
 
 [deps]
 
-source_file="res://assets/audio/powerup.wav"
-dest_files=["res://.godot/imported/powerup.wav-7591bd6e852991381dd14f8488ca481b.sample"]
+source_file="res://assets/audio/sfx/minimize.wav"
+dest_files=["res://.godot/imported/minimize.wav-b61894d95b7b2f393002e0758359bee7.sample"]
 
 [params]
 

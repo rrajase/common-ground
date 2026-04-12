@@ -4,6 +4,7 @@ extends Node
 
 func _ready():
 	if Global.current_round == 1:
+		AudioManager.play_music(AudioManager.TUTORIAL_MUSIC)
 		await show_objective_and_explore()
 		print("ended obj and explore")
 	start_game()

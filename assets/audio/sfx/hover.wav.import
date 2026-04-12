@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c03ondymfhup5"
-path="res://.godot/imported/dice_roll.wav-f720a7ee68764fdca3e2cb8e7d4b9016.sample"
+uid="uid://dd7ba20rq05q7"
+path="res://.godot/imported/hover.wav-3669a41e24c17935603b6c496a938df5.sample"
 
 [deps]
 
-source_file="res://assets/audio/dice_roll.wav"
-dest_files=["res://.godot/imported/dice_roll.wav-f720a7ee68764fdca3e2cb8e7d4b9016.sample"]
+source_file="res://assets/audio/sfx/hover.wav"
+dest_files=["res://.godot/imported/hover.wav-3669a41e24c17935603b6c496a938df5.sample"]
 
 [params]
 
