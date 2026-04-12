@@ -129,7 +129,7 @@ anti_aliasing = false
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgbe"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 
-[node name="GameScreen3" type="Control"]
+[node name="GameScreen4" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
