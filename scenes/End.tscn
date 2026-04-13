@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
 [ext_resource type="Script" uid="uid://bywpm8vcass8c" path="res://scripts/end.gd" id="2_uehg5"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_mh60m"]
 [ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="4_f0sel"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="5_mh60m"]
 [ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="6_aawgk"]
@@ -20,18 +21,6 @@ default_font_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mh60m"]
-bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c6n3"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -94,7 +83,7 @@ offset_left = 72.0
 offset_top = 197.0
 offset_right = 602.0
 offset_bottom = 488.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_mh60m")
+theme = ExtResource("3_mh60m")
 
 [node name="explanation" type="Label" parent="Panel/explanation_panel"]
 layout_mode = 1

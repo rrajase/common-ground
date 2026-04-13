@@ -16,6 +16,6 @@ func _on_how_to_play_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
-
+# open link to UCS MLRP landing page
 func _on_learn_more_pressed() -> void:
 	OS.shell_open("https://www.ucs.org/resources/guiding-californias-land-transitions-toward-justice-and-equity")
