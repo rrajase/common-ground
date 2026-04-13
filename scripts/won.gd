@@ -22,28 +22,28 @@ func set_text() -> void:
 		land_label.text = "On Abandoned Land"
 	
 	if card_data.name == "Agroecology Practices":
-    AudioManager.play("agroecology_practices")
+		AudioManager.play("agroecology_practices")
 		story_label.text = "You start to implement more sustainable farming practices in Townsville and immediately see a difference in the community. The air quality is better with reduced pesticides and the soil is richer and more nutrient filled from the compost you laid down, leading to healthier crops."
 	elif card_data.name == "Floodplain Restoration":
-    AudioManager.play("floodplain_restoration")
+		AudioManager.play("floodplain_restoration")
 		story_label.text = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. Despite the Central Valley mostly enjoying sunny weather, it still floods with some frequency. Restoring this floodplain improves water security and provides a buffer against any potential floods!"
 	elif card_data.name == "Green Areas / Parks":
-    AudioManager.play("green_areas_parks")
+		AudioManager.play("green_areas_parks")
 		story_label.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home. This leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
 	elif card_data.name == "Rangeland":
-    AudioManager.play("rangeland")
+		AudioManager.play("rangeland")
 		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community. Because you don’t have to irrigate this land anymore, you also have more water in reserve in case of a drought!"
 	elif card_data.name == "Solar Panels":
-    AudioManager.play("solar_panels")
+		AudioManager.play("solar_panels")
 		story_label.text = "Community solar panels in the sunny Central Valley creates a more affordable and more sustainable energy source for the community in Townsville. The shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
 	elif card_data.name == "Stormwater Basin":
-    AudioManager.play("stormwater_basin")
+		AudioManager.play("stormwater_basin")
 		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it rains and release the water at a slower rate. Not only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods happen."
 	elif card_data.name == "Water Treatment Facility":
-    AudioManager.play("water_treatment_facility")
+		AudioManager.play("water_treatment_facility")
 		story_label.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water. The facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
 	elif card_data.name == "Wetland Restoration":
-    AudioManager.play("wetland_restoration")
+		AudioManager.play("wetland_restoration")
 		story_label.text = "Restoring some of the wetlands surrounding Townsville provides habitat for local wildlife such as herons, turtles, and frogs. It also helps retain water in the community, providing protection against droughts."
 	 
 	var text_reader = story_label.create_tween()
