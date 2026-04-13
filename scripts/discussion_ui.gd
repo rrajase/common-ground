@@ -215,7 +215,8 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData, role_key: Str
 	# Keep preview buttons so user can click between board icons
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
-	metrics_table.show_preview(card_data)
+	var land_type = grid_scene.get_land_type(icon_info["node"]) if icon_info else 3
+	metrics_table.show_preview(card_data, land_type)
 	finalize_button.visible = false
 	cancel_button.visible = false
 
