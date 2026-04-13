@@ -861,9 +861,11 @@ func _on_skip_pressed() -> void:
 	$cardbox/Tutorial.visible = false
 	$extendedCardbox/Tutorial.visible = false
 	$ProposalDetailCard/Tutorial.visible = false
+	AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
 
 @onready var musicToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button
 @onready var musicToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer/Checked
+
 func _on_music_toggle_pressed() -> void:
 	if musicToggle.button_pressed == true:
 		musicToggleChecked.visible = true
@@ -873,6 +875,7 @@ func _on_music_toggle_pressed() -> void:
 
 @onready var soundToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button
 @onready var soundToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked
+
 func _on_sound_toggle_pressed() -> void:
 	if soundToggle.button_pressed == true:
 		soundToggleChecked.visible = true
@@ -881,6 +884,7 @@ func _on_sound_toggle_pressed() -> void:
 
 @onready var voiceoverToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button
 @onready var voiceoverToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked
+
 func _on_voiceover_toggle_pressed() -> void:
 	if voiceoverToggle.button_pressed == true:
 		voiceoverToggleChecked.visible = true
@@ -888,6 +892,7 @@ func _on_voiceover_toggle_pressed() -> void:
 		voiceoverToggleChecked.visible = false
 
 @onready var soundPopup = $SoundPopup
+
 func _on_settings_button_pressed() -> void:
 	soundPopup.visible = true
 	# bounching animation
@@ -897,6 +902,7 @@ func _on_settings_button_pressed() -> void:
 	tween.tween_property(soundPopup, "scale", Vector2(1, 1), 0.3)\
 		.set_trans(Tween.TRANS_BACK)\
 		.set_ease(Tween.EASE_OUT)
+
 func _on_sound_exit_pressed() -> void:
 	#soundPopup.visible = false
 	# bouncing animation

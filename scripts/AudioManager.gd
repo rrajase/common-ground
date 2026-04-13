@@ -7,37 +7,15 @@ const TUTORIAL_MUSIC = preload("res://assets/audio/music/ReadyForAdventure.ogg")
 const PROPOSAL_MUSIC = preload("res://assets/audio/music/BehindTheHouse.ogg")
 const VOTING_MUSIC = preload("res://assets/audio/music/TimeToWork.ogg")
 
+var MUSIC_ON = true
+# temp -- will be on by default later
+var VO_ON = false
+var SFX_ON = true
 
-#AudioStreamPlayer for each sound
-@onready var button_click = $SFX/ButtonClick
-@onready var button_click_back = $SFX/ButtonClickBack
-@onready var panel_maximize = $SFX/PanelMaximize
-@onready var panel_minimize = $SFX/PanelMinimize
-@onready var boardicon_drag = $SFX/BoardIconDrag
-@onready var boardicon_drop = $SFX/BoardIconDrop
-@onready var button_hover = $SFX/ButtonHover
-@onready var power_up = $SFX/PowerUp
-@onready var dice_roll = $SFX/DiceRoll
-@onready var fail = $SFX/Fail
-@onready var flood = $SFX/Flood
-@onready var heatwave = $SFX/Heatwave
-
-# Voiceovers
-@onready var exposition1 = $VO/Exposition1
-@onready var exposition2 = $VO/Exposition2
-@onready var exposition3 = $VO/Exposition3
-@onready var community_leader_bio = $VO/CommunityLeaderBio
-@onready var local_farmer_bio = $VO/LocalFarmerBio
-@onready var green_economist_bio = $VO/GreenEconomistBio
-@onready var environmentalist_bio = $VO/EnvironmentalistBio
-@onready var agroecology_practices = $VO/AgroecologyPractices
-@onready var floodplain_restoration = $VO/FloodplainRestoration
-@onready var green_areas_parks = $VO/GreenAreasParks
-@onready var rangeland = $VO/Rangeland
-@onready var solar_panels = $VO/SolarPanels
-@onready var stormwater_basin = $VO/StormwaterBasin
-@onready var water_treatment_facility = $VO/WaterTreatmentFacility
-@onready var wetland_restoration = $VO/WetlandRestoration
+# Audio Parent Nodes
+@onready var SFX_PARENT = $SFX
+@onready var VO_PARENT = $VO
+@onready var MUSIC_PARENT = $MUSIC
 
 # Music
 @onready var music1 = $MUSIC/Music1
@@ -54,33 +32,33 @@ func _ready():
 	#assign any new sounds here
 	sounds = {
 		"no_sound": null,
-		"button_click": button_click,
-		"button_click_back": button_click_back,
-		"panel_maximize": panel_maximize,
-		"panel_minimize": panel_minimize,
-		"boardicon_drag": boardicon_drag,
-		"boardicon_drop": boardicon_drop,
-		"button_hover": button_hover,
-		"power_up": power_up,
-		"dice_roll": dice_roll,
-		"fail": fail,
-		"heatwave": heatwave,
-		"flood": flood,
-		"exposition1": exposition1,
-		"exposition2": exposition2,
-		"exposition3": exposition3,
-		"community_leader_bio": community_leader_bio,
-		"local_farmer_bio": local_farmer_bio,
-		"green_economist_bio": green_economist_bio,
-		"environmentalist_bio": environmentalist_bio,
-		"agroecology_practices": agroecology_practices,
-		"floodplain_restoration": floodplain_restoration,
-		"green_areas_parks": green_areas_parks,
-		"rangeland": rangeland,
-		"solar_panels": solar_panels,
-		"stormwater_basin": stormwater_basin,
-		"water_treatment_facility": water_treatment_facility,
-		"wetland_restoration": wetland_restoration
+		"button_click": $SFX/ButtonClick,
+		"button_click_back": $SFX/ButtonClickBack,
+		"panel_maximize": $SFX/PanelMaximize,
+		"panel_minimize": $SFX/PanelMinimize,
+		"boardicon_drag": $SFX/BoardIconDrag,
+		"boardicon_drop": $SFX/BoardIconDrop,
+		"button_hover": $SFX/ButtonHover,
+		"power_up": $SFX/PowerUp,
+		"dice_roll": $SFX/DiceRoll,
+		"fail": $SFX/Fail,
+		"heatwave": $SFX/Heatwave,
+		"flood": $SFX/Flood,
+		"exposition1": $VO/Exposition1,
+		"exposition2": $VO/Exposition2,
+		"exposition3": $VO/Exposition3,
+		"community_leader_bio": $VO/CommunityLeaderBio,
+		"local_farmer_bio": $VO/LocalFarmerBio,
+		"green_economist_bio": $VO/GreenEconomistBio,
+		"environmentalist_bio": $VO/EnvironmentalistBio,
+		"agroecology_practices": $VO/AgroecologyPractices,
+		"floodplain_restoration": $VO/FloodplainRestoration,
+		"green_areas_parks": $VO/GreenAreasParks,
+		"rangeland": $VO/Rangeland,
+		"solar_panels": $VO/SolarPanels,
+		"stormwater_basin": $VO/StormwaterBasin,
+		"water_treatment_facility": $VO/WaterTreatmentFacility,
+		"wetland_restoration": $VO/WetlandRestoration
 	}
 		
 	get_tree().node_added.connect(_on_node_added)
@@ -115,6 +93,15 @@ func play(group):
 	if not sounds.has(group):
 		push_error("AudioManager: no sound of group " + group)
 	var node = sounds[group]
+	
+	# Now that we know the node exists, check if that group is enabled
+	# This function handles SFX and VO audio
+	if not SFX_ON and node.get_parent() == SFX_PARENT:
+		return
+	if not VO_ON and node.get_parent() == VO_PARENT:
+		return
+	
+	# Now play the sound. Stop previous audio to avoid reverb
 	if node:
 		node.stop()
 		node.play()
@@ -128,6 +115,10 @@ func stop():
 
 # MUSIC FUNCTIONS 	
 func play_music(stream, fade = true):
+	# don't play music if not enabled
+	if not MUSIC_ON:
+		return
+	
 	var next = music2 if current_music == music1 else music1
 	next.stream = stream
 	next.play()
