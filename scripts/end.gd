@@ -5,8 +5,8 @@ Script for the Game End Screen: End.tscn
 extends Control
 
 # Text for team winning/losing game
-var win = ["YOU WIN!","Good Job! \n\n Through your strategic planning,\nyou were able to improve the town\to the required thresholds."]
-var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize all of your metrics.\nPlay again to try!"]
+var win = ["YOU WIN!","You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."]
+var lose = ["YOU LOSE!","While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"]
 
 # Get nodes of crowns and individual win labels
 @onready var commCrown: TextureRect = $Panel/crowns/comm_crown
@@ -48,8 +48,8 @@ func _ready() -> void:
 
 		# Display win text
 		win_text.text = "YOU WIN!"
-		explanation_text.text = "Great job! Through your strategic planning, Townsville will now be a healthy, thriving community for years to come."
-
+		explanation_text.text = "You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
+		
 		# Display individual wins
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
 			commCrown.visible = true
@@ -65,9 +65,9 @@ func _ready() -> void:
 			farmerCrown2.visible = true
 	else:
 		# Display lose text, individual wins not possible
-		win_text.text = "YOU LOSE!"
-		explanation_text.text = "You did not prioritze all of your metrics and now you have to leave your home of Townsville in search of a more sustainable future. Play again to try to win!"
-
+		win_text.text = "YOU LOSE"
+		explanation_text.text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
+	
 	text_reader.tween_property(explanation_text, "visible_characters", explanation_text.get_total_character_count(), explanation_text.text.length()*Global.CHAR_READ_RATE)
 
 	# Animate crowns
