@@ -260,6 +260,10 @@ autowrap_mode = 3
 autowrap_trim_flags = 0
 visible_characters_behavior = 1
 
+[node name="EffectsSpacer" type="Control" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="ProjectEffects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
 visible = false
 layout_mode = 2
