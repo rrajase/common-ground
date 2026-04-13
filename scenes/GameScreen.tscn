@@ -1,9 +1,10 @@
-[gd_scene load_steps=40 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=55 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
 [ext_resource type="PackedScene" uid="uid://c0ue3vpdsve3y" path="res://scenes/MiniProjectCard.tscn" id="6_mfff6"]
 [ext_resource type="PackedScene" uid="uid://b6w5osr7cnfl" path="res://scenes/GridScene.tscn" id="7_1agfe"]
+[ext_resource type="LabelSettings" uid="uid://bnrlyhxu3g4yg" path="res://assets/themes/tomorrow-bold56.tres" id="7_gl8f2"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="8_fk3qu"]
 [ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="8_metrics"]
 [ext_resource type="PackedScene" uid="uid://bagx8mxtncv7l" path="res://scenes/DiscussionTimer.tscn" id="9_discussion_timer"]
@@ -21,7 +22,12 @@
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="21_fk3qu"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
+[ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="23_5ro48"]
 [ext_resource type="PackedScene" uid="uid://bvbp5vw53yown" path="res://scenes/HowTo.tscn" id="23_gl8f2"]
+[ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="24_pmwhp"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="25_etjhr"]
+[ext_resource type="Texture2D" uid="uid://brnmckwyft0l3" path="res://assets/v1-pixel-art/icon-x.png" id="25_hb8ly"]
+[ext_resource type="LabelSettings" uid="uid://ctdgawjffaryj" path="res://assets/themes/grotesque32-brown.tres" id="26_pmwhp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfff6"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -82,6 +88,8 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bpgbe"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itox2"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 border_width_top = 4
@@ -103,6 +111,11 @@ load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eea
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
 load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6sp0"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gl8f2"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgxpl"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 border_width_top = 4
@@ -118,7 +131,40 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 anti_aliasing = false
 
-[node name="GameScreen3" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgbe"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_etjhr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hb8ly"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3timm"]
+bg_color = Color(0.99607843, 0.98039216, 0.9019608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8745098, 0.34117648, 0.09019608, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c38ff"]
+bg_color = Color(0.8745098, 0.34117648, 0.09019608, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4wpn"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="GameScreen4" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,6 +188,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
+z_index = 2
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -296,7 +343,85 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 36
 text = "Next"
 
+[node name="Tut04" type="Panel" parent="Background"]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Background/Tut04"]
+z_index = 5
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 135.0
+offset_right = 336.0
+offset_bottom = 374.0
+grow_horizontal = 2
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Tut04/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Background/Tut04/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "When you place your proposal, check the metric table to see the project's effects. Let's cancel to explore other projects!"
+label_settings = ExtResource("21_fk3qu")
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Tutorial" type="Panel" parent="Background/Tut04"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -720.0
+offset_right = 817.0
+offset_bottom = -597.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Tut04/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Background/Tut04/Tutorial/MarginContainer"]
+layout_mode = 2
+text = "Tutorial!"
+label_settings = ExtResource("7_gl8f2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
 [node name="metricbox" type="Panel" parent="Background"]
+z_index = 1
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 5
@@ -320,18 +445,14 @@ layout_mode = 0
 offset_left = 50.0
 offset_top = 146.0
 offset_right = 328.0
-offset_bottom = 497.0
+offset_bottom = 626.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
 
 [node name="select_card_text" type="Label" parent="Background/select_card_panel"]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 5.0
-offset_right = -12.0
-offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
@@ -583,12 +704,46 @@ text = "Next"
 
 [node name="Tut01" type="Panel" parent="."]
 visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Tutorial" type="Panel" parent="Tut01"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -720.0
+offset_right = 817.0
+offset_bottom = -597.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut01/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut01/Tutorial/MarginContainer"]
+layout_mode = 2
+text = "Tutorial!"
+label_settings = ExtResource("7_gl8f2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
 
 [node name="Panel" type="Panel" parent="Tut01"]
 layout_mode = 1
@@ -622,7 +777,41 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="Skip" type="Panel" parent="Tut01"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -585.0
+offset_right = 817.0
+offset_bottom = -533.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut01/Skip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Skip" type="Button" parent="Tut01/Skip/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bpgbe")
+text = "Press here to skip."
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
 [node name="cardbox" type="Panel" parent="."]
+z_index = 1
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 12
@@ -787,8 +976,36 @@ icon = ExtResource("8_fk3qu")
 flat = true
 expand_icon = true
 
+[node name="Tutorial" type="Panel" parent="cardbox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c6sp0")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardbox/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MiniProjectCard" parent="cardbox/Tutorial/MarginContainer" instance=ExtResource("6_mfff6")]
+layout_mode = 2
+size_flags_vertical = 4
+
 [node name="Tut02" type="Panel" parent="."]
 visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -894,7 +1111,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 360.0
 offset_top = -546.0
-offset_right = 677.0
+offset_right = 722.0
 offset_bottom = -444.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -913,7 +1130,7 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel3/MarginContainer"]
 layout_mode = 2
-text = "an image of the project,"
+text = "an image and the size of the project,"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1134,10 +1351,190 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme = ExtResource("19_qgxpl")
 theme_override_font_sizes/font_size = 20
+text = "> > >
+"
+
+[node name="Tutorial" type="Panel" parent="Tut02"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_right = 177.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut02/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut02/Tutorial/MarginContainer"]
+layout_mode = 2
+text = "Tutorial!"
+label_settings = ExtResource("7_gl8f2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Panel8" type="Panel" parent="Tut02"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -293.0
+offset_right = 711.0
+offset_bottom = -165.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut02/Panel8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut02/Panel8/MarginContainer"]
+layout_mode = 2
+text = "Click the arrow buton to flip the card."
+label_settings = ExtResource("21_fk3qu")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Back" type="Button" parent="Tut02/Panel8/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = ExtResource("19_qgxpl")
+theme_override_font_sizes/font_size = 20
+text = "< < <"
+
+[node name="Panel9" type="Panel" parent="Tut02"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -541.0
+offset_right = 711.0
+offset_bottom = -379.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut02/Panel9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut02/Panel9/MarginContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = -3
+text = "The backside of the card has the project building 
+requirements,"
+label_settings = ExtResource("21_fk3qu")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Back" type="Button" parent="Tut02/Panel9/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = ExtResource("19_qgxpl")
+theme_override_font_sizes/font_size = 20
+text = "< < <"
+
+[node name="Next" type="Button" parent="Tut02/Panel9/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("19_qgxpl")
+theme_override_font_sizes/font_size = 20
+text = "> > >"
+
+[node name="Panel10" type="Panel" parent="Tut02"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -453.0
+offset_right = 711.0
+offset_bottom = -291.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut02/Panel10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut02/Panel10/MarginContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = -3
+text = "and the per-round metric changesthe project
+provides."
+label_settings = ExtResource("21_fk3qu")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Back" type="Button" parent="Tut02/Panel10/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = ExtResource("19_qgxpl")
+theme_override_font_sizes/font_size = 20
+text = "< < <"
+
+[node name="Next" type="Button" parent="Tut02/Panel10/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("19_qgxpl")
+theme_override_font_sizes/font_size = 20
 text = "Next"
 
 [node name="ProposalDetailCard" parent="." instance=ExtResource("13_project_card")]
 visible = false
+z_index = 1
 custom_minimum_size = Vector2(310, 390)
 layout_mode = 0
 offset_left = 50.0
@@ -1146,8 +1543,24 @@ offset_right = 360.0
 offset_bottom = 536.0
 scale = Vector2(0.9, 0.9)
 
+[node name="Tutorial" type="Button" parent="ProposalDetailCard"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -59.999992
+offset_top = -93.33331
+offset_right = 59.999992
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gl8f2")
+
 [node name="Tut03" type="Panel" parent="."]
 visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1156,14 +1569,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="Tut03"]
+z_index = 5
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -185.5
+offset_left = 293.5
 offset_top = 152.0
-offset_right = 185.5
-offset_bottom = 315.0
+offset_right = 619.0
+offset_bottom = 494.0
 grow_horizontal = 2
 theme = ExtResource("13_fk3qu")
 
@@ -1181,20 +1595,87 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut03/Panel/MarginContainer"]
 layout_mode = 2
-text = "Drag the project from the center to where you would like it to be built around Townsville."
+text = "Drag the project from the center to any land around Townsville. Remember the Stormwater Basin can only be built on dry land!"
 label_settings = ExtResource("21_fk3qu")
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Tut05" type="Panel" parent="."]
-visible = false
+[node name="Tutorial" type="Panel" parent="Tut03"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -720.0
+offset_right = 817.0
+offset_bottom = -597.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut03/Tutorial"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut03/Tutorial/MarginContainer"]
+layout_mode = 2
+text = "Tutorial!"
+label_settings = ExtResource("7_gl8f2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Tut05" type="Button" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tutorial" type="Panel" parent="Tut05"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = -720.0
+offset_right = 817.0
+offset_bottom = -597.0
+grow_vertical = 0
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tut05/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Tut05/Tutorial/MarginContainer"]
+layout_mode = 2
+text = "Tutorial!"
+label_settings = ExtResource("7_gl8f2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
 
 [node name="Panel" type="Panel" parent="Tut05"]
 layout_mode = 1
@@ -1456,6 +1937,510 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 
+[node name="Tutorial" type="Panel" parent="extendedCardbox"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bpgbe")
+
+[node name="MarginContainer2" type="MarginContainer" parent="extendedCardbox/Tutorial"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="extendedCardbox/Tutorial/MarginContainer2"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ProjectCardScene" parent="extendedCardbox/Tutorial/MarginContainer2/ScrollContainer" instance=ExtResource("13_project_card")]
+custom_minimum_size = Vector2(310, 390)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+
+[node name="Panel" type="Panel" parent="extendedCardbox/Tutorial"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -174.0
+offset_top = -920.0
+offset_right = 169.34119
+offset_bottom = -692.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel2" type="Panel" parent="extendedCardbox/Tutorial"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -247.5
+offset_top = 80.0
+offset_right = 123.5
+offset_bottom = 243.0
+grow_horizontal = 2
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="extendedCardbox/Tutorial/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="extendedCardbox/Tutorial/Panel2/MarginContainer"]
+layout_mode = 2
+text = "Click on the Stormwater Basin project card."
+label_settings = ExtResource("21_fk3qu")
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="HomePopup" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Panel" type="Panel" parent="HomePopup"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -334.5
+offset_top = -184.0
+offset_right = 334.5
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("25_etjhr")
+
+[node name="MarginContainer" type="MarginContainer" parent="HomePopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HomePopup/Panel/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Go Home?"
+label_settings = ExtResource("23_5ro48")
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+text = "Your progress will reset
+if you go home"
+label_settings = ExtResource("24_pmwhp")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Cancel" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+theme = ExtResource("21_qgxpl")
+text = "Cancel"
+
+[node name="GoHome" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+theme = ExtResource("21_qgxpl")
+text = "Go Home"
+
+[node name="SoundPopup" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Panel" type="Panel" parent="SoundPopup"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -334.5
+offset_top = -184.0
+offset_right = 334.5
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("25_etjhr")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Exit" type="Button" parent="SoundPopup/Panel/MarginContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_normal_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_focus_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_pressed_color = Color(0.45882353, 0.05882353, 0.050980393, 1)
+theme_override_colors/icon_hover_color = Color(0.6468616, 0.085518144, 0.082049586, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.64705884, 0.08627451, 0.08235294, 1)
+theme_override_colors/icon_disabled_color = Color(0.57, 0.19446497, 0.1881, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_etjhr")
+icon = ExtResource("25_hb8ly")
+flat = true
+expand_icon = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SoundPopup/Panel/MarginContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+label_settings = ExtResource("23_5ro48")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Music" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Music:"
+label_settings = ExtResource("24_pmwhp")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("26_pmwhp")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hb8ly")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3timm")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4wpn")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("26_pmwhp")
+
+[node name="Sound" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Sound Effects:"
+label_settings = ExtResource("24_pmwhp")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("26_pmwhp")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hb8ly")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3timm")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4wpn")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("26_pmwhp")
+
+[node name="Voiceover" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Voiceover:"
+label_settings = ExtResource("24_pmwhp")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("26_pmwhp")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hb8ly")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3timm")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4wpn")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c38ff")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("26_pmwhp")
+
 [node name="How" parent="." instance=ExtResource("23_gl8f2")]
 visible = false
 z_index = 4096
@@ -1483,6 +2468,7 @@ text = "Back to Game"
 
 [connection signal="pressed" from="Background/menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]
+[connection signal="pressed" from="Tut01/Skip/MarginContainer/Skip" to="." method="_on_skip_pressed"]
 [connection signal="pressed" from="cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
 [connection signal="pressed" from="Tut02/Panel1/MarginContainer/Next" to="." method="_on_next1_pressed"]
 [connection signal="pressed" from="Tut02/Panel2/MarginContainer/Back" to="." method="_on_back2_pressed"]
@@ -1497,6 +2483,23 @@ text = "Back to Game"
 [connection signal="pressed" from="Tut02/Panel6/MarginContainer/Next" to="." method="_on_next6_pressed"]
 [connection signal="pressed" from="Tut02/Panel7/MarginContainer/Back" to="." method="_on_back7_pressed"]
 [connection signal="pressed" from="Tut02/Panel7/MarginContainer/Next" to="." method="_on_next7_pressed"]
+[connection signal="pressed" from="Tut02/Panel8/MarginContainer/Back" to="." method="_on_back8_pressed"]
+[connection signal="pressed" from="Tut02/Panel9/MarginContainer/Back" to="." method="_on_back9_pressed"]
+[connection signal="pressed" from="Tut02/Panel9/MarginContainer/Next" to="." method="_on_next9_pressed"]
+[connection signal="pressed" from="Tut02/Panel10/MarginContainer/Back" to="." method="_on_back10_pressed"]
+[connection signal="pressed" from="Tut02/Panel10/MarginContainer/Next" to="." method="_on_next10_pressed"]
+[connection signal="pressed" from="ProposalDetailCard/Tutorial" to="." method="_on_next8_pressed"]
+[connection signal="pressed" from="Tut05" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="menu-buttons2/home_button" to="." method="_on_home_button_pressed"]
 [connection signal="pressed" from="menu-buttons2/help_button" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="menu-buttons2/sound_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]
+[connection signal="pressed" from="HomePopup" to="." method="_on_home_cancel_pressed"]
+[connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_home_cancel_pressed"]
+[connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/GoHome" to="." method="_on_go_home_pressed"]
+[connection signal="pressed" from="SoundPopup" to="." method="_on_sound_exit_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/Exit" to="." method="_on_sound_exit_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button" to="." method="_on_music_toggle_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button" to="." method="_on_sound_toggle_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button" to="." method="_on_voiceover_toggle_pressed"]
 [connection signal="pressed" from="How/Close" to="." method="_on_close_pressed"]

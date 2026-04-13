@@ -262,23 +262,23 @@ func _on_p4_pressed() -> void:
 # info panel text, put at bottom to get out of way
 const all_player_text = {
 	"env": {
-		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water.",
+		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. You want to keep everyone on track to remember why we are here: to bring back healthy land, air, and water.",
 		"goal": "Goal: Get the environment metric to 100",
 		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
 	},
 	"comm": {
-		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back local agriculture culture.",
+		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back local culture.",
 		"goal": "Goal: Get the community well-being metric to 100",
 		"ability": "Ability: Once per game, your vote counts as two votes",
 	},
 	"econ": {
-		"story": "Through Townsville’s struggling economy, you can see firsthand how unsustainable practices harm their business model. You firmly believe you can increase the quality of life for the residents by introducing new sustainable economic opportunities to the town.",
+		"story": "You can see firsthand how unsustainable practices harm Townsville’s economy. You firmly believe you can increase the quality of life for the residents by introducing new sustainable economic opportunities to the town.",
 		"goal": "Goal: Get the economy metric to 100",
 		"ability": "Ability: Once per game, you can halve the cost of a project",
 	},
 	"farm": {
-		"story": "You and your family have been here for generations and, and have quite the impressive farm to show for it. Much to your displeasure, Big Ag & Co. has been encroaching more and more on your land and resources. You would love to see a change for the better!",
+		"story": "Your family has been here for generations now, and you have quite the impressive farm to show for it. Much to your displeasure, Big Ag & Co. has been encroaching more and more on your land and resources. You would love to see a change for the better!",
 		"goal": "Goal: Increase your land value to 100",
-		"ability": "Ability: You can veto any land proposal on your land"
+		"ability": "Ability: Once per game, increase the land value on land that isn't yours."
 	}
 }

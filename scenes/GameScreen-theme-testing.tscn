@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://b06rmushv2j3c"]
+[gd_scene load_steps=44 format=3 uid="uid://bxpx7j8f00si7"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_yoyop"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_ebq4y"]

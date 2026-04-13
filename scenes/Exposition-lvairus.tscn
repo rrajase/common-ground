@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b6nccmdnccagf"]
+[gd_scene load_steps=10 format=3 uid="uid://dac5bu7yxfbta"]
 
 [ext_resource type="Script" uid="uid://bjvtfls3wibp8" path="res://scripts/exposition_lvairus.gd" id="1_ps23s"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="2_ps23s"]

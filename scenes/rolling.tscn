@@ -1,8 +1,8 @@
-[gd_scene load_steps=24 format=3 uid="uid://qfxjmaeqtxk"]
+[gd_scene load_steps=24 format=3 uid="uid://dulp418018hio"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_u8aem"]
 [ext_resource type="Texture2D" uid="uid://cvaaptrheq35k" path="res://assets/cards/role_cards/comm.svg" id="2_lyl6f"]
-[ext_resource type="Script" uid="uid://dbl0sblt86e03" path="res://scripts/rolling.gd" id="2_y5gi7"]
+[ext_resource type="Script" path="res://scripts/rolling.gd" id="2_y5gi7"]
 [ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="3_y5gi7"]
 [ext_resource type="Texture2D" uid="uid://dyhhsdcxdpaaq" path="res://assets/cards/role_cards/econ.svg" id="4_jit0k"]
 [ext_resource type="Texture2D" uid="uid://c2skqi0mcm20n" path="res://assets/cards/role_cards/env.svg" id="5_jx7a7"]

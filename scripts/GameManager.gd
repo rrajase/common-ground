@@ -24,7 +24,8 @@ func show_objective_and_explore():
 	var round_label = get_node("GameScreen/Background/RoundLabel")
 	var textbox_text = get_node("GameScreen/Background/textbox/top_text")
 	var textbox_next = get_node("GameScreen/Background/textbox/next_button")
-	var grayed_card = get_node("GameScreen/Background/select_card_panel/select_card_text")
+	var grayed_card = get_node("GameScreen/Background/select_card_panel")
+	var grayed_card_text = get_node("GameScreen/Background/select_card_panel/select_card_text")
 	var abstain_button = get_node("GameScreen/Background/AbstainButton")
 	var explore = get_node("GameScreen/ExploreScreen")
 	var grid_scene = get_node("GameScreen/GridAnchor/GridScene")
@@ -48,7 +49,8 @@ func show_objective_and_explore():
 	# show explore page
 	const explore_text = "Welcome to Townsville! Hover and click on the land around your town to explore it. Click 'Next' when you're ready to start the game!"
 	textbox_text.text = explore_text
-	grayed_card.text = "Click on an area of land to learn more about it"
+	grayed_card_text.text = "Click on an area of land to learn more about it"
+	grayed_card.size = Vector2(278, 480)
 	var text_reader = textbox_text.create_tween()
 	text_reader.tween_property(textbox_text, "visible_characters", textbox_text.get_total_character_count(), textbox_text.text.length()*Global.CHAR_READ_RATE)
 	textbox_next.visible = true
@@ -63,6 +65,7 @@ func show_objective_and_explore():
 	round_label.visible = true 
 	abstain_button.visible = true
 	objective.visible = false
-	# reset grayed card text
-	grayed_card.text = "Select a land repurposing card to see more info"
+	# reset grayed card text and position
+	grayed_card_text.text = "Select a land repurposing card to see more info"
+	grayed_card.size = Vector2(278,350)
 	

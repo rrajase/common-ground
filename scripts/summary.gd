@@ -13,9 +13,24 @@ extends Control
 @onready var project_card: Control = $MarginContainer/VBoxContainer/HboxInfo/ProjectAnchor/ProjectCard
 @onready var subtitle: Label = $MarginContainer/VBoxContainer/Subtitle/MarginContainer/Label
 @onready var story: Label = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/Story
-@onready var next_button: Button = $MarginContainer/VBoxContainer/Next
+@onready var next_button: Button = $MarginContainer/VBoxContainer/BottomRow/Next
 @onready var grid: Control = $MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer/GridAnchor/Grid
 @onready var story_container: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox
+@onready var project_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects
+@onready var project_effects_row1: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects/Row1
+@onready var project_effects_row2: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects/Row2
+@onready var weather_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects
+@onready var weather_effects_row1: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects/Row1
+@onready var weather_effects_row2: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects/Row2
+@onready var land_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/LandEffects
+@onready var effects_spacer: Control = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/EffectsSpacer
+@onready var net_change_chips: HBoxContainer = $MarginContainer/VBoxContainer/BottomRow/NetChangePanel/InnerHBox/NetChangeChips
+@onready var project_button: Button = $MarginContainer/VBoxContainer/EffectTypes/ProjectButton
+@onready var weather_button: Button = $MarginContainer/VBoxContainer/EffectTypes/WeatherButton
+@onready var land_button: Button = $MarginContainer/VBoxContainer/EffectTypes/LandButton
+
+# --- Scenes ---
+const MetricChipScene := preload("res://scenes/MetricChip.tscn")
 
 # --- Constants ---
 const CORP_TILE_EFFECTS := {"econ": -1, "env": -1, "comm": -1, "lv": 0}
@@ -45,6 +60,26 @@ const EVENT_ICONS := {
 	"heatwave": "res://assets/v1-pixel-art/event-heatwave.png",
 }
 
+const LAND_TYPES := [
+	{
+		"key": "bigag", "name": "Big Ag & Co. Land",
+		"color": Color(0.55, 0.25, 0.12),
+		"effects": {"comm": -1, "econ": -1, "env": -1},
+	},
+	{
+		"key": "localfarm", "name": "Local Farmer's Land",
+		"color": Color(0.678, 0.153, 0.153),
+		"effects": {"env": -1, "econ": 1, "lv": 1},
+	},
+	{
+		"key": "abandoned", "name": "Abandoned Land",
+		"color": Color(0.5, 0.5, 0.5),
+		"effects": {},
+	},
+]
+
+const AUTO_CYCLE_READ_BUFFER := 5.0
+
 # --- Metric snapshots (dictionaries with keys: comm, econ, env, lv, fund) ---
 var start_values: Dictionary = {}
 var after_project: Dictionary = {}
@@ -71,8 +106,12 @@ var _card: LandOptionCardData = null
 var _land_type: int = -1
 var _land_type_name: String = ""
 var _is_end_game: bool = false
-var _land_effects_node: Control = null
 var _grid_viewport_container: SubViewportContainer = null
+
+# --- Auto-cycle ---
+var _auto_cycle_active: bool = true
+var _auto_cycle_tween: Tween = null
+var _is_auto_advancing: bool = false
 
 
 func _ready() -> void:
@@ -106,7 +145,11 @@ func _ready() -> void:
 		card_delta["comm"] = _card.comm
 		card_delta["econ"] = _card.econ
 		card_delta["env"] = _card.env
-		card_delta["lv"] = _card.land_value
+		# only increase land value if it's on the local farmer's land
+		if _land_type == 3 or Global.add_land_value == true:
+			card_delta["lv"] = _card.land_value
+		else:
+			card_delta["lv"] = 0
 		card_delta["fund"] = -_card.cost
 
 	# 3. Event delta: already applied by EventScene, stored in Global
@@ -153,6 +196,7 @@ func _ready() -> void:
 	# Reversing would permanently corrupt the .tres resource across rounds.
 	Global.halve_cost = false
 	Global.double_environment = false
+	Global.add_land_value = false
 
 	# -------------------------------------------------------------------------
 	# Compute snapshots (working backwards from final Global values)
@@ -218,11 +262,19 @@ func _ready() -> void:
 	if _card:
 		project_card.populate(_card)
 
-	# Build net change bar above the Next button
-	_build_net_change_bar()
+	# Populate net change chips
+	_populate_net_change_chips()
+
+	# Populate effect chips for all tabs (hidden until tab is shown)
+	_populate_project_effects()
+	_populate_weather_effects()
+	_populate_land_effects()
 
 	# Auto-trigger Project tab (it is the default pressed button)
 	_on_project_button_pressed()
+
+	# Start auto-cycle timer
+	_start_auto_cycle()
 
 
 # =============================================================================
@@ -230,39 +282,44 @@ func _ready() -> void:
 # =============================================================================
 
 func _on_project_button_pressed() -> void:
+	# Cancel auto-cycle if user manually clicked
+	if not _is_auto_advancing:
+		_cancel_auto_cycle()
+
 	# Show/hide visuals
 	project_anchor.visible = _card != null
 	weather_icon.visible = false
 	grid_border.visible = false
 	story.visible = true
-	_hide_land_effects_ui()
+	project_effects.visible = true
+	weather_effects.visible = false
+	land_effects.visible = false
+	effects_spacer.visible = true
 
 	# Subtitle and story
 	if _card:
 		subtitle.text = "You built %s on %s land" % [_card.name, _land_type_name]
-		
-		#story.text = _card.story
-	if _card.name == "Agroecology Practices":
-		story.text = "Due to the new implementation of more sustainable farming practices in Townsville, the soil is richer and the crops are healthier."
-	elif _card.name == "Floodplain Restoration":
-		story.text = "Restoring the historic floodplain adjacent to Townsville brings habitat for animals, natural beauty, and a natural buffer against flooding."
-	elif _card.name == "Green Areas / Parks":
-		story.text = "The new park in your community provides a community space, as well as a good source of shade in the hot summer months!"
-	elif _card.name == "Rangeland":
-		story.text = "As a cheap and sustainable way to feed livestock, this non-irrigated rangeland allows you to reserve more water in case of drought."
-	elif _card.name == "Solar Panels & Energy Storage":
-		story.text = "Community solar panels create a more affordable and sustainable energy source for your town!"
-	elif _card.name == "Stormwater Basin":
-		story.text = "The stormwater basin captures water when it rains in Townsville and helps recharge some of the groundwater in the community."
-	elif _card.name == "Water Treatment Facility":
-		story.text = "This new facility creates cleaner drinking water and new job opportunities for the residents of Townsville, expanding opportunities in the community!"
-	elif _card.name== "Wetland Restoration":
-		story.text = "Restoring wetlands helps retain some of the water around your community, providing protection against droughts."
+
+		if _card.name == "Agroecology Practices":
+			story.text = "Due to the new implementation of more sustainable farming practices in Townsville, the soil is richer and the crops are healthier."
+		elif _card.name == "Floodplain Restoration":
+			story.text = "Restoring the historic floodplain adjacent to Townsville brings habitat for animals, natural beauty, and a natural buffer against flooding."
+		elif _card.name == "Green Areas / Parks":
+			story.text = "The new park in your community provides a community space, as well as a good source of shade in the hot summer months!"
+		elif _card.name == "Rangeland":
+			story.text = "As a cheap and sustainable way to feed livestock, this non-irrigated rangeland allows you to reserve more water in case of drought."
+		elif _card.name == "Solar Panels":
+			story.text = "Community solar panels create a more affordable and sustainable energy source for your town!"
+		elif _card.name == "Stormwater Basin":
+			story.text = "The stormwater basin captures water when it rains in Townsville and helps recharge some of the groundwater in the community."
+		elif _card.name == "Water Treatment Facility":
+			story.text = "This new facility creates cleaner drinking water and new job opportunities for the residents of Townsville, expanding opportunities in the community!"
+		elif _card.name == "Wetland Restoration":
+			story.text = "Restoring wetlands helps retain some of the water around your community, providing protection against droughts."
 	else:
 		subtitle.text = "No project was built this round"
 		story.text = "The town council could not agree on a project. No changes were made to the community this round."
-		#TODO or negotiations failed?
-	
+
 	# Text scroll on first visit
 	if project_visited:
 		subtitle.visible_characters = -1
@@ -278,12 +335,19 @@ func _on_project_button_pressed() -> void:
 
 
 func _on_weather_button_pressed() -> void:
+	# Cancel auto-cycle if user manually clicked
+	if not _is_auto_advancing:
+		_cancel_auto_cycle()
+
 	# Show/hide visuals
 	project_anchor.visible = false
 	weather_icon.visible = true
 	grid_border.visible = false
 	story.visible = true
-	_hide_land_effects_ui()
+	project_effects.visible = false
+	weather_effects.visible = true
+	land_effects.visible = false
+	effects_spacer.visible = true
 
 	# Set weather icon texture
 	var event_key := Global.last_event_name.to_lower()
@@ -324,14 +388,19 @@ func _on_weather_button_pressed() -> void:
 
 
 func _on_land_button_pressed() -> void:
+	# Cancel auto-cycle if user manually clicked
+	if not _is_auto_advancing:
+		_cancel_auto_cycle()
+
 	# Show/hide visuals
 	project_anchor.visible = false
 	weather_icon.visible = false
 	grid_border.visible = true
-
-	# Hide story text label, show formatted land effects instead
 	story.visible = false
-	_show_land_effects_ui()
+	project_effects.visible = false
+	weather_effects.visible = false
+	land_effects.visible = true
+	effects_spacer.visible = false
 
 	# Replace Grid with actual GridScene rendered via SubViewport
 	_show_grid_viewport()
@@ -340,7 +409,7 @@ func _on_land_button_pressed() -> void:
 	var total_open: int = Global.open_corp_tiles + Global.open_local_tiles + Global.open_abandoned_tiles
 	subtitle.text = "There remain %d tiles of unrepurposed land" % total_open
 
-	# Text scroll on first visit (subtitle only — story is replaced by UI)
+	# Text scroll on first visit (subtitle only — story is replaced by land effects UI)
 	if land_visited:
 		subtitle.visible_characters = -1
 	else:
@@ -362,6 +431,142 @@ func _on_summary_pressed() -> void:
 	else:
 		Global.current_round += 1
 		get_tree().change_scene_to_file("res://scenes/start.tscn")
+
+
+# =============================================================================
+# Chip population (using MetricChip scene)
+# =============================================================================
+
+func _create_chip(parent: Node, def: Dictionary, val: int) -> void:
+	var chip := MetricChipScene.instantiate()
+	parent.add_child(chip)
+	chip.setup(def, val)
+
+
+func _populate_net_change_chips() -> void:
+	var net := {
+		"env": card_delta["env"] + passive_delta["env"] + event_delta["env"] + land_delta["env"],
+		"econ": card_delta["econ"] + passive_delta["econ"] + event_delta["econ"] + land_delta["econ"],
+		"comm": card_delta["comm"] + passive_delta["comm"] + event_delta["comm"] + land_delta["comm"],
+		"lv": card_delta["lv"] + passive_delta["lv"] + event_delta["lv"] + land_delta["lv"],
+		"fund": card_delta["fund"] + passive_delta["fund"] + event_delta["fund"] + land_delta["fund"],
+	}
+	for def in METRIC_DEFS:
+		_create_chip(net_change_chips, def, net.get(def["key"], 0))
+
+
+func _populate_project_effects() -> void:
+	for def in METRIC_DEFS:
+		if def["key"] == "fund":
+			continue
+		var val: int = card_delta.get(def["key"], 0)
+		if val != 0:
+			_create_chip(project_effects_row1, def, val)
+
+
+func _populate_weather_effects() -> void:
+	for def in METRIC_DEFS:
+		var val: int = event_delta.get(def["key"], 0)
+		if val != 0:
+			_create_chip(weather_effects_row1, def, val)
+
+
+func _populate_land_effects() -> void:
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
+
+	var tile_counts := {
+		"bigag": Global.open_corp_tiles,
+		"localfarm": Global.open_local_tiles,
+		"abandoned": Global.open_abandoned_tiles,
+	}
+
+	for lt in LAND_TYPES:
+		var count: int = tile_counts.get(lt["key"], 0)
+		if count <= 0:
+			continue
+
+		# Section container
+		var section := VBoxContainer.new()
+		section.add_theme_constant_override("separation", 10)
+		land_effects.add_child(section)
+
+		# Header: "X tiles of [Land Type]"
+		var header := Label.new()
+		header.text = "%d tiles of %s" % [count, lt["name"]]
+		header.add_theme_font_override("font", font)
+		header.add_theme_font_size_override("font_size", 30)
+		section.add_child(header)
+
+		# Effects chips row
+		var effects: Dictionary = lt["effects"]
+		if effects.is_empty():
+			var no_fx := Label.new()
+			no_fx.text = "No per-round effects"
+			no_fx.add_theme_font_override("font", font)
+			no_fx.add_theme_font_size_override("font_size", 24)
+			no_fx.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
+			section.add_child(no_fx)
+		else:
+			var chips := HBoxContainer.new()
+			chips.add_theme_constant_override("separation", 8)
+			section.add_child(chips)
+
+			for def in METRIC_DEFS:
+				var val: int = effects.get(def["key"], 0)
+				if val == 0:
+					continue
+				_create_chip(chips, def, val * count)
+
+
+# =============================================================================
+# Auto-cycle timer
+# =============================================================================
+
+func _start_auto_cycle() -> void:
+	# Reset flag (may have been cleared by the initial _on_project_button_pressed call)
+	_auto_cycle_active = true
+
+	# Calculate how long the Project tab text takes to scroll
+	var project_scroll_duration: float = story.text.length() * Global.CHAR_READ_RATE
+	var subtitle_scroll_duration: float = subtitle.text.length() * Global.CHAR_READ_RATE
+	var first_delay: float = max(project_scroll_duration, subtitle_scroll_duration) + AUTO_CYCLE_READ_BUFFER
+
+	_auto_cycle_tween = create_tween()
+	_auto_cycle_tween.tween_callback(_advance_to_weather).set_delay(first_delay)
+
+
+func _advance_to_weather() -> void:
+	if not _auto_cycle_active:
+		return
+	_is_auto_advancing = true
+	weather_button.button_pressed = true
+	_on_weather_button_pressed()
+	_is_auto_advancing = false
+
+	# Schedule the next advance after weather text scrolls
+	var weather_scroll_duration: float = story.text.length() * Global.CHAR_READ_RATE
+	var sub_scroll_duration: float = subtitle.text.length() * Global.CHAR_READ_RATE
+	var delay: float = max(weather_scroll_duration, sub_scroll_duration) + AUTO_CYCLE_READ_BUFFER
+
+	_auto_cycle_tween = create_tween()
+	_auto_cycle_tween.tween_callback(_advance_to_land).set_delay(delay)
+
+
+func _advance_to_land() -> void:
+	if not _auto_cycle_active:
+		return
+	_is_auto_advancing = true
+	land_button.button_pressed = true
+	_on_land_button_pressed()
+	_is_auto_advancing = false
+	_auto_cycle_active = false
+
+
+func _cancel_auto_cycle() -> void:
+	_auto_cycle_active = false
+	if _auto_cycle_tween and _auto_cycle_tween.is_valid():
+		_auto_cycle_tween.kill()
+		_auto_cycle_tween = null
 
 
 # =============================================================================
@@ -395,166 +600,6 @@ func _check_next_button() -> void:
 		var tw := create_tween()
 		tw.tween_property(next_button, "modulate:a", 1.0, 0.3)
 
-
-func _build_net_change_bar() -> void:
-	var net := {
-		"env": card_delta["env"] + passive_delta["env"] + event_delta["env"] + land_delta["env"],
-		"econ": card_delta["econ"] + passive_delta["econ"] + event_delta["econ"] + land_delta["econ"],
-		"comm": card_delta["comm"] + passive_delta["comm"] + event_delta["comm"] + land_delta["comm"],
-		"lv": card_delta["lv"] + passive_delta["lv"] + event_delta["lv"] + land_delta["lv"],
-		"fund": card_delta["fund"] + passive_delta["fund"] + event_delta["fund"] + land_delta["fund"],
-	}
-
-	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
-	var vbox: VBoxContainer = $MarginContainer/VBoxContainer
-	var next_idx_pos: int = next_button.get_index()
-
-	# Create a 3-column HBox: [spacer] [centered panel] [Next button]
-	# The spacer matches the button width so the panel stays truly centered.
-	var bottom_row := HBoxContainer.new()
-	bottom_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom_row.add_theme_constant_override("separation", 20)
-	vbox.add_child(bottom_row)
-	vbox.move_child(bottom_row, next_idx_pos)
-
-	# Reparent Next button into the row
-	var btn_min_size := next_button.custom_minimum_size
-	next_button.get_parent().remove_child(next_button)
-
-	# Left spacer to balance the button on the right
-	var left_spacer := Control.new()
-	left_spacer.custom_minimum_size = Vector2(btn_min_size.x, 0)
-	bottom_row.add_child(left_spacer)
-
-	# (panel_wrapper will be inserted at index 1 below)
-
-	# Next button goes last (right side)
-	bottom_row.add_child(next_button)
-
-	# White panel wrapper (matches panel-white-brown.tres exactly)
-	var panel_wrapper := PanelContainer.new()
-	var panel_sb := StyleBoxFlat.new()
-	panel_sb.bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
-	panel_sb.border_width_left = 3
-	panel_sb.border_width_top = 3
-	panel_sb.border_width_right = 3
-	panel_sb.border_width_bottom = 3
-	panel_sb.border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
-	panel_sb.corner_radius_top_left = 20
-	panel_sb.corner_radius_top_right = 20
-	panel_sb.corner_radius_bottom_right = 20
-	panel_sb.corner_radius_bottom_left = 20
-	panel_sb.shadow_color = Color(0, 0, 0, 0.15)
-	panel_sb.shadow_size = 1
-	panel_sb.shadow_offset = Vector2(3, 3)
-	panel_sb.content_margin_left = 20
-	panel_sb.content_margin_top = 12
-	panel_sb.content_margin_right = 20
-	panel_sb.content_margin_bottom = 12
-	panel_wrapper.add_theme_stylebox_override("panel", panel_sb)
-	panel_wrapper.size_flags_horizontal = Control.SIZE_EXPAND_FILL + Control.SIZE_SHRINK_CENTER
-	panel_wrapper.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-	var inner_hbox := HBoxContainer.new()
-	inner_hbox.add_theme_constant_override("separation", 20)
-	inner_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	panel_wrapper.add_child(inner_hbox)
-
-	# Title label on the left
-	var title_label := Label.new()
-	title_label.text = "Net Round\nChange"
-	title_label.add_theme_font_override("font", font)
-	title_label.add_theme_font_size_override("font_size", 28)
-	title_label.add_theme_color_override("font_color", Color(0.54901963, 0.2509804, 0.1254902, 1))
-	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inner_hbox.add_child(title_label)
-
-	# Chips row to the right of the title
-	var chips_row := HBoxContainer.new()
-	chips_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	chips_row.add_theme_constant_override("separation", 10)
-	inner_hbox.add_child(chips_row)
-
-	for def in METRIC_DEFS:
-		var val: int = net.get(def["key"], 0)
-
-		var pc := PanelContainer.new()
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = def["bg"]
-		sb.border_width_left = 2
-		sb.border_width_top = 2
-		sb.border_width_right = 2
-		sb.border_width_bottom = 2
-		sb.border_color = def["border"]
-		sb.corner_radius_top_left = 6
-		sb.corner_radius_top_right = 6
-		sb.corner_radius_bottom_right = 6
-		sb.corner_radius_bottom_left = 6
-		sb.content_margin_left = 8
-		sb.content_margin_top = 2
-		sb.content_margin_right = 8
-		sb.content_margin_bottom = 2
-		pc.add_theme_stylebox_override("panel", sb)
-
-		var hbox := HBoxContainer.new()
-		hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-		hbox.add_theme_constant_override("separation", 6)
-		pc.add_child(hbox)
-
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(32, 32)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.texture = load(def["icon_tex"])
-		icon.modulate = def["border"]
-		hbox.add_child(icon)
-
-		var lbl := Label.new()
-		lbl.add_theme_font_override("font", font)
-		lbl.add_theme_font_size_override("font_size", 30)
-		lbl.add_theme_color_override("font_color", def["border"])
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		if val > 0:
-			lbl.text = "+%d" % val
-		elif val < 0:
-			lbl.text = "%d" % val
-		else:
-			lbl.text = "0"
-		hbox.add_child(lbl)
-
-		chips_row.add_child(pc)
-
-	# Insert panel between spacer and Next button (index 1)
-	bottom_row.add_child(panel_wrapper)
-	bottom_row.move_child(panel_wrapper, 1)
-
-
-# =============================================================================
-# Land Effects UI (formatted replacement for plain story text)
-# =============================================================================
-
-const LAND_TYPES := [
-	{
-		"key": "bigag", "name": "Big Ag & Co. Land",
-		"color": Color(0.55, 0.25, 0.12),
-		"effects": {"comm": -1, "econ": -1, "env": -1},
-	},
-	{
-		"key": "localfarm", "name": "Local Farmer's Land",
-		"color": Color(0.678, 0.153, 0.153),
-		"effects": {"env": -1, "econ": 1, "lv": 1},
-	},
-	{
-		"key": "abandoned", "name": "Abandoned Land",
-		"color": Color(0.5, 0.5, 0.5),
-		"effects": {},
-	},
-]
-
-func _hide_land_effects_ui() -> void:
-	if _land_effects_node and is_instance_valid(_land_effects_node):
-		_land_effects_node.visible = false
 
 func _show_grid_viewport() -> void:
 	# Hide the static Grid2
@@ -594,12 +639,6 @@ func _show_grid_viewport() -> void:
 	Global.open_abandoned_tiles = saved_abandoned
 
 	# Configure GridScene's Camera2D to show the full board
-	# Board spans 768x768 pixels centered at (0,0)
-	# Godot 4: zoom > 1 = zoomed IN, zoom < 1 = zoomed OUT
-	# With viewport 768x768, zoom (0.5, 0.5) shows 768/0.5 = 1536px of world = plenty of room
-	# We want the 768px board to fill most of the 768px viewport with a bit of padding
-	# zoom = viewport_size / desired_world_size = 768 / 900 ≈ 0.85 shows 900px — too tight
-	# zoom = 768 / 1200 = 0.64 shows 1200px — good padding
 	var cam: Camera2D = grid_scene.get_node_or_null("Camera2D")
 	if cam:
 		cam.position = Vector2(0, 0)
@@ -607,107 +646,3 @@ func _show_grid_viewport() -> void:
 		cam.enabled = true
 
 	_grid_viewport_container = svc
-
-func _show_land_effects_ui() -> void:
-	# Reuse existing node if already built
-	if _land_effects_node and is_instance_valid(_land_effects_node):
-		_land_effects_node.visible = true
-		return
-
-	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
-
-	var tile_counts := {
-		"bigag": Global.open_corp_tiles,
-		"localfarm": Global.open_local_tiles,
-		"abandoned": Global.open_abandoned_tiles,
-	}
-
-	# Build a VBoxContainer to hold land type sections
-	var land_vbox := VBoxContainer.new()
-	land_vbox.add_theme_constant_override("separation", 18)
-	story_container.add_child(land_vbox)
-	_land_effects_node = land_vbox
-
-	for lt in LAND_TYPES:
-		var count: int = tile_counts.get(lt["key"], 0)
-		if count <= 0:
-			continue
-
-		# Section container
-		var section := VBoxContainer.new()
-		section.add_theme_constant_override("separation", 10)
-		land_vbox.add_child(section)
-
-		# Header: "X tiles of [Land Type]"
-		var header := Label.new()
-		header.text = "%d tiles of %s" % [count, lt["name"]]
-		header.add_theme_font_override("font", font)
-		header.add_theme_font_size_override("font_size", 30)
-		#header.add_theme_color_override("font_color", lt["color"])
-		section.add_child(header)
-
-		# Effects chips row
-		var effects: Dictionary = lt["effects"]
-		if effects.is_empty():
-			var no_fx := Label.new()
-			no_fx.text = "No per-round effects"
-			no_fx.add_theme_font_override("font", font)
-			no_fx.add_theme_font_size_override("font_size", 24)
-			no_fx.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
-			section.add_child(no_fx)
-		else:
-			var chips := HBoxContainer.new()
-			chips.add_theme_constant_override("separation", 8)
-			section.add_child(chips)
-
-			for def in METRIC_DEFS:
-				var val: int = effects.get(def["key"], 0)
-				if val == 0:
-					continue
-				_add_effect_chip(chips, def, val * count, font)
-
-
-func _add_effect_chip(parent: HBoxContainer, def: Dictionary, val: int, font: Font) -> void:
-	var pc := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = def["bg"]
-	sb.border_width_left = 2
-	sb.border_width_top = 2
-	sb.border_width_right = 2
-	sb.border_width_bottom = 2
-	sb.border_color = def["border"]
-	sb.corner_radius_top_left = 6
-	sb.corner_radius_top_right = 6
-	sb.corner_radius_bottom_right = 6
-	sb.corner_radius_bottom_left = 6
-	sb.content_margin_left = 8
-	sb.content_margin_top = 4
-	sb.content_margin_right = 8
-	sb.content_margin_bottom = 4
-	pc.add_theme_stylebox_override("panel", sb)
-
-	var hbox := HBoxContainer.new()
-	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	hbox.add_theme_constant_override("separation", 5)
-	pc.add_child(hbox)
-
-	var icon := TextureRect.new()
-	icon.custom_minimum_size = Vector2(26, 26)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.texture = load(def["icon_tex"])
-	icon.modulate = def["border"]
-	hbox.add_child(icon)
-
-	var lbl := Label.new()
-	lbl.add_theme_font_override("font", font)
-	lbl.add_theme_font_size_override("font_size", 26)
-	lbl.add_theme_color_override("font_color", def["border"])
-	if val > 0:
-		lbl.text = "+%d" % val
-	else:
-		lbl.text = "%d" % val
-	hbox.add_child(lbl)
-
-	parent.add_child(pc)

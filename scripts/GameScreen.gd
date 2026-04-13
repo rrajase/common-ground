@@ -60,6 +60,7 @@ var extended_cardbox_shown = false
 var active_proposal = false
 var current_board_icon: Node2D = null
 var current_card_data: LandOptionCardData = null
+var current_land_value
 var proposal_phase_active: bool = false
 var tutorial: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
@@ -186,6 +187,20 @@ func populate_extended_cardbox() -> void:
 				update_card_affordability(card_base, Color(0.6, 0.6, 0.6))
 				update_card_affordability(cost_circle, Color(0.7, 0.2, 0.1))
 				cost_label.add_theme_color_override("font_color", Color(0.7, 0.2, 0.1))
+				
+	#Do the same for tutorial card
+	var extended_card_tut = $extendedCardbox/Tutorial/MarginContainer2/ScrollContainer/ProjectCardScene
+	var card_data: LandOptionCardData = card_resources[5]
+	extended_card_tut.populate(card_data)
+	
+	# Make child controls pass mouse events through to the Button
+	_set_mouse_passthrough(extended_card_tut)
+	# Connect the MiniProjectCard button press (MiniProjectCard root is a Button)
+	extended_card_tut.pressed.connect(_on_extended_card_pressed.bind(5))
+			
+	var card_base = extended_card_tut.get_node("cardBase")
+	var cost_circle = card_base.get_node("MarginContainer/VBoxContainer/CostAndLink/costCircle")
+	var cost_label = cost_circle.get_node("costLabel")
 
 func _set_mouse_passthrough(node: Control) -> void:
 	for child in node.get_children():
@@ -231,6 +246,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		$Tut01.visible = true
 		explore_scene.set_explore_active(false)
 		layer_highlighter.set_hover_enabled(false)
+		$cardbox/Tutorial.visible = true
 		
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
@@ -252,6 +268,12 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 		goal_and_ability.text = "ERROR: player unknown"
 		
 	
+	# Reset extended cardbox from previous turn
+	if extended_cardbox_shown:
+		extendedCardbox.position = Vector2(0, 800)
+		extended_cardbox_shown = false
+		cardbox_shown = false  # mini was off-screen when extended was open
+
 	# Open cardbox if not already shown
 	if not cardbox_shown:
 		toggle_cardbox()
@@ -265,11 +287,10 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
 	# Populate and show proposal detail card
-	
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
-	metrics_table.show_preview(card_data)
+	metrics_table.show_preview(card_data, 3)
 	finalize_button.visible = true
 	finalize_button.disabled = false
 	cancel_button.visible = true
@@ -291,6 +312,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_land_value = card_data.land_value
 		current_board_icon.show_glow()
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
@@ -309,6 +331,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		$Tut02.visible = true
 		$Tut02/Panel1.visible = true
 		layer_highlighter.set_hover_enabled(false)
+		$extendedCardbox/Tutorial.visible = false
 
 func _on_mini_card_pressed(card_index: int) -> void:
 	if not proposal_phase_active or active_proposal:
@@ -320,7 +343,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	select_card_panel.visible = false
-	metrics_table.show_preview(card_data)
+	metrics_table.show_preview(card_data, 3)
 	finalize_button.visible = true
 	cancel_button.visible = true
 	abstain_button.visible = false
@@ -336,6 +359,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
+		current_land_value = card_data.land_value
 		current_board_icon.show_glow()
 	# Close cardbox carousel
 	if cardbox_shown:
@@ -351,13 +375,7 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	
 
 
-func _on_finalize_pressed() -> void:
-	$Background/Tut04.visible = false
-	if tutorial:
-		layer_highlighter.set_hover_enabled(false)
-		$Tut05.visible = true
-		tutorial = false
-	
+func _on_finalize_pressed() -> void:	
 	if discussion_active:
 		discussion_ui.on_finalize_pressed()
 		return
@@ -385,6 +403,7 @@ func _on_finalize_pressed() -> void:
 	current_board_icon.locked = true
 	current_board_icon = null
 	current_card_data = null
+	current_land_value = null
 	proposal_phase_active = false
 	top_text.visible = false
 	goal_and_ability_panel.visible = false
@@ -416,10 +435,21 @@ func _on_cancel_pressed() -> void:
 		grid_scene.remove_last_card()
 		current_board_icon = null
 		current_card_data = null
+		current_land_value = null
 	# only toggle cardbox if we canceled via button, not tab
 	if not extended_cardbox_shown:
 		toggle_cardbox()
-		
+	
+	if text_reader:
+		text_reader.kill()
+		text_reader = top_text.create_tween()
+	top_text.visible_characters = 0
+	var turn_mgr = get_node("../RoundManager/TurnManager")
+	var player_name = turn_mgr.current_player
+	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
+	top_text.text = "[color=%s]%s[/color], select your proposal and drag it to your proposed location. You may also abstain from proposing." % [Global.role_color(player_name), display_name]
+	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
+	
 func _on_abstain_pressed() -> void:
 	var turn_mgr = get_node("../RoundManager/TurnManager")
 	var role_key = turn_mgr.current_player
@@ -437,6 +467,7 @@ func _on_abstain_pressed() -> void:
 	abstain_button.visible = false
 	current_board_icon = null
 	current_card_data = null
+	current_land_value = null
 	proposal_phase_active = false
 	top_text.visible = false
 	
@@ -588,11 +619,17 @@ func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
 	$Tut01.visible = false
 	layer_highlighter.set_hover_enabled(false)
+	$cardbox/Tutorial.visible = false
+	
+	# Show one card if tutorial
+	if tutorial:
+		$extendedCardbox/Tutorial.visible = true
 	
 	# only allow extending cardbox when minicardbox is shown
 	if voting_active or discussion_active:
 		return
 	extended_cardbox_shown = true
+	cardbox_shown = false  # mini is being hidden
 	# hide mini cardbox
 	var cardbox_tween = create_tween()
 	cardbox_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
@@ -648,11 +685,14 @@ func cardbox_extended_to_closed() -> void:
 	if not tutorial:
 		layer_highlighter.set_hover_enabled(true)
 	
+	extended_cardbox_shown = false
+
 func _on_position_changed(land_type: int) -> void:
 	$Tut03.visible = false
 	if tutorial:
 		layer_highlighter.set_hover_enabled(true)
 		$Background/Tut04.visible = true
+		$Background/FinalizeButton.visible = false
 		$Background/goal_and_ability_panel.visible = false
 	
 	# reset tween
@@ -667,6 +707,16 @@ func _on_position_changed(land_type: int) -> void:
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color]. This land has no per-round effects."  % [Global.role_color("econ")]
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
+
+	if current_card_data != null:
+		if land_type != 3:
+			current_card_data.land_value = 0
+		else:
+			current_card_data.land_value = current_land_value
+		# Populate and show proposal detail card
+		proposal_detail.populate(current_card_data)
+		metrics_table.show_preview(current_card_data, land_type)
+
 func _goal_label(key: String) -> String:
 	match key:
 		"comm": return "Community Wellbeing"
@@ -739,9 +789,49 @@ func _on_back7_pressed() -> void:
 	$Tut02/Panel6.visible = true
 	$Tut02/Panel7.visible = false
 	
-
 func _on_next7_pressed() -> void:
 	layer_highlighter.set_hover_enabled(false)
+	$ProposalDetailCard/Tutorial.visible = true
+	$Tut02/Panel7.visible = false
+	$Tut02/Panel8.visible = true
+
+func _on_back8_pressed() -> void:
+	$ProposalDetailCard/Tutorial.visible = false
+	$Tut02/Panel7.visible = true
+	$Tut02/Panel8.visible = false
+
+func _on_next8_pressed() -> void:
+	var card = get_node("ProposalDetailCard")
+	card.flip_card()
+	$ProposalDetailCard/Tutorial.visible = false
+	$Tut02/Panel1.visible = false
+	$Tut02/Panel2.visible = false
+	$Tut02/Panel3.visible = false
+	$Tut02/Panel4.visible = false
+	$Tut02/Panel5.visible = false
+	$Tut02/Panel6.visible = false
+	$Tut02/Panel7.visible = false
+	$Tut02/Panel8.visible = false
+	$Tut02/Panel9.visible = true
+	$Tut02/Panel10.visible = false
+
+func _on_back9_pressed() -> void:
+	var card = get_node("ProposalDetailCard")
+	card.flip_card()
+	$ProposalDetailCard/Tutorial.visible = true
+	$Tut02/Panel8.visible = true
+	$Tut02/Panel9.visible = false
+
+func _on_next9_pressed() -> void:
+	$Tut02/Panel9.visible = false
+	$Tut02/Panel10.visible = true
+
+func _on_back10_pressed() -> void:
+	$Tut02/Panel9.visible = true
+	$Tut02/Panel10.visible = false
+	
+func _on_next10_pressed() -> void:
+	$ProposalDetailCard/Tutorial.visible = false
 	$Tut02.visible = false
 	$GridAnchor.visible = true
 	$Background/FinalizeButton.visible = true
@@ -749,15 +839,101 @@ func _on_next7_pressed() -> void:
 	$Tut03.visible = true
 	current_board_icon.locked = false
 
-
 func _on_close_pressed() -> void:
 	AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
 	layer_highlighter.set_hover_enabled(true)
 	explore_scene.set_explore_active(true)
 	$How.visible = false
-
+	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
 	layer_highlighter.set_hover_enabled(false)
 	$How.visible = true
 	$Tut05.visible = false
+
+func _on_skip_pressed() -> void:
+	tutorial = false
+	$Tut01.visible = false
+	$Tut02.visible = false
+	$Tut03.visible = false
+	$Background/Tut04.visible = false
+	$Tut05.visible = false
+	$cardbox/Tutorial.visible = false
+	$extendedCardbox/Tutorial.visible = false
+	$ProposalDetailCard/Tutorial.visible = false
+
+@onready var musicToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button
+@onready var musicToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer/Checked
+func _on_music_toggle_pressed() -> void:
+	if musicToggle.button_pressed == true:
+		musicToggleChecked.visible = true
+	else:
+		musicToggleChecked.visible = false
+	
+
+@onready var soundToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button
+@onready var soundToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked
+func _on_sound_toggle_pressed() -> void:
+	if soundToggle.button_pressed == true:
+		soundToggleChecked.visible = true
+	else:
+		soundToggleChecked.visible = false
+
+@onready var voiceoverToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button
+@onready var voiceoverToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked
+func _on_voiceover_toggle_pressed() -> void:
+	if voiceoverToggle.button_pressed == true:
+		voiceoverToggleChecked.visible = true
+	else:
+		voiceoverToggleChecked.visible = false
+
+@onready var soundPopup = $SoundPopup
+func _on_settings_button_pressed() -> void:
+	soundPopup.visible = true
+	# bounching animation
+	soundPopup.pivot_offset = soundPopup.size / 2
+	soundPopup.scale = Vector2(0.5, 0.5) # start smaller
+	var tween = create_tween()
+	tween.tween_property(soundPopup, "scale", Vector2(1, 1), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+func _on_sound_exit_pressed() -> void:
+	#soundPopup.visible = false
+	# bouncing animation
+	var tween = create_tween()
+	tween.tween_property(soundPopup, "scale", Vector2(0.5, 0.5), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_IN)
+	# hide popup after animation
+	tween.tween_callback(func():
+		soundPopup.visible = false
+		soundPopup.scale = Vector2(1, 1) # reset for next open
+	)
+
+@onready var homePopup = $HomePopup
+func _on_home_button_pressed() -> void:
+	# show popup
+	homePopup.visible = true
+	# bouncing animation
+	homePopup.pivot_offset = homePopup.size / 2
+	homePopup.scale = Vector2(0.5, 0.5) # start smaller
+	var tween = create_tween()
+	tween.tween_property(homePopup, "scale", Vector2(1, 1), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+func _on_home_cancel_pressed() -> void:
+	# bouncing animation
+	var tween = create_tween()
+	tween.tween_property(homePopup, "scale", Vector2(0.5, 0.5), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_IN)
+	# hide popup after animation
+	tween.tween_callback(func():
+		homePopup.visible = false
+		homePopup.scale = Vector2(1, 1) # reset for next open
+	)
+
+
+func _on_go_home_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	# TODO reset game globals

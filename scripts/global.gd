@@ -75,7 +75,7 @@ const ROLES := {
 		"goal_icon": "res://assets/v1-pixel-art/icon-farmvalue.png",
 		"goal_value": 100,
 		"goal_color": "#AD2727",
-		"ability": "Nothing can be built on your land without your vote.",
+		"ability": "Once per game, increase the land value on land that isn't yours.",
 		"icon_index": 3,
 	},
 }
@@ -135,6 +135,7 @@ var open_abandoned_tiles: int = 0
 # To reset metric after ability
 var double_environment = false
 var halve_cost = false
+var add_land_value = false
 
 # for current land type when placing projects
 #var current_land_type: int = 0
