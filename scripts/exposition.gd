@@ -25,10 +25,19 @@ func _ready() -> void:
 	page_visited[page_num] = true
 	back_page_button.disabled = true
 	text_reader.tween_property(story, "visible_characters", story.get_total_character_count(), story.text.length()*Global.CHAR_READ_RATE)
+	AudioManager.play("exposition1")
 	#await text_reader.finished
 	#next_button.visible = true
 
 func update_page() -> void:
+	AudioManager.stop()
+	# play voiceover
+	if page_num == 1:
+		AudioManager.play("exposition1")
+	elif page_num == 2:
+		AudioManager.play("exposition2")
+	elif page_num == 3:
+		AudioManager.play("exposition3")
 	page_label.text = "%d/3" % page_num
 	story.text = expo_text[page_num]
 	
@@ -111,6 +120,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_next_scene_pressed():
+	AudioManager.stop()
 	#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
 	get_tree().change_scene_to_file("res://scenes/roles.tscn")
 	#await text_reader.finished

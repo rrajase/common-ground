@@ -48,6 +48,7 @@ var _glowing_button: Button = null
 
 
 func _ready() -> void:
+	
 	# Connect cast vote button
 	$cast_vote_text/Cast_Vote.pressed.connect(_on_cast_vote_pressed)
 	$cast_vote_text/Cancel_Vote.pressed.connect(_on_cancel_vote_pressed)

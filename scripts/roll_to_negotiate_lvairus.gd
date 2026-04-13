@@ -175,8 +175,10 @@ func finished_rolling() -> void:
 	var total = roll + Global.votes
 	
 	if success == false:
+		AudioManager.play("fail")
 		top_text.text = "Oh no!"
 	else:
+		AudioManager.play("power_up")
 		top_text.text = "Success!"
 	
 	game_text_panel.visible = true
@@ -217,9 +219,6 @@ func finished_rolling() -> void:
 	
 	next_button.visible = true
 		
-	
-	
-
 
 func _on_next_button_pressed() -> void:
 	if success == false:

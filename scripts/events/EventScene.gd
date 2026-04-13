@@ -259,6 +259,14 @@ func _on_MainTimer_timeout() -> void:
 		return
 
 	chosen_event = all_events[randi() % all_events.size()]
+	if chosen_event.name == "Flood":
+		AudioManager.play("flood")
+	elif chosen_event.name == "Drought":
+		# replace with heatwave sound
+		pass
+	else:
+		AudioManager.play("heatwave")
+	
 	_calculate_protection()
 
 	_highlight_icon(chosen_event.icon_index)
@@ -357,6 +365,10 @@ func _populate_prot_columns() -> void:
 			prot_columns[i].modulate.a = 0.3
 			prot_header_labels[i].text = base_texts[i]
 			prot_header_labels[i].add_theme_color_override("font_color", HEADER_COLOR_INACTIVE)
+	if protection_count > 0:
+		AudioManager.play("power_up")
+	else:
+		AudioManager.play("fail")
 
 func _setup_protection_cards() -> void:
 	# Load all project cards and find the 2 that protect against this event

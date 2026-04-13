@@ -482,7 +482,50 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Finalize Proposal"
 
-[node name="CancelButton" type="Button" parent="Background"]
+[node name="Tut04" type="Panel" parent="Background"]
+visible = false
+z_index = 5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Background/Tut04"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 296.0
+offset_top = 63.0
+offset_right = 624.0
+offset_bottom = 302.0
+grow_horizontal = 2
+theme = ExtResource("13_fk3qu")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Tut04/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HowTo" type="Label" parent="Background/Tut04/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "After placing your project, you can finalize or cancel your proposal. Let's cancel to explore other project cards."
+label_settings = ExtResource("21_fk3qu")
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="CancelButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 z_index = 5
 layout_mode = 1
@@ -501,7 +544,7 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
-[node name="AbstainButton" type="Button" parent="Background"]
+[node name="AbstainButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -791,7 +834,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
 
-[node name="cardBoxTab" type="Button" parent="cardbox/tab"]
+[node name="cardBoxTab" type="Button" parent="cardbox/tab" groups=["panel_maximize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -1044,7 +1087,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1094,7 +1137,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1144,7 +1187,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1194,7 +1237,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1244,7 +1287,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1294,7 +1337,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1793,7 +1836,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gl8f2")
 
-[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab"]
+[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab" groups=["panel_minimize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -1808,7 +1851,7 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab"]
+[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab" groups=["panel_minimize"]]
 modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
 layout_mode = 1
 anchors_preset = 15

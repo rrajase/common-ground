@@ -646,7 +646,7 @@ text = "Veto any project proposal on your land"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." groups=["dice_roll"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -830,7 +830,7 @@ text = "You strongly believe that we can all live in harmony: humans, technology
 autowrap_mode = 2
 visible_characters_behavior = 1
 
-[node name="exit_button" type="Button" parent="player_info_popup/panel/MarginContainer"]
+[node name="exit_button" type="Button" parent="player_info_popup/panel/MarginContainer" groups=["button_click_back"]]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 8

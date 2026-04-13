@@ -32,6 +32,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 @onready var cancel_button: Button = $Background/CancelButton
 @onready var abstain_button: Button = $Background/AbstainButton
 @onready var grid_scene: Node2D = $GridAnchor/GridScene
+@onready var explore_scene = $ExploreScreen
 
 const COMPACT_WIDTH: float = 80.0
 const COMPACT_HEIGHT: float = 220.0
@@ -217,15 +218,6 @@ func highlight_image(img: TextureRect) -> void:
 func update_card_affordability(card, color):
 	if card:
 		card.modulate = color
-	#var stylebox = card.get("theme_override_styles/panel")
-	#print(stylebox)
-	#var new = stylebox.duplicate()
-	#if not border:
-		#new.bg_color = color
-	#if border:
-		#new.border_color = color
-	#
-	#card.add_theme_stylebox_override("panel", new)
 
 # --- Proposal Phase ---
 
@@ -233,6 +225,7 @@ func update_card_affordability(card, color):
 var abstained = true
 
 func start_proposal_phase(player_name: String = "", player_index: int = 0) -> void:
+	explore_scene.set_explore_active(true)
 	# reset tween
 	if text_reader:
 		text_reader.kill()
@@ -251,6 +244,8 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	if tutorial:
 		abstain_button.visible = false # do not allow abstaining on first turn
 		$Tut01.visible = true
+		explore_scene.set_explore_active(false)
+		layer_highlighter.set_hover_enabled(false)
 		$cardbox/Tutorial.visible = true
 		
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
@@ -307,6 +302,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
 	
 	if tutorial:
+		layer_highlighter.set_hover_enabled(false)
 		$GridAnchor.visible = false
 		$Background/FinalizeButton.visible = false
 		$Background/CancelButton.visible = false
@@ -320,6 +316,8 @@ func _on_extended_card_pressed(card_index: int) -> void:
 		current_board_icon.show_glow()
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
+	if tutorial:
+		current_board_icon.locked = true
 	
 	var invalid_card = card_data.cost > Global.fund
 	if invalid_card:
@@ -332,6 +330,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if tutorial:
 		$Tut02.visible = true
 		$Tut02/Panel1.visible = true
+		layer_highlighter.set_hover_enabled(false)
 		$extendedCardbox/Tutorial.visible = false
 
 func _on_mini_card_pressed(card_index: int) -> void:
@@ -415,6 +414,7 @@ func _on_finalize_pressed() -> void:
 func _on_cancel_pressed() -> void:
 	$Background/Tut04.visible = false
 	if tutorial:
+		layer_highlighter.set_hover_enabled(false)
 		$Tut05.visible = true
 		tutorial = false
 	
@@ -515,6 +515,7 @@ func start_deliberation() -> void:
 
 
 func _on_discussion_ended() -> void:
+	explore_scene.set_explore_active(false)
 	discussion_active = false
 	discussion_ui.reset()
 	voting_active = true
@@ -617,6 +618,7 @@ func toggle_cardbox() -> void:
 func _on_card_box_tab_pressed() -> void:
 	# Extended card pressed, first tutorial text box is closed
 	$Tut01.visible = false
+	layer_highlighter.set_hover_enabled(false)
 	$cardbox/Tutorial.visible = false
 	
 	# Show one card if tutorial
@@ -680,11 +682,15 @@ func cardbox_extended_to_closed() -> void:
 	game_pos_tween.tween_property(gameboardBox, "scale", Vector2(0.7,0.7), 0.5)
 	game_size_tween.tween_property(gameboardBox, "position", Vector2(640,415), 0.5)
 	cardbox_shown = false
+	if not tutorial:
+		layer_highlighter.set_hover_enabled(true)
+	
 	extended_cardbox_shown = false
 
 func _on_position_changed(land_type: int) -> void:
 	$Tut03.visible = false
 	if tutorial:
+		layer_highlighter.set_hover_enabled(true)
 		$Background/Tut04.visible = true
 		$Background/FinalizeButton.visible = false
 		$Background/goal_and_ability_panel.visible = false
@@ -720,57 +726,71 @@ func _goal_label(key: String) -> String:
 	return ""
 
 func _on_start():
+	layer_highlighter.set_hover_enabled(false)
 	$ObjectiveBox.visible = false
 
 func _on_next1_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel1.visible = false
 	$Tut02/Panel2.visible = true
 
 func _on_back2_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel1.visible = true
 	$Tut02/Panel2.visible = false
 
 func _on_next2_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel2.visible = false
 	$Tut02/Panel3.visible = true
 
 func _on_back3_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel2.visible = true
 	$Tut02/Panel3.visible = false
 
 func _on_next3_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel3.visible = false
 	$Tut02/Panel4.visible = true
 
 func _on_back4_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel3.visible = true
 	$Tut02/Panel4.visible = false
 
 func _on_next4_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel4.visible = false
 	$Tut02/Panel5.visible = true
 
 func _on_back5_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel4.visible = true
 	$Tut02/Panel5.visible = false
 
 func _on_next5_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel5.visible = false
 	$Tut02/Panel6.visible = true
 
 func _on_back6_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel5.visible = true
 	$Tut02/Panel6.visible = false
 
 func _on_next6_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel6.visible = false
 	$Tut02/Panel7.visible = true
 
 func _on_back7_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel6.visible = true
 	$Tut02/Panel7.visible = false
 	
 func _on_next7_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$ProposalDetailCard/Tutorial.visible = true
 	$Tut02/Panel7.visible = false
 	$Tut02/Panel8.visible = true
@@ -817,12 +837,17 @@ func _on_next10_pressed() -> void:
 	$Background/FinalizeButton.visible = true
 	$Background/CancelButton.visible = true
 	$Tut03.visible = true
+	current_board_icon.locked = false
 
 func _on_close_pressed() -> void:
+	AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
+	layer_highlighter.set_hover_enabled(true)
+	explore_scene.set_explore_active(true)
 	$How.visible = false
 	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
+	layer_highlighter.set_hover_enabled(false)
 	$How.visible = true
 	$Tut05.visible = false
 
