@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://byru2fx3mqd1f"]
+[gd_scene load_steps=20 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
@@ -14,6 +14,7 @@
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="11_mh60m"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="12_yit58"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="13_f0sel"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="14_metrics"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_uehg5")
@@ -21,6 +22,30 @@ default_font_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mh60m"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metrics"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c6n3"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -78,12 +103,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="explanation_panel" type="Panel" parent="Panel"]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 197.0
-offset_right = 602.0
-offset_bottom = 488.0
-theme = ExtResource("3_mh60m")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -265.0
+offset_top = -145.5
+offset_right = 265.0
+offset_bottom = 145.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mh60m")
 
 [node name="explanation" type="Label" parent="Panel/explanation_panel"]
 layout_mode = 1
@@ -92,15 +124,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -236.0
-offset_top = -117.5
-offset_right = 230.0
-offset_bottom = 122.5
+offset_left = -246.0
+offset_top = -133.0
+offset_right = 258.0
+offset_bottom = 144.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_805va")
-theme_override_font_sizes/font_size = 40
-text = "filler text"
+theme_override_font_sizes/font_size = 30
+text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
 autowrap_mode = 2
 visible_characters_behavior = 1
 
@@ -156,211 +188,25 @@ size_flags_vertical = 4
 texture = ExtResource("7_f0sel")
 expand_mode = 1
 
-[node name="Panel" type="Panel" parent="Panel"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -6.23999
-offset_top = -273.0
-offset_right = 608.76
-offset_bottom = 99.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0c6n3")
+[node name="MetricsBox" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 197.0
+offset_right = 1208.0
+offset_bottom = 488.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_metrics")
 
-[node name="Label" type="Label" parent="Panel/Panel"]
+[node name="MetricsTable" parent="Panel/MetricsBox" instance=ExtResource("14_metrics")]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_top = 20.0
-offset_bottom = 69.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 48
-text = "Totals
-"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.20700002
-anchor_top = 0.5
-anchor_right = 0.20700002
-anchor_bottom = 0.5
-offset_left = -87.30505
-offset_top = -112.0
-offset_right = 232.69493
-offset_bottom = -72.0
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "Community Well-Being"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label7" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.20700002
-anchor_top = 0.5
-anchor_right = 0.20700002
-anchor_bottom = 0.5
-offset_left = 232.69499
-offset_top = -114.0
-offset_right = 552.695
-offset_bottom = -74.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.105882354, 0.2627451, 0.59607846, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label3" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = -50.0
-offset_right = 354.0
-offset_bottom = -10.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "Environment"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label8" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 360.0
-offset_top = -50.0
-offset_right = 680.0
-offset_bottom = -10.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.21960784, 0.5411765, 0.08235294, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label4" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 69.0
-offset_right = 354.0
-offset_bottom = 109.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "Farmer's Land Value"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label9" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 360.0
-offset_top = 69.0
-offset_right = 680.0
-offset_bottom = 109.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label5" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 11.0
-offset_right = 354.0
-offset_bottom = 51.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "Economy"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label10" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 360.0
-offset_top = 11.0
-offset_right = 680.0
-offset_bottom = 51.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.7411765, 0.5372549, 0.07450981, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label6" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 34.0
-offset_top = 127.0
-offset_right = 354.0
-offset_bottom = 167.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "Community Fund"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label11" type="Label" parent="Panel/Panel"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 360.0
-offset_top = 127.0
-offset_right = 680.0
-offset_bottom = 167.0
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.4392157, 0.21176471, 0.078431375, 1)
-theme_override_fonts/font = ExtResource("11_mh60m")
-theme_override_font_sizes/font_size = 40
-text = "/"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="crowns" type="Panel" parent="Panel"]
 custom_minimum_size = Vector2(100, 100)

@@ -5,8 +5,8 @@ Script for the Game End Screen: End.tscn
 extends Control
 
 # Text for team winning/losing game
-var win = ["YOU WIN!","Good Job! \n\n Through your strategic planning,\nyou were able to improve the town\to the required thresholds."]
-var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize all of your metrics.\nPlay again to try!"]
+var win = ["YOU WIN!","You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."]
+var lose = ["YOU LOSE!","While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"]
 
 # Get nodes of crowns and individual win labels
 @onready var commCrown: TextureRect = $Panel/crowns/comm_crown
@@ -27,22 +27,7 @@ var lose = ["YOU LOSE!","I'm Sorry. \n\n Unfortunately, you did not\nprioritize 
 @onready var win_text: Label = $Panel/win_text
 @onready var explanation_text: Label = $Panel/explanation_panel/explanation
 @onready var text_reader = explanation_text.create_tween()
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Display metrics
-	var commSum = get_node("Panel/Panel/Label7")
-	var envSum = get_node("Panel/Panel/Label8")
-	var landSum = get_node("Panel/Panel/Label9")
-	var econSum = get_node("Panel/Panel/Label10")
-	var fundSum = get_node("Panel/Panel/Label11")
-	
-	commSum.text = str(Global.community) + "/" + str(Global.community_goal)
-	envSum.text = str(Global.environment) + "/" + str(Global.environment_goal)
-	landSum.text = str(Global.landvalue) + "/" + str(Global.landvalue_goal)
-	econSum.text = str(Global.economy) + "/" + str(Global.economy_goal)
-	fundSum.text = str(Global.fund) + " coins"
-	
 	# Start with each individual win as invisible
 	commCrown.visible = false
 	envCrown.visible = false
@@ -52,18 +37,18 @@ func _ready() -> void:
 	envCrown2.visible = false
 	econCrown2.visible = false
 	farmerCrown2.visible = false
-	
+
 	commLabel.visible = false
 	envLabel.visible = false
 	econLabel.visible = false
 	farmerLabel.visible = false
-	
+
 	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
-		
+
 		# Display win text
 		win_text.text = "YOU WIN!"
-		explanation_text.text = "Great job! Through your strategic planning, Townsville will now be a healthy, thriving community for years to come."
+		explanation_text.text = "You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
 		
 		# Display individual wins
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
@@ -80,55 +65,45 @@ func _ready() -> void:
 			farmerCrown2.visible = true
 	else:
 		# Display lose text, individual wins not possible
-		win_text.text = "YOU LOSE!"
-		explanation_text.text = "You did not prioritze all of your metrics and now you have to leave your home of Townsville in search of a more sustainable future. Play again to try to win!"
+		win_text.text = "YOU LOSE"
+		explanation_text.text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
 	
 	text_reader.tween_property(explanation_text, "visible_characters", explanation_text.get_total_character_count(), explanation_text.text.length()*Global.CHAR_READ_RATE)
-	
+
 	# Animate crowns
 	while true:
-		# Create Tween Objects
 		var commTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-		
-		# Pulse out
-		commTween.tween_property(commCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		envTween.tween_property(envCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		econTween.tween_property(econCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		farmTween.tween_property(farmerCrown2, "scale", Vector2(1.1,1.1), 0.4) # get bigger 
-		
-		await get_tree().create_timer(0.5).timeout # wait for animation
-		
-		# Reset each tween object
+
+		commTween.tween_property(commCrown2, "scale", Vector2(1.1,1.1), 0.4)
+		envTween.tween_property(envCrown2, "scale", Vector2(1.1,1.1), 0.4)
+		econTween.tween_property(econCrown2, "scale", Vector2(1.1,1.1), 0.4)
+		farmTween.tween_property(farmerCrown2, "scale", Vector2(1.1,1.1), 0.4)
+
+		await get_tree().create_timer(0.5).timeout
+
 		commTween.kill()
 		envTween.kill()
-		econTween.kill()	
+		econTween.kill()
 		farmTween.kill()
 		commTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-		
-		# Pulse in
-		commTween.tween_property(commCrown2, "scale", Vector2.ONE, 0.4) # get smaller
-		envTween.tween_property(envCrown2, "scale", Vector2.ONE, 0.4) # get smaller
-		econTween.tween_property(econCrown2, "scale", Vector2.ONE, 0.4) # get smaller
-		farmTween.tween_property(farmerCrown2, "scale", Vector2.ONE, 0.4) # get smaller
-		
-		await get_tree().create_timer(0.5).timeout # wait for animation
-		
-		# Reset each tween object
+
+		commTween.tween_property(commCrown2, "scale", Vector2.ONE, 0.4)
+		envTween.tween_property(envCrown2, "scale", Vector2.ONE, 0.4)
+		econTween.tween_property(econCrown2, "scale", Vector2.ONE, 0.4)
+		farmTween.tween_property(farmerCrown2, "scale", Vector2.ONE, 0.4)
+
+		await get_tree().create_timer(0.5).timeout
+
 		commTween.kill()
 		envTween.kill()
 		econTween.kill()
 		farmTween.kill()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 
 func playAgain() -> void:
 	# RESET ALL GLOBAL VARS
@@ -168,7 +143,7 @@ func playAgain() -> void:
 
 	Global.double_environment = false
 	Global.halve_cost = false
-	
+
 	# GO back to Main Menu
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
