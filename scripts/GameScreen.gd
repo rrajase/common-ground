@@ -836,3 +836,79 @@ func _on_skip_pressed() -> void:
 	$cardbox/Tutorial.visible = false
 	$extendedCardbox/Tutorial.visible = false
 	$ProposalDetailCard/Tutorial.visible = false
+
+@onready var musicToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button
+@onready var musicToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer/Checked
+func _on_music_toggle_pressed() -> void:
+	if musicToggle.button_pressed == true:
+		musicToggleChecked.visible = true
+	else:
+		musicToggleChecked.visible = false
+	
+
+@onready var soundToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button
+@onready var soundToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked
+func _on_sound_toggle_pressed() -> void:
+	if soundToggle.button_pressed == true:
+		soundToggleChecked.visible = true
+	else:
+		soundToggleChecked.visible = false
+
+@onready var voiceoverToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button
+@onready var voiceoverToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked
+func _on_voiceover_toggle_pressed() -> void:
+	if voiceoverToggle.button_pressed == true:
+		voiceoverToggleChecked.visible = true
+	else:
+		voiceoverToggleChecked.visible = false
+
+@onready var soundPopup = $SoundPopup
+func _on_settings_button_pressed() -> void:
+	soundPopup.visible = true
+	# bounching animation
+	soundPopup.pivot_offset = soundPopup.size / 2
+	soundPopup.scale = Vector2(0.5, 0.5) # start smaller
+	var tween = create_tween()
+	tween.tween_property(soundPopup, "scale", Vector2(1, 1), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+func _on_sound_exit_pressed() -> void:
+	#soundPopup.visible = false
+	# bouncing animation
+	var tween = create_tween()
+	tween.tween_property(soundPopup, "scale", Vector2(0.5, 0.5), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_IN)
+	# hide popup after animation
+	tween.tween_callback(func():
+		soundPopup.visible = false
+		soundPopup.scale = Vector2(1, 1) # reset for next open
+	)
+
+@onready var homePopup = $HomePopup
+func _on_home_button_pressed() -> void:
+	# show popup
+	homePopup.visible = true
+	# bouncing animation
+	homePopup.pivot_offset = homePopup.size / 2
+	homePopup.scale = Vector2(0.5, 0.5) # start smaller
+	var tween = create_tween()
+	tween.tween_property(homePopup, "scale", Vector2(1, 1), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+func _on_home_cancel_pressed() -> void:
+	# bouncing animation
+	var tween = create_tween()
+	tween.tween_property(homePopup, "scale", Vector2(0.5, 0.5), 0.3)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_IN)
+	# hide popup after animation
+	tween.tween_callback(func():
+		homePopup.visible = false
+		homePopup.scale = Vector2(1, 1) # reset for next open
+	)
+
+
+func _on_go_home_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	# TODO reset game globals
