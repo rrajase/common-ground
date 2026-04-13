@@ -445,7 +445,7 @@ layout_mode = 0
 offset_left = 50.0
 offset_top = 146.0
 offset_right = 328.0
-offset_bottom = 626.0
+offset_bottom = 496.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
 
 [node name="select_card_text" type="Label" parent="Background/select_card_panel"]
