@@ -1,0 +1,109 @@
+[gd_scene load_steps=27 format=3 uid="uid://c27bf31r0p8h2"]
+
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="1_muqnj"]
+[ext_resource type="AudioStream" path="res://assets/audio/button_click.wav" id="2_5jw7j"]
+[ext_resource type="AudioStream" path="res://assets/audio/button_click_back.wav" id="3_qtie0"]
+[ext_resource type="AudioStream" path="res://assets/audio/maximize.wav" id="4_3uvv3"]
+[ext_resource type="AudioStream" path="res://assets/audio/minimize.wav" id="5_jtlmv"]
+[ext_resource type="AudioStream" path="res://assets/audio/drag.wav" id="6_buqc2"]
+[ext_resource type="AudioStream" path="res://assets/audio/drop.wav" id="7_k2lc1"]
+[ext_resource type="AudioStream" path="res://assets/audio/hover.wav" id="8_7plhp"]
+[ext_resource type="AudioStream" path="res://assets/audio/powerup.wav" id="9_n7gtt"]
+[ext_resource type="AudioStream" path="res://assets/audio/dice_roll.wav" id="10_5jw7j"]
+[ext_resource type="AudioStream" path="res://assets/audio/fail.wav" id="11_qtie0"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/exposition_1.wav" id="12_3uvv3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/exposition_2.wav" id="13_d8q4o"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/exposition_3.wav" id="14_gjdu5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/community_leader_bio.wav" id="15_rxh72"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/local_farmer_bio.wav" id="16_lqo3f"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/green_economist_bio.wav" id="17_2br8b"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/environmentalist_bio.wav" id="18_bayib"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/agroecology_practices.wav" id="19_nrd24"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/floodplain_restoration.wav" id="20_0ffjb"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/green_areas_parks.wav" id="21_acs0d"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/rangeland.wav" id="22_wx0y6"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/solar_panels.wav" id="23_yiyso"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/stormwater_basin.wav" id="24_subsi"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/water_treatment_facility.wav" id="25_dbvom"]
+[ext_resource type="AudioStream" path="res://assets/audio/voiceovers/wetland_restoration.wav" id="26_swcwm"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_muqnj")
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_5jw7j")
+volume_db = -2.435
+
+[node name="ButtonClickBack" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qtie0")
+volume_db = -1.739
+
+[node name="PanelMaximize" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_3uvv3")
+
+[node name="PanelMinimize" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_jtlmv")
+
+[node name="BoardIconDrag" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_buqc2")
+
+[node name="BoardIconDrop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_k2lc1")
+
+[node name="ButtonHover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_7plhp")
+volume_db = -13.042
+
+[node name="PowerUp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_n7gtt")
+
+[node name="DiceRoll" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_5jw7j")
+
+[node name="Fail" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_qtie0")
+
+[node name="Exposition1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_3uvv3")
+
+[node name="Exposition2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_d8q4o")
+
+[node name="Exposition3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_gjdu5")
+
+[node name="CommunityLeaderBio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_rxh72")
+
+[node name="LocalFarmerBio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_lqo3f")
+
+[node name="GreenEconomistBio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_2br8b")
+
+[node name="EnvironmentalistBio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_bayib")
+
+[node name="AgroecologyPractices" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_nrd24")
+
+[node name="FloodplainRestoration" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_0ffjb")
+
+[node name="GreenAreasParks" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_acs0d")
+
+[node name="Rangeland" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_wx0y6")
+
+[node name="SolarPanels" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_yiyso")
+
+[node name="StormwaterBasin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_subsi")
+
+[node name="WaterTreatmentFacility" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_dbvom")
+
+[node name="WetlandRestoration" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_swcwm")

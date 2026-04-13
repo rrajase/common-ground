@@ -164,7 +164,7 @@ corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
-[node name="GameScreen3" type="Control"]
+[node name="GameScreen4" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
