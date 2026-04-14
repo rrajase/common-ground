@@ -14,7 +14,6 @@ extends Control
 @onready var subtitle: Label = $MarginContainer/VBoxContainer/Subtitle/MarginContainer/Label
 @onready var story: Label = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/Story
 @onready var next_button: Button = $MarginContainer/VBoxContainer/BottomRow/Next
-@onready var grid: Control = $MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer/GridAnchor/Grid
 @onready var story_container: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox
 @onready var project_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects
 @onready var project_effects_row1: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects/Row1
@@ -602,9 +601,6 @@ func _check_next_button() -> void:
 
 
 func _show_grid_viewport() -> void:
-	# Hide the static Grid2
-	grid.visible = false
-
 	# Reuse if already created
 	if _grid_viewport_container and is_instance_valid(_grid_viewport_container):
 		_grid_viewport_container.visible = true
