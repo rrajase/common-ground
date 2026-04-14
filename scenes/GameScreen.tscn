@@ -385,6 +385,18 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="MarginContainer2" type="MarginContainer" parent="Background/Tut04/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
 [node name="Tutorial" type="Panel" parent="Background/Tut04"]
 layout_mode = 1
 anchors_preset = 2
@@ -480,7 +492,7 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Finalize Proposal"
 
-[node name="Tut04" type="Panel" parent="Background"]
+[node name="Tut05" type="Panel" parent="Background"]
 visible = false
 z_index = 5
 layout_mode = 1
@@ -489,39 +501,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="Background/Tut04"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 296.0
-offset_top = 63.0
-offset_right = 624.0
-offset_bottom = 302.0
-grow_horizontal = 2
-theme = ExtResource("13_fk3qu")
-
-[node name="MarginContainer" type="MarginContainer" parent="Background/Tut04/Panel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="HowTo" type="Label" parent="Background/Tut04/Panel/MarginContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "After placing your project, you can finalize or cancel your proposal. Let's cancel to explore other project cards."
-label_settings = ExtResource("21_fk3qu")
-vertical_alignment = 1
-autowrap_mode = 2
-autowrap_trim_flags = 0
 
 [node name="CancelButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
