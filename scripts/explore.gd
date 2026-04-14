@@ -1,4 +1,5 @@
 extends Node2D
+class_name ExploreScene
 
 @export var grid_scene : GridScene
 @onready var card_container = $CardContainer
@@ -18,6 +19,8 @@ const LAND_TYPE_CARD_SCENE = preload("res://scenes/LandTypeCard.tscn")
 
 var card_instance = null
 var layer_data_map = {}
+
+var explore_active = false
 
 
 func _ready() -> void:
@@ -48,9 +51,13 @@ func _ready() -> void:
 	card_container.add_child(card_instance)
 	card_container.visible = false
 
+func set_explore_active(active):
+	explore_active = active
+	if not active:
+		close_popup()
 
 func _input(event: InputEvent):
-	if not grid_manager:
+	if not grid_manager or not explore_active:
 		return
 
 	if not (event is InputEventMouseButton and event.pressed):
@@ -60,8 +67,11 @@ func _input(event: InputEvent):
 	var clicked_layer = get_clicked_layer(mouse_pos)
 
 	if clicked_layer:
+		AudioManager.play("button_click")
 		open_popup(clicked_layer)
 	else:
+		# weirdness with next button
+		#AudioManager.play("button_click_back")
 		close_popup()
 
 

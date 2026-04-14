@@ -114,6 +114,7 @@ func try_drop_card():
 	dragged_card = null
 	# enable highlighting now that we dropped the card
 	layer_highlighter.set_hover_enabled(true)
+	AudioManager.play("boardicon_drop")
 			
 func raycast_check_for_card():
 	# Raycast logic found in the documentation and Barry's Dev Hell video
