@@ -94,17 +94,18 @@ func play(group):
 		push_error("AudioManager: no sound of group " + group)
 	var node = sounds[group]
 	
+	if not node:
+		return
 	# Now that we know the node exists, check if that group is enabled
 	# This function handles SFX and VO audio
 	if not SFX_ON and node.get_parent() == SFX_PARENT:
 		return
 	if not VO_ON and node.get_parent() == VO_PARENT:
 		return
-	
+
 	# Now play the sound. Stop previous audio to avoid reverb
-	if node:
-		node.stop()
-		node.play()
+	node.stop()
+	node.play()
 
 # SFX and VO specific stop
 func stop():
