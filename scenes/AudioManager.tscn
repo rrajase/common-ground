@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://cmj06htuvdgot"]
+[gd_scene load_steps=33 format=3 uid="uid://cmj06htuvdgot"]
 
 [ext_resource type="Script" uid="uid://b5dicfkyvvpy7" path="res://scripts/AudioManager.gd" id="1_muqnj"]
 [ext_resource type="AudioStream" uid="uid://bb3j6qcq801br" path="res://assets/audio/sfx/button_click.wav" id="2_5jw7j"]
@@ -11,23 +11,27 @@
 [ext_resource type="AudioStream" uid="uid://tj471o1kavwj" path="res://assets/audio/sfx/powerup.wav" id="9_n7gtt"]
 [ext_resource type="AudioStream" uid="uid://c03ondymfhup5" path="res://assets/audio/sfx/dice_roll.wav" id="10_5jw7j"]
 [ext_resource type="AudioStream" uid="uid://jfxbs3vhk6cq" path="res://assets/audio/sfx/fail.wav" id="11_qtie0"]
-[ext_resource type="AudioStream" uid="uid://ca3fd0i1tqyww" path="res://assets/audio/voiceovers/exposition_1.wav" id="12_3uvv3"]
 [ext_resource type="AudioStream" uid="uid://bomt0bulwh24v" path="res://assets/audio/sfx/flood.wav" id="12_rxh72"]
-[ext_resource type="AudioStream" uid="uid://cqko8ht05lkmt" path="res://assets/audio/voiceovers/exposition_2.wav" id="13_d8q4o"]
 [ext_resource type="AudioStream" uid="uid://jjtxgk2w0jw2" path="res://assets/audio/sfx/heatwave.wav" id="13_lqo3f"]
-[ext_resource type="AudioStream" uid="uid://cr3c0ejv6u17c" path="res://assets/audio/voiceovers/exposition_3.wav" id="14_gjdu5"]
-[ext_resource type="AudioStream" uid="uid://dxpdboqisg6pg" path="res://assets/audio/voiceovers/community_leader_bio.wav" id="15_rxh72"]
-[ext_resource type="AudioStream" uid="uid://dm7bpqa02ln8y" path="res://assets/audio/voiceovers/local_farmer_bio.wav" id="16_lqo3f"]
-[ext_resource type="AudioStream" uid="uid://dmra1k41kbbmo" path="res://assets/audio/voiceovers/green_economist_bio.wav" id="17_2br8b"]
-[ext_resource type="AudioStream" uid="uid://q00ujmbncrwh" path="res://assets/audio/voiceovers/environmentalist_bio.wav" id="18_bayib"]
-[ext_resource type="AudioStream" uid="uid://cr451ekgwr7xx" path="res://assets/audio/voiceovers/agroecology_practices.wav" id="19_nrd24"]
-[ext_resource type="AudioStream" uid="uid://b503efdrv4n71" path="res://assets/audio/voiceovers/floodplain_restoration.wav" id="20_0ffjb"]
-[ext_resource type="AudioStream" uid="uid://0ut6tf0yksac" path="res://assets/audio/voiceovers/green_areas_parks.wav" id="21_acs0d"]
-[ext_resource type="AudioStream" uid="uid://bk1x43mdde2l" path="res://assets/audio/voiceovers/rangeland.wav" id="22_wx0y6"]
-[ext_resource type="AudioStream" uid="uid://dct70gb2ptwbk" path="res://assets/audio/voiceovers/solar_panels.wav" id="23_yiyso"]
-[ext_resource type="AudioStream" uid="uid://qu1t2lalsmxd" path="res://assets/audio/voiceovers/stormwater_basin.wav" id="24_subsi"]
-[ext_resource type="AudioStream" uid="uid://bgftvo4t7lqkr" path="res://assets/audio/voiceovers/water_treatment_facility.wav" id="25_dbvom"]
-[ext_resource type="AudioStream" uid="uid://dkt6pab8fgk2v" path="res://assets/audio/voiceovers/wetland_restoration.wav" id="26_swcwm"]
+[ext_resource type="AudioStream" uid="uid://b5cdqyeea85vy" path="res://assets/audio/voiceovers2/Exposition1.wav" id="14_nrd24"]
+[ext_resource type="AudioStream" uid="uid://br0ycsfgr4bv" path="res://assets/audio/voiceovers2/Exposition2.wav" id="15_0ffjb"]
+[ext_resource type="AudioStream" uid="uid://caj4pp3lbpl8l" path="res://assets/audio/voiceovers2/Exposition3.wav" id="16_acs0d"]
+[ext_resource type="AudioStream" uid="uid://d32wpjmeesfxe" path="res://assets/audio/voiceovers2/CommunityLeaderBio (1).wav" id="17_wx0y6"]
+[ext_resource type="AudioStream" uid="uid://c7k58dcx425df" path="res://assets/audio/voiceovers2/LocalFarmerBio.wav" id="18_yiyso"]
+[ext_resource type="AudioStream" uid="uid://d0quair1gsdd" path="res://assets/audio/voiceovers2/EconomistBio.wav" id="19_subsi"]
+[ext_resource type="AudioStream" uid="uid://dlo0srdtf0ke0" path="res://assets/audio/voiceovers2/EnvironmentalistBio (1).wav" id="20_dbvom"]
+[ext_resource type="AudioStream" uid="uid://di13kkbrw0vt5" path="res://assets/audio/voiceovers2/AgroecologyPractices (1).wav" id="21_swcwm"]
+[ext_resource type="AudioStream" uid="uid://dt5gg50wlbc63" path="res://assets/audio/voiceovers2/FloodplainRestoration.wav" id="22_ks3oh"]
+[ext_resource type="AudioStream" uid="uid://bu0tkfvoh41mn" path="res://assets/audio/voiceovers2/GreenAreas.wav" id="23_vrx4h"]
+[ext_resource type="AudioStream" uid="uid://bkr21yp7x712h" path="res://assets/audio/voiceovers2/Rangeland.wav" id="24_p0tvx"]
+[ext_resource type="AudioStream" uid="uid://8gb0vyq5kjh5" path="res://assets/audio/voiceovers2/SolarPanels.wav" id="25_hxvwa"]
+[ext_resource type="AudioStream" uid="uid://dxh4il1j8s40l" path="res://assets/audio/voiceovers2/StormwaterBasin.wav" id="26_nt0mq"]
+[ext_resource type="AudioStream" uid="uid://c11j2r747w480" path="res://assets/audio/voiceovers2/WaterTreatmentFacility.wav" id="27_yft2v"]
+[ext_resource type="AudioStream" uid="uid://bscd0usg3jpp1" path="res://assets/audio/voiceovers2/WetlandRestoration.wav" id="28_6ggha"]
+[ext_resource type="AudioStream" uid="uid://bjtnai4xxhslq" path="res://assets/audio/voiceovers2/EndLose.wav" id="29_it8w2"]
+[ext_resource type="AudioStream" uid="uid://k0pvo7x30cw1" path="res://assets/audio/voiceovers2/EndWin.wav" id="30_07w12"]
+[ext_resource type="AudioStream" uid="uid://dokac4s20u5bh" path="res://assets/audio/voiceovers2/WeatherEvent.wav" id="31_cqo0w"]
+[ext_resource type="AudioStream" uid="uid://cj57vnvyjyow5" path="res://assets/audio/voiceovers2/RollToNegotiate.wav" id="32_6fp30"]
 
 [node name="AudioManager" type="Node"]
 script = ExtResource("1_muqnj")
@@ -76,52 +80,88 @@ stream = ExtResource("13_lqo3f")
 [node name="VO" type="Node" parent="."]
 
 [node name="Exposition1" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("12_3uvv3")
+stream = ExtResource("14_nrd24")
+mix_target = 2
+bus = &"VO"
 
 [node name="Exposition2" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("13_d8q4o")
+stream = ExtResource("15_0ffjb")
+bus = &"VO"
 
 [node name="Exposition3" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("14_gjdu5")
+stream = ExtResource("16_acs0d")
+bus = &"VO"
 
 [node name="CommunityLeaderBio" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("15_rxh72")
+stream = ExtResource("17_wx0y6")
+mix_target = 2
+max_polyphony = 5
+bus = &"VO"
 
 [node name="LocalFarmerBio" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("16_lqo3f")
+stream = ExtResource("18_yiyso")
+bus = &"VO"
 
 [node name="GreenEconomistBio" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("17_2br8b")
+stream = ExtResource("19_subsi")
+bus = &"VO"
 
 [node name="EnvironmentalistBio" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("18_bayib")
+stream = ExtResource("20_dbvom")
+bus = &"VO"
 
 [node name="AgroecologyPractices" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("19_nrd24")
+stream = ExtResource("21_swcwm")
+bus = &"VO"
 
 [node name="FloodplainRestoration" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("20_0ffjb")
+stream = ExtResource("22_ks3oh")
+bus = &"VO"
 
 [node name="GreenAreasParks" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("21_acs0d")
+stream = ExtResource("23_vrx4h")
+bus = &"VO"
 
 [node name="Rangeland" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("22_wx0y6")
+stream = ExtResource("24_p0tvx")
+bus = &"VO"
 
 [node name="SolarPanels" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("23_yiyso")
+stream = ExtResource("25_hxvwa")
+bus = &"VO"
 
 [node name="StormwaterBasin" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("24_subsi")
+stream = ExtResource("26_nt0mq")
+bus = &"VO"
 
 [node name="WaterTreatmentFacility" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("25_dbvom")
+stream = ExtResource("27_yft2v")
+bus = &"VO"
 
 [node name="WetlandRestoration" type="AudioStreamPlayer" parent="VO"]
-stream = ExtResource("26_swcwm")
+stream = ExtResource("28_6ggha")
+bus = &"VO"
+
+[node name="EndLose" type="AudioStreamPlayer" parent="VO"]
+stream = ExtResource("29_it8w2")
+bus = &"VO"
+
+[node name="EndWin" type="AudioStreamPlayer" parent="VO"]
+stream = ExtResource("30_07w12")
+bus = &"VO"
+
+[node name="SevereWeatherEvent" type="AudioStreamPlayer" parent="VO"]
+stream = ExtResource("31_cqo0w")
+bus = &"VO"
+
+[node name="RollToNegotiate" type="AudioStreamPlayer" parent="VO"]
+stream = ExtResource("32_6fp30")
+bus = &"VO"
 
 [node name="MUSIC" type="Node" parent="."]
 
 [node name="Music1" type="AudioStreamPlayer" parent="MUSIC"]
+bus = &"Music"
 
 [node name="Music2" type="AudioStreamPlayer" parent="MUSIC"]
+bus = &"Music"

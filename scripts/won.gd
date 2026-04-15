@@ -14,12 +14,14 @@ func _ready() -> void:
 
 func set_text() -> void:
 	AudioManager.stop()
+	AudioManager.turn_music_down()
 	if Global.winning_card_land == 2:
 		land_label.text = "On Big Ag & Co. land"
 	if Global.winning_card_land == 3:
 		land_label.text = "On Local Farmland"
 	if Global.winning_card_land == 4:
 		land_label.text = "On Abandoned Land"
+	
 	
 	if card_data.name == "Agroecology Practices":
 		AudioManager.play("agroecology_practices")
@@ -32,13 +34,13 @@ func set_text() -> void:
 		story_label.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or the home. This leads to both mental and physical health benefits for the community. The increase of green areas around the community also provide relief from heatwaves in the summer!"
 	elif card_data.name == "Rangeland":
 		AudioManager.play("rangeland")
-		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed livestock and save water in the community. Because you don’t have to irrigate this land anymore, you also have more water in reserve in case of a drought!"
+		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed cows and sheep. Also, because you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
 	elif card_data.name == "Solar Panels":
 		AudioManager.play("solar_panels")
-		story_label.text = "Community solar panels in the sunny Central Valley creates a more affordable and more sustainable energy source for the community in Townsville. The shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
+		story_label.text = "Community solar panels in the sunny Central Valley create a more affordable and more sustainable energy source for the community in Townsville. The shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
 	elif card_data.name == "Stormwater Basin":
 		AudioManager.play("stormwater_basin")
-		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it rains and release the water at a slower rate. Not only does this help recharge some of the groundwater in the community, but it helps prevent damage occurring when floods happen."
+		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it rains and release this water at a slower rate. Not only does this help recharge some of the groundwater in the community, it also prevents damage from occurring when floods happen."
 	elif card_data.name == "Water Treatment Facility":
 		AudioManager.play("water_treatment_facility")
 		story_label.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water. The facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
@@ -51,4 +53,5 @@ func set_text() -> void:
 
 func _on_summary_pressed() -> void:
 	AudioManager.stop()
+	AudioManager.turn_music_up()
 	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")

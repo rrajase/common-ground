@@ -9,7 +9,7 @@ const VOTING_MUSIC = preload("res://assets/audio/music/TimeToWork.ogg")
 
 var MUSIC_ON = true
 # temp -- will be on by default later
-var VO_ON = false
+var VO_ON = true
 var SFX_ON = true
 
 # Audio Parent Nodes
@@ -23,6 +23,7 @@ var SFX_ON = true
 
 var current_music : AudioStreamPlayer
 var fade_duration = 1.5
+var music_down = false
 
 var sounds = {}
 
@@ -58,7 +59,11 @@ func _ready():
 		"solar_panels": $VO/SolarPanels,
 		"stormwater_basin": $VO/StormwaterBasin,
 		"water_treatment_facility": $VO/WaterTreatmentFacility,
-		"wetland_restoration": $VO/WetlandRestoration
+		"wetland_restoration": $VO/WetlandRestoration,
+		"end_lose": $VO/EndLose,
+		"end_win": $VO/EndWin,
+		"severe_weather_event": $VO/SevereWeatherEvent,
+		"roll_to_negotiate": $VO/RollToNegotiate
 	}
 		
 	get_tree().node_added.connect(_on_node_added)
@@ -98,21 +103,41 @@ func play(group):
 		return
 	# Now that we know the node exists, check if that group is enabled
 	# This function handles SFX and VO audio
+	
 	if not SFX_ON and node.get_parent() == SFX_PARENT:
 		return
 	if not VO_ON and node.get_parent() == VO_PARENT:
 		return
-
+	if node.get_parent() == VO_PARENT:
+		turn_music_down()
 	# Now play the sound. Stop previous audio to avoid reverb
 	node.stop()
 	node.play()
+	if node.get_parent() == VO_PARENT:
+		await node.finished
+		turn_music_up()
+	#await node.finished
 
 # SFX and VO specific stop
 func stop():
 	for sound in sounds.keys():
 		if sound != "no_sound":
 			sounds[sound].stop()
-			
+	turn_music_up()
+
+func turn_music_down():
+	if not current_music or not VO_ON or not MUSIC_ON:
+		return
+	music_down = true
+	var fade_out = create_tween()
+	fade_out.tween_property(current_music, "volume_db", -10.0, 1.0)
+func turn_music_up():
+	if not current_music or not VO_ON or not MUSIC_ON:
+		return
+	music_down = false
+	var fade_in = create_tween()
+	fade_in.tween_property(current_music, "volume_db", 0.0, 1.0)
+	
 
 # MUSIC FUNCTIONS 	
 func play_music(stream, fade = true):
@@ -126,14 +151,21 @@ func play_music(stream, fade = true):
 	if fade:
 		next.volume_db = -40.0
 		var tween_in = create_tween()
-		tween_in.tween_property(next, "volume_db", 0.0, fade_duration)
+		if music_down == true:
+			tween_in.tween_property(next, "volume_db", -10.0, fade_duration)
+		else:
+			tween_in.tween_property(next, "volume_db", 0.0, fade_duration)
 		if current_music and current_music.playing:
 			var old = current_music
 			var tween_out = create_tween()
 			tween_out.tween_property(old, "volume_db", -40.0, fade_duration)
 			tween_out.tween_callback(old.stop)
 	else:
-		next.volume_db = 0.0
+		if music_down == true:
+			next.volume_db = -10.0
+		else:
+			next.volume_db = 0.0
+		
 		if current_music and current_music.playing:
 			current_music.stop()
 	current_music = next

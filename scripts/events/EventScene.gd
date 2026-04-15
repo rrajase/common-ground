@@ -208,7 +208,8 @@ func _show_start_state() -> void:
 
 	main_timer.stop()
 	shuffle_timer.stop()
-
+	
+	AudioManager.play("severe_weather_event")
 	icons_row.visible = true
 	loading_label.text = "Townsville will have a..."
 	shuffle_label.text = ""
@@ -216,6 +217,7 @@ func _show_start_state() -> void:
 
 # Button signal: Start / Roll
 func _on_StartButton_pressed() -> void:
+	AudioManager.stop()
 	_show_loading_state()
 
 # -------------------------------------------------------------------

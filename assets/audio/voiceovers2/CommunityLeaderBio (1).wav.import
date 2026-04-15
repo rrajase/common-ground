@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d32wpjmeesfxe"
+path="res://.godot/imported/CommunityLeaderBio (1).wav-c8ada5a40744f8c0469af1ec1d18862d.sample"
+
+[deps]
+
+source_file="res://assets/audio/voiceovers2/CommunityLeaderBio (1).wav"
+dest_files=["res://.godot/imported/CommunityLeaderBio (1).wav-c8ada5a40744f8c0469af1ec1d18862d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=true
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=true
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
