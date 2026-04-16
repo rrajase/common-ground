@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=58 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -113,6 +113,18 @@ load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gl8f2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_etjhr"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb8ly"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7e3e"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygbnw"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgxpl"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -491,16 +503,6 @@ grow_vertical = 2
 theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Finalize Proposal"
-
-[node name="Tut05" type="Panel" parent="Background"]
-visible = false
-z_index = 5
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="CancelButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
@@ -1413,8 +1415,8 @@ theme_override_constants/margin_bottom = 30
 [node name="HowTo" type="Label" parent="Tut02/Panel9/MarginContainer"]
 layout_mode = 2
 theme_override_constants/line_spacing = -3
-text = "The backside of the card has the project building 
-requirements,"
+text = "The backside of the card has the project building requirements,
+"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1465,8 +1467,8 @@ theme_override_constants/margin_bottom = 30
 [node name="HowTo" type="Label" parent="Tut02/Panel10/MarginContainer"]
 layout_mode = 2
 theme_override_constants/line_spacing = -3
-text = "and the per-round metric changesthe project
-provides."
+text = "and the per-round metric changesthe project provides.
+"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1501,19 +1503,20 @@ offset_bottom = 536.0
 scale = Vector2(0.9, 0.9)
 
 [node name="Tutorial" type="Button" parent="ProposalDetailCard"]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -59.999992
-offset_top = -93.33331
-offset_right = 59.999992
+offset_left = 68.33336
+offset_top = -66.66666
+offset_right = 152.77777
+offset_bottom = -3.3333435
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_gl8f2")
+flat = true
 
 [node name="Tut03" type="Panel" parent="."]
 visible = false
@@ -1600,6 +1603,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_etjhr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hb8ly")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h7e3e")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ygbnw")
 
 [node name="Tutorial" type="Panel" parent="Tut05"]
 layout_mode = 1

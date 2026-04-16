@@ -330,6 +330,8 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if tutorial:
 		$Tut02.visible = true
 		$Tut02/Panel1.visible = true
+		$ProposalDetailCard/Tutorial.visible = true
+		$ProposalDetailCard/Tutorial.disabled = true
 		layer_highlighter.set_hover_enabled(false)
 		$extendedCardbox/Tutorial.visible = false
 
@@ -791,19 +793,19 @@ func _on_back7_pressed() -> void:
 	
 func _on_next7_pressed() -> void:
 	layer_highlighter.set_hover_enabled(false)
-	$ProposalDetailCard/Tutorial.visible = true
+	$ProposalDetailCard/Tutorial.disabled = false
 	$Tut02/Panel7.visible = false
 	$Tut02/Panel8.visible = true
 
 func _on_back8_pressed() -> void:
-	$ProposalDetailCard/Tutorial.visible = false
+	$ProposalDetailCard/Tutorial.disabled = true
 	$Tut02/Panel7.visible = true
 	$Tut02/Panel8.visible = false
 
 func _on_next8_pressed() -> void:
 	var card = get_node("ProposalDetailCard")
 	card.flip_card()
-	$ProposalDetailCard/Tutorial.visible = false
+	$ProposalDetailCard/Tutorial.disabled = true
 	$Tut02/Panel1.visible = false
 	$Tut02/Panel2.visible = false
 	$Tut02/Panel3.visible = false
@@ -818,7 +820,7 @@ func _on_next8_pressed() -> void:
 func _on_back9_pressed() -> void:
 	var card = get_node("ProposalDetailCard")
 	card.flip_card()
-	$ProposalDetailCard/Tutorial.visible = true
+	$ProposalDetailCard/Tutorial.disabled = false
 	$Tut02/Panel8.visible = true
 	$Tut02/Panel9.visible = false
 
