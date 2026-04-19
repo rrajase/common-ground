@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://s0628vbgufy1"]
+[gd_scene load_steps=36 format=3 uid="uid://s0628vbgufy1"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/project_card_scene.gd" id="1_uhetf"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_2ktya"]
@@ -122,6 +122,8 @@ corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s1s5l"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ktya"]
 
@@ -727,7 +729,7 @@ theme_override_colors/icon_focus_color = Color(0.52156866, 0.03137255, 0.0352941
 theme_override_colors/icon_pressed_color = Color(0.37254903, 0.019607844, 0.023529412, 1)
 theme_override_colors/icon_hover_color = Color(0.7169366, 0.053975902, 0.061857164, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.37254903, 0.019607844, 0.023529412, 1)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_2ktya")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_s1s5l")
 icon = ExtResource("8_2ktya")
 flat = true
 icon_alignment = 1

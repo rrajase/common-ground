@@ -199,10 +199,10 @@ func _available_players() -> void:
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
 	# add "it's time to vote!" if it's the first time running through this
-	var start_text = "It's time to vote! Click on a player icon to cast their vote."
+	var start_text = "It's time to vote! Click on a player's icon to cast their vote."
 	for vote in voted.values():
 		if vote != "":
-			start_text = "Click on a player icon to cast their vote"
+			start_text = "Click on a player's icon to cast their vote."
 	top_text.visible = true
 	top_text.visible_characters = 0
 	top_text.text = start_text
@@ -287,7 +287,7 @@ func choose_option(project: Button) -> void:
 	var display_key = button_display_keys.get(project.name, project.name)
 	selected = display_key
 	top_text.visible_characters = 0
-	top_text.text = "You have selected: %s" % selected
+	top_text.text = "You have selected: %s." % selected
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	# Only enable Cast_Vote when both a voter and an option are selected
 	$cast_vote_text/Cast_Vote.disabled = (voter == "")
@@ -445,7 +445,7 @@ func _on_cast_vote_pressed() -> void:
 	if voter_key == "comm" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["comm"] = true
 		Global.used_ability["comm"] = true
-		options[selected] += 2
+		options[selected] += 1
 		spawn_vote_icon(true)
 	if voter_key == "farm" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["farm"] = true
@@ -508,7 +508,7 @@ func all_voted() -> void:
 		_highlight_winning_option(winner)
 		var winner_text = winner.split("(")[0]
 		top_text.visible_characters = 0
-		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner_text
+		top_text.text = "And the winner, with " + str(votes) + " votes, is %s." % winner_text
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		summary_button.visible = true
 	else:
@@ -519,11 +519,11 @@ func all_voted() -> void:
 			_glowing_icon = null
 		top_text.visible_characters = 0
 		if ties.size() == 2:
-			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1]
+			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1] + "."
 		elif ties.size() == 3:
-			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", and " + ties[2]
+			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", and " + ties[2] + "."
 		elif ties.size() == 4:
-			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", " + ties[2] + ", and " + ties[3]
+			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", " + ties[2] + ", and " + ties[3] + "."
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = true
 
@@ -540,7 +540,7 @@ func _on_next_button_pressed() -> String:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
 		top_text.visible_characters = 0
-		top_text.text = "And the winner, is %s" % winner
+		top_text.text = "And the winner is %s." % winner
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = false
 		# Hide interactive controls but keep board icons and vote markers
