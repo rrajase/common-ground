@@ -60,7 +60,6 @@ var extended_cardbox_shown = false
 var active_proposal = false
 var current_board_icon: Node2D = null
 var current_card_data: LandOptionCardData = null
-var current_land_value
 var proposal_phase_active: bool = false
 var tutorial: bool = false
 var proposal_board_icons: Dictionary = {}  # role_key -> { "node": Node2D, "local_pos": Vector2 }
@@ -312,7 +311,6 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
-		current_land_value = card_data.land_value
 		current_board_icon.show_glow()
 	# Close cardbox carousel
 	cardbox_extended_to_closed()
@@ -361,7 +359,6 @@ func _on_mini_card_pressed(card_index: int) -> void:
 	if cards.size() > 0:
 		current_board_icon = cards[-1]
 		current_card_data = card_data
-		current_land_value = card_data.land_value
 		current_board_icon.show_glow()
 	# Close cardbox carousel
 	if cardbox_shown:
@@ -405,7 +402,6 @@ func _on_finalize_pressed() -> void:
 	current_board_icon.locked = true
 	current_board_icon = null
 	current_card_data = null
-	current_land_value = null
 	proposal_phase_active = false
 	top_text.visible = false
 	goal_and_ability_panel.visible = false
@@ -437,7 +433,6 @@ func _on_cancel_pressed() -> void:
 		grid_scene.remove_last_card()
 		current_board_icon = null
 		current_card_data = null
-		current_land_value = null
 	# only toggle cardbox if we canceled via button, not tab
 	if not extended_cardbox_shown:
 		toggle_cardbox()
@@ -469,7 +464,6 @@ func _on_abstain_pressed() -> void:
 	abstain_button.visible = false
 	current_board_icon = null
 	current_card_data = null
-	current_land_value = null
 	proposal_phase_active = false
 	top_text.visible = false
 	
@@ -709,14 +703,25 @@ func _on_position_changed(land_type: int) -> void:
 	elif land_type == 4:
 		top_text.text ="Currently placed on [color=%s]Abandoned Land[/color]. This land has no per-round effects."  % [Global.role_color("econ")]
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
-
+	
+	# update land value during discussion
+	if discussion_active == true:
+		var discussion_card_data = discussion_ui._editing_card_data
+		if discussion_card_data != null:
+			if land_type != 3:
+				discussion_ui.proposal_detail.landBox.modulate = Color("60606076")
+			else:
+				discussion_ui.proposal_detail.landBox.modulate = Color("ffffff")
+		
+	# update land value during proposal
 	if current_card_data != null:
 		if land_type != 3:
-			current_card_data.land_value = 0
+			proposal_detail.landBox.modulate = Color("60606076")
 		else:
-			current_card_data.land_value = current_land_value
+			proposal_detail.landBox.modulate = Color("ffffff")
 		# Populate and show proposal detail card
 		proposal_detail.populate(current_card_data)
+		
 		metrics_table.show_preview(current_card_data, land_type)
 
 func _goal_label(key: String) -> String:

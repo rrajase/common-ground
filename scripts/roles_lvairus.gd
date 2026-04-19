@@ -264,7 +264,7 @@ const all_player_text = {
 	"env": {
 		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. You want to keep everyone on track to remember why we are here: to bring back healthy land, air, and water.",
 		"goal": "Goal: Get the environment metric to 100",
-		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
+		"ability": "Ability: Once per game, you can double a  project's environmental score."
 	},
 	"comm": {
 		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back local culture.",

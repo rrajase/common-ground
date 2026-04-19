@@ -216,6 +216,11 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData, role_key: Str
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
 	var land_type = grid_scene.get_land_type(icon_info["node"]) if icon_info else 3
+	if land_type != 3:
+		proposal_detail.landBox.modulate = Color("60606076")
+	else:
+		# modified.land_value = card_data.land_value
+		proposal_detail.landBox.modulate = Color("ffffff")
 	metrics_table.show_preview(card_data, land_type)
 	finalize_button.visible = false
 	cancel_button.visible = false
@@ -287,7 +292,6 @@ func _on_edit_position_pressed() -> void:
 	# Store original position for cancel
 	_editing_original_pos = icon_info["local_pos"]
 	_editing_position = true
-
 	# Hide edit button but keep detail card and metrics visible
 	if edit_position_button and is_instance_valid(edit_position_button):
 		edit_position_button.visible = false
@@ -373,6 +377,12 @@ func _confirm_position_edit() -> void:
 
 	# Validate new placement
 	if node and not grid_scene.is_card_placement_valid(node):
+		var land_type = grid_scene.get_land_type(icon_info["node"]) if icon_info else 3
+		if land_type != 3:
+			proposal_detail.landBox.modulate = Color("60606076")
+		else:
+			# modified.land_value = card_data.land_value
+			proposal_detail.landBox.modulate = Color("ffffff")
 		# Invalid placement — stay in edit mode
 		return
 
