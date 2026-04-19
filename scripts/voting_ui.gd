@@ -323,6 +323,10 @@ func choose_option(project: Button) -> void:
 		if proposal_detail_ref:
 			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
+			if card_land_type != 3:
+				proposal_detail_ref.landBox.modulate = Color("60606076")
+			else:
+				proposal_detail_ref.landBox.modulate = Color("ffffff")
 		if metrics_table_ref:
 			if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
 				# update metrics for local farmer ability
@@ -336,9 +340,11 @@ func _get_ability_modified_card(card_data: LandOptionCardData, project: String, 
 	var modified = card_data.duplicate()
 	if card_land_type != 3:
 		if using_ability["farm"] == false or project not in voted['farm']:
-			modified.land_value = 0
+			# modified.land_value = 0
+			proposal_detail_ref.landBox.modulate = Color("60606076")
 		if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
-			modified.land_value = card_data.land_value
+			# modified.land_value = card_data.land_value
+			proposal_detail_ref.landBox.modulate = Color("ffffff")
 	if using_ability["env"] == true and project in voted['env']:
 		modified.env = modified.env * 2
 	if using_ability["econ"] == true and project in voted['econ']:

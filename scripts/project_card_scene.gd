@@ -19,6 +19,7 @@ var solar_resource = preload("res://assets/cards/option_cards/data/SolarPanelsEn
 @onready var sizeLabel = $cardBase/MarginContainer/VBoxContainer/picture/sizeBox/size
 @onready var cardFront = $cardBase/MarginContainer/VBoxContainer
 @onready var cardBase = $cardBase
+@onready var landBox = $cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/landBox
 # back of card nodes
 @onready var cardBack = $cardBase/MarginContainer/VBoxBack
 @onready var projNameBack = $cardBase/MarginContainer/VBoxBack/projectName
