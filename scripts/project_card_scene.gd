@@ -108,6 +108,18 @@ func flip_card() -> void:
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 
+func save_card_png() -> void:
+	var viewport = $SubViewportContainer/SubViewport
+	
+	await get_tree().process_frame  # ensure it rendered
+	
+	var texture = viewport.get_texture()
+	var image = texture.get_image()
+	#image.flip_y()  # required in Godot 4
+	
+	print(OS.get_user_data_dir())
+	#DirAccess.make_dir_recursive_absolute("user://export_bw_cards")
+	image.save_png("user://export_bw_cards/card.png")# % projName.text)
 
 # testing different card resources
 func _on_park_button_pressed() -> void:
@@ -120,3 +132,9 @@ func _on_wetland_button_pressed() -> void:
 	populate(wetland_resource)
 func _on_solar_button_pressed() -> void:
 	populate(solar_resource)
+func _on_agro_button_pressed() -> void:
+	populate(agro_resource)
+func _on_flood_button_pressed() -> void:
+	populate(flood_resource)
+func _on_range_button_pressed() -> void:
+	populate(range_resource)

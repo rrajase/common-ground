@@ -1,0 +1,543 @@
+[gd_scene load_steps=19 format=3 uid="uid://bvpv1dc1411ol"]
+
+[ext_resource type="Script" uid="uid://c4vtbcaqncfbu" path="res://scenes/menu_buttons.gd" id="1_kfr4g"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_imyyl"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_4k1gd"]
+[ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="4_mplhp"]
+[ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="5_lnj6w"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="6_60oeh"]
+[ext_resource type="Texture2D" uid="uid://brnmckwyft0l3" path="res://assets/v1-pixel-art/icon-x.png" id="7_crsfl"]
+[ext_resource type="LabelSettings" uid="uid://ctdgawjffaryj" path="res://assets/themes/grotesque32-brown.tres" id="8_8mvnn"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4qthx"]
+load_path = "res://.godot/imported/icon-home.png-7450580c94d607950aed78816bfdb3e6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hwb1r"]
+load_path = "res://.godot/imported/icon-help.png-d381cf22a3bfcac337fbf089da80d801.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_88w0v"]
+load_path = "res://.godot/imported/icon-settings.png-8b78d76320b5e5d5bbccdfbdfeaf83db.ctex"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kfr4g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_imyyl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yjjwn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t5vs1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4x3vj"]
+bg_color = Color(0.99607843, 0.98039216, 0.9019608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8745098, 0.34117648, 0.09019608, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6txir"]
+bg_color = Color(0.8745098, 0.34117648, 0.09019608, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gtauh"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="MenuButtons" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_kfr4g")
+
+[node name="menu-buttons" type="HBoxContainer" parent="."]
+texture_filter = 1
+layout_mode = 1
+offset_right = 158.0
+offset_bottom = 50.0
+alignment = 1
+
+[node name="home_button" type="Button" parent="menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_imyyl")
+keep_pressed_outside = true
+icon = SubResource("CompressedTexture2D_4qthx")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="help_button" type="Button" parent="menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_imyyl")
+keep_pressed_outside = true
+icon = SubResource("CompressedTexture2D_hwb1r")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="sound_button" type="Button" parent="menu-buttons"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_imyyl")
+keep_pressed_outside = true
+icon = SubResource("CompressedTexture2D_88w0v")
+clip_text = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="HomePopup" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kfr4g")
+flat = true
+
+[node name="Panel" type="Panel" parent="HomePopup"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0
+offset_top = -175.0
+offset_right = 325.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_4k1gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="HomePopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HomePopup/Panel/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Go Home?"
+label_settings = ExtResource("4_mplhp")
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+text = "Your progress will reset
+if you go home"
+label_settings = ExtResource("5_lnj6w")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HomePopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Cancel" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+theme = ExtResource("6_60oeh")
+text = "Cancel"
+
+[node name="GoHome" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+theme = ExtResource("6_60oeh")
+text = "Go Home"
+
+[node name="SoundPopup" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_imyyl")
+flat = true
+
+[node name="Panel" type="Panel" parent="SoundPopup"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0
+offset_top = -175.0
+offset_right = 325.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_4k1gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Exit" type="Button" parent="SoundPopup/Panel/MarginContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_normal_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_focus_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_colors/icon_pressed_color = Color(0.45882353, 0.05882353, 0.050980393, 1)
+theme_override_colors/icon_hover_color = Color(0.6468616, 0.085518144, 0.082049586, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.64705884, 0.08627451, 0.08235294, 1)
+theme_override_colors/icon_disabled_color = Color(0.57, 0.19446497, 0.1881, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yjjwn")
+icon = ExtResource("7_crsfl")
+flat = true
+expand_icon = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SoundPopup/Panel/MarginContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+label_settings = ExtResource("4_mplhp")
+horizontal_alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Music:"
+label_settings = ExtResource("5_lnj6w")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("8_8mvnn")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t5vs1")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4x3vj")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gtauh")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("8_8mvnn")
+
+[node name="Sound" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Sound Effects:"
+label_settings = ExtResource("5_lnj6w")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("8_8mvnn")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t5vs1")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4x3vj")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gtauh")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("8_8mvnn")
+
+[node name="Voiceover" type="HBoxContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = "Voiceover:"
+label_settings = ExtResource("5_lnj6w")
+horizontal_alignment = 1
+
+[node name="Off" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+text = "Off"
+label_settings = ExtResource("8_8mvnn")
+
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t5vs1")
+toggle_mode = true
+button_pressed = true
+flat = true
+
+[node name="Base" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4x3vj")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Unchecked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gtauh")
+
+[node name="Checked" type="Panel" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6txir")
+
+[node name="On" type="Label" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+layout_mode = 2
+text = "On"
+label_settings = ExtResource("8_8mvnn")
+
+[connection signal="pressed" from="menu-buttons/home_button" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="menu-buttons/sound_button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="HomePopup" to="." method="_on_home_cancel_pressed"]
+[connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_home_cancel_pressed"]
+[connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/GoHome" to="." method="_on_go_home_pressed"]
+[connection signal="pressed" from="SoundPopup" to="." method="_on_sound_exit_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/Exit" to="." method="_on_sound_exit_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button" to="." method="_on_music_toggle_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button" to="." method="_on_sound_toggle_pressed"]
+[connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button" to="." method="_on_voiceover_toggle_pressed"]

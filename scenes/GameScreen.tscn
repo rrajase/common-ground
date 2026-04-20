@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=56 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -23,6 +23,7 @@
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="21_gl8f2"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="21_qgxpl"]
 [ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="23_5ro48"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/MenuButtons.tscn" id="23_etjhr"]
 [ext_resource type="PackedScene" uid="uid://bvbp5vw53yown" path="res://scenes/HowTo.tscn" id="23_gl8f2"]
 [ext_resource type="LabelSettings" uid="uid://dpmdew4edju3s" path="res://assets/themes/grotesque48-brown.tres" id="24_pmwhp"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="25_etjhr"]
@@ -200,6 +201,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mfff6")
 
 [node name="menu-buttons" type="HBoxContainer" parent="Background"]
+visible = false
 z_index = 2
 texture_filter = 1
 layout_mode = 1
@@ -469,7 +471,7 @@ layout_mode = 0
 offset_left = 50.0
 offset_top = 146.0
 offset_right = 328.0
-offset_bottom = 626.0
+offset_bottom = 496.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lk6j4")
 
 [node name="select_card_text" type="Label" parent="Background/select_card_panel"]
@@ -1676,7 +1678,24 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MenuButtons" parent="MarginContainer" instance=ExtResource("23_etjhr")]
+layout_mode = 2
+
 [node name="menu-buttons2" type="HBoxContainer" parent="."]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
