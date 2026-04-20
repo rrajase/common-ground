@@ -53,7 +53,7 @@ func _ready() -> void:
 	_build_metric_rows()
 	_hover_card = _create_hover_card()
 	add_child(_hover_card)
-	_position_all_bar_extras.call_deferred()
+	position_all_bar_extras.bind(_bar_overlays).call_deferred()
 	_animate_entrance()
 
 
@@ -76,7 +76,7 @@ func _build_metric_rows() -> void:
 
 	for def in METRIC_DEFS:
 		var d = values[def["key"]]
-		var row = _create_metric_row(def, font, d["v"], d["g"], d["rg"])
+		var row = create_metric_row(def, font, d["v"], d["g"], d["rg"], _progress_bars, _bar_overlays)
 		metrics_vbox.add_child(row)
 		_metric_rows.append(row)
 		row.mouse_entered.connect(_show_hover_card.bind(def, d["v"], d["g"], d["rg"], row))
@@ -90,12 +90,12 @@ func _build_metric_rows() -> void:
 	_metric_rows.append(divider)
 
 	# Fund row (no hover signals)
-	var fund_row = _create_fund_row(font)
+	var fund_row = create_fund_row(font)
 	metrics_vbox.add_child(fund_row)
 	_metric_rows.append(fund_row)
 
 
-func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role_goal: int) -> PanelContainer:
+static func create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role_goal: int, progress_bars: Array, bar_overlays: Array) -> PanelContainer:
 	# Wrap the HBox in a PanelContainer so hover highlight has a visible background
 	var wrapper := PanelContainer.new()
 	var wrapper_sb := StyleBoxFlat.new()
@@ -201,7 +201,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	bar.value = 0
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	MetricsHelper._update_bar_color(bar, value, goal)
-	_progress_bars.append({"bar": bar, "target": target_val})
+	progress_bars.append({"bar": bar, "target": target_val})
 	row.add_child(bar)
 
 	# Bonus zone overlay (dark tint over bonus portion)
@@ -219,13 +219,13 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 
 	# Check marker (at general goal)
 	var check_color := MetricsHelper.COLOR_RED
-	var check_marker := _create_bar_marker(bar, "\u2713", str(goal), check_color)
+	var check_marker := create_bar_marker(bar, "\u2713", str(goal), check_color)
 
 	# Crown marker (at role goal)
 	var crown_color := Color("#B8860B")
-	var crown_marker := _create_bar_marker(bar, "\u265B", str(role_goal), crown_color, 18)
+	var crown_marker := create_bar_marker(bar, "\u265B", str(role_goal), crown_color, 18)
 
-	_bar_overlays.append({
+	bar_overlays.append({
 		"bar": bar, "overlay": overlay,
 		"check": check_marker, "crown": crown_marker,
 	})
@@ -245,7 +245,7 @@ func _create_metric_row(def: Dictionary, font: Font, value: int, goal: int, role
 	return wrapper
 
 
-func _create_bar_marker(bar: ProgressBar, icon_text: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
+static func create_bar_marker(bar: ProgressBar, icon_text: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
 	var icon_label := Label.new()
 	icon_label.text = icon_text
 	icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -276,8 +276,8 @@ func _create_bar_marker(bar: ProgressBar, icon_text: String, number: String, col
 	return [icon_label, num_label]
 
 
-func _position_all_bar_extras() -> void:
-	for info in _bar_overlays:
+static func position_all_bar_extras(bar_overlays: Array) -> void:
+	for info in bar_overlays:
 		var bar: ProgressBar = info["bar"]
 		var overlay: Panel = info["overlay"]
 		var check: Array = info["check"]
@@ -289,8 +289,8 @@ func _position_all_bar_extras() -> void:
 		overlay.size = Vector2(bar.size.x - x_start, bar.size.y)
 
 		# Check at GOAL_BAR_RATIO, crown at ROLE_GOAL_BAR_RATIO
-		_position_bar_marker(check, bar, MetricsHelper.GOAL_BAR_RATIO)
-		_position_bar_marker(crown, bar, MetricsHelper.ROLE_GOAL_BAR_RATIO)
+		position_bar_marker(check, bar, MetricsHelper.GOAL_BAR_RATIO)
+		position_bar_marker(crown, bar, MetricsHelper.ROLE_GOAL_BAR_RATIO)
 		crown[0].position.y -= 2  # nudge crown icon up to center in bar
 
 		# Nudge number labels apart if they overlap
@@ -306,7 +306,7 @@ func _position_all_bar_extras() -> void:
 			crown_num.position.x = minf(crown_num.position.x, bar.size.x - crown_num.size.x)
 
 
-func _position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -> void:
+static func position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -> void:
 	var icon_label: Label = marker[0]
 	var num_label: Label = marker[1]
 
@@ -328,7 +328,7 @@ func _position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -> void
 	num_label.position = Vector2(num_x, -num_size.y)
 
 
-func _create_fund_row(font: Font) -> HBoxContainer:
+static func create_fund_row(font: Font) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 52)
 	row.add_theme_constant_override("separation", 14)

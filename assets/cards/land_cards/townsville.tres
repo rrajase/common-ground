@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_cqfdt")
 name = "Townsville"
-description = "The town you all grew up in. It’s suffering from water insecurity and pollution due to the surrounding cropland. Repurpose it to help it thrive again!"
+description = "The town you all grew up in. It’s suffering from water insecurity and pollution due to the surrounding cropland. Repurpose this cropland to help the town thrive again!"
 image = ExtResource("1_cs2x6")
 metadata/_custom_type_script = "uid://dw8hgvh1ea8i6"

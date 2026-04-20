@@ -11,7 +11,7 @@ var page_num = 1
 
 var expo_text = ["null", # null to make text index line up with page numbers
 				"[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.\n\nHowever, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]",
-				"[color=black]Therefore, in this game, you and your fellow community members will be exploring [color=brown]Multibenefit Land Repurposing[/color] by building projects around your community.\n\nThis retires cropland and replaces it with something that will have positive effects on the following aspects: [color=%s]community well-being[/color], [color=%s]environment[/color], [color=%s]economy[/color], and [color=%s]land value[/color]. They can also alleviate the effects of [color=brown]severe weather[/color]—such as floods, droughts, and heatwaves—that Townsville may face.[/color]" %[Global.role_color('comm'), Global.role_color('env'), Global.role_color('econ'), Global.role_color('farm')],
+				"[color=black]Therefore, in this game, you and your fellow community members will be exploring [color=brown]Multibenefit Land Repurposing[/color] by building projects around your community.\n\nThis retires cropland and replaces it with something that will have positive effects on the following aspects: [color=%s]community well-being[/color], [color=%s]environment[/color], [color=%s]economy[/color], and [color=%s]land value[/color]. It can also alleviate the effects of [color=brown]severe weather[/color]—such as floods, droughts, and heatwaves—that Townsville may face.[/color]" %[Global.role_color('comm'), Global.role_color('env'), Global.role_color('econ'), Global.role_color('farm')],
 				"[color=black]You will be playing as one of the following [color=brown]roles[/color]: [color=%s]Community Leader[/color], [color=%s]Environmentalist[/color], [color=%s]Green Economist[/color], or [color=%s]Local Farmer[/color]. Each of these roles has a unique [color=brown]goal and ability[/color].\n\n[color=black]Achieve your personal goal by the end of [color=brown]four rounds[/color]. However, keep a careful eye on all of the metrics! If any of them are [color=brown]below 50[/color] at the end of the game, then [color=brown]everybody loses! [/color] Also, watch out for [color=brown]floods, droughts, and heatwaves!" %[Global.role_color('comm'), Global.role_color('env'), Global.role_color('econ'), Global.role_color('farm')],
 ]
 
@@ -25,10 +25,19 @@ func _ready() -> void:
 	page_visited[page_num] = true
 	back_page_button.disabled = true
 	text_reader.tween_property(story, "visible_characters", story.get_total_character_count(), story.text.length()*Global.CHAR_READ_RATE)
+	AudioManager.play("exposition1")
 	#await text_reader.finished
 	#next_button.visible = true
 
 func update_page() -> void:
+	AudioManager.stop()
+	# play voiceover
+	if page_num == 1:
+		AudioManager.play("exposition1")
+	elif page_num == 2:
+		AudioManager.play("exposition2")
+	elif page_num == 3:
+		AudioManager.play("exposition3")
 	page_label.text = "%d/3" % page_num
 	story.text = expo_text[page_num]
 	
@@ -111,6 +120,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_next_scene_pressed():
+	AudioManager.stop()
 	#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
 	get_tree().change_scene_to_file("res://scenes/roles.tscn")
 	#await text_reader.finished

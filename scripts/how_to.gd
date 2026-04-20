@@ -55,7 +55,7 @@ func _on_start_pressed() -> void:
 		text_reader = Text.create_tween()
 	Text.visible_characters = 0
 	Title.text = "Round Start"
-	Text.text = "The players start the game with a collective fund of 100 coins.\nEach round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.\nA player may also choose to abstain rather than propose."
+	Text.text = "The players start the game with a collective fund of 100 coins.\nEach round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.\nA player may also choose to abstain rather than propose. Note that only projects built on the Local Farmer's Land effect the land value metric."
 	Text.add_theme_font_size_override("font_size", 34)
 	text_reader.tween_property(Text, "visible_characters", Text.get_total_character_count(), Text.text.length()*Global.CHAR_READ_RATE)
 
@@ -77,7 +77,7 @@ func _on_build_pressed() -> void:
 		text_reader = Text.create_tween()
 	Text.visible_characters = 0
 	Title.text = "Building a Project"
-	Text.text = "If the winning project is placed on Big Agriculture and Co. land, it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 8), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 5 would be needed to built it."
+	Text.text = "If the winning project is placed on Big Agriculture and Co. land, it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 7), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 4 would be needed to built it."
 	Text.add_theme_font_size_override("font_size", 30)
 	text_reader.tween_property(Text, "visible_characters", Text.get_total_character_count(), Text.text.length()*Global.CHAR_READ_RATE)
 

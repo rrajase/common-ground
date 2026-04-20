@@ -115,7 +115,7 @@ layout_mode = 2
 size_flags_vertical = 8
 alignment = 1
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Textbox/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/Textbox/MarginContainer/VBoxContainer/HBoxContainer" groups=["button_click_back"]]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 2

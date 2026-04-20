@@ -9,6 +9,10 @@ var objective = true # at start of game, objective not yet seen
 var tutorial = true # at start of game, tutorial not yet seen
 	
 func start_round(round_num):
+	if round_num != 1:
+		AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
+		tutorial = false
+		
 	round_number = round_num
 	current_player_index = 0
 	players = [Global.player1, Global.player2, Global.player3, Global.player4]
@@ -40,6 +44,7 @@ func turn_finished():
 	start_next_turn()
 
 func start_deliberation():
+	AudioManager.play_music(AudioManager.VOTING_MUSIC)
 	print("Starting deliberation phase")
 	var game_screen = get_node("../GameScreen")
 	game_screen.start_deliberation()

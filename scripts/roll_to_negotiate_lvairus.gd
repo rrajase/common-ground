@@ -30,10 +30,12 @@ func _ready() -> void:
 	dice2.visible = false
 	addition_text.visible = false
 	speech.visible = false
+	AudioManager.play("roll_to_negotiate")
 	_set_start_face()
 
 
 func _on_roll_button_pressed() -> void:
+	AudioManager.stop()
 	game_text_panel.visible = false
 	roll_button.visible = false
 	top_text.text = "Rolling..."
@@ -175,8 +177,10 @@ func finished_rolling() -> void:
 	var total = roll + Global.votes
 	
 	if success == false:
+		AudioManager.play("fail")
 		top_text.text = "Oh no!"
 	else:
+		AudioManager.play("power_up")
 		top_text.text = "Success!"
 	
 	game_text_panel.visible = true
@@ -217,9 +221,6 @@ func finished_rolling() -> void:
 	
 	next_button.visible = true
 		
-	
-	
-
 
 func _on_next_button_pressed() -> void:
 	if success == false:

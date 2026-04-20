@@ -121,6 +121,7 @@ func roll_characters() -> void:
 
 func roles_decided() -> void:
 	# text: "roles decided!"
+	AudioManager.play("power_up")
 	top_label.text = script_queue.pop_front()
 	
 	# get random role assignments
@@ -192,9 +193,21 @@ func show_popup(player_idx) -> void:
 	# to make them click at least one player card
 	text_reader.tween_property(player_story, "visible_characters", player_story.get_total_character_count(), player_story.text.length()*Global.CHAR_READ_RATE)
 	next_button.visible = true
+	
+	AudioManager.turn_music_down()
+	AudioManager.stop()
+	if role == "comm":
+		AudioManager.play("community_leader_bio")
+	elif role == "farm":
+		AudioManager.play("local_farmer_bio")
+	elif role == "env":
+		AudioManager.play("environmentalist_bio")
+	else:
+		AudioManager.play("green_economist_bio")
 
 # close the info popup
 func _on_exit_button_pressed() -> void:
+	AudioManager.stop()
 	popup_info_nodes["base"].visible = false
 
 
@@ -252,7 +265,7 @@ const all_player_text = {
 	"env": {
 		"story": "You strongly believe that we can all live in harmony: humans, technology, and the environment. You want to keep everyone on track to remember why we are here: to bring back healthy land, air, and water.",
 		"goal": "Goal: Get the environment metric to 100",
-		"ability": "Ability: Once per game, you can double a  projects’s environmental score."
+		"ability": "Ability: Once per game, you can double a  project's environmental score."
 	},
 	"comm": {
 		"story": "You were ecstatic when you took over the community center of your beloved hometown. Now it's time to use your authority for good by repurposing land around the town and bringing back local culture.",

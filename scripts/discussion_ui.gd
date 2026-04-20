@@ -80,7 +80,7 @@ func start() -> void:
 		if is_instance_valid(node):
 			node.locked = true
 	top_text.visible_characters = 0
-	top_text.text = "Discussion Time: Convince your teammates that your option is best! Click on a proposed project to learn more about it."
+	top_text.text = "Discussion Time: Convince your teammates that your proposal is best! Click on a proposed project to learn more about it."
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	top_text.visible = true
 	discussion_timer.visible = true
@@ -215,7 +215,13 @@ func _on_discussion_preview_pressed(card_data: LandOptionCardData, role_key: Str
 	# Keep preview buttons so user can click between board icons
 	proposal_detail.populate(card_data)
 	proposal_detail.visible = true
-	metrics_table.show_preview(card_data)
+	var land_type = grid_scene.get_land_type(icon_info["node"]) if icon_info else 3
+	if land_type != 3:
+		proposal_detail.landBox.modulate = Color("60606076")
+	else:
+		# modified.land_value = card_data.land_value
+		proposal_detail.landBox.modulate = Color("ffffff")
+	metrics_table.show_preview(card_data, land_type)
 	finalize_button.visible = false
 	cancel_button.visible = false
 
@@ -286,7 +292,6 @@ func _on_edit_position_pressed() -> void:
 	# Store original position for cancel
 	_editing_original_pos = icon_info["local_pos"]
 	_editing_position = true
-
 	# Hide edit button but keep detail card and metrics visible
 	if edit_position_button and is_instance_valid(edit_position_button):
 		edit_position_button.visible = false
@@ -372,6 +377,12 @@ func _confirm_position_edit() -> void:
 
 	# Validate new placement
 	if node and not grid_scene.is_card_placement_valid(node):
+		var land_type = grid_scene.get_land_type(icon_info["node"]) if icon_info else 3
+		if land_type != 3:
+			proposal_detail.landBox.modulate = Color("60606076")
+		else:
+			# modified.land_value = card_data.land_value
+			proposal_detail.landBox.modulate = Color("ffffff")
 		# Invalid placement — stay in edit mode
 		return
 

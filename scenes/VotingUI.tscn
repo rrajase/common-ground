@@ -105,7 +105,7 @@ offset_top = 40.0
 offset_right = 160.0
 offset_bottom = 80.0
 
-[node name="Use_Ability" type="CheckBox" parent="cast_vote_text"]
+[node name="Use_Ability" type="CheckBox" parent="cast_vote_text" groups=["power_up"]]
 layout_mode = 0
 offset_left = 801.0
 offset_top = 350.0
@@ -131,7 +131,7 @@ theme = ExtResource("2_ni6bt")
 theme_override_font_sizes/font_size = 32
 text = "Cast Vote"
 
-[node name="Cancel_Vote" type="Button" parent="cast_vote_text"]
+[node name="Cancel_Vote" type="Button" parent="cast_vote_text" groups=["button_click_back"]]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 12.625001

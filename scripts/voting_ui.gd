@@ -48,6 +48,7 @@ var _glowing_button: Button = null
 
 
 func _ready() -> void:
+	
 	# Connect cast vote button
 	$cast_vote_text/Cast_Vote.pressed.connect(_on_cast_vote_pressed)
 	$cast_vote_text/Cancel_Vote.pressed.connect(_on_cancel_vote_pressed)
@@ -198,10 +199,10 @@ func _available_players() -> void:
 	if metrics_table_ref:
 		metrics_table_ref.clear_preview()
 	# add "it's time to vote!" if it's the first time running through this
-	var start_text = "It's time to vote! Click on a player icon to cast their vote."
+	var start_text = "It's time to vote! Click on a player's icon to cast their vote."
 	for vote in voted.values():
 		if vote != "":
-			start_text = "Click on a player icon to cast their vote"
+			start_text = "Click on a player's icon to cast their vote."
 	top_text.visible = true
 	top_text.visible_characters = 0
 	top_text.text = start_text
@@ -286,7 +287,7 @@ func choose_option(project: Button) -> void:
 	var display_key = button_display_keys.get(project.name, project.name)
 	selected = display_key
 	top_text.visible_characters = 0
-	top_text.text = "You have selected: %s" % selected
+	top_text.text = "You have selected: %s." % selected
 	text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 	# Only enable Cast_Vote when both a voter and an option are selected
 	$cast_vote_text/Cast_Vote.disabled = (voter == "")
@@ -322,6 +323,10 @@ func choose_option(project: Button) -> void:
 		if proposal_detail_ref:
 			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
+			if card_land_type != 3:
+				proposal_detail_ref.landBox.modulate = Color("60606076")
+			else:
+				proposal_detail_ref.landBox.modulate = Color("ffffff")
 		if metrics_table_ref:
 			if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
 				# update metrics for local farmer ability
@@ -335,9 +340,11 @@ func _get_ability_modified_card(card_data: LandOptionCardData, project: String, 
 	var modified = card_data.duplicate()
 	if card_land_type != 3:
 		if using_ability["farm"] == false or project not in voted['farm']:
-			modified.land_value = 0
+			# modified.land_value = 0
+			proposal_detail_ref.landBox.modulate = Color("60606076")
 		if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
-			modified.land_value = card_data.land_value
+			# modified.land_value = card_data.land_value
+			proposal_detail_ref.landBox.modulate = Color("ffffff")
 	if using_ability["env"] == true and project in voted['env']:
 		modified.env = modified.env * 2
 	if using_ability["econ"] == true and project in voted['econ']:
@@ -438,7 +445,7 @@ func _on_cast_vote_pressed() -> void:
 	if voter_key == "comm" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["comm"] = true
 		Global.used_ability["comm"] = true
-		options[selected] += 2
+		options[selected] += 1
 		spawn_vote_icon(true)
 	if voter_key == "farm" and $cast_vote_text/Use_Ability.button_pressed == true:
 		using_ability["farm"] = true
@@ -501,7 +508,7 @@ func all_voted() -> void:
 		_highlight_winning_option(winner)
 		var winner_text = winner.split("(")[0]
 		top_text.visible_characters = 0
-		top_text.text = "And the winner, with " + str(votes) + " votes, is %s" % winner_text
+		top_text.text = "And the winner, with " + str(votes) + " votes, is %s." % winner_text
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		summary_button.visible = true
 	else:
@@ -512,11 +519,11 @@ func all_voted() -> void:
 			_glowing_icon = null
 		top_text.visible_characters = 0
 		if ties.size() == 2:
-			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1]
+			top_text.text = "It's a tie between " + ties[0] + " and " + ties[1] + "."
 		elif ties.size() == 3:
-			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", and " + ties[2]
+			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", and " + ties[2] + "."
 		elif ties.size() == 4:
-			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", " + ties[2] + ", and " + ties[3]
+			top_text.text = "It's a tie between " + ties[0] + ", " + ties[1]+ ", " + ties[2] + ", and " + ties[3] + "."
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = true
 
@@ -533,7 +540,7 @@ func _on_next_button_pressed() -> String:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
 		top_text.visible_characters = 0
-		top_text.text = "And the winner, is %s" % winner
+		top_text.text = "And the winner is %s." % winner
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = false
 		# Hide interactive controls but keep board icons and vote markers

@@ -14,7 +14,6 @@ extends Control
 @onready var subtitle: Label = $MarginContainer/VBoxContainer/Subtitle/MarginContainer/Label
 @onready var story: Label = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/Story
 @onready var next_button: Button = $MarginContainer/VBoxContainer/BottomRow/Next
-@onready var grid: Control = $MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer/GridAnchor/Grid
 @onready var story_container: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox
 @onready var project_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects
 @onready var project_effects_row1: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects/Row1
@@ -23,6 +22,7 @@ extends Control
 @onready var weather_effects_row1: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects/Row1
 @onready var weather_effects_row2: HBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects/Row2
 @onready var land_effects: VBoxContainer = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/LandEffects
+@onready var effects_spacer: Control = $MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/EffectsSpacer
 @onready var net_change_chips: HBoxContainer = $MarginContainer/VBoxContainer/BottomRow/NetChangePanel/InnerHBox/NetChangeChips
 @onready var project_button: Button = $MarginContainer/VBoxContainer/EffectTypes/ProjectButton
 @onready var weather_button: Button = $MarginContainer/VBoxContainer/EffectTypes/WeatherButton
@@ -293,6 +293,7 @@ func _on_project_button_pressed() -> void:
 	project_effects.visible = true
 	weather_effects.visible = false
 	land_effects.visible = false
+	effects_spacer.visible = true
 
 	# Subtitle and story
 	if _card:
@@ -345,6 +346,7 @@ func _on_weather_button_pressed() -> void:
 	project_effects.visible = false
 	weather_effects.visible = true
 	land_effects.visible = false
+	effects_spacer.visible = true
 
 	# Set weather icon texture
 	var event_key := Global.last_event_name.to_lower()
@@ -397,6 +399,7 @@ func _on_land_button_pressed() -> void:
 	project_effects.visible = false
 	weather_effects.visible = false
 	land_effects.visible = true
+	effects_spacer.visible = false
 
 	# Replace Grid with actual GridScene rendered via SubViewport
 	_show_grid_viewport()
@@ -598,9 +601,6 @@ func _check_next_button() -> void:
 
 
 func _show_grid_viewport() -> void:
-	# Hide the static Grid2
-	grid.visible = false
-
 	# Reuse if already created
 	if _grid_viewport_container and is_instance_valid(_grid_viewport_container):
 		_grid_viewport_container.visible = true

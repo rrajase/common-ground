@@ -3,7 +3,6 @@
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
 [ext_resource type="Script" uid="uid://bywpm8vcass8c" path="res://scripts/end.gd" id="2_uehg5"]
-[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_mh60m"]
 [ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="4_f0sel"]
 [ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="5_mh60m"]
 [ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="6_aawgk"]
@@ -14,7 +13,6 @@
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="11_mh60m"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="12_yit58"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="13_f0sel"]
-[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/MetricsTable.tscn" id="14_metrics"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_uehg5")
@@ -35,17 +33,19 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metrics"]
-bg_color = Color(1, 0.8627451, 0.5058824, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metpanel"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vujvw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c6n3"]
 bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
@@ -54,8 +54,6 @@ border_width_top = 6
 border_width_right = 6
 border_width_bottom = 6
 border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vujvw"]
 
 [node name="scenes" type="Control"]
 layout_mode = 3
@@ -93,41 +91,32 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 120.0
-offset_bottom = 178.0
+offset_top = 95.0
+offset_bottom = 150.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 50
 text = "win?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="explanation_panel" type="Panel" parent="Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -265.0
-offset_top = -145.5
-offset_right = 265.0
-offset_bottom = 145.5
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 30.0
+offset_top = 165.0
+offset_right = 550.0
+offset_bottom = 490.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_mh60m")
 
 [node name="explanation" type="Label" parent="Panel/explanation_panel"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -246.0
-offset_top = -133.0
-offset_right = 258.0
-offset_bottom = 144.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_805va")
@@ -188,25 +177,29 @@ size_flags_vertical = 4
 texture = ExtResource("7_f0sel")
 expand_mode = 1
 
-[node name="MetricsBox" type="Panel" parent="Panel"]
+[node name="MetricsPanel" type="Panel" parent="Panel"]
 layout_mode = 0
-offset_left = 630.0
-offset_top = 197.0
-offset_right = 1208.0
-offset_bottom = 488.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_metrics")
+offset_left = 580.0
+offset_top = 165.0
+offset_right = 1250.0
+offset_bottom = 490.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_metpanel")
 
-[node name="MetricsTable" parent="Panel/MetricsBox" instance=ExtResource("14_metrics")]
+[node name="PanelMargin" type="MarginContainer" parent="Panel/MetricsPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="MetricsVBox" type="VBoxContainer" parent="Panel/MetricsPanel/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="crowns" type="Panel" parent="Panel"]
 custom_minimum_size = Vector2(100, 100)

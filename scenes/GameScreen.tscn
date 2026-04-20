@@ -89,8 +89,6 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bpgbe"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itox2"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 border_width_top = 4
@@ -116,6 +114,20 @@ load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gl8f2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3timm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_etjhr"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb8ly"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7e3e"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygbnw"]
+bg_color = Color(0.09985284, 0.09985284, 0.09985284, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgxpl"]
 bg_color = Color(1, 0.8627451, 0.5058824, 1)
@@ -389,6 +401,18 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
+[node name="MarginContainer2" type="MarginContainer" parent="Background/Tut04/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
 [node name="Tutorial" type="Panel" parent="Background/Tut04"]
 layout_mode = 1
 anchors_preset = 2
@@ -484,7 +508,7 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Finalize Proposal"
 
-[node name="CancelButton" type="Button" parent="Background"]
+[node name="CancelButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 z_index = 5
 layout_mode = 1
@@ -503,7 +527,7 @@ theme = ExtResource("2_1iofb")
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
-[node name="AbstainButton" type="Button" parent="Background"]
+[node name="AbstainButton" type="Button" parent="Background" groups=["button_click_back"]]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -736,35 +760,15 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Skip" type="Panel" parent="Tut01"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
+[node name="Skip" type="Button" parent="Tut01"]
+layout_mode = 0
 offset_left = 446.0
-offset_top = -585.0
+offset_top = 136.0
 offset_right = 817.0
-offset_bottom = -533.0
-grow_vertical = 0
-theme = ExtResource("13_fk3qu")
-
-[node name="MarginContainer" type="MarginContainer" parent="Tut01/Skip"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="Skip" type="Button" parent="Tut01/Skip/MarginContainer"]
-layout_mode = 2
+offset_bottom = 186.0
+theme = ExtResource("2_1iofb")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_bpgbe")
 text = "Press here to skip."
 autowrap_mode = 2
 autowrap_trim_flags = 0
@@ -793,7 +797,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srnt6")
 
-[node name="cardBoxTab" type="Button" parent="cardbox/tab"]
+[node name="cardBoxTab" type="Button" parent="cardbox/tab" groups=["panel_maximize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -963,7 +967,6 @@ layout_mode = 2
 size_flags_vertical = 4
 
 [node name="Tut02" type="Panel" parent="."]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -1046,7 +1049,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel2/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1080,6 +1083,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -41.0
+offset_right = 12.0
+offset_bottom = 19.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 30
@@ -1089,14 +1096,14 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel3/MarginContainer"]
 layout_mode = 2
-text = "an image and the size of the project,"
+text = "an image of the project, with the size"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel3/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1146,7 +1153,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel4/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1196,7 +1203,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel5/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1246,7 +1253,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel6/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1289,14 +1296,14 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel7/MarginContainer"]
 layout_mode = 2
-text = "as well as the price in the circle and a link to learn more."
+text = "as well as the price in the circle."
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 
-[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer"]
+[node name="Back" type="Button" parent="Tut02/Panel7/MarginContainer" groups=["button_click_back"]]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -1395,7 +1402,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 360.0
 offset_top = -541.0
-offset_right = 711.0
+offset_right = 763.0
 offset_bottom = -379.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -1414,9 +1421,7 @@ theme_override_constants/margin_bottom = 30
 
 [node name="HowTo" type="Label" parent="Tut02/Panel9/MarginContainer"]
 layout_mode = 2
-theme_override_constants/line_spacing = -3
-text = "The backside of the card has the project building 
-requirements,"
+text = "The backside of the card has the project building requirements,"
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1447,7 +1452,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 360.0
 offset_top = -453.0
-offset_right = 711.0
+offset_right = 764.0
 offset_bottom = -291.0
 grow_vertical = 0
 theme = ExtResource("13_fk3qu")
@@ -1467,8 +1472,7 @@ theme_override_constants/margin_bottom = 30
 [node name="HowTo" type="Label" parent="Tut02/Panel10/MarginContainer"]
 layout_mode = 2
 theme_override_constants/line_spacing = -3
-text = "and the per-round metric changesthe project
-provides."
+text = "and the per-round metric changes the project provides."
 label_settings = ExtResource("21_fk3qu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1503,19 +1507,21 @@ offset_bottom = 536.0
 scale = Vector2(0.9, 0.9)
 
 [node name="Tutorial" type="Button" parent="ProposalDetailCard"]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -59.999992
-offset_top = -93.33331
-offset_right = 59.999992
+offset_left = 68.33336
+offset_top = -66.66666
+offset_right = 152.77777
+offset_bottom = -3.3333435
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_gl8f2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3timm")
+flat = true
 
 [node name="Tut03" type="Panel" parent="."]
 visible = false
@@ -1602,6 +1608,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_etjhr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hb8ly")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h7e3e")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ygbnw")
 
 [node name="Tutorial" type="Panel" parent="Tut05"]
 layout_mode = 1
@@ -1812,7 +1822,7 @@ offset_right = 114.0
 offset_bottom = 4.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gl8f2")
 
-[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab"]
+[node name="extendedCardBoxTab" type="Button" parent="extendedCardbox/extendedTab" groups=["panel_minimize"]]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
@@ -1827,7 +1837,7 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab"]
+[node name="TextureRect" type="TextureRect" parent="extendedCardbox/extendedTab/extendedCardBoxTab" groups=["panel_minimize"]]
 modulate = Color(0.52156866, 0.03137255, 0.03529412, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -2444,7 +2454,7 @@ text = "Back to Game"
 
 [connection signal="pressed" from="Background/menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="ObjectiveBox/MarginContainer/Objective/Start" to="." method="_on_start"]
-[connection signal="pressed" from="Tut01/Skip/MarginContainer/Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Tut01/Skip" to="." method="_on_skip_pressed"]
 [connection signal="pressed" from="cardbox/tab/cardBoxTab" to="." method="_on_card_box_tab_pressed"]
 [connection signal="pressed" from="Tut02/Panel1/MarginContainer/Next" to="." method="_on_next1_pressed"]
 [connection signal="pressed" from="Tut02/Panel2/MarginContainer/Back" to="." method="_on_back2_pressed"]

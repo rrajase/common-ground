@@ -4,6 +4,8 @@ Script for the Game End Screen: End.tscn
 
 extends Control
 
+const StartScreen = preload("res://scripts/start.gd")
+
 # Text for team winning/losing game
 var win = ["YOU WIN!","You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."]
 var lose = ["YOU LOSE!","While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"]
@@ -27,7 +29,19 @@ var lose = ["YOU LOSE!","While you tried your best to help your community, detri
 @onready var win_text: Label = $Panel/win_text
 @onready var explanation_text: Label = $Panel/explanation_panel/explanation
 @onready var text_reader = explanation_text.create_tween()
+
+@onready var metrics_panel: Panel = $Panel/MetricsPanel
+@onready var metrics_vbox: VBoxContainer = $Panel/MetricsPanel/PanelMargin/MetricsVBox
+
+var _metric_rows: Array[Control] = []
+var _progress_bars: Array[Dictionary] = []
+var _bar_overlays: Array[Dictionary] = []
+
 func _ready() -> void:
+	_build_metric_rows()
+	StartScreen.position_all_bar_extras.bind(_bar_overlays).call_deferred()
+	_animate_metrics_entrance()
+
 	# Start with each individual win as invisible
 	commCrown.visible = false
 	envCrown.visible = false
@@ -45,10 +59,12 @@ func _ready() -> void:
 
 	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
-
+		
+		#AudioManager.play("power_up")
+		AudioManager.play("end_win")
 		# Display win text
 		win_text.text = "YOU WIN!"
-		explanation_text.text = "You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
+		explanation_text.text = "You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. The air and water are cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
 		
 		# Display individual wins
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
@@ -64,6 +80,8 @@ func _ready() -> void:
 			farmerCrown.visible = true
 			farmerCrown2.visible = true
 	else:
+		#AudioManager.play("fail")
+		AudioManager.play("end_lose")
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE"
 		explanation_text.text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
@@ -184,3 +202,61 @@ func onX() -> void:
 	envLabel.visible = false
 	econLabel.visible = false
 	farmerLabel.visible = false
+
+
+func _build_metric_rows() -> void:
+	var values := {
+		"comm": {"v": Global.community, "g": Global.community_goal, "rg": Global.ROLES["comm"]["goal_value"]},
+		"env":  {"v": Global.environment, "g": Global.environment_goal, "rg": Global.ROLES["env"]["goal_value"]},
+		"econ": {"v": Global.economy, "g": Global.economy_goal, "rg": Global.ROLES["econ"]["goal_value"]},
+		"lv":   {"v": Global.landvalue, "g": Global.landvalue_goal, "rg": Global.ROLES["farm"]["goal_value"]},
+	}
+	var font = load("res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf")
+
+	for def in StartScreen.METRIC_DEFS:
+		var d = values[def["key"]]
+		var row = StartScreen.create_metric_row(def, font, d["v"], d["g"], d["rg"], _progress_bars, _bar_overlays)
+		# Compact row height for end screen
+		var hbox = row.get_child(0)
+		if hbox:
+			hbox.custom_minimum_size.y = 42
+		metrics_vbox.add_child(row)
+		_metric_rows.append(row)
+
+	# Divider before fund
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(0, 2)
+	divider.color = Color(0.549, 0.251, 0.125, 0.35)
+	metrics_vbox.add_child(divider)
+	_metric_rows.append(divider)
+
+	# Fund row
+	var fund_row = StartScreen.create_fund_row(font)
+	fund_row.custom_minimum_size.y = 42
+	metrics_vbox.add_child(fund_row)
+	_metric_rows.append(fund_row)
+
+
+func _animate_metrics_entrance() -> void:
+	# Hide rows initially
+	metrics_panel.self_modulate.a = 0
+	for row in _metric_rows:
+		row.modulate.a = 0
+
+	var tw := create_tween()
+
+	# Panel background fades in
+	tw.tween_property(metrics_panel, "self_modulate:a", 1.0, 0.3).set_delay(0.2)
+	# Each metric row fades in, staggered
+	for i in _metric_rows.size():
+		var row = _metric_rows[i]
+		tw.parallel().tween_property(row, "modulate:a", 1.0, 0.25) \
+			.set_delay(0.35 + 0.06 * i) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# Progress bars fill up
+	var bar_start_delay := 0.35 + 0.06 * _metric_rows.size()
+	for i in _progress_bars.size():
+		var info = _progress_bars[i]
+		tw.parallel().tween_property(info["bar"], "value", info["target"], 0.5) \
+			.set_delay(bar_start_delay + 0.08 * i) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
