@@ -246,7 +246,9 @@ offset_bottom = 390.0
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 transparent_bg = true
-size = Vector2i(620, 390)
+handle_input_locally = false
+size = Vector2i(630, 390)
+render_target_update_mode = 4
 
 [node name="cardBase" type="Panel" parent="SubViewportContainer/SubViewport"]
 offset_right = 310.0
@@ -1106,8 +1108,8 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="cardBase2" type="Panel" parent="SubViewportContainer/SubViewport"]
-offset_left = 310.0
-offset_right = 620.0
+offset_left = 318.0
+offset_right = 628.0
 offset_bottom = 390.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_c2skx")
 
