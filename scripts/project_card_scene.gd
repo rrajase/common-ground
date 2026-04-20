@@ -5,29 +5,32 @@ var basin_resource = preload("res://assets/cards/option_cards/data/StormwaterBas
 var water_resource = preload("res://assets/cards/option_cards/data/WaterTreatmentFacility.tres")
 var wetland_resource = preload("res://assets/cards/option_cards/data/WetlandRestoration.tres")
 var solar_resource = preload("res://assets/cards/option_cards/data/SolarPanelsEnergyStorage.tres")
-@onready var projName = $cardBase/MarginContainer/VBoxContainer/projectName #get_node("cardBase/projectName")
-@onready var picture = $cardBase/MarginContainer/VBoxContainer/picture #get_node("cardBase/pictureFrame/picture")
-@onready var protBox = $cardBase/MarginContainer/VBoxContainer/protectionBox #get_node("cardBase/protectionBox/protectionLabel")
-@onready var prot = $cardBase/MarginContainer/VBoxContainer/protectionBox/protectionLabel #get_node("cardBase/protectionBox/protectionLabel")
-@onready var env = $cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/envLabel #get_node("cardBase/metricsContainer/envBox/Label")
-@onready var comm = $cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/commLabel #get_node("cardBase/metricsContainer/commBox/Label")
-@onready var econ = $cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/econLabel #get_node("cardBase/metricsContainer/econBox/Label")
-@onready var land = $cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/landBox/MarginContainer/HBoxContainer/landLabel #get_node("cardBase/metricsContainer/landBox/Label")
-@onready var desc = $cardBase/MarginContainer/VBoxContainer/desc #get_node("cardBase/desc")
-@onready var cost = $cardBase/MarginContainer/VBoxContainer/CostAndLink/costCircle/costLabel #get_node("cardBase/costCircle/costLabel")
-@onready var link = $cardBase/MarginContainer/VBoxContainer/CostAndLink/LinkButton #get_node("cardBase/LinkButton")
-@onready var sizeLabel = $cardBase/MarginContainer/VBoxContainer/picture/sizeBox/size
-@onready var cardFront = $cardBase/MarginContainer/VBoxContainer
-@onready var cardBase = $cardBase
+var agro_resource = preload("res://assets/cards/option_cards/data/Agroecology.tres")
+var flood_resource = preload("res://assets/cards/option_cards/data/FloodplainRestoration.tres")
+var range_resource = preload("res://assets/cards/option_cards/data/Rangeland.tres")
+@onready var projName = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/projectName #get_node("cardBase/projectName")
+@onready var picture = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/picture #get_node("cardBase/pictureFrame/picture")
+@onready var protBox = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/protectionBox #get_node("cardBase/protectionBox/protectionLabel")
+@onready var prot = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/protectionBox/protectionLabel #get_node("cardBase/protectionBox/protectionLabel")
+@onready var env = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/envLabel #get_node("cardBase/metricsContainer/envBox/Label")
+@onready var comm = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/commLabel #get_node("cardBase/metricsContainer/commBox/Label")
+@onready var econ = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/econLabel #get_node("cardBase/metricsContainer/econBox/Label")
+@onready var land = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/MetricContainer/metricsBoxes/landBox/MarginContainer/HBoxContainer/landLabel #get_node("cardBase/metricsContainer/landBox/Label")
+@onready var desc = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/desc #get_node("cardBase/desc")
+@onready var cost = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/CostAndLink/costCircle/costLabel #get_node("cardBase/costCircle/costLabel")
+@onready var link = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/CostAndLink/LinkButton #get_node("cardBase/LinkButton")
+@onready var sizeLabel = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer/picture/sizeBox/size
+@onready var cardFront = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxContainer
+@onready var cardBase = $SubViewportContainer/SubViewport/cardBase
 # back of card nodes
-@onready var cardBack = $cardBase/MarginContainer/VBoxBack
-@onready var projNameBack = $cardBase/MarginContainer/VBoxBack/projectName
-@onready var costBack = $cardBase/MarginContainer/VBoxBack/CostAndLink/costCircle/costLabel
-@onready var linkBack = $cardBase/MarginContainer/VBoxBack/CostAndLink/LinkButton
-@onready var perComm = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/commLabel
-@onready var perEnv = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/envLabel
-@onready var perEcon = $cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/econLabel
-@onready var buildInfo = $cardBase/MarginContainer/VBoxBack/buildingInfo
+@onready var cardBack = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack
+@onready var projNameBack = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/projectName
+@onready var costBack = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/CostAndLink/costCircle/costLabel
+@onready var linkBack = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/CostAndLink/LinkButton
+@onready var perComm = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/commBox/MarginContainer/HBoxContainer/commLabel
+@onready var perEnv = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/envBox/MarginContainer/HBoxContainer/envLabel
+@onready var perEcon = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/PerRoundMetricContainer/metricsBoxes/econBox/MarginContainer/HBoxContainer/econLabel
+@onready var buildInfo = $SubViewportContainer/SubViewport/cardBase/MarginContainer/VBoxBack/buildingInfo
 
 var current_card_data: LandOptionCardData
 
@@ -107,6 +110,18 @@ func flip_card() -> void:
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 
+func save_card_png() -> void:
+	var viewport = $SubViewportContainer/SubViewport
+	
+	await get_tree().process_frame  # ensure it rendered
+	
+	var texture = viewport.get_texture()
+	var image = texture.get_image()
+	#image.flip_y()  # required in Godot 4
+	
+	print(OS.get_user_data_dir())
+	#DirAccess.make_dir_recursive_absolute("user://export_bw_cards")
+	image.save_png("user://export_bw_cards/card.png")# % projName.text)
 
 # testing different card resources
 func _on_park_button_pressed() -> void:
@@ -119,3 +134,9 @@ func _on_wetland_button_pressed() -> void:
 	populate(wetland_resource)
 func _on_solar_button_pressed() -> void:
 	populate(solar_resource)
+func _on_agro_button_pressed() -> void:
+	populate(agro_resource)
+func _on_flood_button_pressed() -> void:
+	populate(flood_resource)
+func _on_range_button_pressed() -> void:
+	populate(range_resource)

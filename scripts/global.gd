@@ -142,3 +142,45 @@ var add_land_value = false
 
 # for scrolling text
 const CHAR_READ_RATE = 0.01
+
+func playAgain() -> void:
+	# RESET ALL GLOBAL VARS
+	player1 = ""
+	player2 = ""
+	player3 = ""
+	player4 = ""
+
+	community = 0
+	economy = 0
+	environment = 0
+	landvalue = 50
+
+	fund = 100
+
+	used_ability = make_ability_dict()
+
+	winner = ["", "", ""]
+	chosen = []
+
+	current_round = 1
+
+	# Proposals for the current round: Array of { "card_data": LandOptionCardData, "role_key": String, "role_name": String }
+	proposals = []
+
+	# The winning LandOptionCardData for the current round
+	winning_card_data = null
+	winning_role_key = ""
+	winning_card_land = -1
+
+	# Persisted winning cards across rounds: Array of { "card_data": LandOptionCardData, "local_position": Vector2 }
+	placed_cards = []
+
+	open_corp_tiles = 0
+	open_local_tiles = 0
+	open_abandoned_tiles = 0
+
+	double_environment = false
+	halve_cost = false
+
+	# GO back to Main Menu
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")

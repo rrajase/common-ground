@@ -45,7 +45,7 @@ func _on_card_box_tab_pressed() -> void:
 		game_pos_tween.tween_property(gameboardBox, "size", Vector2(475,475), 0.5)
 		game_size_tween.tween_property(gameboardBox, "position", Vector2(338.5,134.5), 0.5)
 		cardbox_shown = false
-		
+
 
 
 func onPress() -> void:
