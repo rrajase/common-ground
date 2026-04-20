@@ -10,6 +10,7 @@ func _ready() -> void:
 # Starts the game by moving to the Exposition scene
 func _on_start_game_pressed() -> void:
 	AudioManager.play("button_click")
+	AudioManager.turn_music_down()
 	AudioManager.play_music(AudioManager.SUMMARY_MUSIC)
 	get_tree().change_scene_to_file("res://scenes/Exposition.tscn")
 

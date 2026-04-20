@@ -7,6 +7,7 @@ extends Control
 var card_data = Global.winning_card_data
 
 func _ready() -> void:
+	AudioManager.turn_music_down()
 	AudioManager.play_music(AudioManager.SUMMARY_MUSIC)
 	winning_card.populate(card_data)
 	set_text()

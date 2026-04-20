@@ -194,6 +194,7 @@ func show_popup(player_idx) -> void:
 	text_reader.tween_property(player_story, "visible_characters", player_story.get_total_character_count(), player_story.text.length()*Global.CHAR_READ_RATE)
 	next_button.visible = true
 	
+	AudioManager.turn_music_down()
 	AudioManager.stop()
 	if role == "comm":
 		AudioManager.play("community_leader_bio")

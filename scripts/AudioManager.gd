@@ -136,7 +136,7 @@ func turn_music_up():
 		return
 	music_down = false
 	var fade_in = create_tween()
-	fade_in.tween_property(current_music, "volume_db", 0.0, 1.0)
+	fade_in.tween_property(current_music, "volume_db", -5.0, 1.0)
 	
 
 # MUSIC FUNCTIONS 	
@@ -154,7 +154,7 @@ func play_music(stream, fade = true):
 		if music_down == true:
 			tween_in.tween_property(next, "volume_db", -15.0, fade_duration)
 		else:
-			tween_in.tween_property(next, "volume_db", 0.0, fade_duration)
+			tween_in.tween_property(next, "volume_db", -5.0, fade_duration)
 		if current_music and current_music.playing:
 			var old = current_music
 			var tween_out = create_tween()
@@ -162,9 +162,9 @@ func play_music(stream, fade = true):
 			tween_out.tween_callback(old.stop)
 	else:
 		if music_down == true:
-			next.volume_db = -10.0
+			next.volume_db = -15.0
 		else:
-			next.volume_db = 0.0
+			next.volume_db = -5.0
 		
 		if current_music and current_music.playing:
 			current_music.stop()
