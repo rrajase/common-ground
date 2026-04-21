@@ -2,6 +2,9 @@ extends Control
 
 const MetricsHelper = preload("res://scripts/MetricsTable.gd")
 
+const CHECK_MARK_TEX := preload("res://assets/v1-pixel-art/check-mark.png")
+const CROWN_TEX := preload("res://assets/v1-pixel-art/crown.png")
+
 const METRIC_DEFS := [
 	{ "key": "comm", "name": "Community Well-Being",
 	  "bg": Color(0.851, 0.918, 0.996), "border": Color(0.204, 0.482, 0.902),
@@ -37,14 +40,15 @@ var _hover_card_tween: Tween
 var _hovered_row: Control = null
 var _hc_overall_icon: TextureRect
 var _hc_overall_icon_panel: PanelContainer
-var _hc_overall_check: Label
+var _hc_overall_check: TextureRect
 var _hc_overall_label: Label
 var _hc_role_icon: TextureRect
-var _hc_role_crown: Label
+var _hc_role_crown: TextureRect
 var _hc_role_label: Label
 var _hc_divider: ColorRect
 var _hc_player_icon: TextureRect
 var _hc_player_label: Label
+var _hc_ability_icon: TextureRect
 var _hc_ability_label: Label
 
 
@@ -219,11 +223,11 @@ static func create_metric_row(def: Dictionary, font: Font, value: int, goal: int
 
 	# Check marker (at general goal)
 	var check_color := MetricsHelper.COLOR_RED
-	var check_marker := create_bar_marker(bar, "\u2713", str(goal), check_color)
+	var check_marker := create_bar_marker(bar, CHECK_MARK_TEX, check_color, str(goal), check_color, 14)
 
 	# Crown marker (at role goal)
 	var crown_color := Color("#B8860B")
-	var crown_marker := create_bar_marker(bar, "\u265B", str(role_goal), crown_color, 18)
+	var crown_marker := create_bar_marker(bar, CROWN_TEX, Color.WHITE, str(role_goal), crown_color, 18)
 
 	bar_overlays.append({
 		"bar": bar, "overlay": overlay,
@@ -245,20 +249,17 @@ static func create_metric_row(def: Dictionary, font: Font, value: int, goal: int
 	return wrapper
 
 
-static func create_bar_marker(bar: ProgressBar, icon_text: String, number: String, color: Color, icon_font_size: int = 14) -> Array[Label]:
-	var icon_label := Label.new()
-	icon_label.text = icon_text
-	icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	icon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	icon_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon_label.z_index = 3
-	var icon_settings := LabelSettings.new()
-	icon_settings.font_size = icon_font_size
-	icon_settings.font_color = color
-	icon_settings.outline_size = 3
-	icon_settings.outline_color = Color(0, 0, 0, 0.7)
-	icon_label.label_settings = icon_settings
-	bar.add_child(icon_label)
+static func create_bar_marker(bar: ProgressBar, texture: Texture2D, icon_color: Color, number: String, number_color: Color, icon_size: int = 14) -> Array[Control]:
+	var icon := TextureRect.new()
+	icon.texture = texture
+	icon.custom_minimum_size = Vector2(icon_size, icon_size)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.modulate = icon_color
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.z_index = 3
+	bar.add_child(icon)
 
 	var num_label := Label.new()
 	num_label.text = number
@@ -267,13 +268,13 @@ static func create_bar_marker(bar: ProgressBar, icon_text: String, number: Strin
 	num_label.z_index = 3
 	var num_settings := LabelSettings.new()
 	num_settings.font_size = 15
-	num_settings.font_color = color
+	num_settings.font_color = number_color
 	num_settings.outline_size = 2
 	num_settings.outline_color = Color(0, 0, 0, 0.6)
 	num_label.label_settings = num_settings
 	bar.add_child(num_label)
 
-	return [icon_label, num_label]
+	return [icon, num_label]
 
 
 static func position_all_bar_extras(bar_overlays: Array) -> void:
@@ -307,12 +308,12 @@ static func position_all_bar_extras(bar_overlays: Array) -> void:
 
 
 static func position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -> void:
-	var icon_label: Label = marker[0]
+	var icon_node: Control = marker[0]
 	var num_label: Label = marker[1]
 
-	var icon_size := icon_label.get_minimum_size()
-	if icon_label.size.length() > 0:
-		icon_size = icon_label.size
+	var icon_size := icon_node.get_minimum_size()
+	if icon_node.size.length() > 0:
+		icon_size = icon_node.size
 	var num_size := num_label.get_minimum_size()
 	if num_label.size.length() > 0:
 		num_size = num_label.size
@@ -320,10 +321,10 @@ static func position_bar_marker(marker: Array, bar: ProgressBar, ratio: float) -
 	var bar_center_y := bar.size.y * 0.5
 	var x := ratio * bar.size.x
 
-	icon_label.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
-	icon_label.position.x = clampf(icon_label.position.x, 0, bar.size.x - icon_size.x)
+	icon_node.position = Vector2(x - icon_size.x * 0.5, bar_center_y - icon_size.y * 0.5)
+	icon_node.position.x = clampf(icon_node.position.x, 0, bar.size.x - icon_size.x)
 
-	var num_x := icon_label.position.x + icon_size.x * 0.5 - num_size.x * 0.5
+	var num_x := icon_node.position.x + icon_size.x * 0.5 - num_size.x * 0.5
 	num_x = clampf(num_x, 0, bar.size.x - num_size.x)
 	num_label.position = Vector2(num_x, -num_size.y)
 
@@ -475,11 +476,13 @@ func _create_hover_card() -> PanelContainer:
 	_hc_overall_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hc_overall_icon_panel.add_child(_hc_overall_icon)
 
-	_hc_overall_check = Label.new()
-	_hc_overall_check.text = "\u2713"
-	_hc_overall_check.add_theme_font_override("font", font)
-	_hc_overall_check.add_theme_font_size_override("font_size", 28)
-	_hc_overall_check.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_overall_check = TextureRect.new()
+	_hc_overall_check.texture = CHECK_MARK_TEX
+	_hc_overall_check.custom_minimum_size = Vector2(28, 28)
+	_hc_overall_check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_overall_check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_overall_check.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_overall_check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hc_overall_check.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row1.add_child(_hc_overall_check)
 
@@ -505,12 +508,13 @@ func _create_hover_card() -> PanelContainer:
 	_hc_role_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row2.add_child(_hc_role_icon)
 
-	_hc_role_crown = Label.new()
-	_hc_role_crown.text = "\u265b"
-	_hc_role_crown.add_theme_font_override("font", font)
-	_hc_role_crown.add_theme_font_size_override("font_size", 28)
-	_hc_role_crown.add_theme_color_override("font_color", Color("#B8860B"))
-	_hc_role_crown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hc_role_crown = TextureRect.new()
+	_hc_role_crown.texture = CROWN_TEX
+	_hc_role_crown.custom_minimum_size = Vector2(28, 28)
+	_hc_role_crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_role_crown.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_role_crown.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_role_crown.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hc_role_crown.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row2.add_child(_hc_role_crown)
 
@@ -559,6 +563,16 @@ func _create_hover_card() -> PanelContainer:
 	ability_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row4.add_child(ability_spacer)
 
+	_hc_ability_icon = TextureRect.new()
+	_hc_ability_icon.texture = CHECK_MARK_TEX
+	_hc_ability_icon.custom_minimum_size = Vector2(26, 26)
+	_hc_ability_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hc_ability_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_hc_ability_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hc_ability_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hc_ability_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row4.add_child(_hc_ability_icon)
+
 	_hc_ability_label = Label.new()
 	_hc_ability_label.add_theme_font_override("font", font)
 	_hc_ability_label.add_theme_font_size_override("font_size", 26)
@@ -591,7 +605,7 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 	# Row 1: Overall goal
 	_hc_overall_icon.texture = load(Global.ROLES[def["role_key"]]["goal_icon"])
 	_hc_overall_icon.modulate = border_color
-	_hc_overall_check.add_theme_color_override("font_color", Color("#E74C3C"))
+	_hc_overall_check.modulate = Color("#E74C3C")
 	_hc_overall_label.text = "Overall Goal: %d" % goal
 
 	var icon_sb := StyleBoxFlat.new()
@@ -633,10 +647,13 @@ func _show_hover_card(def: Dictionary, value: int, goal: int, role_goal: int, ro
 	# Row 4: Ability status
 	var ability_used: bool = Global.used_ability.get(def["role_key"], false)
 	if ability_used:
-		_hc_ability_label.text = "\u2713 Ability used"
+		_hc_ability_icon.visible = true
+		_hc_ability_icon.modulate = Color(0.4, 0.4, 0.4)
+		_hc_ability_label.text = "Ability used"
 		_hc_ability_label.add_theme_color_override("font_color", Color(0.4, 0.4, 0.4))
 	else:
-		_hc_ability_label.text = "\u26a1 Ability ready"
+		_hc_ability_icon.visible = false
+		_hc_ability_label.text = "Ability ready"
 		_hc_ability_label.add_theme_color_override("font_color", border_color.lerp(Color(0.2, 0.2, 0.2), 0.4))
 
 	# Position below the row, centered
