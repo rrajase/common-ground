@@ -223,8 +223,8 @@ size_flags_vertical = 3
 theme = ExtResource("2_ow34m")
 text = "Quit"
 
-[node name="MenuButtons" parent="MarginContainer" instance=ExtResource("2_l4mxc")]
-layout_mode = 2
+[node name="MenuButtons" parent="." instance=ExtResource("2_l4mxc")]
+layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/LearnMore" to="." method="_on_learn_more_pressed"]

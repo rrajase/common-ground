@@ -59,19 +59,19 @@ const assn_num_to_role = {
 # player info panel nodes
 @onready var popup_info_nodes = {
 	"base": $player_info_popup,
-	"player_img": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/TextureRect,
+	"player_img": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/player,
 	"name": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/name,
 	"story": $player_info_popup/panel/MarginContainer/VBoxContainer/story,
 	"goal": $player_info_popup/panel/MarginContainer/VBoxContainer/goal,
-	"goal_icon": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/goalIcon,
+	"goal_icon": $player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/goalIcon,
 	"ability": $player_info_popup/panel/MarginContainer/VBoxContainer/ability
 }
 
 # other nodes
-@onready var top_label = $Label
+@onready var top_label = $MarginContainer/Label
 @onready var roll_button = $Button
 @onready var player_display = $"4-person-display"
-@onready var next_button = $next
+@onready var next_button = $MarginContainer/next
 @onready var player_story = $player_info_popup/panel/MarginContainer/VBoxContainer/story
 
 var text_reader
@@ -79,9 +79,9 @@ var text_reader
 var players_assigned: bool = false
 var assns = all_assignments.pick_random()
 
-var script_queue = ["Give each player a number and then roll to assign roles!",
+var script_queue = ["Give each player a number, \nthen roll to assign roles!",
 					"Assigning...",
-					"Roles assigned! Click on a player to learn more about them."]
+					"Roles assigned! \nClick on a player to learn more about them."]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

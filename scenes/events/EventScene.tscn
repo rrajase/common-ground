@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://cdgh8hmux0lni"]
+[gd_scene load_steps=36 format=3 uid="uid://cdgh8hmux0lni"]
 
 [ext_resource type="Script" uid="uid://bniakodg7c5kh" path="res://scripts/events/EventScene.gd" id="1_5d5lj"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_pntwj"]
@@ -21,6 +21,7 @@
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="16_6fypi"]
 [ext_resource type="Texture2D" uid="uid://dpoh1pwj8sw5f" path="res://assets/v1-pixel-art/event-drought.png" id="17_2cn8o"]
 [ext_resource type="Texture2D" uid="uid://djey63mm31atl" path="res://assets/v1-pixel-art/event-heatwave.png" id="18_kowh0"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/MenuButtons.tscn" id="22_ni26v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_peqas"]
 font = ExtResource("3_bh4nq")
@@ -1463,6 +1464,9 @@ one_shot = true
 
 [node name="ShuffleTimer" type="Timer" parent="."]
 wait_time = 0.12
+
+[node name="MenuButtons" parent="." instance=ExtResource("22_ni26v")]
+layout_mode = 1
 
 [connection signal="pressed" from="Background/Content/StartBox/Button" to="." method="_on_StartButton_pressed"]
 [connection signal="pressed" from="Background/Content/StartBox/StartButton" to="." method="_on_StartButton_pressed"]

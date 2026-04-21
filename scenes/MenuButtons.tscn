@@ -1,6 +1,6 @@
-[gd_scene load_steps=19 format=3 uid="uid://bvpv1dc1411ol"]
+[gd_scene load_steps=21 format=3 uid="uid://bvpv1dc1411ol"]
 
-[ext_resource type="Script" uid="uid://c4vtbcaqncfbu" path="res://scenes/menu_buttons.gd" id="1_kfr4g"]
+[ext_resource type="Script" uid="uid://c4vtbcaqncfbu" path="res://scripts/menu_buttons.gd" id="1_kfr4g"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_imyyl"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_4k1gd"]
 [ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="4_mplhp"]
@@ -8,6 +8,8 @@
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="6_60oeh"]
 [ext_resource type="Texture2D" uid="uid://brnmckwyft0l3" path="res://assets/v1-pixel-art/icon-x.png" id="7_crsfl"]
 [ext_resource type="LabelSettings" uid="uid://ctdgawjffaryj" path="res://assets/themes/grotesque32-brown.tres" id="8_8mvnn"]
+[ext_resource type="PackedScene" uid="uid://bvbp5vw53yown" path="res://scenes/HowTo.tscn" id="9_4k1gd"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="10_mplhp"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4qthx"]
 load_path = "res://.godot/imported/icon-home.png-7450580c94d607950aed78816bfdb3e6.ctex"
@@ -65,8 +67,10 @@ script = ExtResource("1_kfr4g")
 [node name="menu-buttons" type="HBoxContainer" parent="."]
 texture_filter = 1
 layout_mode = 1
-offset_right = 158.0
-offset_bottom = 50.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 178.0
+offset_bottom = 70.0
 alignment = 1
 
 [node name="home_button" type="Button" parent="menu-buttons"]
@@ -229,6 +233,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
 theme_override_colors/icon_normal_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
 theme_override_colors/icon_focus_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
@@ -531,7 +536,31 @@ layout_mode = 2
 text = "On"
 label_settings = ExtResource("8_8mvnn")
 
+[node name="HowTo" parent="." instance=ExtResource("9_4k1gd")]
+visible = false
+layout_mode = 1
+
+[node name="BackButton" type="Button" parent="HowTo"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -444.0
+offset_top = -119.0
+offset_right = -34.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_imyyl")
+theme_override_fonts/font = ExtResource("10_mplhp")
+theme_override_font_sizes/font_size = 48
+text = "Back
+"
+
 [connection signal="pressed" from="menu-buttons/home_button" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="menu-buttons/help_button" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="menu-buttons/sound_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="HomePopup" to="." method="_on_home_cancel_pressed"]
 [connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_home_cancel_pressed"]
@@ -541,3 +570,4 @@ label_settings = ExtResource("8_8mvnn")
 [connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button" to="." method="_on_music_toggle_pressed"]
 [connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button" to="." method="_on_sound_toggle_pressed"]
 [connection signal="pressed" from="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button" to="." method="_on_voiceover_toggle_pressed"]
+[connection signal="pressed" from="HowTo/BackButton" to="." method="_on_how_to_back_button_pressed"]

@@ -980,9 +980,9 @@ theme_override_constants/margin_bottom = 20
 visible = false
 layout_mode = 0
 offset_left = 343.0
-offset_top = 33.0
-offset_right = 477.0
-offset_bottom = 355.0
+offset_top = 9.0
+offset_right = 505.0
+offset_bottom = 437.0
 
 [node name="basinButton" type="Button" parent="VboxButtons"]
 custom_minimum_size = Vector2(100, 50)
@@ -1015,6 +1015,26 @@ layout_mode = 2
 size_flags_vertical = 6
 text = "solar panels"
 
+[node name="agroButton" type="Button" parent="VboxButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_vertical = 6
+text = "agroecology
+"
+
+[node name="floodButton" type="Button" parent="VboxButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_vertical = 6
+text = "floodplain"
+
+[node name="rangeButton" type="Button" parent="VboxButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_vertical = 6
+text = "rangeland
+"
+
 [connection signal="pressed" from="cardBase/MarginContainer/VBoxContainer/CostAndLink/Flip" to="." method="flip_card"]
 [connection signal="pressed" from="cardBase/MarginContainer/VBoxBack/CostAndLink/Flip" to="." method="flip_card"]
 [connection signal="pressed" from="VboxButtons/basinButton" to="." method="_on_basin_button_pressed"]
@@ -1022,3 +1042,6 @@ text = "solar panels"
 [connection signal="pressed" from="VboxButtons/waterButton" to="." method="_on_water_button_pressed"]
 [connection signal="pressed" from="VboxButtons/wetlandButton" to="." method="_on_wetland_button_pressed"]
 [connection signal="pressed" from="VboxButtons/solarButton" to="." method="_on_solar_button_pressed"]
+[connection signal="pressed" from="VboxButtons/agroButton" to="." method="_on_agro_button_pressed"]
+[connection signal="pressed" from="VboxButtons/floodButton" to="." method="_on_flood_button_pressed"]
+[connection signal="pressed" from="VboxButtons/rangeButton" to="." method="_on_range_button_pressed"]

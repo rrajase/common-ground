@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ds1wu4pk3t760"]
+[gd_scene load_steps=10 format=3 uid="uid://ds1wu4pk3t760"]
 
 [ext_resource type="Script" uid="uid://cr7et3g1w07wa" path="res://scripts/won.gd" id="1_p0dvq"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_0tvld"]
@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="4_bw3rt"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_bw3rt"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="7_bw3rt"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/MenuButtons.tscn" id="8_0q8hr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -29,88 +30,94 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="MenuButtons" parent="." instance=ExtResource("8_0q8hr")]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0020001
-anchor_bottom = 1.0
-offset_top = 18.0
-offset_right = -0.5600586
-offset_bottom = -97.0
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 custom_minimum_size = Vector2(0, 125)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="WinnerLabel" type="Label" parent="VBoxContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="WinnerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("2_0tvld")
 theme_override_font_sizes/font_size = 60
 text = "You've built"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(350, 390)
-layout_mode = 2
-size_flags_stretch_ratio = 0.0
-
-[node name="WinningCard" parent="VBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource("3_bw3rt")]
+[node name="WinningCard" parent="MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("3_bw3rt")]
+custom_minimum_size = Vector2(310, 390)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 size_flags_stretch_ratio = 0.0
 
-[node name="StoryPanel" type="Panel" parent="VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(360, 390)
+[node name="StoryPanel" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(375, 390)
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 4
 theme = ExtResource("4_0q8hr")
 
-[node name="Story" type="Label" parent="VBoxContainer/HBoxContainer/StoryPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StoryPanel"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.091000006
-anchor_top = 0.1
-anchor_right = 0.091000006
-anchor_bottom = 0.105000004
-offset_left = -14.209995
-offset_top = -27.999996
-offset_right = 316.24002
-offset_bottom = 332.05
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Story" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/StoryPanel/MarginContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("7_bw3rt")
 theme_override_font_sizes/font_size = 26
-text = "Filler text"
+text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or home. This brings both mental and physical health benefits for the community. The green areas around the community also provide relief from heatwaves in the summer!"
 autowrap_mode = 2
 autowrap_trim_flags = 0
 visible_characters_behavior = 1
 
-[node name="LandLabel" type="Label" parent="VBoxContainer"]
+[node name="LandLabel" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("4_bw3rt")
 theme_override_font_sizes/font_size = 45
 text = "on xx Land"
 horizontal_alignment = 1
 
-[node name="Summary" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -224.0
-offset_top = -84.0
-offset_right = -21.0
-offset_bottom = -13.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="Event" type="Button" parent="MarginContainer"]
+custom_minimum_size = Vector2(200, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 theme = ExtResource("6_bw3rt")
 theme_override_font_sizes/font_size = 48
 text = "Event"
 
-[connection signal="pressed" from="Summary" to="." method="_on_summary_pressed"]
+[connection signal="pressed" from="MarginContainer/Event" to="." method="_on_summary_pressed"]
