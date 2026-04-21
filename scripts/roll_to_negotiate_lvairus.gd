@@ -35,7 +35,7 @@ func _ready() -> void:
 
 
 func _on_roll_button_pressed() -> void:
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	game_text_panel.visible = false
 	roll_button.visible = false
 	top_text.text = "Rolling..."
@@ -122,7 +122,7 @@ func _set_start_face():
 	faces2.get_child(0).show()
 
 func _roll_dice():
-	var duration := 2.0
+	var duration := 3.1
 	
 	is_rolling = true
 	

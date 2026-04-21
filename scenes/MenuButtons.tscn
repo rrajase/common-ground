@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://bvpv1dc1411ol"]
 
-[ext_resource type="Script" uid="uid://c4vtbcaqncfbu" path="res://scenes/menu_buttons.gd" id="1_kfr4g"]
+[ext_resource type="Script" uid="uid://c4vtbcaqncfbu" path="res://scripts/menu_buttons.gd" id="1_kfr4g"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_imyyl"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="3_4k1gd"]
 [ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="4_mplhp"]
@@ -174,7 +174,7 @@ layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="Cancel" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Cancel" type="Button" parent="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer" groups=["button_click_back"]]
 custom_minimum_size = Vector2(200, 80)
 layout_mode = 2
 theme = ExtResource("6_60oeh")
@@ -224,7 +224,7 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Exit" type="Button" parent="SoundPopup/Panel/MarginContainer"]
+[node name="Exit" type="Button" parent="SoundPopup/Panel/MarginContainer" groups=["button_click_back"]]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -271,7 +271,7 @@ layout_mode = 2
 text = "Off"
 label_settings = ExtResource("8_8mvnn")
 
-[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music"]
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Music" groups=["no_sound"]]
 custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -363,7 +363,7 @@ layout_mode = 2
 text = "Off"
 label_settings = ExtResource("8_8mvnn")
 
-[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound"]
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Sound" groups=["no_sound"]]
 custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -455,7 +455,7 @@ layout_mode = 2
 text = "Off"
 label_settings = ExtResource("8_8mvnn")
 
-[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover"]
+[node name="Button" type="Button" parent="SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover" groups=["no_sound"]]
 custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2

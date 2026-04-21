@@ -30,7 +30,7 @@ func _ready() -> void:
 	#next_button.visible = true
 
 func update_page() -> void:
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	# play voiceover
 	if page_num == 1:
 		AudioManager.play("exposition1")
@@ -120,7 +120,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_next_scene_pressed():
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	#get_tree().change_scene_to_file("res://scenes/chooseRoles.tscn")
 	get_tree().change_scene_to_file("res://scenes/roles.tscn")
 	#await text_reader.finished

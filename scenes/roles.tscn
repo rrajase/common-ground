@@ -354,7 +354,7 @@ theme_override_font_sizes/font_size = 48
 text = "1"
 horizontal_alignment = 1
 
-[node name="img" type="Button" parent="4-person-display/player1"]
+[node name="img" type="Button" parent="4-person-display/player1" groups=["no_sound"]]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -364,7 +364,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Panel" type="Button" parent="4-person-display/player1"]
+[node name="Panel" type="Button" parent="4-person-display/player1" groups=["no_sound"]]
 custom_minimum_size = Vector2(100, 260)
 layout_mode = 2
 theme = ExtResource("3_fh3hk")
@@ -434,7 +434,7 @@ theme_override_font_sizes/font_size = 48
 text = "2"
 horizontal_alignment = 1
 
-[node name="img" type="Button" parent="4-person-display/player2"]
+[node name="img" type="Button" parent="4-person-display/player2" groups=["no_sound"]]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -444,7 +444,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Panel" type="Button" parent="4-person-display/player2"]
+[node name="Panel" type="Button" parent="4-person-display/player2" groups=["no_sound"]]
 custom_minimum_size = Vector2(100, 260)
 layout_mode = 2
 theme = ExtResource("3_fh3hk")
@@ -509,7 +509,7 @@ theme_override_font_sizes/font_size = 48
 text = "3"
 horizontal_alignment = 1
 
-[node name="img" type="Button" parent="4-person-display/player3"]
+[node name="img" type="Button" parent="4-person-display/player3" groups=["no_sound"]]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -519,7 +519,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Panel" type="Button" parent="4-person-display/player3"]
+[node name="Panel" type="Button" parent="4-person-display/player3" groups=["no_sound"]]
 custom_minimum_size = Vector2(100, 260)
 layout_mode = 2
 theme = ExtResource("3_fh3hk")
@@ -583,7 +583,7 @@ theme_override_font_sizes/font_size = 48
 text = "4"
 horizontal_alignment = 1
 
-[node name="img" type="Button" parent="4-person-display/player4"]
+[node name="img" type="Button" parent="4-person-display/player4" groups=["no_sound"]]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -593,7 +593,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Panel" type="Button" parent="4-person-display/player4"]
+[node name="Panel" type="Button" parent="4-person-display/player4" groups=["no_sound"]]
 custom_minimum_size = Vector2(100, 260)
 layout_mode = 2
 theme = ExtResource("3_fh3hk")
@@ -727,7 +727,7 @@ theme_override_font_sizes/font_size = 48
 text = "Next"
 expand_icon = true
 
-[node name="player_info_popup" type="Button" parent="."]
+[node name="player_info_popup" type="Button" parent="." groups=["no_sound"]]
 visible = false
 show_behind_parent = true
 layout_mode = 1
@@ -830,7 +830,7 @@ text = "You strongly believe that we can all live in harmony: humans, technology
 autowrap_mode = 2
 visible_characters_behavior = 1
 
-[node name="exit_button" type="Button" parent="player_info_popup/panel/MarginContainer" groups=["button_click_back"]]
+[node name="exit_button" type="Button" parent="player_info_popup/panel/MarginContainer" groups=["no_sound"]]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 8

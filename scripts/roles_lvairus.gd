@@ -195,7 +195,7 @@ func show_popup(player_idx) -> void:
 	next_button.visible = true
 	
 	AudioManager.turn_music_down()
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	if role == "comm":
 		AudioManager.play("community_leader_bio")
 	elif role == "farm":
@@ -207,7 +207,8 @@ func show_popup(player_idx) -> void:
 
 # close the info popup
 func _on_exit_button_pressed() -> void:
-	AudioManager.stop()
+	AudioManager.play("button_click_back")
+	AudioManager.stop_vo()
 	popup_info_nodes["base"].visible = false
 
 
@@ -220,8 +221,10 @@ func _on_p1_mouse_exited() -> void:
 	if players_assigned:
 		p1_nodes["picture"].modulate = Color(1,1,1)
 		p1_nodes["panel"].modulate = Color(1,1,1)
+
 func _on_p1_pressed() -> void:
 	if players_assigned:
+		AudioManager.play("button_click")
 		show_popup(1)
 	
 func _on_p2_mouse_entered() -> void:
@@ -234,6 +237,7 @@ func _on_p2_mouse_exited() -> void:
 		p2_nodes["panel"].modulate = Color(1,1,1)
 func _on_p2_pressed() -> void:
 	if players_assigned:
+		AudioManager.play("button_click")
 		show_popup(2)
 
 func _on_p3_mouse_entered() -> void:
@@ -246,6 +250,7 @@ func _on_p3_mouse_exited() -> void:
 		p3_nodes["panel"].modulate = Color(1,1,1)
 func _on_p3_pressed() -> void:
 	if players_assigned:
+		AudioManager.play("button_click")
 		show_popup(3)
 
 func _on_p4_mouse_entered() -> void:
@@ -258,6 +263,7 @@ func _on_p4_mouse_exited() -> void:
 		p4_nodes["panel"].modulate = Color(1,1,1)
 func _on_p4_pressed() -> void:
 	if players_assigned:
+		AudioManager.play("button_click")
 		show_popup(4)
 		
 # info panel text, put at bottom to get out of way

@@ -1,5 +1,7 @@
 extends Control
 
+@export var grid_scene : GridScene
+
 @onready var homePopup = $HomePopup
 @onready var soundPopup = $SoundPopup
 @onready var musicToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Music/Button
@@ -8,6 +10,8 @@ extends Control
 @onready var soundToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked
 @onready var voiceoverToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button
 @onready var voiceoverToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked
+
+var layer_highlighter : LayerHighlighter
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,20 +29,31 @@ func _ready() -> void:
 	else:
 		voiceoverToggleChecked.visible = false
 
+	mouse_filter = MOUSE_FILTER_IGNORE
+	if not grid_scene:
+		return
+	layer_highlighter = grid_scene.get_node("LayerHighlighter")
+	if not layer_highlighter:
+		push_error("MenuButtons: No LayerHighlighter found")
+		
 
 func _on_home_button_pressed() -> void:
+	mouse_filter = MOUSE_FILTER_STOP
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(false)
 	# show popup
 	homePopup.visible = true
-	# disable land hover highlighting
-	# TODO DISABLE HIHGLIGHING
-	# bouncing animation
 	homePopup.pivot_offset = homePopup.size / 2
 	homePopup.scale = Vector2(0.5, 0.5) # start smaller
 	var tween = create_tween()
 	tween.tween_property(homePopup, "scale", Vector2(1, 1), 0.3)\
 		.set_trans(Tween.TRANS_BACK)\
 		.set_ease(Tween.EASE_OUT)
+
 func _on_home_cancel_pressed() -> void:
+	mouse_filter = MOUSE_FILTER_IGNORE
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(true)
 	# bouncing animation
 	var tween = create_tween()
 	tween.tween_property(homePopup, "scale", Vector2(0.5, 0.5), 0.3)\
@@ -49,27 +64,36 @@ func _on_home_cancel_pressed() -> void:
 		homePopup.visible = false
 		homePopup.scale = Vector2(1, 1) # reset for next open
 	)
-	# enable land hover highlighting
-	# TODO ENABLE HIHGLIGHING
 
 func _on_go_home_pressed() -> void:
+<<<<<<< HEAD
 	# reset game globals
+=======
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(false)
+	if get_tree().current_scene.name == "MainMenu":
+		_on_home_cancel_pressed()
+		return
+>>>>>>> e9d5b960a7a820141ed4ca808aff80ce443961e3
 	Global.playAgain()
 	#get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
-
 func _on_settings_button_pressed() -> void:
+	mouse_filter = MOUSE_FILTER_STOP
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(false)
 	soundPopup.visible = true
-	# disable land hover highlighting
-	# TODO DISABLE HIHGLIGHING
-	# bounching animation
 	soundPopup.pivot_offset = soundPopup.size / 2
 	soundPopup.scale = Vector2(0.5, 0.5) # start smaller
 	var tween = create_tween()
 	tween.tween_property(soundPopup, "scale", Vector2(1, 1), 0.3)\
 		.set_trans(Tween.TRANS_BACK)\
 		.set_ease(Tween.EASE_OUT)
+
 func _on_sound_exit_pressed() -> void:
+	mouse_filter = MOUSE_FILTER_IGNORE
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(true)
 	#soundPopup.visible = false
 	# bouncing animation
 	var tween = create_tween()
@@ -81,30 +105,40 @@ func _on_sound_exit_pressed() -> void:
 		soundPopup.visible = false
 		soundPopup.scale = Vector2(1, 1) # reset for next open
 	)
-	# enable land hover highlighting
-	# TODO ENABLE HIHGLIGHING
 
 func _on_music_toggle_pressed() -> void:
-	if AudioManager.MUSIC_ON == true:
-		musicToggleChecked.visible = false
-		AudioManager.MUSIC_ON = false
-	else:
+	if musicToggle.button_pressed == true:
+		AudioManager.play("button_click")
 		musicToggleChecked.visible = true
-		AudioManager.MUSIC_ON = true
-		
+		if AudioManager.current_music:
+			AudioManager.current_music.volume_db = 0
+	else:
+		AudioManager.play("button_click_back")
+		musicToggleChecked.visible = false
+		if AudioManager.current_music:
+			AudioManager.current_music.volume_db = -80.0
+	
+	AudioManager.MUSIC_ON = musicToggle.button_pressed
+
 func _on_sound_toggle_pressed() -> void:
-	if AudioManager.SFX_ON == true:
-		soundToggleChecked.visible = false
-		AudioManager.SFX_ON = false
-	else:
+	if soundToggle.button_pressed == true:
+		AudioManager.play("button_click")
 		soundToggleChecked.visible = true
-		AudioManager.SFX_ON = true
-	
-func _on_voiceover_toggle_pressed() -> void:
-	if AudioManager.VO_ON == true:
-		voiceoverToggleChecked.visible = false
-		AudioManager.VO_ON = false
 	else:
+		AudioManager.play("button_click_back")
+		AudioManager.stop_sfx()
+		soundToggleChecked.visible = false
+		
+	AudioManager.SFX_ON = soundToggle.button_pressed
+
+func _on_voiceover_toggle_pressed() -> void:
+	if voiceoverToggle.button_pressed == true:
+		AudioManager.play("button_click_back")
 		voiceoverToggleChecked.visible = true
-		AudioManager.VO_ON = true
+		#AudioManager.MUSIC_ON = true
+	else:
+		AudioManager.play("button_click_back")
+		AudioManager.stop_vo()
+		voiceoverToggleChecked.visible = false
 	
+	AudioManager.VO_ON = voiceoverToggle.button_pressed

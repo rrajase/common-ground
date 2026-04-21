@@ -257,7 +257,7 @@ size_flags_vertical = 8
 texture = ExtResource("10_8wx5m")
 stretch_mode = 5
 
-[node name="RollButton" type="Button" parent="MarginContainer/VBoxContainer" groups=["dice_roll"]]
+[node name="RollButton" type="Button" parent="MarginContainer/VBoxContainer" groups=["dice_roll_chord"]]
 custom_minimum_size = Vector2(250, 80)
 layout_mode = 2
 size_flags_horizontal = 4
