@@ -184,8 +184,8 @@ theme = ExtResource("3_ws1qh")
 theme_override_fonts/font = ExtResource("5_ky5yi")
 text = "Assign Roles"
 
-[node name="MenuButtons" parent="MarginContainer" instance=ExtResource("8_1job7")]
-layout_mode = 2
+[node name="MenuButtons" parent="." instance=ExtResource("8_1job7")]
+layout_mode = 1
 
 [node name="Panel" type="Panel" parent="."]
 visible = false

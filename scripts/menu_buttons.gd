@@ -10,6 +10,7 @@ extends Control
 @onready var soundToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Sound/Button/Base/MarginContainer/Checked
 @onready var voiceoverToggle = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button
 @onready var voiceoverToggleChecked = $SoundPopup/Panel/MarginContainer/VBoxContainer/Voiceover/Button/Base/MarginContainer/Checked
+@onready var howToPopup = $HowTo
 
 var layer_highlighter : LayerHighlighter
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 		push_error("MenuButtons: No LayerHighlighter found")
 		
 
+# HOME BUTTON
 func _on_home_button_pressed() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	if layer_highlighter:
@@ -66,18 +68,26 @@ func _on_home_cancel_pressed() -> void:
 	)
 
 func _on_go_home_pressed() -> void:
-<<<<<<< HEAD
 	# reset game globals
-=======
 	if layer_highlighter:
 		layer_highlighter.set_hover_enabled(false)
 	if get_tree().current_scene.name == "MainMenu":
 		_on_home_cancel_pressed()
 		return
->>>>>>> e9d5b960a7a820141ed4ca808aff80ce443961e3
 	Global.playAgain()
 	#get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
+
+# HELP BUTTON
+
+func _on_help_button_pressed() -> void:
+	howToPopup.visible = true
+
+func _on_how_to_back_button_pressed() -> void:
+	howToPopup.visible = false
+
+
+# SOUND SETTINGS BUTTON
 func _on_settings_button_pressed() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	if layer_highlighter:
@@ -133,7 +143,7 @@ func _on_sound_toggle_pressed() -> void:
 
 func _on_voiceover_toggle_pressed() -> void:
 	if voiceoverToggle.button_pressed == true:
-		AudioManager.play("button_click_back")
+		AudioManager.play("button_click")
 		voiceoverToggleChecked.visible = true
 		#AudioManager.MUSIC_ON = true
 	else:

@@ -15,7 +15,7 @@ bg_color = Color(1, 0.9254902, 0.73333335, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ptfp"]
 
-[node name="Exposition" type="Control"]
+[node name="HowTo" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,7 +104,7 @@ offset_right = 317.0
 offset_bottom = -54.0
 grow_vertical = 2
 
-[node name="Obj" type="Button" parent="Panel/VBoxContainer"]
+[node name="Objective" type="Button" parent="Panel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 6
@@ -138,7 +138,7 @@ button_group = ExtResource("6_7yvnd")
 text = "Start
 "
 
-[node name="DisVote" type="Button" parent="Panel/VBoxContainer"]
+[node name="Voting" type="Button" parent="Panel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 6
@@ -150,7 +150,7 @@ button_group = ExtResource("6_7yvnd")
 text = "Voting
 "
 
-[node name="Build" type="Button" parent="Panel/VBoxContainer"]
+[node name="Building" type="Button" parent="Panel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 6
@@ -200,14 +200,14 @@ grow_vertical = 0
 theme = ExtResource("5_0ptfp")
 theme_override_fonts/font = ExtResource("3_dknyy")
 theme_override_font_sizes/font_size = 48
-text = "Back to Main Menu
+text = "Back
 "
 
-[connection signal="pressed" from="Panel/VBoxContainer/Obj" to="." method="_on_obj_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Objective" to="." method="_on_obj_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Setup" to="." method="_on_setup_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/DisVote" to="." method="_on_dis_vote_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/Build" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Voting" to="." method="_on_dis_vote_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Building" to="." method="_on_build_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Events" to="." method="_on_end_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Learn" to="." method="_on_learn_pressed"]
 [connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

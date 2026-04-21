@@ -1,8 +1,9 @@
-[gd_scene load_steps=26 format=3 uid="uid://b23qucuimey37"]
+[gd_scene load_steps=27 format=3 uid="uid://b23qucuimey37"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_i2riu"]
 [ext_resource type="Script" uid="uid://dappi6v04qecn" path="res://scripts/roles_lvairus.gd" id="2_ems3b"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="3_fh3hk"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/MenuButtons.tscn" id="3_txbhl"]
 [ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="4_hc06l"]
 [ext_resource type="Theme" uid="uid://c7ceiav0w22c7" path="res://assets/themes/table-panel.tres" id="5_txbhl"]
 [ext_resource type="LabelSettings" uid="uid://2soiyek5g2n5" path="res://assets/themes/tomorrow-bold24.tres" id="6_c5rti"]
@@ -80,22 +81,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
-
-[node name="Label" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -435.5
-offset_top = 10.0
-offset_right = 435.5
-offset_bottom = 107.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-theme_override_font_sizes/font_size = 32
-text = "Give every player a number, then roll to assign a role to everyone."
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="table" type="HBoxContainer" parent="."]
 visible = false
@@ -702,20 +687,34 @@ layout_mode = 2
 text = "Roll!"
 label_settings = ExtResource("14_fh3hk")
 
-[node name="next" type="Button" parent="."]
-custom_minimum_size = Vector2(300, 80)
+[node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -100.0
-offset_right = -20.0
-offset_bottom = -20.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+text = "Give every player a number, 
+then roll to assign a role to everyone."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="next" type="Button" parent="MarginContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 theme = ExtResource("3_fh3hk")
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 1)
@@ -726,6 +725,9 @@ theme_override_constants/h_separation = 4
 theme_override_font_sizes/font_size = 48
 text = "Next"
 expand_icon = true
+
+[node name="MenuButtons" parent="." instance=ExtResource("3_txbhl")]
+layout_mode = 1
 
 [node name="player_info_popup" type="Button" parent="." groups=["no_sound"]]
 visible = false
@@ -745,9 +747,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -441.0
+offset_left = -397.0
 offset_top = -265.0
-offset_right = 441.0
+offset_right = 397.0
 offset_bottom = 265.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -760,6 +762,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
@@ -771,14 +774,28 @@ theme_override_constants/separation = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -11
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="player" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = SubResource("CompressedTexture2D_st1mn")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="goalIcon" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("14_hc06l")
+stretch_mode = 5
+
+[node name="spacer" type="Control" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
 
 [node name="name" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
@@ -786,31 +803,19 @@ text = "Environmentalist"
 label_settings = SubResource("LabelSettings_22maj")
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="goalIcon" type="TextureRect" parent="player_info_popup/panel/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
-modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
-layout_mode = 2
-texture = ExtResource("14_hc06l")
-stretch_mode = 5
-
 [node name="goal" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("7_2134p")
 theme_override_font_sizes/font_size = 36
 text = "Goal: Get the environment metric to 125"
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="ability" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -820,13 +825,17 @@ text = "Ability: Once per game, you can double a  projects’s environmental sco
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="spacer" type="Control" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
 [node name="story" type="Label" parent="player_info_popup/panel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("7_2134p")
-theme_override_font_sizes/font_size = 28
-text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. And in Townsville, the biggest threat to this harmony is the increasing use of unsustainable farming practices. One thing you are hoping to provide in this project is a well-needed scientific and environmental background. You want to keep everyone on track to remember why we are here: to bring back fertile land and healthy air and water."
+theme_override_font_sizes/font_size = 30
+text = "You strongly believe that we can all live in harmony: humans, technology, and the environment. You want to keep everyone on track to remember why we are here: to bring back healthy land, air, and water."
 autowrap_mode = 2
 visible_characters_behavior = 1
 
@@ -835,6 +844,7 @@ custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+mouse_default_cursor_shape = 2
 theme = ExtResource("3_fh3hk")
 theme_override_fonts/font = ExtResource("12_rogaf")
 icon = ExtResource("15_hc06l")
@@ -866,6 +876,6 @@ expand_icon = true
 [connection signal="mouse_exited" from="4-person-display/player4/Panel" to="." method="_on_p4_mouse_exited"]
 [connection signal="pressed" from="4-person-display/player4/Panel" to="." method="_on_p4_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_roll"]
-[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="MarginContainer/next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="player_info_popup" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="player_info_popup/panel/MarginContainer/exit_button" to="." method="_on_exit_button_pressed"]

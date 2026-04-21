@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://byru2fx3mqd1f"]
+[gd_scene load_steps=21 format=3 uid="uid://byru2fx3mqd1f"]
 
 [ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_uehg5"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_805va"]
@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="11_mh60m"]
 [ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="12_yit58"]
 [ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="13_f0sel"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/MenuButtons.tscn" id="14_mh60m"]
 
 [sub_resource type="Theme" id="Theme_0wfyh"]
 default_font = ExtResource("1_uehg5")
@@ -548,6 +549,10 @@ grow_vertical = 0
 theme = ExtResource("2_805va")
 theme_override_font_sizes/font_size = 40
 text = "Play Again!"
+
+[node name="MenuButtons" parent="Panel" instance=ExtResource("14_mh60m")]
+z_index = 10
+layout_mode = 1
 
 [connection signal="mouse_entered" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]
 [connection signal="mouse_exited" from="Panel/crowns/comm_crown" to="." method="onX"]

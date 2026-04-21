@@ -26,6 +26,9 @@ func _ready() -> void:
 	back_page_button.disabled = true
 	text_reader.tween_property(story, "visible_characters", story.get_total_character_count(), story.text.length()*Global.CHAR_READ_RATE)
 	AudioManager.play("exposition1")
+	# disable howto button
+	#var howto_button = get_node("MenuButtons/menu-buttons/help_button")
+	#howto_button.disabled = true
 	#await text_reader.finished
 	#next_button.visible = true
 
