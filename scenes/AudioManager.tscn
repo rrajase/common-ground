@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://cmj06htuvdgot"]
+[gd_scene load_steps=35 format=3 uid="uid://cmj06htuvdgot"]
 
 [ext_resource type="Script" uid="uid://b5dicfkyvvpy7" path="res://scripts/AudioManager.gd" id="1_muqnj"]
 [ext_resource type="AudioStream" uid="uid://bb3j6qcq801br" path="res://assets/audio/sfx/button_click.wav" id="2_5jw7j"]
@@ -9,12 +9,14 @@
 [ext_resource type="AudioStream" uid="uid://coej7e8c4ysp3" path="res://assets/audio/sfx/drop.wav" id="7_k2lc1"]
 [ext_resource type="AudioStream" uid="uid://dd7ba20rq05q7" path="res://assets/audio/sfx/hover.wav" id="8_7plhp"]
 [ext_resource type="AudioStream" uid="uid://tj471o1kavwj" path="res://assets/audio/sfx/powerup.wav" id="9_n7gtt"]
-[ext_resource type="AudioStream" uid="uid://c03ondymfhup5" path="res://assets/audio/sfx/dice_roll.wav" id="10_5jw7j"]
+[ext_resource type="AudioStream" uid="uid://br2fcqiogjfoq" path="res://assets/audio/sfx/dice_roll.wav" id="10_5jw7j"]
 [ext_resource type="AudioStream" uid="uid://jfxbs3vhk6cq" path="res://assets/audio/sfx/fail.wav" id="11_qtie0"]
 [ext_resource type="AudioStream" uid="uid://bomt0bulwh24v" path="res://assets/audio/sfx/flood.wav" id="12_rxh72"]
 [ext_resource type="AudioStream" uid="uid://jjtxgk2w0jw2" path="res://assets/audio/sfx/heatwave.wav" id="13_lqo3f"]
+[ext_resource type="AudioStream" uid="uid://c7t83uufndqf6" path="res://assets/audio/sfx/dice_roll_chord.wav" id="14_0ffjb"]
 [ext_resource type="AudioStream" uid="uid://b5cdqyeea85vy" path="res://assets/audio/voiceovers2/Exposition1.wav" id="14_nrd24"]
 [ext_resource type="AudioStream" uid="uid://br0ycsfgr4bv" path="res://assets/audio/voiceovers2/Exposition2.wav" id="15_0ffjb"]
+[ext_resource type="AudioStream" uid="uid://b0iiebrae7p57" path="res://assets/audio/sfx/drought.wav" id="15_acs0d"]
 [ext_resource type="AudioStream" uid="uid://caj4pp3lbpl8l" path="res://assets/audio/voiceovers2/Exposition3.wav" id="16_acs0d"]
 [ext_resource type="AudioStream" uid="uid://d32wpjmeesfxe" path="res://assets/audio/voiceovers2/CommunityLeaderBio (1).wav" id="17_wx0y6"]
 [ext_resource type="AudioStream" uid="uid://c7k58dcx425df" path="res://assets/audio/voiceovers2/LocalFarmerBio.wav" id="18_yiyso"]
@@ -67,6 +69,7 @@ stream = ExtResource("9_n7gtt")
 
 [node name="DiceRoll" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("10_5jw7j")
+volume_db = -17.102
 
 [node name="Fail" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("11_qtie0")
@@ -76,6 +79,14 @@ stream = ExtResource("12_rxh72")
 
 [node name="Heatwave" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("13_lqo3f")
+
+[node name="DiceRollChord" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("14_0ffjb")
+volume_db = -17.553
+
+[node name="Drought" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("15_acs0d")
+volume_db = -6.009
 
 [node name="VO" type="Node" parent="."]
 

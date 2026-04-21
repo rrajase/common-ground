@@ -6,16 +6,12 @@ const SUMMARY_MUSIC = preload("res://assets/audio/music/BackHome.ogg")
 const TUTORIAL_MUSIC = preload("res://assets/audio/music/ReadyForAdventure.ogg")
 const PROPOSAL_MUSIC = preload("res://assets/audio/music/BehindTheHouse.ogg")
 const VOTING_MUSIC = preload("res://assets/audio/music/TimeToWork.ogg")
+const WIN_MUSIC = preload("res://assets/audio/music/FarFromHome.ogg")
+const LOSE_MUSIC = preload("res://assets/audio/music/BrightMorning.ogg")
 
 var MUSIC_ON = true
-# temp -- will be on by default later
 var VO_ON = true
 var SFX_ON = true
-
-# Audio Parent Nodes
-@onready var SFX_PARENT = $SFX
-@onready var VO_PARENT = $VO
-@onready var MUSIC_PARENT = $MUSIC
 
 # Music
 @onready var music1 = $MUSIC/Music1
@@ -26,6 +22,7 @@ var fade_duration = 1.5
 var music_down = false
 
 var sounds = {}
+var vos = {}
 
 var connected_buttons = []
 
@@ -42,9 +39,15 @@ func _ready():
 		"button_hover": $SFX/ButtonHover,
 		"power_up": $SFX/PowerUp,
 		"dice_roll": $SFX/DiceRoll,
+		"dice_roll_chord": $SFX/DiceRollChord,
 		"fail": $SFX/Fail,
 		"heatwave": $SFX/Heatwave,
 		"flood": $SFX/Flood,
+		"drought": $SFX/Drought
+	}
+	
+	vos = {
+		"no_sound": null,
 		"exposition1": $VO/Exposition1,
 		"exposition2": $VO/Exposition2,
 		"exposition3": $VO/Exposition3,
@@ -64,7 +67,7 @@ func _ready():
 		"end_win": $VO/EndWin,
 		"severe_weather_event": $VO/SevereWeatherEvent,
 		"roll_to_negotiate": $VO/RollToNegotiate
-	}
+		}
 		
 	get_tree().node_added.connect(_on_node_added)
 	# apparently there's some funky loading order stuff, so 
@@ -95,76 +98,85 @@ func connect_button(node):
 	node.pressed.connect(func(): play("button_click"))
 
 func play(group):
-	if not sounds.has(group):
-		push_error("AudioManager: no sound of group " + group)
-	var node = sounds[group]
+	if group == "no_sound":
+		return
+	
+	var is_vo = false
+	var node = null
+	if sounds.has(group):
+		node = sounds[group]
+	elif vos.has(group):
+		is_vo = true
+		node = vos[group]
 	
 	if not node:
-		return
+		push_error("AudioManager: no sound or VO of type ", group)
 	# Now that we know the node exists, check if that group is enabled
 	# This function handles SFX and VO audio
+	if not SFX_ON and not is_vo:
+		return
+	if not VO_ON and is_vo:
+		return
 	
-	if not SFX_ON and node.get_parent() == SFX_PARENT:
-		return
-	if not VO_ON and node.get_parent() == VO_PARENT:
-		return
-	if node.get_parent() == VO_PARENT:
+	if is_vo:
 		turn_music_down()
 	# Now play the sound. Stop previous audio to avoid reverb
 	node.stop()
 	node.play()
-	if node.get_parent() == VO_PARENT:
+	if is_vo:
 		await node.finished
 		turn_music_up()
-	#await node.finished
 
 # SFX and VO specific stop
-func stop():
+func stop_sfx():
 	for sound in sounds.keys():
 		if sound != "no_sound":
 			sounds[sound].stop()
 	turn_music_up()
 
+func stop_vo():
+	for vo in vos.keys():
+		if vo != "no_sound":
+			vos[vo].stop()
+	turn_music_up()
+
 func turn_music_down():
-	if not current_music or not VO_ON or not MUSIC_ON:
+	if not current_music or not VO_ON:
 		return
 	music_down = true
-	var fade_out = create_tween()
-	fade_out.tween_property(current_music, "volume_db", -15.0, 1.0)
-func turn_music_up():
-	if not current_music or not VO_ON or not MUSIC_ON:
-		return
-	music_down = false
-	var fade_in = create_tween()
-	fade_in.tween_property(current_music, "volume_db", -5.0, 1.0)
-	
-
-# MUSIC FUNCTIONS 	
-func play_music(stream, fade = true):
-	# don't play music if not enabled
 	if not MUSIC_ON:
 		return
-	
+	var fade_out = create_tween()
+	fade_out.tween_property(current_music, "volume_db", -15.0, 1.0)
+
+func turn_music_up():
+	if not current_music or not VO_ON:
+		return
+	music_down = false
+	if not MUSIC_ON:
+		return
+	var fade_in = create_tween()
+	fade_in.tween_property(current_music, "volume_db", 0.0, 1.0)
+
+func play_music(stream, fade = true):
 	var next = music2 if current_music == music1 else music1
 	next.stream = stream
 	next.play()
+	
+	var target_volume = -80.0 if not MUSIC_ON else (-15.0 if music_down else 0.0)
+	
 	if fade:
 		next.volume_db = -40.0
 		var tween_in = create_tween()
-		if music_down == true:
-			tween_in.tween_property(next, "volume_db", -15.0, fade_duration)
-		else:
-			tween_in.tween_property(next, "volume_db", -5.0, fade_duration)
+		tween_in.tween_property(next, "volume_db", target_volume, fade_duration)
+		
 		if current_music and current_music.playing:
 			var old = current_music
 			var tween_out = create_tween()
 			tween_out.tween_property(old, "volume_db", -40.0, fade_duration)
 			tween_out.tween_callback(old.stop)
 	else:
-		if music_down == true:
-			next.volume_db = -15.0
-		else:
-			next.volume_db = -5.0
+		next.volume_db = target_volume
 		
 		if current_music and current_music.playing:
 			current_music.stop()

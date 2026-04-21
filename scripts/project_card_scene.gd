@@ -121,20 +121,20 @@ func save_card_png() -> void:
 	#DirAccess.make_dir_recursive_absolute("user://export_bw_cards")
 	image.save_png("user://export_bw_cards/card.png")# % projName.text)
 
-# testing different card resources
-func _on_park_button_pressed() -> void:
-	populate(park_resource)
-func _on_basin_button_pressed() -> void:
-	populate(basin_resource)
-func _on_water_button_pressed() -> void:
-	populate(water_resource)
-func _on_wetland_button_pressed() -> void:
-	populate(wetland_resource)
-func _on_solar_button_pressed() -> void:
-	populate(solar_resource)
-func _on_agro_button_pressed() -> void:
-	populate(agro_resource)
-func _on_flood_button_pressed() -> void:
-	populate(flood_resource)
-func _on_range_button_pressed() -> void:
-	populate(range_resource)
+## testing different card resources
+#func _on_park_button_pressed() -> void:
+	#populate(park_resource)
+#func _on_basin_button_pressed() -> void:
+	#populate(basin_resource)
+#func _on_water_button_pressed() -> void:
+	#populate(water_resource)
+#func _on_wetland_button_pressed() -> void:
+	#populate(wetland_resource)
+#func _on_solar_button_pressed() -> void:
+	#populate(solar_resource)
+#func _on_agro_button_pressed() -> void:
+	#populate(agro_resource)
+#func _on_flood_button_pressed() -> void:
+	#populate(flood_resource)
+#func _on_range_button_pressed() -> void:
+	#populate(range_resource)

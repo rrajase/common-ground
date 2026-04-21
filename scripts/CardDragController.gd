@@ -89,8 +89,8 @@ func try_drop_card():
 			tween.tween_property(card.sprite, "modulate", Color(1, 1, 1), 0.15)
 		tween.set_parallel(false)
 		tween.tween_callback(func(): card.locked = false)
-		print("Invalid placement")
 	else:
+		layer_highlighter.first_highlight = true
 		# change color and snap to grid
 		var card = dragged_card
 		

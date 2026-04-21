@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://do01w6dqqmri0"]
+[gd_scene load_steps=60 format=3 uid="uid://do01w6dqqmri0"]
 
 [ext_resource type="Script" uid="uid://c2bqpqlsgjm2p" path="res://scripts/GameScreen.gd" id="1_gamescreen"]
 [ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="2_1iofb"]
@@ -628,8 +628,9 @@ offset_bottom = 2056.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="ExploreScreen" parent="." node_paths=PackedStringArray("grid_scene") instance=ExtResource("13_gl8f2")]
+[node name="ExploreScreen" parent="." node_paths=PackedStringArray("background", "grid_scene") instance=ExtResource("13_gl8f2")]
 visible = false
+background = NodePath("../Background")
 grid_scene = NodePath("../GridAnchor/GridScene")
 
 [node name="ObjectiveBox" type="Panel" parent="."]
@@ -1691,112 +1692,9 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="MenuButtons" parent="MarginContainer" instance=ExtResource("23_etjhr")]
+[node name="MenuButtons" parent="MarginContainer" node_paths=PackedStringArray("grid_scene") instance=ExtResource("23_etjhr")]
 layout_mode = 2
-
-[node name="menu-buttons2" type="HBoxContainer" parent="."]
-visible = false
-texture_filter = 1
-layout_mode = 1
-anchors_preset = -1
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 168.0
-offset_bottom = 60.0
-alignment = 1
-
-[node name="home_button" type="Button" parent="menu-buttons2"]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme = ExtResource("2_1iofb")
-keep_pressed_outside = true
-icon = SubResource("CompressedTexture2D_hla2o")
-clip_text = true
-icon_alignment = 1
-expand_icon = true
-
-[node name="MarginContainer" type="MarginContainer" parent="menu-buttons2/home_button"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="TextureRect" type="TextureRect" parent="menu-buttons2/home_button/MarginContainer"]
-texture_filter = 1
-layout_mode = 2
-texture = SubResource("AtlasTexture_i1jb3")
-expand_mode = 1
-
-[node name="help_button" type="Button" parent="menu-buttons2"]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme = ExtResource("2_1iofb")
-keep_pressed_outside = true
-icon = SubResource("CompressedTexture2D_qv4wl")
-clip_text = true
-icon_alignment = 1
-expand_icon = true
-
-[node name="MarginContainer" type="MarginContainer" parent="menu-buttons2/help_button"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="TextureRect" type="TextureRect" parent="menu-buttons2/help_button/MarginContainer"]
-texture_filter = 1
-layout_mode = 2
-texture = SubResource("AtlasTexture_xpdqc")
-expand_mode = 1
-
-[node name="sound_button" type="Button" parent="menu-buttons2"]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme = ExtResource("2_1iofb")
-keep_pressed_outside = true
-icon = SubResource("CompressedTexture2D_fk3qu")
-clip_text = true
-icon_alignment = 1
-expand_icon = true
-
-[node name="MarginContainer" type="MarginContainer" parent="menu-buttons2/sound_button"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="TextureRect" type="TextureRect" parent="menu-buttons2/sound_button/MarginContainer"]
-texture_filter = 1
-layout_mode = 2
-texture = SubResource("AtlasTexture_yxycf")
-expand_mode = 1
+grid_scene = NodePath("../../GridAnchor/GridScene")
 
 [node name="extendedCardbox" type="Panel" parent="."]
 z_index = 1001
@@ -2476,9 +2374,6 @@ text = "Back to Game"
 [connection signal="pressed" from="Tut02/Panel10/MarginContainer/Next" to="." method="_on_next10_pressed"]
 [connection signal="pressed" from="ProposalDetailCard/Tutorial" to="." method="_on_next8_pressed"]
 [connection signal="pressed" from="Tut05" to="." method="_on_close_pressed"]
-[connection signal="pressed" from="menu-buttons2/home_button" to="." method="_on_home_button_pressed"]
-[connection signal="pressed" from="menu-buttons2/help_button" to="." method="_on_help_button_pressed"]
-[connection signal="pressed" from="menu-buttons2/sound_button" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="extendedCardbox/extendedTab/extendedCardBoxTab" to="." method="_on_extended_card_box_tab_pressed"]
 [connection signal="pressed" from="HomePopup" to="." method="_on_home_cancel_pressed"]
 [connection signal="pressed" from="HomePopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_home_cancel_pressed"]

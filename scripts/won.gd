@@ -14,7 +14,7 @@ func _ready() -> void:
 	#get_tree().change_scene_to_file("res://scenes/Summary.tscn")
 
 func set_text() -> void:
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	AudioManager.turn_music_down()
 	if Global.winning_card_land == 2:
 		land_label.text = "On Big Ag & Co. land"
@@ -53,6 +53,6 @@ func set_text() -> void:
 	text_reader.tween_property(story_label, "visible_characters", story_label.get_total_character_count(), story_label.text.length()*Global.CHAR_READ_RATE)
 
 func _on_summary_pressed() -> void:
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	AudioManager.turn_music_up()
 	get_tree().change_scene_to_file("res://scenes/events/EventScene.tscn")

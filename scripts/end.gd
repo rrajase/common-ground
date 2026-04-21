@@ -60,8 +60,8 @@ func _ready() -> void:
 	# Decide game and role win results
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
 		
-		#AudioManager.play("power_up")
 		AudioManager.play("end_win")
+		AudioManager.play_music(AudioManager.WIN_MUSIC)
 		# Display win text
 		win_text.text = "YOU WIN!"
 		explanation_text.text = "You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. The air and water are cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
@@ -80,8 +80,8 @@ func _ready() -> void:
 			farmerCrown.visible = true
 			farmerCrown2.visible = true
 	else:
-		#AudioManager.play("fail")
 		AudioManager.play("end_lose")
+		AudioManager.play_music(AudioManager.LOSE_MUSIC)
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE"
 		explanation_text.text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
@@ -133,7 +133,7 @@ func playAgain() -> void:
 	Global.community = 0
 	Global.economy = 0
 	Global.environment = 0
-	Global.landvalue = 50
+	Global.landvalue = 25
 
 	Global.fund = 100
 

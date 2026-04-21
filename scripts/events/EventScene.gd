@@ -217,7 +217,7 @@ func _show_start_state() -> void:
 
 # Button signal: Start / Roll
 func _on_StartButton_pressed() -> void:
-	AudioManager.stop()
+	AudioManager.stop_vo()
 	_show_loading_state()
 
 # -------------------------------------------------------------------
@@ -237,7 +237,7 @@ func _show_loading_state() -> void:
 	loading_label.text = "Townsville will have a..."
 	shuffle_label.text = ""
 
-	main_timer.wait_time   = 4.0
+	main_timer.wait_time   = 3
 	shuffle_timer.wait_time = 0.12
 
 	main_timer.start()
@@ -264,8 +264,7 @@ func _on_MainTimer_timeout() -> void:
 	if chosen_event.name == "Flood":
 		AudioManager.play("flood")
 	elif chosen_event.name == "Drought":
-		# replace with heatwave sound
-		pass
+		AudioManager.play("drought")
 	else:
 		AudioManager.play("heatwave")
 	

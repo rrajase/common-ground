@@ -1,6 +1,7 @@
 extends Node2D
 class_name ExploreScene
 
+@export var background : Panel
 @export var grid_scene : GridScene
 @onready var card_container = $CardContainer
 
@@ -20,7 +21,7 @@ const LAND_TYPE_CARD_SCENE = preload("res://scenes/LandTypeCard.tscn")
 var card_instance = null
 var layer_data_map = {}
 
-var explore_active = false
+var explore_active = true
 
 
 func _ready() -> void:
@@ -56,12 +57,17 @@ func set_explore_active(active):
 	if not active:
 		close_popup()
 
-func _input(event: InputEvent):
+func _input(event: InputEvent) -> void:
 	if not grid_manager or not explore_active:
 		return
 
 	if not (event is InputEventMouseButton and event.pressed):
 		return
+		
+	# If the click is on anything other than the background
+	if get_viewport().gui_get_hovered_control() != background:
+		return
+		
 
 	var mouse_pos = get_global_mouse_position()
 	var clicked_layer = get_clicked_layer(mouse_pos)
@@ -85,10 +91,6 @@ func get_clicked_layer(mouse_pos: Vector2) -> TileMapLayer:
 
 
 func open_popup(layer):
-	# townsville card is currently unimplemented
-	#if layer.get_meta("land_type") == 1:
-		#return
-	
 	var data = layer_data_map.get(layer.name, null)
 	if not data:
 		push_warning("Explore: no LandTypeCardData assigned for layer: " + layer.name)
