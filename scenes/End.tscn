@@ -203,6 +203,7 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="crowns" type="Panel" parent="Panel"]
+z_index = 5
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 14
