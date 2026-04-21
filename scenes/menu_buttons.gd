@@ -11,8 +11,19 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-	#AudioManager.MUSIC_ON = true
+	# set music toggles
+	if AudioManager.MUSIC_ON == true:
+		musicToggleChecked.visible = true
+	else:
+		musicToggleChecked.visible = false
+	if AudioManager.SFX_ON == true:
+		soundToggleChecked.visible = true
+	else:
+		soundToggleChecked.visible = false
+	if AudioManager.VO_ON == true:
+		voiceoverToggleChecked.visible = true
+	else:
+		voiceoverToggleChecked.visible = false
 
 
 func _on_home_button_pressed() -> void:
@@ -42,9 +53,9 @@ func _on_home_cancel_pressed() -> void:
 	# TODO ENABLE HIHGLIGHING
 
 func _on_go_home_pressed() -> void:
+	# reset game globals
 	Global.playAgain()
-	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
-	# TODO reset game globals
+	#get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
 
 func _on_settings_button_pressed() -> void:
@@ -74,25 +85,26 @@ func _on_sound_exit_pressed() -> void:
 	# TODO ENABLE HIHGLIGHING
 
 func _on_music_toggle_pressed() -> void:
-	if musicToggle.button_pressed == true:
-		musicToggleChecked.visible = true
-		#AudioManager.MUSIC_ON = true
-	else:
+	if AudioManager.MUSIC_ON == true:
 		musicToggleChecked.visible = false
-		#AudioManager.MUSIC_ON = false
-
+		AudioManager.MUSIC_ON = false
+	else:
+		musicToggleChecked.visible = true
+		AudioManager.MUSIC_ON = true
+		
 func _on_sound_toggle_pressed() -> void:
-	if soundToggle.button_pressed == true:
-		soundToggleChecked.visible = true
-		#AudioManager.MUSIC_ON = true
-	else:
+	if AudioManager.SFX_ON == true:
 		soundToggleChecked.visible = false
-		#AudioManager.MUSIC_ON = false
-
-func _on_voiceover_toggle_pressed() -> void:
-	if voiceoverToggle.button_pressed == true:
-		voiceoverToggleChecked.visible = true
-		#AudioManager.MUSIC_ON = true
+		AudioManager.SFX_ON = false
 	else:
+		soundToggleChecked.visible = true
+		AudioManager.SFX_ON = true
+	
+func _on_voiceover_toggle_pressed() -> void:
+	if AudioManager.VO_ON == true:
 		voiceoverToggleChecked.visible = false
-		#AudioManager.MUSIC_ON = false
+		AudioManager.VO_ON = false
+	else:
+		voiceoverToggleChecked.visible = true
+		AudioManager.VO_ON = true
+	
