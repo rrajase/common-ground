@@ -18,7 +18,7 @@ config/icon="res://assets/map/icon.svg"
 [autoload]
 
 Global="*res://scripts/global.gd"
-AudioManager="*res://scenes/AudioManager.tscn"
+AudioManager="*res://scenes/audio/AudioManager.tscn"
 
 [display]
 

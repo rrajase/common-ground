@@ -1,0 +1,509 @@
+[gd_scene load_steps=23 format=3 uid="uid://dulp418018hio"]
+
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_js2lm"]
+[ext_resource type="Texture2D" uid="uid://cvaaptrheq35k" path="res://assets/cards/role_cards/comm.svg" id="2_wffsh"]
+[ext_resource type="Texture2D" uid="uid://dyhhsdcxdpaaq" path="res://assets/cards/role_cards/econ.svg" id="3_xfsl1"]
+[ext_resource type="Texture2D" uid="uid://c2skqi0mcm20n" path="res://assets/cards/role_cards/env.svg" id="4_01e6g"]
+[ext_resource type="Texture2D" uid="uid://btb7c8vfvrgpm" path="res://assets/cards/role_cards/farm.svg" id="5_1ibg4"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="6_mlwol"]
+
+[sub_resource type="Theme" id="Theme_0wfyh"]
+default_font = ExtResource("1_js2lm")
+default_font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xl0"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85g3d"]
+bg_color = Color(1, 0.8627451, 0.5058824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jit0k"]
+load_path = "res://.godot/imported/player-comm.png-4b03766edb5ba79f9ed9d7ac11eeacc7.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jx7a7"]
+load_path = "res://.godot/imported/player-econ.png-1c33c6df2bbebee757b193949878b906.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nd405"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y5gi7"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": ExtResource("2_wffsh")
+}, {
+"duration": 0.2,
+"texture": ExtResource("3_xfsl1")
+}, {
+"duration": 0.2,
+"texture": ExtResource("4_01e6g")
+}, {
+"duration": 0.2,
+"texture": ExtResource("5_1ibg4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jit0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jx7a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mlwol")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nd405")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lyl6f"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": ExtResource("5_1ibg4")
+}, {
+"duration": 0.01,
+"texture": ExtResource("2_wffsh")
+}, {
+"duration": 0.2,
+"texture": ExtResource("3_xfsl1")
+}, {
+"duration": 0.2,
+"texture": ExtResource("4_01e6g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nd405")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jit0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jx7a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mlwol")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jit0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xfsl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_01e6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1ibg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wffsh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jx7a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mlwol")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nd405")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jit0k")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jx7a7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_01e6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1ibg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wffsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xfsl1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mlwol")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nd405")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jit0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_jx7a7")
+}],
+"loop": true,
+"name": &"default2",
+"speed": 5.0
+}]
+
+[node name="scenes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0wfyh")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -435.5
+offset_right = 435.5
+offset_bottom = 97.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 24
+text = "Assigning..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -387.0
+offset_top = -229.75
+offset_right = 387.0
+offset_bottom = 229.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jyhfs")
+
+[node name="Panel" type="Panel" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.296
+anchor_bottom = 1.0
+offset_right = -0.104003906
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="Panel" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_bottom = -0.092502594
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o6xl0")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.772
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.015991211
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel3" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.53900003
+anchor_right = 0.99600005
+anchor_bottom = 0.78300005
+offset_top = 0.07948303
+offset_right = -0.08401489
+offset_bottom = -0.038513184
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel4" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.772
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -211.98401
+offset_right = -1.0
+offset_bottom = -207.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel5" type="Panel" parent="Panel/Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.104
+anchor_right = 1.0
+anchor_bottom = 0.33200002
+offset_left = 1.0
+offset_top = -0.038002014
+offset_right = 1.0
+offset_bottom = -0.054000854
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel/Panel5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.29500002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.3300171
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tefeu")
+
+[node name="Panel" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_bottom = -0.092502594
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tipki")
+
+[node name="Label" type="Label" parent="Panel/Panel/Panel2/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Role"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.77000004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.06503296
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
+
+[node name="player4" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel2"]
+position = Vector2(62.000004, 48.999992)
+sprite_frames = SubResource("SpriteFrames_y5gi7")
+animation = &"default2"
+
+[node name="Panel3" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.75500005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -99.172516
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
+
+[node name="player3" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel3"]
+position = Vector2(64, 53)
+sprite_frames = SubResource("SpriteFrames_lyl6f")
+animation = &"default2"
+
+[node name="Panel4" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.75500005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -206.17252
+offset_bottom = -206.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
+
+[node name="player2" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel4"]
+position = Vector2(60, 57.999996)
+sprite_frames = SubResource("SpriteFrames_jit0k")
+animation = &"default2"
+
+[node name="Panel5" type="Panel" parent="Panel/Panel/Panel2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.102000006
+anchor_right = 1.0
+anchor_bottom = 0.326
+offset_top = -0.119003296
+offset_bottom = -0.04699707
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_85g3d")
+
+[node name="player1" type="AnimatedSprite2D" parent="Panel/Panel/Panel2/Panel5"]
+position = Vector2(60, 51)
+sprite_frames = SubResource("SpriteFrames_jx7a7")
+animation = &"default2"

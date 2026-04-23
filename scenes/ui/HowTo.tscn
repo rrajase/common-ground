@@ -1,0 +1,213 @@
+[gd_scene load_steps=11 format=3 uid="uid://bvbp5vw53yown"]
+
+[ext_resource type="Script" uid="uid://bpo6q2n3dnegf" path="res://scripts/ui/how_to.gd" id="1_q51kx"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="2_mqinf"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="3_bmwjk"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="4_coo58"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="5_pa0g0"]
+[ext_resource type="ButtonGroup" uid="uid://bg4opautllddu" path="res://assets/HowTo-ButtonGroup.tres" id="6_bf8cp"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="7_6o5ll"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pi0r6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ptfp"]
+
+[node name="HowTo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q51kx")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1job7")
+
+[node name="Panel" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -886.0
+offset_top = -285.0
+offset_right = -90.0
+offset_bottom = 208.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_mqinf")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("3_bmwjk")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pi0r6")
+text = "Thank you for playing Common Ground!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Text" type="Label" parent="Panel/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0ptfp")
+text = "
+Forgot any rules of the game? You're in the right place!
+
+Click on a tab to learn more."
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+visible_characters_behavior = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = 73.0
+offset_right = 317.0
+offset_bottom = -54.0
+grow_vertical = 2
+
+[node name="Objective" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Objective"
+
+[node name="Setup" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Setup"
+
+[node name="Start" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Start
+"
+
+[node name="Voting" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Voting
+"
+
+[node name="Building" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Building
+"
+
+[node name="Events" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Events"
+
+[node name="Learn" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("5_pa0g0")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("6_bf8cp")
+text = "Learn More"
+
+[node name="Menu" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -444.0
+offset_top = -119.0
+offset_right = -34.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("7_6o5ll")
+theme_override_fonts/font = ExtResource("4_coo58")
+theme_override_font_sizes/font_size = 48
+text = "Back
+"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Objective" to="." method="_on_obj_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Setup" to="." method="_on_setup_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Voting" to="." method="_on_dis_vote_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Building" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Events" to="." method="_on_end_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Learn" to="." method="_on_learn_pressed"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

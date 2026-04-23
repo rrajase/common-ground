@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://0glyvxsq1blk"]
 
-[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_etyki"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/cards/LandOptionCardData.gd" id="1_etyki"]
 [ext_resource type="Texture2D" uid="uid://cwubqqovsyb8p" path="res://assets/v1-pixel-art/floodplain-restoration.png" id="1_x53tt"]
 
 [resource]

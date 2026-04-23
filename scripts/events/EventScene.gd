@@ -418,7 +418,7 @@ func _on_EffectsNextButton_pressed() -> void:
 		"lv": values[3], "fund": values[4],
 	}
 	_apply_event_effects()
-	get_tree().change_scene_to_file("res://scenes/Summary.tscn")
+	get_tree().change_scene_to_file("res://scenes/game_structure/Summary.tscn")
 
 # -------------------------------------------------------------------
 # PROTECTION & EFFECTS

@@ -1,0 +1,232 @@
+[gd_scene load_steps=15 format=3 uid="uid://15ex3ha241hh"]
+
+[ext_resource type="Script" uid="uid://dae51rrmvs7eu" path="res://scripts/game_structure/MainMenu.gd" id="1_0hfiv"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="2_84pqi"]
+[ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="3_rsjle"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_rjoj2"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="5_54qd4"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="6_uu4ss"]
+[ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="7_wrysx"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="8_say8n"]
+[ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="9_etnka"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="10_j84xn"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="11_8sqep"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="12_obp0y"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/ui/MenuButtons.tscn" id="13_cuone"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0hfiv")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wu84c")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("2_84pqi")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="character" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_rsjle")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("4_rjoj2")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="character" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_54qd4")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="spacer" type="Control" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer3"]
+modulate = Color(0.8901961, 0.5411765, 0.08235294, 1)
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("6_uu4ss")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="character" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer3"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("7_wrysx")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="icon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer4"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("8_say8n")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="character" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer4"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("9_etnka")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("5_54qd4")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_wrysx")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("9_etnka")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("10_j84xn")
+theme_override_font_sizes/font_size = 96
+text = "Common Ground"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("11_8sqep")
+theme_override_font_sizes/font_size = 48
+text = "An educational game about Multibenefit Land Repurposing"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartGame" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("12_obp0y")
+text = "Start Game"
+
+[node name="LearnMore" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("12_obp0y")
+text = "Learn More"
+
+[node name="HowToPlay" type="Button" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("12_obp0y")
+text = "How to Play
+"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("12_obp0y")
+text = "Quit"
+
+[node name="MenuButtons" parent="." instance=ExtResource("13_cuone")]
+layout_mode = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LearnMore" to="." method="_on_learn_more_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HowToPlay" to="." method="_on_how_to_play_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bo8l10qi140lt"]
 
-[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_4q776"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/cards/LandOptionCardData.gd" id="1_4q776"]
 [ext_resource type="Texture2D" uid="uid://dyybyla0o36av" path="res://assets/v1-pixel-art/wetland-restoration.png" id="1_xot7j"]
 
 [resource]

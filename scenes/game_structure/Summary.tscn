@@ -1,0 +1,351 @@
+[gd_scene load_steps=18 format=3 uid="uid://ci8imcvyxlo1u"]
+
+[ext_resource type="Script" uid="uid://ddw0awlctpdd8" path="res://scripts/game_structure/summary.gd" id="1_br0iq"]
+[ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_hkcdx"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="3_v4spw"]
+[ext_resource type="ButtonGroup" uid="uid://m7er3w5kq1og" path="res://assets/RoundSummary-ButtonGroup.tres" id="4_x8a58"]
+[ext_resource type="Texture2D" uid="uid://dd1tolvvx3y7m" path="res://assets/v1-pixel-art/icon-arrow.png" id="5_l47vm"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="6_6m5nm"]
+[ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="7_mar1p"]
+[ext_resource type="PackedScene" uid="uid://s0628vbgufy1" path="res://scenes/cards/ProjectCard.tscn" id="8_cw1qu"]
+[ext_resource type="Texture2D" uid="uid://1u244msfhnv8" path="res://assets/v1-pixel-art/event-flood.png" id="9_uh0wt"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="10_8es0q"]
+[ext_resource type="PackedScene" uid="uid://cay21kys4ak0k" path="res://scenes/metrics/MetricsTable.tscn" id="11_n3my6"]
+[ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="12_kogar"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/ui/MenuButtons.tscn" id="13_exki8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wg7q5"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vuchq"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj077"]
+bg_color = Color(0.5058824, 0.05882353, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_netchange"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.15)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
+[node name="Won" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_br0iq")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wg7q5")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("2_hkcdx")
+theme_override_font_sizes/font_size = 60
+text = "Round Summary"
+horizontal_alignment = 1
+
+[node name="EffectTypes" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ProjectButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme = ExtResource("3_v4spw")
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("4_x8a58")
+text = "1. Project"
+
+[node name="Arrow1" type="TextureRect" parent="MarginContainer/VBoxContainer/EffectTypes"]
+modulate = Color(0.5058824, 0.05882353, 0.05490196, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("5_l47vm")
+stretch_mode = 5
+
+[node name="WeatherButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme = ExtResource("3_v4spw")
+toggle_mode = true
+button_group = ExtResource("4_x8a58")
+text = "2. Weather"
+
+[node name="Arrow2" type="TextureRect" parent="MarginContainer/VBoxContainer/EffectTypes"]
+modulate = Color(0.5058824, 0.05882353, 0.05490196, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("5_l47vm")
+stretch_mode = 5
+
+[node name="LandButton" type="Button" parent="MarginContainer/VBoxContainer/EffectTypes"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme = ExtResource("3_v4spw")
+toggle_mode = true
+button_group = ExtResource("4_x8a58")
+text = "3. Unrepurposed"
+
+[node name="Subtitle" type="Panel" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("6_6m5nm")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Subtitle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Subtitle/MarginContainer"]
+layout_mode = 2
+text = "You built a Water Treatment Facility on Big Ag & Co. land."
+label_settings = ExtResource("7_mar1p")
+horizontal_alignment = 1
+visible_characters_behavior = 1
+
+[node name="HboxInfo" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 375)
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ProjectAnchor" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+custom_minimum_size = Vector2(300, 375)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vuchq")
+
+[node name="ProjectCard" parent="MarginContainer/VBoxContainer/HboxInfo/ProjectAnchor" instance=ExtResource("8_cw1qu")]
+custom_minimum_size = Vector2(310, 390)
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 313.0
+offset_bottom = 392.0
+scale = Vector2(0.95, 0.95)
+
+[node name="WeatherIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HboxInfo"]
+visible = false
+self_modulate = Color(0.8156863, 0.8156863, 0.8156863, 1)
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+texture = ExtResource("9_uh0wt")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="GridBorder" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+visible = false
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_vj077")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/GridBorder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridAnchor" type="Control" parent="MarginContainer/VBoxContainer/HboxInfo/GridBorder/MarginContainer"]
+layout_mode = 2
+
+[node name="StoryPanel" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+clip_contents = true
+custom_minimum_size = Vector2(400, 320)
+layout_mode = 2
+theme = ExtResource("6_6m5nm")
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Story" type="Label" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("10_8es0q")
+theme_override_font_sizes/font_size = 26
+text = "Building a water treatment facility in Townsville cost a lot, but with big benefits!"
+autowrap_mode = 3
+autowrap_trim_flags = 0
+visible_characters_behavior = 1
+
+[node name="EffectsSpacer" type="Control" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProjectEffects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Row2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/ProjectEffects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="WeatherEffects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Row2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox/WeatherEffects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LandEffects" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HboxInfo/StoryPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="MetricBox" type="Panel" parent="MarginContainer/VBoxContainer/HboxInfo"]
+custom_minimum_size = Vector2(300, 350)
+layout_mode = 2
+theme = ExtResource("6_6m5nm")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HboxInfo/MetricBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MetricsTable" parent="MarginContainer/VBoxContainer/HboxInfo/MetricBox/MarginContainer" instance=ExtResource("11_n3my6")]
+layout_mode = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="LeftSpacer" type="Control" parent="MarginContainer/VBoxContainer/BottomRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="NetChangePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 7
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_netchange")
+
+[node name="InnerHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomRow/NetChangePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NetChangeTitle" type="Label" parent="MarginContainer/VBoxContainer/BottomRow/NetChangePanel/InnerHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("10_8es0q")
+theme_override_font_sizes/font_size = 24
+text = "Net Round
+Change"
+vertical_alignment = 1
+
+[node name="NetChangeChips" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomRow/NetChangePanel/InnerHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/BottomRow"]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme = ExtResource("12_kogar")
+theme_override_font_sizes/font_size = 48
+text = "Next"
+
+[node name="MenuButtons" parent="." instance=ExtResource("13_exki8")]
+z_index = 2
+layout_mode = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EffectTypes/ProjectButton" to="." method="_on_project_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EffectTypes/WeatherButton" to="." method="_on_weather_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EffectTypes/LandButton" to="." method="_on_land_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BottomRow/Next" to="." method="_on_summary_pressed"]

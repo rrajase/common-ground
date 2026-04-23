@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://bshqrptk1dr0"]
 
-[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_v3xga"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/cards/LandOptionCardData.gd" id="1_v3xga"]
 [ext_resource type="Texture2D" uid="uid://dbgk5c6xfbmi7" path="res://assets/v1-pixel-art/water-facility.png" id="1_v8q8s"]
 
 [resource]

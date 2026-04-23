@@ -1,0 +1,1019 @@
+[gd_scene load_steps=18 format=3 uid="uid://d0c5tk1j6bh7n"]
+
+[ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/cards/project_card_scene.gd" id="1_0pxb5"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_cmnat"]
+[ext_resource type="Texture2D" uid="uid://uey0kggaxlk0" path="res://assets/v1-pixel-art/stormwater_basin.png" id="3_ecpy4"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="4_ijayf"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="5_mnstl"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="6_yafgf"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="7_8lrl7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
+bg_color = Color(1, 0.9137255, 0.6901961, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhetf"]
+line_spacing = -2.0
+font_size = 32
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu7dl"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3lwl"]
+bg_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_65pns"]
+font = ExtResource("2_cmnat")
+font_size = 24
+font_color = Color(0.52156866, 0.03137255, 0.03529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_txbwd"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84g1d"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnfar"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8901961, 0.5411765, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7eipa"]
+bg_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f077j"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+anti_aliasing = false
+
+[node name="ProjectCard" type="Button"]
+offset_right = 320.0
+offset_bottom = 500.0
+script = ExtResource("1_0pxb5")
+
+[node name="cardBase" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 395.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardBase/MarginContainer"]
+layout_mode = 2
+
+[node name="projectName" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 32
+text = "Water Treatment Facility"
+label_settings = SubResource("LabelSettings_uhetf")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="picture" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+texture = ExtResource("3_ecpy4")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="pictureFrame" type="Panel" parent="cardBase/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="protectionBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y3lwl")
+
+[node name="protectionLabel" type="Label" parent="cardBase/MarginContainer/VBoxContainer/protectionBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 28
+text = "flood protection"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Metric Effects:"
+label_settings = SubResource("LabelSettings_65pns")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="metricsContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="envBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_txbwd")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/envBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("4_ijayf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="commBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_84g1d")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/commBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_mnstl")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="econBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnfar")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/econBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_yafgf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="landBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7eipa")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/landBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_8lrl7")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Per-Round Effects:"
+label_settings = SubResource("LabelSettings_65pns")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="perRoundEffects" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="envBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_txbwd")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/envBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("4_ijayf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="commBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_84g1d")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/commBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_mnstl")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="econBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnfar")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/econBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_yafgf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="landBox" type="Panel" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7eipa")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/landBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_8lrl7")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc" type="Label" parent="cardBase"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 27.0
+offset_top = 368.0
+offset_right = 294.0
+offset_bottom = 443.0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 22
+text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="costCircle" type="Panel" parent="cardBase"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -61.0
+offset_right = 53.0
+offset_bottom = -21.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f077j")
+
+[node name="costLabel" type="Label" parent="cardBase/costCircle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+text = "$5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="cardBase"]
+visible = false
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -40.0
+offset_right = -17.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_colors/font_focus_color = Color(0.71455014, 0.065981984, 0.0654118, 1)
+theme_override_colors/font_pressed_color = Color(0.9907498, 0.37745833, 0.32132712, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.06666667, 0.06666667, 1)
+text = "read more"
+
+[node name="cardBase2" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_right = 819.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardBase2/MarginContainer"]
+layout_mode = 2
+
+[node name="projectName" type="Label" parent="cardBase2/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 32
+text = "Water Treatment Facility"
+label_settings = SubResource("LabelSettings_uhetf")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="picture" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+texture = ExtResource("3_ecpy4")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="pictureFrame" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="protectionBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y3lwl")
+
+[node name="protectionLabel" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/protectionBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.58431375, 0.0627451, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 28
+text = "flood protection"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="cardBase2/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Metric Effects:"
+label_settings = SubResource("LabelSettings_65pns")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="metricsContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="envBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_txbwd")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/envBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("4_ijayf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/envBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="commBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_84g1d")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/commBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_mnstl")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/commBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="econBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnfar")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/econBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_yafgf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/econBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="landBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7eipa")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/landBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_8lrl7")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/metricsContainer/landBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="cardBase2/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Per-Round Effects:"
+label_settings = SubResource("LabelSettings_65pns")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="perRoundEffects" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="envBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_txbwd")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/envBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.078431375, 0.6156863, 0.16470589, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("4_ijayf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/envBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.078431375, 0.6156863, 0.16470589, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="commBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_84g1d")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/commBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_mnstl")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/commBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.20392157, 0.48235294, 0.9019608, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="econBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnfar")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/econBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.8901961, 0.5411765, 0.08627451, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_yafgf")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/econBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8901961, 0.5411765, 0.08627451, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="landBox" type="Panel" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects"]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_7eipa")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/landBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer/HBoxContainer"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("7_8lrl7")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="cardBase2/MarginContainer/VBoxContainer/perRoundEffects/landBox/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.15294118, 0.15294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc" type="Label" parent="cardBase2/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("2_cmnat")
+theme_override_font_sizes/font_size = 22
+text = "Collects stormwater and releases it at a slower rate, which prevents flooding/erosion"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="costCircle" type="Panel" parent="cardBase2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -61.0
+offset_right = 53.0
+offset_bottom = -21.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f077j")
+
+[node name="costLabel" type="Label" parent="cardBase2/costCircle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+text = "$5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="cardBase2"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -40.0
+offset_right = -17.0
+offset_bottom = -17.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_colors/font_focus_color = Color(0.71455014, 0.065981984, 0.0654118, 1)
+theme_override_colors/font_pressed_color = Color(0.9907498, 0.37745833, 0.32132712, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.06666667, 0.06666667, 1)
+text = "read more"
+
+[node name="basinButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 405.0
+offset_top = 73.0
+offset_right = 570.0
+offset_bottom = 121.0
+text = "Stormwater Basin"
+
+[node name="parkButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 409.0
+offset_top = 134.0
+offset_right = 563.0
+offset_bottom = 186.0
+text = "park
+"
+
+[connection signal="pressed" from="cardBase/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="pressed" from="cardBase2/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="pressed" from="basinButton" to="." method="_on_basin_button_pressed"]
+[connection signal="pressed" from="parkButton" to="." method="_on_park_button_pressed"]

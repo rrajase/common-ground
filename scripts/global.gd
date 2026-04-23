@@ -183,4 +183,4 @@ func playAgain() -> void:
 	halve_cost = false
 
 	# GO back to Main Menu
-	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
+	get_tree().change_scene_to_file("res://scenes/game_structure/MainMenu.tscn")

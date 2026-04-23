@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://ds4m0dmoe4rub"]
 
 [ext_resource type="Texture2D" uid="uid://76t1y067uddi" path="res://assets/v1-pixel-art/solar-panels.png" id="1_lgmxr"]
-[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_yna37"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/cards/LandOptionCardData.gd" id="1_yna37"]
 
 [resource]
 script = ExtResource("1_yna37")

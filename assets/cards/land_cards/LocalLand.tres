@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://cbjiutek5cxtr"]
 
-[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_dcsjr"]
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/cards/LandTypeCardData.gd" id="1_dcsjr"]
 [ext_resource type="Texture2D" uid="uid://dysmnpgfupyst" path="res://assets/v1-pixel-art/fruits_veggies_crops.png" id="1_o77ph"]
 
 [resource]

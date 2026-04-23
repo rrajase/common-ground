@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3qf8rnx2dp7k"]
+
+[ext_resource type="Script" uid="uid://dkr7x2qvn8m1f" path="res://scripts/voting/discussion_ui.gd" id="1_script"]
+
+[node name="DiscussionUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")

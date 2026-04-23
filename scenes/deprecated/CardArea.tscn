@@ -1,0 +1,255 @@
+[gd_scene load_steps=11 format=3 uid="uid://cfr3omkuwwgdq"]
+
+[ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/cards/project_card_scene.gd" id="1_srmjn"]
+[ext_resource type="Texture2D" uid="uid://dcjk6lfsrhnn1" path="res://assets/v1-pixel-art/nut_tree_crops.png" id="2_tkkqr"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_fn65p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o0bf"]
+bg_color = Color(1, 0.9137255, 0.6901961, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_sk8am"]
+line_spacing = -2.0
+font_size = 32
+font_color = Color(0.5058824, 0.05490196, 0.05490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu7dl"]
+bg_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+draw_center = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_8dpcr"]
+line_spacing = 0.0
+font_size = 20
+font_color = Color(0.52156866, 0.03137255, 0.03529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rd36x"]
+line_spacing = 0.0
+font_size = 20
+font_color = Color(0.87058824, 0.03529412, 0.03529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e7fsd"]
+font_size = 20
+font_color = Color(0.22352941, 0.5529412, 0.007843138, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_snj1r"]
+font_size = 20
+font_color = Color(1, 0.4, 0, 1)
+
+[node name="ProjectCard" type="Button"]
+offset_right = 300.0
+offset_bottom = 375.0
+script = ExtResource("1_srmjn")
+
+[node name="cardBase" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 380.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardBase/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LandType" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Big Ag & Co."
+label_settings = SubResource("LabelSettings_sk8am")
+horizontal_alignment = 1
+
+[node name="picture" type="TextureRect" parent="cardBase/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("2_tkkqr")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="pictureFrame" type="Panel" parent="cardBase/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="desc" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "Land owned by a large company that prioritizes profits, depletes groundwater for the community, and uses pesticides/fertilizers that pollute the environment."
+label_settings = SubResource("LabelSettings_8dpcr")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="buildReqs" type="Label" parent="cardBase/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "You must negotiate with 
+Big Ag & Co. to build here. 
+You have a higher chance of succeeding with the more 
+votes a project has. If you fail, nothing will be built that round."
+label_settings = SubResource("LabelSettings_rd36x")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="cardBase(aband)" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 380.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase(aband)"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardBase(aband)/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LandType" type="Label" parent="cardBase(aband)/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Abandoned Land"
+label_settings = SubResource("LabelSettings_sk8am")
+horizontal_alignment = 1
+
+[node name="picture" type="TextureRect" parent="cardBase(aband)/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("2_tkkqr")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="pictureFrame" type="Panel" parent="cardBase(aband)/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="desc" type="Label" parent="cardBase(aband)/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "Land aquired by the local land trust and held for the town. It has not been put to use yet. "
+label_settings = SubResource("LabelSettings_8dpcr")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="buildReqs" type="Label" parent="cardBase(aband)/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "You are free to build whatever you agree to on this land.
+"
+label_settings = SubResource("LabelSettings_e7fsd")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="cardBase(farm)" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 380.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o0bf")
+
+[node name="MarginContainer" type="MarginContainer" parent="cardBase(farm)"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardBase(farm)/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LandType" type="Label" parent="cardBase(farm)/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Local Farmer's Land"
+label_settings = SubResource("LabelSettings_sk8am")
+horizontal_alignment = 1
+
+[node name="picture" type="TextureRect" parent="cardBase(farm)/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("2_tkkqr")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="pictureFrame" type="Panel" parent="cardBase(farm)/MarginContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xu7dl")
+
+[node name="desc" type="Label" parent="cardBase(farm)/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "Land owned by the local farmer. Uses some excess water and fertilizer/pesticides which pollutes the environment, but not as bad as Big Ag & Co. Also provides healthy food for the community."
+label_settings = SubResource("LabelSettings_8dpcr")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="buildReqs" type="Label" parent="cardBase(farm)/MarginContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.03529412, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("3_fn65p")
+theme_override_font_sizes/font_size = 24
+text = "You must get the local farmer’s vote to build on here."
+label_settings = SubResource("LabelSettings_snj1r")
+horizontal_alignment = 1
+autowrap_mode = 2

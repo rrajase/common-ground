@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandOptionCardData" load_steps=3 format=3 uid="uid://e8m137dmx15w"]
 
 [ext_resource type="Texture2D" uid="uid://c1rf21v4jxgej" path="res://assets/v1-pixel-art/drought_resistant_crops.png" id="1_n42k7"]
-[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/LandOptionCardData.gd" id="1_qtsgb"]
+[ext_resource type="Script" uid="uid://bvbmhp0n7i53l" path="res://scripts/cards/LandOptionCardData.gd" id="1_qtsgb"]
 
 [resource]
 script = ExtResource("1_qtsgb")

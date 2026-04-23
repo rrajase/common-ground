@@ -1,0 +1,205 @@
+[gd_scene load_steps=10 format=3 uid="uid://bs0n1487v272h"]
+
+[ext_resource type="Script" uid="uid://xy5qwx1u0xfi" path="res://scripts/ui/how_to_lvairus.gd" id="1_3w8u0"]
+[ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="2_2d8dn"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_a1hes"]
+[ext_resource type="ButtonGroup" uid="uid://bg4opautllddu" path="res://assets/HowTo-ButtonGroup.tres" id="4_6o73b"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="5_xkbbo"]
+[ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="6_lcvba"]
+[ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="7_4hpfw"]
+[ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="8_yxwn1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[node name="Exposition" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3w8u0")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1job7")
+
+[node name="Display" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 83.0
+offset_top = 87.0
+offset_right = -83.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tabs" type="VBoxContainer" parent="Display"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Obj" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Objective"
+
+[node name="Setup" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Setup"
+
+[node name="Start" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Start
+"
+
+[node name="DisVote" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Voting
+"
+
+[node name="Build" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Building
+"
+
+[node name="Event" type="Button" parent="Display/Tabs"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_2d8dn")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+toggle_mode = true
+button_group = ExtResource("4_6o73b")
+text = "Event"
+
+[node name="Board" type="Button" parent="Display/Tabs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("5_xkbbo")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+text = "Game Board
+"
+
+[node name="Separator" type="Control" parent="Display"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="InfoPanel" type="Panel" parent="Display"]
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("6_lcvba")
+
+[node name="Margin" type="MarginContainer" parent="Display/InfoPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Display/InfoPanel/Margin"]
+layout_mode = 2
+
+[node name="TitleText" type="Label" parent="Display/InfoPanel/Margin/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 36
+text = "How To Play"
+label_settings = ExtResource("7_4hpfw")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+
+[node name="Separator" type="Control" parent="Display/InfoPanel/Margin/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="InfoText" type="Label" parent="Display/InfoPanel/Margin/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Forgot any rules of the game? You're in the right place! Click on a tab to learn more."
+label_settings = ExtResource("8_yxwn1")
+autowrap_mode = 3
+
+[node name="Menu" type="Button" parent="."]
+custom_minimum_size = Vector2(500, 90)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("5_xkbbo")
+theme_override_fonts/font = ExtResource("3_a1hes")
+theme_override_font_sizes/font_size = 48
+text = "Back to Main Menu
+"
+
+[connection signal="pressed" from="Display/Tabs/Obj" to="." method="_on_obj_pressed"]
+[connection signal="pressed" from="Display/Tabs/Setup" to="." method="_on_setup_pressed"]
+[connection signal="pressed" from="Display/Tabs/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Display/Tabs/DisVote" to="." method="_on_dis_vote_pressed"]
+[connection signal="pressed" from="Display/Tabs/Build" to="." method="_on_build_pressed"]
+[connection signal="pressed" from="Display/Tabs/Event" to="." method="_on_end_pressed"]
+[connection signal="pressed" from="Display/Tabs/Board" to="." method="_on_screen_pressed"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

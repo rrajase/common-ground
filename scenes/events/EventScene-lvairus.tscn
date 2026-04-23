@@ -1,6 +1,6 @@
 [gd_scene load_steps=35 format=3 uid="uid://blhupr7bwkwv6"]
 
-[ext_resource type="Script" uid="uid://bv24hy5kkjey7" path="res://scripts/event_scene_lvairus.gd" id="1_5d5lj"]
+[ext_resource type="Script" uid="uid://bv24hy5kkjey7" path="res://scripts/events/event_scene_lvairus.gd" id="1_5d5lj"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="2_pntwj"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_bh4nq"]
 [ext_resource type="Texture2D" uid="uid://bsruyfumnba4h" path="res://assets/cards/event_cards/icons/drought.png" id="4_f6cbb"]
@@ -9,7 +9,7 @@
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="7_f6cbb"]
 [ext_resource type="Texture2D" uid="uid://1u244msfhnv8" path="res://assets/v1-pixel-art/event-flood.png" id="8_5d5lj"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="8_xxrik"]
-[ext_resource type="PackedScene" uid="uid://b1kbcts2qcx31" path="res://scenes/CardProject.tscn" id="9_2cn8o"]
+[ext_resource type="PackedScene" uid="uid://b1kbcts2qcx31" path="res://scenes/deprecated/CardProject.tscn" id="9_2cn8o"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="9_iyirn"]
 [ext_resource type="Texture2D" uid="uid://dgj5gqxhm52ul" path="res://assets/v1-pixel-art/icon-dice.png" id="10_iyirn"]
 [ext_resource type="LabelSettings" uid="uid://di5hdrfmt8kr" path="res://assets/themes/grotesque24.tres" id="10_kowh0"]

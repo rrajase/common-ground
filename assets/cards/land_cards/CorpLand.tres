@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LandTypeCardData" load_steps=3 format=3 uid="uid://bphl4vy1xmfh8"]
 
 [ext_resource type="Texture2D" uid="uid://dcjk6lfsrhnn1" path="res://assets/v1-pixel-art/nut_tree_crops.png" id="1_g6tvi"]
-[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/LandTypeCardData.gd" id="1_l7kfd"]
+[ext_resource type="Script" uid="uid://dw8hgvh1ea8i6" path="res://scripts/cards/LandTypeCardData.gd" id="1_l7kfd"]
 
 [resource]
 script = ExtResource("1_l7kfd")

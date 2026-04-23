@@ -1,0 +1,566 @@
+[gd_scene load_steps=21 format=3 uid="uid://byru2fx3mqd1f"]
+
+[ext_resource type="FontFile" uid="uid://nvx3f3101kfa" path="res://assets/fonts/Tomorrow/Tomorrow-Bold.ttf" id="1_kanfm"]
+[ext_resource type="Script" uid="uid://bywpm8vcass8c" path="res://scripts/game_structure/end.gd" id="2_1h1rq"]
+[ext_resource type="Theme" uid="uid://b2balvbaqvhe7" path="res://assets/themes/button.tres" id="3_muc4h"]
+[ext_resource type="Texture2D" uid="uid://d4gqmwfr52ivi" path="res://assets/v1-pixel-art/player-comm.png" id="4_cjqkq"]
+[ext_resource type="Texture2D" uid="uid://bssls5nnp6ioe" path="res://assets/v1-pixel-art/player-env.png" id="5_1uv6k"]
+[ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="6_1p6t8"]
+[ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="7_s757t"]
+[ext_resource type="Texture2D" uid="uid://cihjgvlgc60vw" path="res://assets/v1-pixel-art/crown.png" id="8_sybkn"]
+[ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="9_23oev"]
+[ext_resource type="Texture2D" uid="uid://bkq3f05o3o815" path="res://assets/v1-pixel-art/icon-community.png" id="10_dklae"]
+[ext_resource type="Texture2D" uid="uid://1wa3rprcc0pa" path="res://assets/v1-pixel-art/icon-environment.png" id="11_reba1"]
+[ext_resource type="Texture2D" uid="uid://cf0ehohivvbt6" path="res://assets/v1-pixel-art/icon-economy.png" id="12_m0hur"]
+[ext_resource type="Texture2D" uid="uid://drmuexkemv3ps" path="res://assets/v1-pixel-art/icon-farmvalue.png" id="13_d5y5b"]
+[ext_resource type="PackedScene" uid="uid://bvpv1dc1411ol" path="res://scenes/ui/MenuButtons.tscn" id="14_k7wmj"]
+
+[sub_resource type="Theme" id="Theme_0wfyh"]
+default_font = ExtResource("1_kanfm")
+default_font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(1, 0.9254902, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mh60m"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.34117648, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metpanel"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54901963, 0.2509804, 0.1254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vujvw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c6n3"]
+bg_color = Color(0.99215686, 0.98039216, 0.9019608, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+
+[node name="scenes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0wfyh")
+script = ExtResource("2_1h1rq")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 32.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 56
+text = "Thanks For Playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="win_text" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 95.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 50
+text = "win?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="explanation_panel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 165.0
+offset_right = 550.0
+offset_bottom = 490.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mh60m")
+
+[node name="explanation" type="Label" parent="Panel/explanation_panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_muc4h")
+theme_override_font_sizes/font_size = 30
+text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
+autowrap_mode = 2
+visible_characters_behavior = 1
+
+[node name="players" type="HBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -421.62
+offset_top = -202.0
+offset_right = 421.62
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="comm_player" type="TextureRect" parent="Panel/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("4_cjqkq")
+expand_mode = 1
+
+[node name="env_player" type="TextureRect" parent="Panel/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("5_1uv6k")
+expand_mode = 1
+
+[node name="econ_player" type="TextureRect" parent="Panel/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("6_1p6t8")
+expand_mode = 1
+
+[node name="farmer_player" type="TextureRect" parent="Panel/players"]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+texture = ExtResource("7_s757t")
+expand_mode = 1
+
+[node name="MetricsPanel" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 165.0
+offset_right = 1250.0
+offset_bottom = 490.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_metpanel")
+
+[node name="PanelMargin" type="MarginContainer" parent="Panel/MetricsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="MetricsVBox" type="VBoxContainer" parent="Panel/MetricsPanel/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="crowns" type="Panel" parent="Panel"]
+z_index = 5
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 198.488
+offset_top = 99.0
+offset_right = -241.96802
+offset_bottom = 201.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vujvw")
+
+[node name="comm_crown2" type="TextureRect" parent="Panel/crowns"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = -116.0
+offset_right = 119.0
+offset_bottom = -16.0
+grow_vertical = 0
+pivot_offset = Vector2(50, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 8
+texture = ExtResource("8_sybkn")
+expand_mode = 1
+
+[node name="env_crown2" type="TextureRect" parent="Panel/crowns"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 284.0
+offset_top = -14.0
+offset_right = 384.0
+offset_bottom = 86.0
+pivot_offset = Vector2(50, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="econ_crown2" type="TextureRect" parent="Panel/crowns"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 495.00003
+offset_top = -14.0
+offset_right = 595.0
+offset_bottom = 86.0
+pivot_offset = Vector2(50, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="farmer_crown2" type="TextureRect" parent="Panel/crowns"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -116.0
+offset_right = 20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(50, 50)
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="comm_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = -116.0
+offset_right = 119.0
+offset_bottom = -16.0
+grow_vertical = 0
+size_flags_horizontal = 2
+size_flags_vertical = 8
+texture = ExtResource("8_sybkn")
+expand_mode = 1
+
+[node name="Panel2" type="Panel" parent="Panel/crowns/comm_crown"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.488
+offset_top = -240.0
+offset_right = 214.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0c6n3")
+
+[node name="Label" type="Label" parent="Panel/crowns/comm_crown/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("9_23oev")
+theme_override_font_sizes/font_size = 30
+text = "YOU WIN!
+
+You prioritized your community and improved their metrics to XX/XX"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/crowns/comm_crown/Panel2/Label"]
+modulate = Color(0.20392157, 0.48235294, 0.9019608, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.48801
+offset_top = 10.0
+offset_right = -9.488007
+offset_bottom = 77.0
+grow_horizontal = 0
+texture = ExtResource("10_dklae")
+
+[node name="env_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 284.0
+offset_top = -14.0
+offset_right = 384.0
+offset_bottom = 86.0
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="Panel2" type="Panel" parent="Panel/crowns/env_crown"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.488
+offset_top = -240.0
+offset_right = 214.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0c6n3")
+
+[node name="Label" type="Label" parent="Panel/crowns/env_crown/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("9_23oev")
+theme_override_font_sizes/font_size = 30
+text = "YOU WIN!
+
+You used your scientific knowledge to improve the environment to XX/XX"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/crowns/env_crown/Panel2/Label"]
+modulate = Color(0.0627451, 0.6156863, 0.16078432, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.48801
+offset_top = 10.0
+offset_right = -9.488007
+offset_bottom = 77.0
+grow_horizontal = 0
+texture = ExtResource("11_reba1")
+
+[node name="econ_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 495.0
+offset_top = -14.0
+offset_right = 595.0
+offset_bottom = 86.0
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="Panel2" type="Panel" parent="Panel/crowns/econ_crown"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.488
+offset_top = -240.0
+offset_right = 214.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0c6n3")
+
+[node name="Label" type="Label" parent="Panel/crowns/econ_crown/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("9_23oev")
+theme_override_font_sizes/font_size = 30
+text = "YOU WIN!
+
+You made money-smart choices and got the local economy to XX/XX"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/crowns/econ_crown/Panel2/Label"]
+modulate = Color(0.8901961, 0.5411765, 0.08235294, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.48801
+offset_top = 10.0
+offset_right = -9.488007
+offset_bottom = 77.0
+grow_horizontal = 0
+texture = ExtResource("12_m0hur")
+
+[node name="farmer_crown" type="TextureRect" parent="Panel/crowns"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -79.99994
+offset_top = -116.0
+offset_right = 20.000061
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("8_sybkn")
+
+[node name="Panel2" type="Panel" parent="Panel/crowns/farmer_crown"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.488
+offset_top = -240.0
+offset_right = 214.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0c6n3")
+
+[node name="Label" type="Label" parent="Panel/crowns/farmer_crown/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("9_23oev")
+theme_override_font_sizes/font_size = 30
+text = "YOU WIN!
+
+You made right choices to improve your land value to $XX/$XX"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/crowns/farmer_crown/Panel2/Label"]
+modulate = Color(0.6784314, 0.15294118, 0.15294118, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.48801
+offset_top = 10.0
+offset_right = -9.488007
+offset_bottom = 77.0
+grow_horizontal = 0
+texture = ExtResource("13_d5y5b")
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -100.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_muc4h")
+theme_override_font_sizes/font_size = 40
+text = "Play Again!"
+
+[node name="MenuButtons" parent="Panel" instance=ExtResource("14_k7wmj")]
+z_index = 10
+layout_mode = 1
+
+[connection signal="mouse_entered" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/comm_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/env_crown" to="." method="pressEnvCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/env_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/econ_crown" to="." method="pressEconCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/econ_crown" to="." method="onX"]
+[connection signal="mouse_entered" from="Panel/crowns/farmer_crown" to="." method="pressFarmCrown"]
+[connection signal="mouse_exited" from="Panel/crowns/farmer_crown" to="." method="onX"]
+[connection signal="pressed" from="Panel/Button" to="." method="playAgain"]
