@@ -16,37 +16,43 @@ var lose = ["YOU LOSE!","While you tried your best to help your community, detri
 @onready var econCrown: TextureRect = $Panel/crowns/econ_crown
 @onready var farmerCrown: TextureRect = $Panel/crowns/farmer_crown
 
-@onready var commCrown2: TextureRect = $Panel/crowns/comm_crown2
-@onready var envCrown2: TextureRect = $Panel/crowns/env_crown2
-@onready var econCrown2: TextureRect = $Panel/crowns/econ_crown2
-@onready var farmerCrown2: TextureRect = $Panel/crowns/farmer_crown2
-
 @onready var commLabel: Panel = $Panel/crowns/comm_crown/Panel2
 @onready var envLabel: Panel = $Panel/crowns/env_crown/Panel2
 @onready var econLabel: Panel = $Panel/crowns/econ_crown/Panel2
 @onready var farmerLabel: Panel = $Panel/crowns/farmer_crown/Panel2
 
+# Get nodes of crown shadows
+@onready var commCrown2: TextureRect = $Panel/crowns/comm_crown2
+@onready var envCrown2: TextureRect = $Panel/crowns/env_crown2
+@onready var econCrown2: TextureRect = $Panel/crowns/econ_crown2
+@onready var farmerCrown2: TextureRect = $Panel/crowns/farmer_crown2
+
+# Get nodes of text
 @onready var win_text: Label = $Panel/win_text
 @onready var explanation_text: Label = $Panel/explanation_panel/explanation
 @onready var text_reader = explanation_text.create_tween()
 
+# Get node of metric table
 @onready var metrics_panel: Panel = $Panel/MetricsPanel
 @onready var metrics_vbox: VBoxContainer = $Panel/MetricsPanel/PanelMargin/MetricsVBox
 
+# Kepp track of metric values
 var _metric_rows: Array[Control] = []
 var _progress_bars: Array[Dictionary] = []
 var _bar_overlays: Array[Dictionary] = []
 
 func _ready() -> void:
+	# Display metric values
 	_build_metric_rows()
 	StartScreen.position_all_bar_extras.bind(_bar_overlays).call_deferred()
 	_animate_metrics_entrance()
 
-	# Start with each individual win as invisible
+	# Start with each individual win crown and label as invisible
 	commCrown.visible = false
 	envCrown.visible = false
 	econCrown.visible = false
 	farmerCrown.visible = false
+	
 	commCrown2.visible = false
 	envCrown2.visible = false
 	econCrown2.visible = false
@@ -57,51 +63,66 @@ func _ready() -> void:
 	econLabel.visible = false
 	farmerLabel.visible = false
 
-	# Decide game and role win results
+	### Decide game and role win results
+	
+	# Game win!
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
-		
+		# Win music
 		AudioManager.play("end_win")
 		AudioManager.play_music(AudioManager.WIN_MUSIC)
+		
 		# Display win text
 		win_text.text = "YOU WIN!"
 		explanation_text.text = "You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. The air and water are cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
 		
-		# Display individual wins
+		## Display individual wins
+		# Comm win!
 		if Global.community >= Global.ROLES["comm"]["goal_value"]:
 			commCrown.visible = true
 			commCrown2.visible = true
+		# Econ win!
 		if Global.economy >= Global.ROLES["econ"]["goal_value"]:
 			econCrown.visible = true
 			econCrown2.visible = true
+		# Env win!
 		if Global.environment >= Global.ROLES["env"]["goal_value"]:
 			envCrown.visible = true
 			envCrown2.visible = true
+		# Farm win!
 		if Global.landvalue >= Global.ROLES["farm"]["goal_value"]:
 			farmerCrown.visible = true
 			farmerCrown2.visible = true
+	# Game lose :(
 	else:
+		# Lose music
 		AudioManager.play("end_lose")
 		AudioManager.play_music(AudioManager.LOSE_MUSIC)
+		
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE"
 		explanation_text.text = "While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"
 	
+	# Add text scroll
 	text_reader.tween_property(explanation_text, "visible_characters", explanation_text.get_total_character_count(), explanation_text.text.length()*Global.CHAR_READ_RATE)
 
-	# Animate crowns
+	### Animate crowns
 	while true:
+		# Add tweens (animations)
 		var commTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		var farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-
+		
+		# Pulse larger
 		commTween.tween_property(commCrown2, "scale", Vector2(1.1,1.1), 0.4)
 		envTween.tween_property(envCrown2, "scale", Vector2(1.1,1.1), 0.4)
 		econTween.tween_property(econCrown2, "scale", Vector2(1.1,1.1), 0.4)
 		farmTween.tween_property(farmerCrown2, "scale", Vector2(1.1,1.1), 0.4)
-
+		
+		# Wait for pulse to finish
 		await get_tree().create_timer(0.5).timeout
-
+		
+		# Reset animation
 		commTween.kill()
 		envTween.kill()
 		econTween.kill()
@@ -110,14 +131,17 @@ func _ready() -> void:
 		envTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		econTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 		farmTween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
-
+		
+		# Pulse smaller
 		commTween.tween_property(commCrown2, "scale", Vector2.ONE, 0.4)
 		envTween.tween_property(envCrown2, "scale", Vector2.ONE, 0.4)
 		econTween.tween_property(econCrown2, "scale", Vector2.ONE, 0.4)
 		farmTween.tween_property(farmerCrown2, "scale", Vector2.ONE, 0.4)
-
+		
+		# Wait for pulse to finish
 		await get_tree().create_timer(0.5).timeout
-
+		
+		# Reset animation
 		commTween.kill()
 		envTween.kill()
 		econTween.kill()
@@ -203,7 +227,7 @@ func onX() -> void:
 	econLabel.visible = false
 	farmerLabel.visible = false
 
-
+# Build metric table
 func _build_metric_rows() -> void:
 	var values := {
 		"comm": {"v": Global.community, "g": Global.community_goal, "rg": Global.ROLES["comm"]["goal_value"]},
