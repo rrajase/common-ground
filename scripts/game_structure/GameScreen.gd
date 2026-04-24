@@ -2,9 +2,9 @@ extends Control
 
 signal proposal_finalized(card_data: LandOptionCardData)
 
-@onready var layer_highlighter = $GridAnchor/GridScene/LayerHighlighter
-# Round label reference
-@onready var round_label: Label = $Background/RoundLabel
+@onready var layer_highlighter = $GridAnchor/GridScene/LayerHighlighter # Land highlight reference
+@onready var round_label: Label = $Background/RoundLabel # Round label reference
+
 # goal and ability reference
 @onready var goal_and_ability_panel: Panel = $Background/goal_and_ability_panel
 @onready var goal_and_ability: Label = $Background/goal_and_ability_panel/goal_and_ability
@@ -15,6 +15,7 @@ signal proposal_finalized(card_data: LandOptionCardData)
 # metricbox references
 @onready var metricbox: Panel = $Background/metricbox
 @onready var metrics_table: Control = $Background/metricbox/MetricsTable
+
 # timer reference
 @onready var discussion_timer: Control = $DiscussionTimer
 
@@ -51,6 +52,7 @@ const COMPACT_HEIGHT: float = 220.0
 @onready var extendedCardbox = get_node("extendedCardbox")
 @onready var extendedCardboxTab = get_node("extendedCardbox/extendedTab/extendedCardBoxTab")
 
+# Hide non-proposal elements
 var cardbox_shown = false
 var voting_active = false
 var discussion_active: bool = false
@@ -131,11 +133,14 @@ func _ready() -> void:
 	$Tut02.visible = false
 	$Tut03.visible = false
 	$Background/Tut04.visible = false
+	$Tut05.visible = false
 
 func populate_mini_cardbox() -> void:
-	# populate cardbox with all projects
+	# Get card nodes + scene
 	var card_container = $cardbox/MarginContainer/ScrollContainer/HBoxContainer
 	var mini_project_card_scene = preload("res://scenes/cards/MiniProjectCard.tscn")
+	
+	# populate cardbox with all projects
 	for i in range(card_resources.size()):
 		# instantiate new miniprojectcard scene in the cardbox
 		var mini_project_card = mini_project_card_scene.instantiate()
@@ -187,7 +192,7 @@ func populate_extended_cardbox() -> void:
 				update_card_affordability(cost_circle, Color(0.7, 0.2, 0.1))
 				cost_label.add_theme_color_override("font_color", Color(0.7, 0.2, 0.1))
 				
-	#Do the same for tutorial card
+	# Do the same for tutorial card
 	var extended_card_tut = $extendedCardbox/Tutorial/MarginContainer2/ScrollContainer/ProjectCardScene
 	var card_data: LandOptionCardData = card_resources[5]
 	extended_card_tut.populate(card_data)
@@ -232,21 +237,25 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	var round_mgr = get_node("../RoundManager")
 	round_label.text = "Round %d of 4" % round_mgr.round_number
 	
+	## Set tutorial
 	if round_mgr.round_number == 1 and round_mgr.current_player_index == 0:
-		tutorial = true # show tutorial at beginning of game
+		tutorial = true # show tutorial at first turn 
 	
+	# Show proposal nodes
 	active_proposal = false
 	proposal_phase_active = true
 	abstain_button.visible = true
 	next_button_voting.visible = false
 	
+	## Tutorial text and disabled buttons
 	if tutorial:
 		abstain_button.visible = false # do not allow abstaining on first turn
 		$Tut01.visible = true
 		explore_scene.set_explore_active(false)
 		layer_highlighter.set_hover_enabled(false)
 		$cardbox/Tutorial.visible = true
-		
+	
+	# Update text box with player's turn
 	var display_name = Global.role_name(player_name) if Global.ROLES.has(player_name) else player_name
 	if display_name != "":
 		top_text.visible_characters=0
@@ -259,6 +268,7 @@ func start_proposal_phase(player_name: String = "", player_index: int = 0) -> vo
 	# Highlight the current player's icon
 	_highlight_player_icon(player_index)
 
+# Display goal and ability for current player
 	if Global.ROLES.has(player_name):
 		var role_data = Global.ROLES[player_name]
 		goal_and_ability.text = "Goal: %s to %d\n\nAbility: %s" % [_goal_label(player_name), role_data["goal_value"], role_data["ability"]]
@@ -281,7 +291,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	var round_mgr = get_node("../RoundManager")
 	
 	if not proposal_phase_active or active_proposal:
-		return
+		return # only allow during proposal phase
 		
 	active_proposal = true	
 	var card_data: LandOptionCardData = card_resources[card_index]
@@ -301,6 +311,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	grid_scene.spawn_card(center_pos, card_data.image, card_data.grid_size, river_required)
 	
 	if tutorial:
+		# Only show one card, and no game board or buttons
 		layer_highlighter.set_hover_enabled(false)
 		$GridAnchor.visible = false
 		$Background/FinalizeButton.visible = false
@@ -326,6 +337,7 @@ func _on_extended_card_pressed(card_index: int) -> void:
 	insufficient_funds.visible = invalid_card
 	
 	if tutorial:
+		# Show tutorial text
 		$Tut02.visible = true
 		$Tut02/Panel1.visible = true
 		$ProposalDetailCard/Tutorial.visible = true
@@ -410,8 +422,9 @@ func _on_finalize_pressed() -> void:
 
 
 func _on_cancel_pressed() -> void:
-	$Background/Tut04.visible = false
+	$Background/Tut04.visible = false # hide tutorial text
 	if tutorial:
+		# show next tutorial text and end tutorial
 		layer_highlighter.set_hover_enabled(false)
 		$Tut05.visible = true
 		tutorial = false
@@ -684,8 +697,9 @@ func cardbox_extended_to_closed() -> void:
 	extended_cardbox_shown = false
 
 func _on_position_changed(land_type: int) -> void:
-	$Tut03.visible = false
+	$Tut03.visible = false # hide tutorial text
 	if tutorial:
+		# Show tutorial text and only show cancel button
 		layer_highlighter.set_hover_enabled(true)
 		$Background/Tut04.visible = true
 		$Background/FinalizeButton.visible = false
@@ -735,7 +749,8 @@ func _goal_label(key: String) -> String:
 func _on_start():
 	layer_highlighter.set_hover_enabled(false)
 	$ObjectiveBox.visible = false
-
+	
+## TUTORIAL 2 PAGINATED TEXT
 func _on_next1_pressed() -> void:
 	layer_highlighter.set_hover_enabled(false)
 	$Tut02/Panel1.visible = false
@@ -811,17 +826,9 @@ func _on_next8_pressed() -> void:
 	var card = get_node("ProposalDetailCard")
 	card.flip_card()
 	$ProposalDetailCard/Tutorial.disabled = true
-	$Tut02/Panel1.visible = false
-	$Tut02/Panel2.visible = false
-	$Tut02/Panel3.visible = false
-	$Tut02/Panel4.visible = false
-	$Tut02/Panel5.visible = false
-	$Tut02/Panel6.visible = false
-	$Tut02/Panel7.visible = false
 	$Tut02/Panel8.visible = false
 	$Tut02/Panel9.visible = true
-	$Tut02/Panel10.visible = false
-
+	
 func _on_back9_pressed() -> void:
 	var card = get_node("ProposalDetailCard")
 	card.flip_card()
@@ -838,6 +845,7 @@ func _on_back10_pressed() -> void:
 	$Tut02/Panel10.visible = false
 	
 func _on_next10_pressed() -> void:
+	# move on to tutorial 3 text
 	$ProposalDetailCard/Tutorial.visible = false
 	$Tut02.visible = false
 	$GridAnchor.visible = true
@@ -847,6 +855,7 @@ func _on_next10_pressed() -> void:
 	current_board_icon.locked = false
 
 func _on_close_pressed() -> void:
+	# end tutorial
 	AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
 	layer_highlighter.set_hover_enabled(true)
 	explore_scene.set_explore_active(true)
@@ -854,11 +863,13 @@ func _on_close_pressed() -> void:
 	$Tut05.visible = false
 
 func _on_help_button_pressed() -> void:
+	# Show How to
 	layer_highlighter.set_hover_enabled(false)
 	$How.visible = true
 	$Tut05.visible = false
 
 func _on_skip_pressed() -> void:
+	# Skip the tutorial!
 	tutorial = false
 	$Tut01.visible = false
 	$Tut02.visible = false

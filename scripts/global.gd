@@ -2,11 +2,13 @@ extends Node
 
 signal metrics_changed
 
+# Roles of each player
 var player1 = ""
 var player2 = ""
 var player3 = ""
 var player4 = ""
 
+# Values of each metric
 var community: int = 0:
 	set(value):
 		community = value
@@ -32,11 +34,13 @@ var fund: int = 100:
 		fund = value
 		metrics_changed.emit()
 
+# Goals for game win
 const community_goal = 50
 const economy_goal = 50
 const environment_goal = 50
 const landvalue_goal = 50
 
+# Role information
 const ROLES := {
 	"comm": {
 		"name": "Community Leader",
@@ -86,12 +90,14 @@ static func role_name(key: String) -> String:
 static func role_color(key: String) -> String:
 	return ROLES[key]["color"]
 
+# Keep track of voting
 static func make_voted_dict() -> Dictionary:
 	var d = {}
 	for key in ROLES:
 		d[key] = ""
 	return d
 
+# Keep track of abilities
 static func make_ability_dict() -> Dictionary:
 	var d = {}
 	for key in ROLES:
@@ -100,9 +106,11 @@ static func make_ability_dict() -> Dictionary:
 
 var used_ability = {"comm": false, "env": false, "econ": false, "farm": false}
 
+# Proposed project info
 var winner = ["", "", ""]
 var chosen = []
 
+# Keep track of rounds
 const MAX_ROUNDS := 4
 var current_round: int = 1
 
