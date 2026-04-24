@@ -2,16 +2,17 @@ extends Node
 
 @onready var round_manager = $RoundManager
 
+#Called when node enters the scene
 func _ready():
 	if Global.current_round == 1:
 		AudioManager.play_music(AudioManager.TUTORIAL_MUSIC)
+		# wait until objective and explore is finished
 		await show_objective_and_explore()
-		print("ended obj and explore")
 	start_game()
 
 
 func start_game():
-	print("Game started – round %d" % Global.current_round)
+	#print("Game started – round %d" % Global.current_round)
 	round_manager.start_round(Global.current_round)
 
 

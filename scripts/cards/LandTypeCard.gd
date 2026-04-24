@@ -15,7 +15,7 @@ extends Control
 func _ready() -> void:
 	pass
 
-
+# Fills the card scene with the relevant card data
 func populate(card_data: LandTypeCardData) -> void:
 	land_name.text = card_data.name
 	picture.texture = card_data.image

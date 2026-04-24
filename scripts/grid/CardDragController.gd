@@ -39,7 +39,8 @@ func _process(_delta: float) -> void:
 		dragged_card.global_position = snapped_pos
 		valid = grid_manager.is_card_placement_valid(current_layers_under_card, dragged_card)
 		dragged_card.global_position = original_pos
-
+	
+	# Change color based on dragging validity
 	if valid:
 		last_snapped_pos = snapped_pos
 		dragged_card.global_position = snapped_pos
@@ -49,7 +50,8 @@ func _process(_delta: float) -> void:
 		dragged_card.global_position = mouse_pos
 		if dragged_card.sprite:
 			dragged_card.sprite.modulate = Color(1, 0.5, 0.5)
-			
+
+# Upon input, see if mouse is clicking on a BoardIcon		
 func _input(event: InputEvent):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
@@ -116,8 +118,8 @@ func try_drop_card():
 	layer_highlighter.set_hover_enabled(true)
 	AudioManager.play("boardicon_drop")
 			
+#  Raycast logic found in the documentation and Barry's Dev Hell video
 func raycast_check_for_card():
-	# Raycast logic found in the documentation and Barry's Dev Hell video
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()

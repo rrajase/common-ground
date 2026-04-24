@@ -3,20 +3,23 @@ extends Node
 var round_number : int
 
 @onready var turn_manager := $TurnManager
+
 var players := []
 var current_player_index := 0
 var objective = true # at start of game, objective not yet seen
 var tutorial = true # at start of game, tutorial not yet seen
-	
+
+# Handles each round's functionality
 func start_round(round_num):
 	if round_num != 1:
 		AudioManager.play_music(AudioManager.PROPOSAL_MUSIC)
 		tutorial = false
-		
+	
 	round_number = round_num
 	current_player_index = 0
 	players = [Global.player1, Global.player2, Global.player3, Global.player4]
 	Global.proposals = []
+	
 	print("Starting round %d" % round_number)
 	#if round_number == 1 and objective:
 		#print("Showing game Objective")
@@ -30,6 +33,7 @@ func start_round(round_num):
 	start_next_turn()
 	
 func start_next_turn():
+	
 	#if all players have gone, then we begin deliberations
 	if current_player_index >= players.size():
 		start_deliberation()

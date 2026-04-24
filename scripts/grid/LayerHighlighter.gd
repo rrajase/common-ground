@@ -24,13 +24,13 @@ var hover_enabled = false
 var border_segments = []
 var border_color = Color(0.955, 0.798, 0.274, 0.85)
 
-
+# Public access for highlighting
 func set_hover_enabled(enabled):
 	hover_enabled = enabled
 	if not enabled:
 		clear_highlight()
 
-
+# Called once node enters the scene for the first time
 func _ready() -> void:
 	if not grid_manager:
 		push_error("LayerHighlighter: GridManager is not assigned")
@@ -48,6 +48,7 @@ func _ready() -> void:
 # Border drawing
 # ##################################
 
+# Draws the highlight around layer for every frame
 func _draw() -> void:
 	if not highlighted_layer:
 		return
@@ -56,6 +57,7 @@ func _draw() -> void:
 		var end   = to_local(highlighted_layer.to_global(seg[1]))
 		draw_line(start, end, border_color, BORDER_WIDTH, true)
 
+# Finds the dimensions of the cells that need to be drawn around
 func compute_border_segments(layer):
 	# all occupied cells
 	var used = {}
@@ -94,6 +96,7 @@ func _process(_delta: float):
 		return
 	update_hover()
 
+# Finds where the mouse is and assigns it to a layer
 func update_hover():
 	var mouse_pos = get_global_mouse_position()
 	var hovered = get_hovered_layer(mouse_pos)
@@ -102,7 +105,8 @@ func update_hover():
 		return
 
 	clear_highlight()
-
+	
+	# Redraw if different hovering over different layer
 	if hovered:
 		border_color = LAYER_COLORS.get(hovered.name)
 		border_segments = compute_border_segments(hovered)

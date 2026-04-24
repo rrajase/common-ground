@@ -66,6 +66,7 @@ volume_db = -13.042
 
 [node name="PowerUp" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("9_ehtmx")
+volume_db = -4.16
 
 [node name="DiceRoll" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("10_sqtw1")
@@ -73,20 +74,23 @@ volume_db = -17.102
 
 [node name="Fail" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("11_j5fpf")
+volume_db = -7.395
 
 [node name="Flood" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("12_jhivi")
+volume_db = -8.32
 
 [node name="Heatwave" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("13_ymh86")
+volume_db = -5.084
 
 [node name="DiceRollChord" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("14_1npyu")
-volume_db = -17.553
+volume_db = -13.604
 
 [node name="Drought" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("15_jqgfo")
-volume_db = -6.009
+volume_db = -11.094
 
 [node name="VO" type="Node" parent="."]
 

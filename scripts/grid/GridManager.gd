@@ -22,6 +22,7 @@ func initialize_grid_globals():
 	# If this isn't the first round, then we've already set the grid globals
 	if Global.current_round != 1:
 		return
+	#Initialze the open tiles in global
 	Global.open_corp_tiles = 0
 	Global.open_local_tiles = 0
 	Global.open_abandoned_tiles = 0
@@ -70,7 +71,7 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null):
 	else:
 		push_error("No 'land_type' metadata on TileMapLayer", layer.name)
 		
-	# invalid if non floodplain restoration on river 
+	# invalid if non floodplain on river 
 	# invalid if floodplain not on river
 	if card_icon.river_required:
 		if layer != local_river_layer and layer != corp_river_layer:
@@ -114,6 +115,7 @@ func is_card_placement_valid(layers_under_card, card_icon: Node2D = null):
 						return false
 	return true
 
+# When card is placed, snap it to the closest tile
 func snap_to_layer_grid(layer: TileMapLayer, card: Node2D):
 	var card_grid_size = card.grid_size if "grid_size" in card else Vector2i(1, 1)
 	var local_pos = layer.to_local(card.global_position)
@@ -138,6 +140,7 @@ func _get_snapped_global_position(layer: TileMapLayer, card: Node2D) -> Vector2:
 	var snapped_local = layer.map_to_local(cell)
 	return layer.to_global(snapped_local + offset)
 
+# Return the cells occupied by cards
 func _get_occupied_cells_at(global_pos: Vector2, grid_size: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	if layers.size() == 0:
@@ -152,6 +155,7 @@ func _get_occupied_cells_at(global_pos: Vector2, grid_size: Vector2i) -> Array[V
 			cells.append(ref_layer.local_to_map(lp))
 	return cells
 
+# Land type is encoded in the metatada for each TileMapLayer
 func get_land_type(layers_under_card) -> int:
 	if layers_under_card.size() != 1:
 		return -1		# not on any layer OR too many layers

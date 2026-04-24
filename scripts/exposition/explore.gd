@@ -1,10 +1,13 @@
 extends Node2D
 class_name ExploreScene
 
+# Exported variables tied to the GameScreen nodes
 @export var background : Panel
 @export var grid_scene : GridScene
+
 @onready var card_container = $CardContainer
 
+# Children of grid_scene, also tied to GameScreen nodes
 var grid_manager: GridManager   
 var layer_highlighter : LayerHighlighter
 
@@ -23,7 +26,7 @@ var layer_data_map = {}
 
 var explore_active = true
 
-
+# Called once node enters the scene for the first time
 func _ready() -> void:
 
 	grid_manager = grid_scene.get_node("GridManager")
@@ -36,9 +39,10 @@ func _ready() -> void:
 	if not layer_highlighter:
 		push_error("Explore: layer_highlighter is not assigned.")
 		return
-		
+	
+	# Make sure highlighting is enbaled when exploring
 	layer_highlighter.set_hover_enabled(true)
-
+	
 	layer_data_map = {
 		"CorpLandLayer":      corp_land_data,
 		"CorpLandRiver":      corp_river_data,
@@ -52,11 +56,13 @@ func _ready() -> void:
 	card_container.add_child(card_instance)
 	card_container.visible = false
 
+# Public access to setting explore actvity
 func set_explore_active(active):
 	explore_active = active
 	if not active:
 		close_popup()
 
+# Display land type card when clicked on
 func _input(event: InputEvent) -> void:
 	if not grid_manager or not explore_active:
 		return
@@ -64,11 +70,11 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.pressed):
 		return
 		
-	# If the click is on anything other than the background
+	# If the click is on anything other than the background, ignore it
 	if get_viewport().gui_get_hovered_control() != background:
 		return
 		
-
+	# Find the layer clicked
 	var mouse_pos = get_global_mouse_position()
 	var clicked_layer = get_clicked_layer(mouse_pos)
 
@@ -80,11 +86,13 @@ func _input(event: InputEvent) -> void:
 		#AudioManager.play("button_click_back")
 		close_popup()
 
-
+# Track mouse position to find out which layer is clicked
 func get_clicked_layer(mouse_pos: Vector2) -> TileMapLayer:
+	# Iterate through all layers
 	for i in range(grid_manager.layers.size()):
 		var layer = grid_manager.layers[i]
 		var tile_pos = layer.local_to_map(layer.to_local(mouse_pos))
+		# -1 -> no layer detected
 		if layer.get_cell_source_id(tile_pos) != -1:
 			return layer
 	return null
