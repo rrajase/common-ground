@@ -18,10 +18,20 @@ func set_text() -> void:
 	AudioManager.turn_music_down()
 	if Global.winning_card_land == 2:
 		land_label.text = "On Big Ag & Co. land"
+		if Global.add_land_value == true:
+			winning_card.landBox.modulate = Color("ffffff")
+		else:
+			winning_card.landBox.modulate = Color("60606076")
+		
 	if Global.winning_card_land == 3:
 		land_label.text = "On Local Farmland"
+		winning_card.landBox.modulate = Color("ffffff")
 	if Global.winning_card_land == 4:
 		land_label.text = "On Abandoned Land"
+		if Global.add_land_value == true:
+			winning_card.landBox.modulate = Color("ffffff")
+		else:
+			winning_card.landBox.modulate = Color("60606076")
 	
 	
 	if card_data.name == "Agroecology Practices":

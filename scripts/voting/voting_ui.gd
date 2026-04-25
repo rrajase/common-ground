@@ -323,10 +323,10 @@ func choose_option(project: Button) -> void:
 		if proposal_detail_ref:
 			proposal_detail_ref.populate(preview_data)
 			proposal_detail_ref.visible = true
-			if card_land_type != 3:
-				proposal_detail_ref.landBox.modulate = Color("60606076")
-			else:
-				proposal_detail_ref.landBox.modulate = Color("ffffff")
+			#if card_land_type != 3:
+				#proposal_detail_ref.landBox.modulate = Color("60606076")
+			#else:
+				#proposal_detail_ref.landBox.modulate = Color("ffffff")
 		if metrics_table_ref:
 			if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
 				# update metrics for local farmer ability
@@ -338,13 +338,19 @@ func choose_option(project: Button) -> void:
 
 func _get_ability_modified_card(card_data: LandOptionCardData, project: String, card_land_type: int) -> LandOptionCardData:
 	var modified = card_data.duplicate()
+	# local farmer ability
 	if card_land_type != 3:
+		print(using_ability["farm"])
 		if using_ability["farm"] == false or project not in voted['farm']:
-			# modified.land_value = 0
+			
 			proposal_detail_ref.landBox.modulate = Color("60606076")
-		if voter_key == "farm" and not Global.used_ability["farm"] and $cast_vote_text/Use_Ability.button_pressed:
-			# modified.land_value = card_data.land_value
+		if voter_key == "farm" and $cast_vote_text/Use_Ability.button_pressed:
+			print("here2")
 			proposal_detail_ref.landBox.modulate = Color("ffffff")
+		if using_ability["farm"] == true and project in voted['farm']:
+			print("here1")
+			proposal_detail_ref.landBox.modulate = Color("ffffff")
+	# environmentalist and green economist abilities
 	if using_ability["env"] == true and project in voted['env']:
 		modified.env = modified.env * 2
 	if using_ability["econ"] == true and project in voted['econ']:
@@ -540,7 +546,7 @@ func _on_next_button_pressed() -> String:
 		_store_winning_card_data(winner)
 		_highlight_winning_option(winner)
 		top_text.visible_characters = 0
-		top_text.text = "And the winner is %s." % winner
+		top_text.text = "And the winner is %s" % winner
 		text_reader.tween_property(top_text, "visible_characters", top_text.get_total_character_count(), top_text.text.length()*Global.CHAR_READ_RATE)
 		next_button.visible = false
 		# Hide interactive controls but keep board icons and vote markers

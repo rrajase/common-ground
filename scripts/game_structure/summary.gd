@@ -147,8 +147,10 @@ func _ready() -> void:
 		# only increase land value if it's on the local farmer's land
 		if _land_type == 3 or Global.add_land_value == true:
 			card_delta["lv"] = _card.land_value
+			project_card.landBox.modulate = Color("ffffff")		
 		else:
 			card_delta["lv"] = 0
+			project_card.landBox.modulate = Color("60606076")
 		card_delta["fund"] = -_card.cost
 
 	# 3. Event delta: already applied by EventScene, stored in Global
