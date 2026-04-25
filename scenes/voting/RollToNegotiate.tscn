@@ -144,7 +144,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("8_6dfvk")
 theme_override_font_sizes/font_size = 36
-text = "You've decided to build on land owned by Big Ag & Co. This requires successfully negotiating with them! You negotiate by rolling dice. Your total will be the dice roll plus number of votes the proposal has. You need a total of 7 or more to successfully build!"
+text = "You've decided to build on land owned by Farm Co. This requires successfully negotiating with them! You negotiate by rolling dice. Your total will be the dice roll plus number of votes the proposal has. You need a total of 7 or more to successfully build!"
 autowrap_mode = 3
 visible_characters_behavior = 1
 

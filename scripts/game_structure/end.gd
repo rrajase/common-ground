@@ -7,8 +7,8 @@ extends Control
 const StartScreen = preload("res://scripts/game_structure/start.gd")
 
 # Text for team winning/losing game
-var win = ["YOU WIN!","You build Multibenefit Land Repurposing Projects around Townsville and notice the benefits. The air and water is cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."]
-var lose = ["YOU LOSE!","While you tried your best to help your community, detrimental effects from agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"]
+var win = ["YOU WIN!","You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. Agricultural practices are now more sustainable. The air and water are cleaner, the local economy is transformed and thriving, and the community is happier and healthier! You look forward to many more years continuing to better your beloved town."]
+var lose = ["YOU LOSE!","While you tried your best to help your community, unsustainable agricultural practices and extreme weather events have led you to have to leave your beloved town. You still dream about what Townsville could have been. Play again to try!"]
 
 # Get nodes of crowns and individual win labels
 @onready var commCrown: TextureRect = $Panel/crowns/comm_crown

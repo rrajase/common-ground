@@ -61,7 +61,7 @@ const EVENT_ICONS := {
 
 const LAND_TYPES := [
 	{
-		"key": "bigag", "name": "Big Ag & Co. Land",
+		"key": "bigag", "name": "Farm Co. Land",
 		"color": Color(0.55, 0.25, 0.12),
 		"effects": {"comm": -1, "econ": -1, "env": -1},
 	},
@@ -122,7 +122,7 @@ func _ready() -> void:
 
 	# Resolve land type name
 	match _land_type:
-		2: _land_type_name = "Big Ag & Co."
+		2: _land_type_name = "Farm Co."
 		3: _land_type_name = "Local Farmer's"
 		4: _land_type_name = "Abandoned"
 		_: _land_type_name = "unknown"

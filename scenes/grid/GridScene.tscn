@@ -447,10 +447,10 @@ grid_manager = NodePath("../GridManager")
 visible = false
 offset_left = -270.0
 offset_top = -413.0
-offset_right = 13.142853
+offset_right = 31.0
 offset_bottom = -380.0
 theme = ExtResource("13_b8t0e")
-text = "Big Agriculture & Co"
+text = "Farm Corporation Land"
 label_settings = ExtResource("14_ixdrp")
 horizontal_alignment = 1
 

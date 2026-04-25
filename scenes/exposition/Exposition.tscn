@@ -106,7 +106,7 @@ theme_override_font_sizes/bold_font_size = 36
 bbcode_enabled = true
 text = "[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.
 
-However, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\""
+However, current unsustainable agricultural practices have led to poor air quality and water insecurity. You and your community want to improve your[color=brown] quality of life.[/color]"
 autowrap_mode = 2
 autowrap_trim_flags = 0
 

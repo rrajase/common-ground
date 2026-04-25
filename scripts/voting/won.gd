@@ -17,7 +17,7 @@ func set_text() -> void:
 	AudioManager.stop_vo()
 	AudioManager.turn_music_down()
 	if Global.winning_card_land == 2:
-		land_label.text = "On Big Ag & Co. land"
+		land_label.text = "On Farm Co. land"
 		if Global.add_land_value == true:
 			winning_card.landBox.modulate = Color("ffffff")
 		else:
@@ -42,10 +42,10 @@ func set_text() -> void:
 		story_label.text = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. Despite the Central Valley mostly enjoying sunny weather, it still floods with some frequency. Restoring this floodplain improves water security and provides a buffer against any potential floods!"
 	elif card_data.name == "Green Areas / Parks":
 		AudioManager.play("green_areas_parks")
-		story_label.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outside of work or home. This brings both mental and physical health benefits for the community. The green areas around the community also provide relief from heatwaves in the summer!"
+		story_label.text = "A A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outdoors. This brings both mental and physical health benefits for the community. The green areas around the community also provide relief from heatwaves in the summer!"
 	elif card_data.name == "Rangeland":
 		AudioManager.play("rangeland")
-		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed cows and sheep. Also, because you don’t have to irrigate this land anymore, you have more water in reserve in case of a drought!"
+		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed cows and sheep. Also, because you don’t have to irrigate this land anymore, your aquifers will be more replenished in case of a drought!"
 	elif card_data.name == "Solar Panels":
 		AudioManager.play("solar_panels")
 		story_label.text = "Community solar panels in the sunny Central Valley create a more affordable and more sustainable energy source for the community in Townsville. The shade provided by the panels can help crops and other plants survive the worst of the heat, mitigating heatwaves in the community."
@@ -54,10 +54,10 @@ func set_text() -> void:
 		story_label.text = "Building a stormwater basin in Townsville allows you to capture water when it rains and release this water at a slower rate. Not only does this help recharge some of the groundwater in the community, it also prevents damage from occurring when floods happen."
 	elif card_data.name == "Water Treatment Facility":
 		AudioManager.play("water_treatment_facility")
-		story_label.text = "Building a water treatment facility in Townsville cost a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water. The facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
+		story_label.text = "Building a water treatment facility in Townsville costs a lot, but with big benefits! Now the town has access to a reliable source of pure drinking water and to sewage treatment. The facility also creates new job opportunities for the residents of Townsville, expanding economic diversity in the community."
 	elif card_data.name == "Wetland Restoration":
 		AudioManager.play("wetland_restoration")
-		story_label.text = "Restoring some of the wetlands surrounding Townsville provides habitat for local wildlife such as herons, turtles, and frogs. It also helps retain water in the community, providing protection against droughts."
+		story_label.text = "Restoring some of the wetlands surrounding Townsville provides habitat for local wildlife such as herons, fish, tiger salamanders, frogs, and vernal pool ecosystems. It also helps retain water in the community, providing protection against droughts."
 	 
 	var text_reader = story_label.create_tween()
 	text_reader.tween_property(story_label, "visible_characters", story_label.get_total_character_count(), story_label.text.length()*Global.CHAR_READ_RATE)

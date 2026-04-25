@@ -74,7 +74,7 @@ func _on_build_pressed() -> void:
 		text_reader = Text.create_tween()
 	Text.visible_characters = 0
 	Title.text = "Building a Project"
-	Text.text = "If the winning project is placed on Big Agriculture and Co. land, it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 7), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 4 would be needed to built it."
+	Text.text = "If the winning project is placed on Farming Corporation land, it requires negotiations to build.\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 7), the option cannot be built and the round continues without building.\n\nFor example: If 3 people voted for the project, a dice roll of at least 4 would be needed to built it."
 	#Text.add_theme_font_size_override("font_size", 30)
 	text_reader.tween_property(Text, "visible_characters", Text.get_total_character_count(), Text.text.length()*Global.CHAR_READ_RATE)
 
