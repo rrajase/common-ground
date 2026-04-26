@@ -1,31 +1,51 @@
 # Common Ground
-UCS Land Use 2025-2026
 
-Godot 4.5 local multiplayer board game about land-use negotiation. 4 players pick community roles and compete to shape a shared landscape over 4 rounds — proposing projects, debating placements, voting, and dealing with random events.
+*UCS Land Use 2025–2026*
 
-## Directory Structure
+A Godot 4.5 local multiplayer board game about land-use negotiation. Four players pick community roles and shape a shared landscape over four rounds: proposing projects, debating placements, voting, and dealing with random events.
 
-```
-├── assets/
-│   ├── cards/event_cards/data/  # EventCardData .tres (Drought, Flood, Heatwave)
-│   ├── cards/option_cards/data/ # LandOptionCardData .tres (8 land options)
-│   ├── lv-art/                  # Pixel art for cards and player icons
-│   ├── map/                     # Board art
-│   └── themes/                  # .tres theme files
-├── scenes/                      # .tscn scene files
-│   └── events/
-├── scripts/                     # .gd scripts
-│   └── events/
-├── fonts/                       # Font files (VT323, Tomorrow)
-└── project.godot                # Entry point
-```
+## Getting Started
+
+### Requirements
+
+- **Godot 4.5.** Older versions won't open the project.
+- No external dependencies. The `addons/godot_mcp` folder is editor-only and isn't needed to play.
+
+### Run from the editor
+
+1. Clone the repo.
+2. Open `project.godot` in Godot 4.5.
+3. Press **Play** (F5). The game starts at `MainMenu.tscn`.
+
+Two autoloads run for the whole session (set in `project.godot`):
+
+| Autoload       | Path                                       | Purpose                                            |
+| -------------- | ------------------------------------------ | -------------------------------------------------- |
+| `Global`       | `scripts/global.gd`                        | Shared game state. Emits `metrics_changed`.        |
+| `AudioManager` | `scenes/audio/AudioManager.tscn`           | Music, SFX, exposition voiceovers.                 |
+
+### Web export
+
+A `Web` export preset is already configured. It builds to `exports/ucs-hosting-test/index.html`.
+
+1. Install Godot's Web export templates (Editor → Manage Export Templates).
+2. Project → Export → select **Web** → **Export Project**.
+3. Threads are off (`variant/thread_support=false` in `export_presets.cfg`), so any static HTTP server works. From inside the export directory:
+
+   ```sh
+   python3 -m http.server
+   ```
+
+   Don't open `index.html` directly via `file://`. Browsers won't fetch the `.pck` over that scheme.
 
 ## Game Flow
+
+Each round follows the same pattern: every player proposes a project, the group debates and votes, then a random event hits. After round 4 (or whenever funds drop below 5) the game ends and metrics decide win/lose.
 
 ```
 MainMenu
   → Exposition          (3-page story intro)
-  → RolesLvairus        (roll to assign roles, click for detail popups)
+  → Roles               (roll to assign roles, click for detail popups)
   → [Round 1–4]
       Start             (metrics overview w/ hover cards)
       → GameScreen
@@ -42,193 +62,178 @@ MainMenu
   → End                 (win/lose + role crowns)
 ```
 
-## Scripts & Scenes
+## Directory Structure
 
-### `global.gd` — Global State
+```
+├── project.godot                # Entry point; main scene = MainMenu.tscn
+├── default_bus_layout.tres      # Audio bus layout
+├── export_presets.cfg           # "Web" preset → exports/ucs-hosting-test/
+├── README.md
+├── addons/
+│   └── godot_mcp/               # Editor addon (not required at runtime)
+├── assets/
+│   ├── audio/
+│   │   ├── music/               # Background tracks
+│   │   ├── sfx/                 # Sound effects
+│   │   └── voiceovers2/         # Exposition voice lines
+│   ├── cards/
+│   │   ├── event_cards/data/    # EventCardData .tres (Drought, Flood, Heatwave)
+│   │   ├── land_cards/          # Land-type card art
+│   │   ├── option_cards/data/   # LandOptionCardData .tres (8 land options)
+│   │   └── role_cards/          # Role display art
+│   ├── dice/                    # Dice sprites for Roll-to-Negotiate
+│   ├── fonts/                   # VT323, Tomorrow, Terminal-Grotesque
+│   ├── map/                     # Board art
+│   ├── metric_icons/            # Metric chip icons
+│   ├── themes/                  # .tres theme files
+│   ├── v1-pixel-art/            # Pixel art for cards and player icons
+│   └── vfx/                     # Visual effects
+├── scenes/
+│   ├── audio/                   # AudioManager (autoload)
+│   ├── cards/                   # Card UI scenes
+│   ├── events/                  # EventScene
+│   ├── exposition/              # Story intro + role assignment
+│   ├── game_structure/          # MainMenu, GameScreen, Start, Summary, End
+│   ├── grid/                    # Board / grid scenes
+│   ├── metrics/                 # MetricsTable + MetricChip
+│   ├── ui/                      # HowTo, MenuButtons
+│   ├── voting/                  # VotingUI, DiscussionUI, outcome scenes
+│   └── deprecated/              # Legacy scenes; not in current flow
+├── scripts/
+│   ├── global.gd                # Autoload — shared game state
+│   ├── audio/, cards/, events/, exposition/, game_structure/,
+│   │   grid/, metrics/, ui/, voting/
+│   └── deprecated/              # Legacy scripts
+├── shaders/
+├── simulation/                  # (currently empty)
+└── exports/
+    └── ucs-hosting-test/        # Web build output
+```
 
-Autoload singleton. Metric setters emit `metrics_changed`.
+## Architecture Overview
 
-| | Default |
-|--|---------|
-| `community`, `economy`, `environment` | `0` |
-| `landvalue` | `50` |
-| `fund` | `100` |
+### Global state
 
-Base goals are all `75`. Role goals are all `150` (stored in `ROLES` dict).
+**`scripts/global.gd`**
+
+The autoload singleton. Setters on the four metrics emit `metrics_changed`, and `MetricsTable` re-renders off that signal.
+
+Defaults:
+
+| Metric                                  | Default |
+| --------------------------------------- | ------- |
+| `community`, `economy`, `environment`   | `0`     |
+| `landvalue`                             | `25`    |
+| `fund`                                  | `100`   |
+
+Goals:
+
+| Type       | Value | Source                                                   |
+| ---------- | ----- | -------------------------------------------------------- |
+| Base goal  | `50`  | `community_goal`, `economy_goal`, `environment_goal`, `landvalue_goal` |
+| Role goal  | `100` | `goal_value` per role in the `ROLES` dict                |
 
 Role keys are lowercase: `"comm"`, `"econ"`, `"env"`, `"farm"`.
 
-Other state: `current_round` (1–4), `proposals`, `winning_card_data`, `winning_role_key`, `winning_card_land`, `placed_cards`, `used_ability`, `double_environment`, `halve_cost`, `can_veto`, `votes`, `winner`, `chosen`, tile counts (`open_corp_tiles`, etc.), event snapshot vars.
+The singleton also tracks `current_round` (1–4), `proposals`, the winning card (`winning_card_data`, `winning_role_key`, `winning_card_land`), `placed_cards`, ability flags (`used_ability`, `double_environment`, `halve_cost`, `can_veto`), `votes` and `winner`, tile counts (`open_corp_tiles`, etc.), and the per-round event snapshot. Four static helpers handle role lookups and dictionary builders: `role_name`, `role_color`, `make_voted_dict`, `make_ability_dict`.
 
-Has 4 static helpers: `role_name(key)`, `role_color(key)`, `make_voted_dict()`, `make_ability_dict()`.
+### Core loop
 
----
+**`GameScreen.gd`, `RoundManager.gd`, `TurnManager.gd`**
 
-### `GameScreen.gd` / `RoundManager.gd` / `TurnManager.gd` — Core Loop
+`GameScreen` is the main scene controller. It runs proposal → discussion → voting → outcome inside a single round and owns the shared UI (top text, finalize/cancel buttons, card box, metrics table). It emits `proposal_finalized` when a player commits to a placement.
 
-`GameScreen` is the main scene controller. Emits `proposal_finalized(card_data)`, tracks `proposal_board_icons` (role_key → {node, local_pos}).
+`RoundManager` sequences the four rounds and the four turns inside each. When all four players have proposed, it kicks off discussion. `TurnManager` is the small piece that hands turn changes back to the proposal system.
 
-| Function | Description |
-|----------|-------------|
-| `start_proposal_phase(player_name, player_index)` | Sets up proposal UI for current player — round label, goal/ability text, opens card box. |
-| `_on_mini_card_pressed(card_index)` | Shows detail card, spawns BoardIcon on grid, shows metric preview, closes cardbox. |
-| `_on_finalize_pressed()` | Validates placement, emits `proposal_finalized`. Delegates to discussion_ui during edits. |
-| `_on_cancel_pressed()` | Removes BoardIcon, reopens card box. Delegates to discussion_ui during edits. |
-| `start_deliberation()` | Closes cardbox, initializes and starts discussion_ui. |
-| `_on_discussion_ended()` | Fades out timer, hides proposal icons, initializes and fades in voting_ui. |
-| `_on_voting_completed()` | Stores winning card position, removes losing icons, routes to outcome scene by land type. |
-| `toggle_cardbox()` | Tweens card carousel up/down, rescales board (0.5x open, 0.7x closed). |
+### Discussion phase
 
-`RoundManager` sequences rounds/turns — `start_round()` resets state and kicks off turns, `start_next_turn()` advances or triggers deliberation when all 4 are done. `TurnManager` just bridges turns to the proposal system.
+**`discussion_ui.gd`, `DiscussionTimer.gd`**
 
----
+Two-minute timed deliberation. The timer pulses red in the last 10 seconds. Each placed card becomes a preview overlay; clicking one opens its detail card and metric preview, then exposes an Edit Position button. Editing unlocks the icon for re-drag and validates on confirm. An invalid drop or a cancel rubber-bands the icon back to its original spot. When the timer ends, `discussion_ended` fires and the screen transitions to voting.
 
-### `discussion_ui.gd` / `DiscussionTimer.gd` — Discussion Phase
+### Voting phase
 
-2-minute timed deliberation, emits `discussion_ended`. References injected via `initialize()`. Creates overlay buttons over board icons for previewing proposals. Players can click a proposal to preview it, then optionally edit its position (unlock → re-drag → validate/rubber-band).
+**`voting_ui.gd`**
 
-| Function | Description |
-|----------|-------------|
-| `initialize(...)` | Injects shared refs (top_text, proposal_detail, metrics_table, grid_scene, board_icons, buttons, timer). |
-| `start()` | Locks all board icons, starts timer, creates preview overlays. |
-| `_on_discussion_preview_pressed(card_data, role_key)` | Shows proposal detail and metric preview; reveals Edit Position button. |
-| `_on_edit_position_pressed()` | Unlocks board icon for re-dragging, repositions buttons, removes overlays. |
-| `_confirm_position_edit()` | Validates new position, re-locks icon, restores layout. |
-| `_cancel_position_edit()` | Rubber-bands icon back to original position, re-locks. |
-| `_on_discussion_timer_ended()` | Cancels any in-progress edit, cleans up, emits `discussion_ended`. |
+Vote buttons spawn over each board icon. Every player picks one project. The Community Leader's ability lets them cast an extra vote, and ties resolve randomly.
 
-`DiscussionTimer` is a countdown (default 120s), emits `timer_ended` / `timer_ended_early`. Pulses and turns red in last 10s.
+Ability effects apply when the winning card is stored to `Global`:
 
----
+- **Environmentalist:** doubles the environment value
+- **Green Economist:** halves the cost
 
-### `voting_ui.gd` — Voting Phase
+If the winner landed on Local Farmer land, veto eligibility gets set here too.
 
-Vote buttons positioned over board icons. Each player picks a project and casts a vote. Community Leader's ability gives an extra vote. Ties resolved randomly. Emits `voting_completed`.
+### Grid & board
 
-| Function | Description |
-|----------|-------------|
-| `initialize(...)` | Injects shared refs, builds vote buttons at board icon positions. |
-| `choose_player(role)` | Sets active voter, shows goal/ability text, enables buttons. |
-| `choose_option(project)` | Records selection, shows card preview and metric preview. |
-| `_on_cast_vote_pressed()` | Records vote (Community Leader: extra vote if ability used), spawns vote icon, checks if all voted. |
-| `all_voted()` | Finds winner by count, detects ties, shows result or tiebreaker. |
-| `_store_winning_card_data(winner_key)` | Applies ability effects (Environmentalist 2× env, Green Economist ½ cost), sets veto eligibility, stores in Global. |
+**`GridScene.gd`, `GridManager.gd`, `BoardIcon.gd`, `CardDragController.gd`**
 
----
+`GridScene` wraps the board, re-spawns previous rounds' winners, and exposes `spawn_card`, `is_card_placement_valid`, `get_land_type`, and `remove_last_card`.
 
-### Grid & Board — `GridScene.gd`, `GridManager.gd`, `BoardIcon.gd`, `CardDragController.gd`
+`GridManager` owns the placement logic. Land types are `BG=1`, `Corp=2`, `Local=3`, `Abandoned=4`. Tile size is 128px. Validation enforces single-layer footprints, Floodplain river rules, and collision checks.
 
-`GridScene` is the board wrapper — re-spawns previous rounds' winners, has `spawn_card()`, `is_card_placement_valid()`, `get_land_type()`, `remove_last_card()`.
+`BoardIcon` is a placed card. `set_card_for_grid` scales the sprite and collision shape to fit the card's `grid_size`. `CardDragController` handles drag-and-drop with green/red snap tinting and rubber-bands invalid drops.
 
-`GridManager` is the core grid logic. Land types: BG=1, Corp=2, Local=3, Abandoned=4. Tile size 128px.
+### Cards
 
-| Function | Description |
-|----------|-------------|
-| `initialize_grid_globals()` | On round 1, counts cells per land type into `Global.open_*_tiles`. |
-| `get_layers_under_card(card)` | Returns all TileMapLayers under the card's full grid footprint. |
-| `is_card_placement_valid(layers, card_icon, card_data)` | Validates: single non-background layer, Floodplain river rules, all cells same layer, no collision. |
-| `snap_to_layer_grid(layer, card)` | Snaps card to nearest tile center (offsets for even-dimension cards). |
-| `get_land_type(layers)` | Returns `land_type` metadata of the single layer, or -1 if ambiguous. |
+**Data:** `LandOptionCardData.gd`, `EventCardData.gd` (pure `Resource` classes, no functions).
 
-`BoardIcon` is a placed card on the board — `grid_size: Vector2i`, `locked: bool`, `TILE_SIZE = 128`. `set_card_for_grid()` scales sprite and collision shape to fit.
+- **`LandOptionCardData`** — `name`, `description`, `image`, `env`, `comm`, `econ`, `land_value`, `grid_size`, `cost`, `protection`, plus per-round effects.
+- **`EventCardData`** — `name`, `description`, `image`, `icon_index`, plus three tiers of `env`/`comm`/`econ`/`land_value`/`money` effects keyed by protection count (0 / 1 / 2+).
 
-`CardDragController` handles drag-and-drop with snap feedback. Raycasts for unlocked BoardIcons, tints green/red during drag, rubber-bands back on invalid drop.
+**UI:** `LandOptionCard.gd` (in-game card with flip; first click spawns a `BoardIcon`), `ProposalDetailCard.gd` (popup detail view, populated via `populate(card_data)`), `EventCard.gd` (event display, shows non-zero metric rows across protection tiers).
 
----
+### Metrics
 
-### Card Data — `LandOptionCardData.gd`, `EventCardData.gd`
+**`MetricsTable.gd`**
 
-Pure Resource classes, no functions.
+Listens to `Global.metrics_changed`. Two modes: full panel and compact 80×220 strip. Metric updates animate. Preview overlays show projected values with colored deltas. Progress bars use a red → yellow → green gradient with markers at 50 (✓ base goal) and 100 (♛ role goal).
 
-**LandOptionCardData**: `name`, `description`, `image`, `env`, `comm`, `econ`, `land_value`, `grid_size`, `cost`, `protection`, `per_round_env/comm/econ`.
+### Events
 
-**EventCardData**: `name`, `description`, `image`, `icon_index`, and 3 tiers of effects (0/1/2+ protections) — env, comm, econ, land_value, money per tier.
+**`events/EventScene.gd`**
 
-### Card UI — `ProposalDetailCard.gd`, `LandOptionCard.gd`, `EventCard.gd`
+Loads every `EventCardData` from `assets/cards/event_cards/data/`, then runs Start → Shuffle (4s) → Reveal → Effects. The Effects step shows three protection-tier panels (0, 1, 2+) and highlights the active tier based on how many placed cards' `protection` matches the event name. On dismiss, the snapshot stores to `Global` and the Summary scene loads.
 
-**ProposalDetailCard** — popup detail view. `populate(card_data)` fills fields.
+### Summary
 
-**LandOptionCard** — in-game card with flip. First click spawns a BoardIcon on the grid.
+**`summary.gd`**
 
-**EventCard** — event display, shows metric rows for non-zero values across protection tiers.
+A three-column round breakdown:
 
----
+1. **Card Effects** — the winning card's metrics, plus a Passives subsection summing per-round effects from all previously placed cards.
+2. **Event Effects** — from the random event.
+3. **Land Effects** — unused Corp tiles get `econ-1 / env-1 / comm-1` each. Unused Local tiles get `econ+1 / env-1 / lv+1` each.
 
-### `MetricsTable.gd` — Metrics Display
+Ability flags (`halve_cost`, `double_environment`) reset after applying. The screen routes to End when `current_round == 4` or `fund < 5`.
 
-Full/compact modes, animated updates, card preview overlays. Listens to `Global.metrics_changed`. Progress bars use red→yellow→green gradient with marker lines at goal positions.
+### Outcomes
 
-| Function | Description |
-|----------|-------------|
-| `update_all_metrics(...)` | Updates all labels, bars, and colors. |
-| `animate_metric_change(metric_name, new_value, duration)` | Tweens a metric to a new value over time. |
-| `show_preview(card_data)` / `clear_preview()` | Shows projected values with colored deltas, or restores to real values. |
-| `set_compact_mode(compact)` | Toggles between full panel and narrow 80×220px strip. |
+**`won.gd`, `RollToNegotiate.gd`, `local_farmer_veto.gd`**
 
----
+- **Won.** Shows a per-card-type message, then `EventScene`.
+- **RollToNegotiate.** Corp land. Animates 2d6 and tests `roll + votes ≥ 8`. Failure removes the card; success routes to Won.
+- **LocalFarmerVeto.** The Local Farmer chooses. Veto skips the card straight to `EventScene`; allow routes to Won.
 
-### `events/EventScene.gd` — Event System
+### End
 
-Loads all EventCardData from `assets/cards/event_cards/data/`. Goes through: Start → Shuffle (4s) → Reveal → Effects (3 protection-tier panels).
+**`end.gd`**
 
-| Function | Description |
-|----------|-------------|
-| `_on_MainTimer_timeout()` | Picks final event, calculates protection count, transitions to reveal. |
-| `_calculate_protection()` | Counts placed cards whose `protection` matches event name (case-insensitive). |
-| `_effects_for_level(level)` | Returns `[env, econ, comm, lv, fund]` for protection level 0/1/2. |
-| `_populate_effect_panels()` | Fills all 3 panels, highlights the active tier. |
-| `_on_EffectsNextButton_pressed()` | Stores event snapshot in Global, applies effects, loads Summary. |
+Win condition: every metric ≥ 50. Lose otherwise. Crown badges light up for any role whose individual metric ≥ 100. `playAgain()` resets `Global` and returns to `MainMenu`.
 
----
+### Pre-game scenes
 
-### `summary.gd` — Round Summary
+**`exposition.gd`, `roles_*.gd`, `start.gd`, `how_to.gd`, `ui_how_to.gd`**
 
-3-column layout:
-1. **Card Effects** — winning card's metrics, plus a Passives subsection (per-round effects from all previously placed cards)
-2. **Event Effects** — from the random event
-3. **Land Effects** — unused Corp tiles (econ-1/env-1/comm-1 each), unused Local tiles (econ+1/env-1/lv+1 each)
+`exposition.gd` plays the three-page story intro, then loads the Roles screen. The Roles screen rolls through all 24 permutations with animation, assigns lowercase role keys to `Global.player1..4`, and shows info popups on click.
 
-Also resets ability-modified values (halve_cost, double_environment) after applying. Shows End button instead of Next Round if it's round 4 or fund < 5.
+`start.gd` is the round-start screen: staggered fade-ins, two-zone progress bars (✓ at 50, ♛ at 100), and hover cards for goal info, player number, and ability status.
 
----
+The tutorial (`how_to.gd`, `ui_how_to.gd`) is a 7-topic hub plus a 14-page UI walkthrough that links out to the Google Doc rulebook.
 
-### Outcome Scenes — `won.gd`, `RollToNegotiate.gd`, `local_farmer_veto.gd`
+### Legacy code
 
-**won.gd** — change text per card type, then → EventScene.
-
-**RollToNegotiate.gd** — Corp land negotiation. Animates 2d6, checks `roll + votes ≥ 8`. Fail removes the card, success → Won.
-
-**local_farmer_veto.gd** — veto nullifies card and goes straight to EventScene; allow → Won.
-
-### `end.gd` — Game End
-
-Checks all metric goals for win/lose. Shows crown badges for roles that hit their individual goal. `playAgain()` resets everything → MainMenu.
-
----
-
-### Pre-Game Scenes
-
-**MainMenu** — Start Game / How To Play / Quit.
-
-**exposition.gd** — 3-page story intro, then → `roles-lvairus.tscn`.
-
-**roles_lvairus.gd** — Rolls through all 24 permutations with animation, assigns lowercase keys to `Global.player1..4`, shows info popups on click, then → `start.tscn`.
-
-**start.gd** — round start screen. Animated entrance with staggered fade-ins. Each metric row has a two-zone progress bar (✓ at base goal 75, ♛ at role goal 150). Hover cards show goal info, player number, ability status. Then → `GameScene.tscn`.
-
-**description.gd** / **chosen.gd** — legacy scenes, not in current flow. Use capitalized keys and old goal values (125/175).
-
-**objective.gd** / **details.gd** — objective display, back-nav to start.
-
-### Tutorial — `how_to.gd`, `ui_how_to.gd`
-
-**how_to.gd** — hub with 7 topic panels. Links to UIHowTo and MainMenu.
-
-**ui_how_to.gd** — 14-page walkthrough, pages 8–11 show a ProjectCardScene overlay. Has a link to the Google Doc rulebook.
-
-**project_card_scene.gd** — card detail for tutorial with preset Parks and Stormwater Basin examples.
-
----
+`scripts/deprecated/` and `scenes/deprecated/` hold older flow scenes and test scaffolds (`description.gd`, `chosen.gd`, `objective.gd`, `details.gd`, and others). Nothing in the current flow reaches them.
 
 ## Signal Flow
 
