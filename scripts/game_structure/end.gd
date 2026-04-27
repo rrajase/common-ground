@@ -68,12 +68,14 @@ func _ready() -> void:
 	# Game win!
 	if Global.community >= Global.community_goal and Global.economy >= Global.economy_goal and Global.environment >= Global.environment_goal and Global.landvalue >= Global.landvalue_goal:
 		# Win music
-		AudioManager.play("end_win")
+		
+		AudioManager.music_down = true
 		AudioManager.play_music(AudioManager.WIN_MUSIC)
+		AudioManager.play("end_win")
 		
 		# Display win text
 		win_text.text = "YOU WIN!"
-		explanation_text.text = "You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. The air and water are cleaner, the economy is healthier, and the community is happier! You look forward to many more years continuing to better your beloved town."
+		explanation_text.text = "You build Multibenefit Land Repurposing projects around Townsville and notice the benefits. Agricultural practices are now more sustainable. The air and water are cleaner, the local economy is transformed and thriving, and the community is happier and healthier! You look forward to many more years continuing to better your beloved town."
 		
 		## Display individual wins
 		# Comm win!
@@ -95,8 +97,9 @@ func _ready() -> void:
 	# Game lose :(
 	else:
 		# Lose music
-		AudioManager.play("end_lose")
+		AudioManager.music_down = true
 		AudioManager.play_music(AudioManager.LOSE_MUSIC)
+		AudioManager.play("end_lose")
 		
 		# Display lose text, individual wins not possible
 		win_text.text = "YOU LOSE"

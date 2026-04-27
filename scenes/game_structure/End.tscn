@@ -75,19 +75,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
 
-[node name="Label" type="Label" parent="Panel"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 32.0
-offset_bottom = 90.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
-theme_override_font_sizes/font_size = 56
-text = "Thanks For Playing!"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="win_text" type="Label" parent="Panel"]
 layout_mode = 1
 anchors_preset = 10
@@ -554,6 +541,19 @@ text = "Play Again!"
 [node name="MenuButtons" parent="Panel" instance=ExtResource("14_k7wmj")]
 z_index = 10
 layout_mode = 1
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 32.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5372549, 0.11372549, 0.1254902, 1)
+theme_override_font_sizes/font_size = 56
+text = "Thanks For Playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="mouse_entered" from="Panel/crowns/comm_crown" to="." method="pressCommCrown"]
 [connection signal="mouse_exited" from="Panel/crowns/comm_crown" to="." method="onX"]

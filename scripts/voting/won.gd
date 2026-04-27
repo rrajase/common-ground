@@ -42,7 +42,7 @@ func set_text() -> void:
 		story_label.text = "Townsville was built adjacent to a historic floodplain that has more recently been used for agricultural land. Despite the Central Valley mostly enjoying sunny weather, it still floods with some frequency. Restoring this floodplain improves water security and provides a buffer against any potential floods!"
 	elif card_data.name == "Green Areas / Parks":
 		AudioManager.play("green_areas_parks")
-		story_label.text = "A A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outdoors. This brings both mental and physical health benefits for the community. The green areas around the community also provide relief from heatwaves in the summer!"
+		story_label.text = "A new park built in Townsville provides the community with an area in which children can play and adults can spend quality time outdoors. This brings both mental and physical health benefits for the community. The green areas around the community also provide relief from heatwaves in the summer!"
 	elif card_data.name == "Rangeland":
 		AudioManager.play("rangeland")
 		story_label.text = "You decide to set aside some land in Townsville for livestock to graze on. This is a cheap and sustainable way to feed cows and sheep. Also, because you don’t have to irrigate this land anymore, your aquifers will be more replenished in case of a drought!"
