@@ -67,7 +67,7 @@ theme_override_constants/separation = 20
 layout_mode = 2
 theme = ExtResource("2_rogq1")
 theme_override_font_sizes/font_size = 60
-text = "Negotiate with Big Ag & Co."
+text = "Negotiate with Farm Co."
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer"]

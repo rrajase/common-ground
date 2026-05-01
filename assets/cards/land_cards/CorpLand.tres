@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_l7kfd")
-name = "Big Ag & Co."
+name = "Farm Co."
 description = "Owned by a large company that prioritizes profits, depletes groundwater, and pollutes the environment via pesticides"
 image = ExtResource("1_g6tvi")
 cropName = "nut trees"
