@@ -62,7 +62,7 @@ stream = ExtResource("7_h1obh")
 
 [node name="ButtonHover" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("8_p16c0")
-volume_db = -13.042
+volume_db = -16.452
 
 [node name="PowerUp" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("9_ehtmx")

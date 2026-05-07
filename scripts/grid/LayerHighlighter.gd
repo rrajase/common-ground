@@ -117,6 +117,7 @@ func update_hover():
 	if first_highlight:
 		first_highlight = false
 	else:
+		AudioManager.stop_sfx()
 		AudioManager.play("button_hover")
 
 func get_hovered_layer(mouse_pos):

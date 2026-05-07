@@ -81,9 +81,13 @@ func _on_go_home_pressed() -> void:
 # HELP BUTTON
 
 func _on_help_button_pressed() -> void:
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(false)
 	howToPopup.visible = true
 
 func _on_how_to_back_button_pressed() -> void:
+	if layer_highlighter:
+		layer_highlighter.set_hover_enabled(true)
 	howToPopup.visible = false
 
 
