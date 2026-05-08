@@ -1,12 +1,65 @@
-[gd_scene load_steps=10 format=3 uid="uid://dac5bu7yxfbta"]
+[gd_scene load_steps=10 format=3 uid="uid://bkjvnntbd3ci6"]
 
-[ext_resource type="Script" uid="uid://bjvtfls3wibp8" path="res://scripts/deprecated/exposition_lvairus.gd" id="1_2m7el"]
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="2_nal22"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_02s5w"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="4_m4qps"]
 [ext_resource type="Texture2D" uid="uid://dd1tolvvx3y7m" path="res://assets/v1-pixel-art/icon-arrow.png" id="5_i787o"]
 [ext_resource type="Theme" uid="uid://b2jowo7yd66r7" path="res://assets/themes/big-button.tres" id="6_r0c3o"]
 [ext_resource type="FontFile" uid="uid://dvvr5sxod2y3n" path="res://assets/fonts/Tomorrow-Bold.ttf" id="7_54jyx"]
+
+[sub_resource type="GDScript" id="GDScript_3ol2g"]
+script/source = "extends Control
+
+
+var text_page = 1
+@onready var story_panel = $textbox/MarginContainer/VBoxContainer/text
+
+
+func _ready() -> void:
+	$Back.visible = false
+	var text_reader = story_panel.create_tween()
+	text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+
+func _on_next_pressed() -> void:
+	var text_reader = story_panel.create_tween()
+	text_page += 1
+	$Back.visible = true
+	if text_page == 2:
+		story_panel.visible_characters = 0
+		story_panel.text = \"[color=black]Therefore, in this game, you and your fellow community members will be exploring [color=brown]Multibenefit Land Repurposing[/color] around your community.\\n\\nThis is a way of retiring cropland and replacing that land with something that will have more positive effects on the [color=brown]success metrics[/color]: community, economy, environment, and land value.[/color]\"
+		text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+		$Next.text = \"Next\"
+	if text_page == 3:
+		story_panel.visible_characters = 0
+		story_panel.text = \"[color=black]You will be portraying one of the following [color=brown]roles[/color]: Community Leader, Environmentalist, Green Economist, or Local Farmer. Each of these roles has a unique [b]goal and ability[/b].\\n\\nAssign roles to find out more![/color]\"
+		text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+		$Next.text = \"Assign Roles\"
+	if text_page == 4:
+		#get_tree().change_scene_to_file(\"res://scenes/chooseRoles.tscn\")
+		get_tree().change_scene_to_file(\"res://scenes/exposition/roles.tscn\")
+	
+func _on_back_pressed() -> void:
+	var text_reader = story_panel.create_tween()
+	
+	text_page -= 1
+	if text_page == 1:
+		$Back.visible = false
+		story_panel.visible_characters = 0
+		story_panel.text = \"[color=black]You currently live in [color=brown]Townsville[/color], a small community in California’s Central Valley. [color=brown]Agriculture[/color] currently dominates the local industry.\\n\\nHowever, current unsustainable agricultural practices, particularly perpetuated by large corporations, have led unlivable air quality and a severe lack of water. You and your community [color=brown]cannot sustainably live[/color] under these conditions.[/color]\"
+		text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+		$Next.text = \"Next\"
+		
+	if text_page == 2:
+		story_panel.visible_characters = 0
+		story_panel.text = \"[color=black]Therefore, in this game, you and your fellow community members will be exploring [color=brown]Multibenefit Land Repurposing[/color] around your community.\\n\\nThis is a way of retiring cropland and replacing that land with something that will have more positive effects on the [color=brown]success metrics[/color]: community, economy, environment, and land value.[/color]\"
+		$Next.text = \"Next\"
+		text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+	if text_page == 3:
+		
+		story_panel.text = \"[color=black]You will be portraying one of the following [color=brown]roles[/color]: Community Leader, Environmentalist, Green Economist, or Local Farmer. Each of these roles has a unique [b]goal and ability[/b].\\n\\nAssign roles to find out more![/color]\"
+		$Next.text = \"Assign Roles\"
+		text_reader.tween_property(story_panel, \"visible_characters\", story_panel.get_total_character_count(), story_panel.text.length()*Global.CHAR_READ_RATE)
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -23,7 +76,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_2m7el")
+script = SubResource("GDScript_3ol2g")
 
 [node name="background" type="Panel" parent="."]
 layout_mode = 1

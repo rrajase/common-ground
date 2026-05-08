@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3 uid="uid://byvjpta6pehff"]
 
-[ext_resource type="Script" uid="uid://bpcmicx222pkp" path="res://scripts/voting/roll_to_negotiate_lvairus.gd" id="1_77v51"]
+[ext_resource type="Script" uid="uid://bpcmicx222pkp" path="res://scripts/voting/RollToNegotiate.gd" id="1_77v51"]
 [ext_resource type="Theme" uid="uid://c5oqmg8e2a6u6" path="res://assets/themes/bigtext.tres" id="2_rogq1"]
 [ext_resource type="Texture2D" uid="uid://ddy4vclcavfsk" path="res://assets/v1-pixel-art/player-farm.png" id="3_dtn4a"]
 [ext_resource type="Texture2D" uid="uid://mxxyw2gyc7e8" path="res://assets/v1-pixel-art/player-econ.png" id="4_mg1k8"]

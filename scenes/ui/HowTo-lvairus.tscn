@@ -1,6 +1,5 @@
-[gd_scene load_steps=10 format=3 uid="uid://bs0n1487v272h"]
+[gd_scene load_steps=10 format=3 uid="uid://b552r2r3eu6s2"]
 
-[ext_resource type="Script" uid="uid://xy5qwx1u0xfi" path="res://scripts/ui/how_to_lvairus.gd" id="1_3w8u0"]
 [ext_resource type="Theme" uid="uid://0ife60fqxfde" path="res://assets/themes/orange-white-button.tres" id="2_2d8dn"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="3_a1hes"]
 [ext_resource type="ButtonGroup" uid="uid://bg4opautllddu" path="res://assets/HowTo-ButtonGroup.tres" id="4_6o73b"]
@@ -8,6 +7,66 @@
 [ext_resource type="Theme" uid="uid://bbx3tfdi1x0pt" path="res://assets/themes/panel-white-brown.tres" id="6_lcvba"]
 [ext_resource type="LabelSettings" uid="uid://c1hiwaq6pw5yv" path="res://assets/themes/tomorrow56-brown-bold.tres" id="7_4hpfw"]
 [ext_resource type="LabelSettings" uid="uid://bujj0ksp16267" path="res://assets/themes/grotesque32.tres" id="8_yxwn1"]
+
+[sub_resource type="GDScript" id="GDScript_a608a"]
+script/source = "'''
+Script for the How to Play Section: HowTo.tscn
+Controls which instructions show up depending on which button is clicked
+'''
+extends Control
+
+# Get the nodes of each individual information panel
+@onready var Title = $Display/InfoPanel/Margin/VBoxContainer/TitleText
+@onready var Text = $Display/InfoPanel/Margin/VBoxContainer/InfoText
+
+# Set the introduction as visible and everything else as invisible when first entering scene
+func _ready() -> void:
+	Title.visible = true
+	Text.visible = true
+
+# Go back to Main Menu
+func _on_menu_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/game_structure/MainMenu.tscn\")
+
+# Go to UI How To Scene, learn more about Game Screen
+#func _on_screen_pressed() -> void:
+#	get_tree().change_scene_to_file(\"res://scenes/HowTo-UI.tscn\")
+
+# Change text to show Objective
+func _on_obj_pressed() -> void:
+	Title.text = \"Objective\"
+	Text.text = \"Build projects to beat your fellow players by the end of 4 rounds. However, if any of the four metrics (environment, economy, community wellbeing, farmer land value) are below their threshold  by the end of the game...\\nEVERYBODY LOSES!\"
+	Text.add_theme_font_size_override(\"font_size\", 40)
+
+# Change text to show Setup
+func _on_setup_pressed() -> void:
+	Title.text = \"Game Setup\"
+	Text.text = \"Assign one player to be the Facilitator to control and click on the game device.\\n\\nOnce you begin the game, each player will be assigned a role: Environmentalist, Community Leader, Local Farmer, or Green Economist.\"
+	Text.add_theme_font_size_override(\"font_size\", 40)
+
+# Change text to Round Start
+func _on_start_pressed() -> void:
+	Title.text = \"Round Start\"
+	Text.text = \"The players start the game with a collective fund of 100 coins.\\nEach round begins with every player taking a turn to propose a project. Players do this by selecting a project card and dragging it to the plot of land they want to place it on.\\nA player may also choose to abstain rather than propose.\"
+	Text.add_theme_font_size_override(\"font_size\", 34)
+# Change text to Discussion + Voting
+func _on_dis_vote_pressed() -> void:
+	Title.text = \"Discussion and Voting\"
+	Text.text = \"Once everyone has made a proposal, the players are given two minutes to discuss. This is the time for each player to defend their choice or negotiate.\\n\\nAfterwards, a vote is held.\\nWhichever project has the most votes wins and is subsequentially built.\"
+	Text.add_theme_font_size_override(\"font_size\", 36)
+
+# Change text to Building Projects
+func _on_build_pressed() -> void:
+	Title.text = \"Building a Project\"
+	Text.text = \"If the winning project is placed on Big Agriculture and Co., it requires negotiations to build.\\nNegotiations are held via summing up the votes and the roll of 2 dice. If negotiations fail (i.e. the sum is less than 7), the option cannot be built and the round continues without building.\\n\\nFor example: If 3 people voted for the project, a dice roll of at least 5 would be needed to built it.\"
+	Text.add_theme_font_size_override(\"font_size\", 30)
+
+# Change text to Events
+func _on_end_pressed() -> void:
+	Title.text = \"Round End\"
+	Text.text = \"The round ends with a random natural event: drought, flood, or heatwave.\\n\\nAfter that, the effects from the unrepurposed land, built projects, and latest event are added up. Each round, previously built projects will provide a metric boost, as well. The collective fund and metrics are then updated accordingly.\\n\\nNow the next round can begin!\"
+	Text.add_theme_font_size_override(\"font_size\", 30)
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1job7"]
 bg_color = Color(1, 0.9254902, 0.73333335, 1)
@@ -19,7 +78,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_3w8u0")
+script = SubResource("GDScript_a608a")
 
 [node name="Background" type="Panel" parent="."]
 layout_mode = 1

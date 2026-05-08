@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://d0c5tk1j6bh7n"]
+[gd_scene load_steps=18 format=3 uid="uid://c87gmsmo7q7c8"]
 
 [ext_resource type="Script" uid="uid://bamyu5bkl1mex" path="res://scripts/cards/project_card_scene.gd" id="1_0pxb5"]
 [ext_resource type="FontFile" uid="uid://u1yv66k5326m" path="res://assets/fonts/Terminal-Grotesque-master/terminal-grotesque.ttf" id="2_cmnat"]
