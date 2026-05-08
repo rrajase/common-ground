@@ -2,16 +2,18 @@
 
 *Harvey Mudd College Clinic - Union of Concerned Scientists 2025–2026*
 
-A Godot 4.5 local multiplayer strategy game about multibenefit land repurposing. Four players pick community roles and shape a shared landscape over four rounds: proposing projects, debating placements, voting, and handling random severe weather events.
+This repository contains the scripts and files for Common Ground, an educational multiplayer strategy game about Multibenefit Land Repurposing, made by the Harvey Mudd College Clinic team in collaboration with the Union of Concerned Scientists. See below for instructions on how to run the game and how it was built. 
 
 ## Getting Started
 
+Common Ground is a Godot 4.5 local game. Four players share a single computer to run the game, adopt community roles, and shape a shared landscape over four rounds: proposing projects, debating placements, voting, and handling random severe weather events.
+
 ### Requirements
 
-- **Godot 4.5.** Older versions won't open the project.
-- No external dependencies.
+- Use **Godot 4.5.** to run the game. Older versions won't open the project.
+- This game has no external dependencies.
 
-### How to Run This Game on Your Computer
+### How to Run Locally
 
 1. Clone the repo.
 2. Open `project.godot` in Godot 4.5.
@@ -54,7 +56,7 @@ Then open `http://localhost:8000`. For public deploys, any static host that resp
 
 ## Game Flow
 
-Each round follows the same pattern: every player proposes a project, the group debates and votes, then a random event hits. After round 4 (or whenever funds drop below 5, the smallest cost of a project) the game ends and metrics decide win/lose states.
+Each round follows the same pattern: every player proposes a project, the group debates and votes, then a random event hits. After round 4 (or whenever funds drop below 5, the minimum of the project costs) the game ends and the metrics decide win/lose states.
 
 ```
 MainMenu
@@ -149,73 +151,67 @@ Role keys are lowercase: `"comm"`, `"econ"`, `"env"`, `"farm"`.
 
 The singleton also tracks the following variables:
 
-#### Round / turn
-
-- **`current_round: int`** — current round number, 1–4. `MAX_ROUNDS` is 4.
-- **`proposals: Array`** — array of `{ "card_data": LandOptionCardData, "role_key": String, "role_name": String }`, one entry per player's proposal in the current round.
-
-#### Winning card of the current round
-
-- **`winning_card_data: LandOptionCardData`** — the project that won the vote, including its metric effects, protections, cost, etc.
-- **`winning_role_key: String`** — the role key (`"comm"`, `"econ"`, `"env"`, `"farm"`) of the player who proposed the winning card. Used by the outcome scenes to drive role-specific behavior (e.g., farmer veto eligibility).
-- **`winning_card_land: int`** — the land type the winning project was placed on (1 BG / 2 Corp / 3 Local / 4 Abandoned). `-1` when unset.
-
-#### Persisted board state
-
-- **`placed_cards: Array`** — every winning card from previous rounds, stored as `{ "card_data": LandOptionCardData, "local_position": Vector2 }` so `GridScene` can re-spawn them at the start of each round.
-
-#### Ability flags
-
-*(set during voting, applied during summary, then reset)*
-
-- **`used_ability: Dictionary`** — `{ "comm": bool, "env": bool, "econ": bool, "farm": bool }`, tracks which roles have spent their once-per-game ability.
-- **`double_environment: bool`** — Environmentalist ability is active for this round.
-- **`halve_cost: bool`** — Green Economist ability is active for this round.
-- **`add_land_value: bool`** — Local Farmer ability is active for this round.
-- **`can_veto: bool`** — Local Farmer is eligible to veto this round's winner (the winning project landed on Local Farmer land and the farmer didn't vote for it).
-
-#### Voting
-
-- **`votes: int`** — votes the winning card received; used by `RollToNegotiate` (roll + votes ≥ 8).
-- **`winner: Array`** — `[card_name, role_name, role_key]` for the winning proposal.
-- **`veto: bool`** — `true` while the flow is unwinding from a farmer veto.
-
-#### Unrepurposed tile counts
-
-*(drive land-effect penalties in Summary)*
-
-- **`open_corp_tiles: int`**
-- **`open_local_tiles: int`**
-- **`open_abandoned_tiles: int`**
-
-#### Per-round event snapshot
-
-*(set by `EventScene` before Summary loads)*
-
-- **`last_event_name: String`** — name of the most recent event.
-- **`last_event_protection_count: int`** — number of placed projects that protect against this event.
-- **`last_event_effects: Dictionary`** — `{ "env": int, "econ": int, "comm": int, "lv": int, "fund": int }`, the metric deltas to apply.
-
-#### Static helper functions
-
-- **`role_name(key)` / `role_color(key)`** — look up display name and hex color from `ROLES`.
-- **`make_voted_dict()` / `make_ability_dict()`** — build a fresh `{role_key → ""}` or `{role_key → false}` dict for tracking per-round voting/ability state.
+- Round / turn
+  - **`current_round: int`** — current round number, 1–4. `MAX_ROUNDS` is 4.
+  - **`proposals: Array`** — array of `{ "card_data": LandOptionCardData, "role_key": String, "role_name": String }`, one entry per player's proposal in the current round.
+- Winning card of the current round
+  - **`winning_card_data: LandOptionCardData`** — the project that won the vote, including its metric effects, protections, cost, etc.
+  - **`winning_role_key: String`** — the role key (`"comm"`, `"econ"`, `"env"`, `"farm"`) of the player who proposed the winning card. Used by the outcome scenes to drive role-specific behavior (e.g., farmer veto eligibility).
+  - **`winning_card_land: int`** — the land type the winning project was placed on (1 BG / 2 Corp / 3 Local / 4 Abandoned). `-1` when unset.
+- Persisted board state
+  - **`placed_cards: Array`** — every winning card from previous rounds, stored as `{ "card_data": LandOptionCardData, "local_position": Vector2 }` so `GridScene` can re-spawn them at the start of each round.
+- Ability flags *(set during voting, applied during summary, then reset)*
+  - **`used_ability: Dictionary`** — `{ "comm": bool, "env": bool, "econ": bool, "farm": bool }`, tracks which roles have spent their once-per-game ability.
+  - **`double_environment: bool`** — Environmentalist ability is active for this round.
+  - **`halve_cost: bool`** — Green Economist ability is active for this round.
+  - **`add_land_value: bool`** — Local Farmer ability is active for this round.
+  - **`can_veto: bool`** — Local Farmer is eligible to veto this round's winner (the winning project landed on Local Farmer land and the farmer didn't vote for it).
+- Voting
+  - **`votes: int`** — votes the winning card received; used by `RollToNegotiate` (roll + votes ≥ 8).
+  - **`winner: Array`** — `[card_name, role_name, role_key]` for the winning proposal.
+  - **`veto: bool`** — `true` while the flow is unwinding from a farmer veto.
+- Unrepurposed tile counts *(drive land-effect penalties in Summary)*
+  - **`open_corp_tiles: int`**
+  - **`open_local_tiles: int`**
+  - **`open_abandoned_tiles: int`**
+- Per-round event snapshot *(set by `EventScene` before Summary loads)*
+  - **`last_event_name: String`** — name of the most recent event.
+  - **`last_event_protection_count: int`** — number of placed projects that protect against this event.
+  - **`last_event_effects: Dictionary`** — `{ "env": int, "econ": int, "comm": int, "lv": int, "fund": int }`, the metric deltas to apply.
+- Static helper functions
+  - **`role_name(key)` / `role_color(key)`** — look up display name and hex color from `ROLES`.
+  - **`make_voted_dict()` / `make_ability_dict()`** — build a fresh `{role_key → ""}` or `{role_key → false}` dict for tracking per-round voting/ability state.
 
 ### Core loop
 
-- **Scripts:** `scripts/game_structure/GameScreen.gd`, `scripts/game_structure/RoundManager.gd`, `scripts/game_structure/TurnManager.gd`
-- **Scenes:** `scenes/game_structure/GameScreen.tscn`
+- **Scripts:**
+  - `scripts/game_structure/GameScreen.gd`
+  - `scripts/game_structure/RoundManager.gd`
+  - `scripts/game_structure/TurnManager.gd`
+- **Scenes:**
+  - `scenes/game_structure/GameScreen.tscn`
 
-`GameScreen` is the main scene controller. It runs proposal → discussion → voting → outcome inside a single round and owns the shared UI (top text, finalize/cancel buttons, card box, metrics table). It emits `proposal_finalized` when a player commits to a placement.
+`GameScreen.gd` is the main scene controller. It runs proposal → discussion → voting → outcome inside a single round and owns the shared UI (top text, finalize/cancel buttons, card box, metrics table). It emits `proposal_finalized` when a player commits to a placement.
 
-`RoundManager` sequences the four rounds and the four turns inside each. When all four players have proposed, it kicks off discussion. `TurnManager` is a small helper script that hands turn changes back to the proposal system.
+`RoundManager.gd` sequences the four rounds and the four turns inside each. When all four players have proposed, it kicks off discussion. `TurnManager.gd` is a small helper script that hands turn changes back to the proposal system.
+
+All `.tscn` files are Godot scene files that contain all of the UI elements that players see and interact with. 
 
 ### Pre-game scenes
 
-- **Scripts:** `scripts/exposition/exposition.gd`, `scripts/exposition/roles_lvairus.gd`, `scripts/game_structure/start.gd`, `scripts/game_structure/MainMenu.gd`, `scripts/ui/how_to.gd`, `scripts/ui/menu_buttons.gd`
-- **Scenes:** `scenes/exposition/Exposition.tscn`, `scenes/exposition/roles.tscn`, `scenes/game_structure/start.tscn`, `scenes/game_structure/MainMenu.tscn`, `scenes/ui/HowTo.tscn`, `scenes/ui/MenuButtons.tscn`
+- **Scripts:**
+  - `scripts/exposition/exposition.gd`
+  - `scripts/exposition/roles_lvairus.gd`
+  - `scripts/game_structure/start.gd`
+  - `scripts/game_structure/MainMenu.gd`
+  - `scripts/ui/how_to.gd`
+  - `scripts/ui/menu_buttons.gd`
+- **Scenes:**
+  - `scenes/exposition/Exposition.tscn`
+  - `scenes/exposition/roles.tscn`
+  - `scenes/game_structure/start.tscn`, `scenes/game_structure/MainMenu.tscn`, `scenes/ui/HowTo.tscn`, `scenes/ui/MenuButtons.tscn`
 
-`exposition.gd` plays the three-page story intro, then loads the Roles screen. The Roles screen rolls through all 24 permutations with animation, assigns lowercase role keys to `Global.player1..4`, and shows info popups on click.
+`exposition.gd` plays the three-page story intro, then loads the Roles screen. The Roles screen rolls through all 24 permutations with animation, assigns lowercase role keys to `Global.player1` through `Global.player4`, and shows info popups on click.
 
 `start.gd` is the round-start screen: staggered fade-ins, two-zone progress bars (✓ at 50, ♛ at 100), and hover cards for goal info, player number, and ability status.
 
@@ -223,22 +219,31 @@ The tutorial (`how_to.gd`, `ui_how_to.gd`) is a 7-topic hub plus a 14-page UI wa
 
 ### Proposal phase
 
-- **Scripts:** `scripts/game_structure/GameScreen.gd`, `scripts/grid/CardDragController.gd`, `scripts/cards/LandOptionCard.gd`
-- **Scene:** `scenes/game_structure/GameScreen.tscn`
+- **Scripts:**
+  - `scripts/game_structure/GameScreen.gd`
+  - `scripts/grid/CardDragController.gd`
+  - `scripts/cards/LandOptionCard.gd`
+- **Scene:**
+  - `scenes/game_structure/GameScreen.tscn`
 
-Each player takes a turn proposing a project for the round. On their turn, the player chooses a repurposing option from the card box and drags it onto the grid. `CardDragController` validates the placement (correct land type, no collisions, fits within `grid_size`) and tints the snap target green/red. Finalizing spawns a `BoardIcon` and emits `proposal_finalized`, which `TurnManager` forwards to `RoundManager`. Once all four players have proposed, `RoundManager` transitions the screen to discussion.
+Each player takes a turn proposing a project for the round. On their turn, the player chooses a repurposing option from the card box and drags it onto the grid. `CardDragController.gd` validates the placement (correct land type, no collisions, fits within `grid_size`) and tints the snap target green/red. Finalizing spawns a `BoardIcon` and emits `proposal_finalized`, which `TurnManager.gd` forwards to `RoundManager.gd`. Once all four players have proposed, `RoundManager.gd` transitions the screen to discussion.
 
 ### Discussion phase
 
-- **Scripts:** `scripts/voting/discussion_ui.gd`, `scripts/voting/DiscussionTimer.gd`
-- **Scenes:** `scenes/voting/DiscussionUI.tscn`
+- **Scripts:**
+  - `scripts/voting/discussion_ui.gd`
+  - `scripts/voting/DiscussionTimer.gd`
+- **Scenes:**
+  - `scenes/voting/DiscussionUI.tscn`
 
-This section is a two-minute timed deliberation to allow players to discuss which project they should agree on. The timer pulses red in the last 10 seconds. Each placed card becomes a preview overlay; clicking one opens its detail card and metric preview, then exposes an Edit Position button. Editing unlocks the icon for re-drag and validates on confirm (logic in `scripts/voting/discussion_ui.gd`). The drag-and-drop, snap tinting, and rubber-band animation live in `scripts/grid/CardDragController.gd` and `scripts/grid/BoardIcon.gd`. An invalid drop or a cancel rubber-bands the icon back to its original spot. When the timer ends, `discussion_ended` fires, and the game transitions to voting.
+This section is a two-minute timed deliberation to allow players to discuss which project they should agree on. The timer pulses red in the last 10 seconds. Each placed card becomes a preview overlay; clicking one opens its detail card and metric preview, then displays an "Edit Position" button. Editing unlocks the icon for re-drag and validates on confirm (logic in `scripts/voting/discussion_ui.gd`). The drag-and-drop, snap tinting, and rubber-band animation live in `scripts/grid/CardDragController.gd` and `scripts/grid/BoardIcon.gd`. An invalid drop or a cancel rubber-bands the icon back to its original spot. When the timer ends, `discussion_ended` fires, and the game transitions to voting.
 
 ### Voting phase
 
-- **Scripts:** `scripts/voting/voting_ui.gd`
-- **Scenes:** `scenes/voting/VotingUI.tscn`
+- **Scripts:**
+  - `scripts/voting/voting_ui.gd`
+- **Scenes:**
+  - `scenes/voting/VotingUI.tscn`
 
 Once the discussion phase ends, each player casts one vote on which proposal should be built. Vote buttons spawn over each board icon. Every player picks one project. The Community Leader's ability lets them cast an extra vote, and ties are chosen randomly.
 
@@ -252,20 +257,26 @@ If the winning project was placed on Local Farmer land, the voting phase also fl
 
 ### Grid & board
 
-- **Scripts:** `scripts/grid/GridScene.gd`, `scripts/grid/GridManager.gd`, `scripts/grid/BoardIcon.gd`, `scripts/grid/CardDragController.gd`
-- **Scenes:** `scenes/grid/GridScene.tscn`, `scenes/grid/BoardIcon.tscn`
+- **Scripts:**
+  - `scripts/grid/GridScene.gd`
+  - `scripts/grid/GridManager.gd`
+  - `scripts/grid/BoardIcon.gd`
+  - `scripts/grid/CardDragController.gd`
+- **Scenes:**
+  - `scenes/grid/GridScene.tscn`
+  - `scenes/grid/BoardIcon.tscn`
 
 The grid is the central play surface where all four players propose and place projects. It's divided into tiles of four land types, each with its own placement rules. Every project that wins a vote stays on the grid for the rest of the game, so the board accumulates state across rounds.
 
-`GridScene` wraps the board, re-spawns previous rounds' winners, and exposes `spawn_card`, `is_card_placement_valid`, `get_land_type`, and `remove_last_card`.
+`GridScene.gd` wraps the board, re-spawns previous rounds' winners, and exposes `spawn_card`, `is_card_placement_valid`, `get_land_type`, and `remove_last_card`.
 
-`GridManager` owns the placement logic. Land types are encoded as `BG=1`, `Corp=2`, `Local=3`, and `Abandoned=4`, and the tile size is 128px. `GridManager` also runs the validation that enforces single-layer footprints, dry-land vs. river-land building rules, and collision checks.
+`GridManager.gd` owns the placement logic. Land types are encoded as `BG=1`, `Corp=2`, `Local=3`, and `Abandoned=4`, and the tile size is 128px. `GridManager.gd` also runs the validation that enforces single-layer footprints, dry-land vs. river-land building rules, and collision checks.
 
-`BoardIcon` is a placed card. `set_card_for_grid` scales the sprite and collision shape to fit the card's `grid_size`. `CardDragController` handles drag-and-drop with green/red snap tinting and rubber-bands invalid drops.
+`BoardIcon.gd` is for placed cards. `set_card_for_grid` scales the sprite and collision shape to fit the card's `grid_size`. `CardDragController.gd` handles drag-and-drop with green/red snap tinting and rubber-bands invalid drops.
 
 ### Cards / Data
 
-Cards are how the game models the player-facing options. Every land-repurposing project the players propose, and every weather event that hits at the end of a round, is represented as a card.
+Cards are how the game represents much of the information in the game. Every land-repurposing project the players propose, inital unrepurposed types of land, and every weather event that hits at the end of a round, is represented as a card.
 
 **Data resources** (typed data containers):
 
@@ -282,8 +293,12 @@ Cards are how the game models the player-facing options. Every land-repurposing 
 
 ### Metrics
 
-- **Scripts:** `scripts/metrics/MetricsTable.gd`, `scripts/metrics/metric_chip.gd`
-- **Scenes:** `scenes/metrics/MetricsTable.tscn`, `scenes/metrics/MetricChip.tscn`
+- **Scripts:**
+  - `scripts/metrics/MetricsTable.gd`
+  - `scripts/metrics/metric_chip.gd`
+- **Scenes:**
+  - `scenes/metrics/MetricsTable.tscn`
+  - `scenes/metrics/MetricChip.tscn`
 
 The four metrics are Community, Economy, Environment, and Land Value. These are the main numbers players are trying to grow to achieve their goals. Each project they build moves them, weather events decrease them, and the survival condition (every metric ≥ 50) is the whole objective of the game. `MetricsTable` is the persistent on-screen panel on the top right of the screen that displays them.
 
@@ -291,17 +306,21 @@ The four metrics are Community, Economy, Environment, and Land Value. These are 
 
 ### Weather Events
 
-- **Scripts:** `scripts/events/EventScene.gd`
-- **Scenes:** `scenes/events/EventScene.tscn`
+- **Scripts:**
+  - `scripts/events/EventScene.gd`
+- **Scenes:**
+  - `scenes/events/EventScene.tscn`
 
-A random weather event hits at the end of every round and applies negative effects to the metrics. How bad the effect is depends on how many of the projects already on the board offer protection against that specific event: 0 protections is the worst tier, 2+ is the lightest. This is the loop that rewards players for building defensively.
+A random weather event takes place at the end of every round and applies negative effects to the metrics. The severity of the effect depends on how many of the projects built on the board offer protection against that specific event: the three tiers for effects correlate to having 0, 1, or 2+ protective projects. This rewards players for building defensively.
 
-`EventScene` loads every `EventCardData` from `assets/cards/event_cards/data/` and runs the sequence Start → Shuffle (4s) → Reveal → Effects. The Effects step shows three protection-tier panels (0, 1, 2+) and highlights the active tier based on how many placed cards' `protection` matches the event name. When the player dismisses the screen, `EventScene` saves the resulting snapshot to `Global` and loads the Summary scene.
+`EventScene` loads every `EventCardData` from `assets/cards/event_cards/data/` and runs the sequence Start → Shuffle (4s) → Reveal → Effects. The Effects step shows three protection-tier panels (0, 1, 2+) and highlights the active tier based on how many placed cards have their `protection` data match the event name. When the player dismisses the screen, `EventScene` saves the resulting snapshot to `Global` and loads the Summary scene.
 
 ### Summary
 
-- **Scripts:** `scripts/game_structure/summary.gd`
-- **Scenes:** `scenes/game_structure/Summary.tscn`
+- **Scripts:**
+  - `scripts/game_structure/summary.gd`
+- **Scenes:**
+  - `scenes/game_structure/Summary.tscn`
 
 At the end of each round we give the players a three-column round breakdown. This summary scene provides an overview of everything that happened in the round and how the metrics were affected by each part.
 
@@ -313,8 +332,14 @@ Once the per-round metric effects are applied, Summary clears the active ability
 
 ### Outcomes
 
-- **Scripts:** `scripts/voting/won.gd`, `scripts/voting/RollToNegotiate.gd`, `scripts/voting/local_farmer_veto.gd`
-- **Scenes:** `scenes/voting/Won.tscn`, `scenes/voting/RollToNegotiate.tscn`, `scenes/voting/Vetoed.tscn`
+- **Scripts:**
+  - `scripts/voting/won.gd`
+  - `scripts/voting/RollToNegotiate.gd`
+  - `scripts/voting/local_farmer_veto.gd`
+- **Scenes:**
+  - `scenes/voting/Won.tscn`
+  - `scenes/voting/RollToNegotiate.tscn`
+  - `scenes/voting/Vetoed.tscn`
 
 After players vote, the game switches to one of the following scenes:
 
@@ -324,8 +349,10 @@ After players vote, the game switches to one of the following scenes:
 
 ### End
 
-- **Scripts:** `scripts/game_structure/end.gd`
-- **Scenes:** `scenes/game_structure/End.tscn`
+- **Scripts:**
+  - `scripts/game_structure/end.gd`
+- **Scenes:**
+  - `scenes/game_structure/End.tscn`
 
 The End scene shows a summary of every metric, whether the players reached the survival threshold, and — if they did — which roles also hit their personal goals.
 
@@ -354,7 +381,3 @@ Voting:
 Metrics:
   Global.metrics_changed → MetricsTable._refresh_from_global()
 ```
-
-## Future Work
-
-Please reference our final report to see more information on directions in which to expand this game.
