@@ -201,7 +201,7 @@ All `.tscn` files are Godot scene files that contain all of the UI elements that
 
 - **Scripts:**
   - `scripts/exposition/exposition.gd`
-  - `scripts/exposition/roles_lvairus.gd`
+  - `scripts/exposition/roles.gd`
   - `scripts/game_structure/start.gd`
   - `scripts/game_structure/MainMenu.gd`
   - `scripts/ui/how_to.gd`
