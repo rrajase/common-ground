@@ -1,0 +1,95 @@
+:root {
+	--width: 60rem;
+	--break: 600px;
+	--accent: #07a;
+	font-family: Avenir, sans-serif;
+	background-color: #fff;
+	color: #211;
+	font-size: 125%;
+}
+
+header {
+	max-width: var(--width);
+	margin: 0 auto;
+	font-size: 125%;
+	text-align: center;
+}
+main {
+	max-width: var(--width);
+	margin: 0 auto;
+	padding: 1rem;
+}
+footer {
+	text-align: center;
+	font-style: italic;
+}
+
+section::after {
+	content: "";
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	width: 50%;
+	height: 0.1em;
+	background-color: var(--accent);
+}
+section:last-child::after {
+	display: none;
+}
+
+
+h1, h2, h3 {
+	line-height: 1.2;
+	font-weight: normal;
+	font-family: Georgia, serif;
+}
+h1 {
+	font-size: 2.5rem;
+}
+h2 {
+	font-size: 2rem;
+}
+h3, .intro {
+	font-size: 1.5rem;
+}
+a {
+	color: var(--accent);
+}
+aside {
+	font-style: italic;
+}
+
+table {
+	max-width: 100%;
+	overflow-x: scroll;
+	font-size: 0.8rem;
+	border-collapse: collapse;
+}
+td, th {
+	padding: 0.25em 0.5em;
+}
+table img {
+	display: block;
+	max-width: 2rem;
+}
+.table-container {
+	max-width: 100%;
+	overflow-x: scroll;
+}
+
+@media screen and ( min-width: 600px ) {
+	font-size: 1rem;
+	header {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	header>* {
+		padding: 1rem;
+	}
+	.float {
+		float: right;
+		padding-left: 1rem;
+		padding-bottom: 1rem;
+	}
+}
