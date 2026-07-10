@@ -1,5 +1,5 @@
 :root {
-	--width: 60rem;
+	--width: 50rem;
 	--break: 600px;
 	--accent: #07a;
 	font-family: Avenir, sans-serif;
@@ -29,7 +29,7 @@ section::after {
 	display: block;
 	margin-left: auto;
 	margin-right: auto;
-	width: 50%;
+	width: 40%;
 	height: 0.1em;
 	background-color: var(--accent);
 }
@@ -54,6 +54,26 @@ h3, .intro {
 }
 a {
 	color: var(--accent);
+}
+.play-button {
+	text-align: center;
+}
+.play-button a {
+	display: inline-block;
+	padding: 0.5em 1em;
+	margin-bottom: 1rem;
+	font-size: 2rem;
+	text-transform: uppercase;
+	background-color: var(--accent);
+	color: white;
+	border-radius: 0.25rem;
+	text-decoration: none;
+	transition-duration: 0.3s;
+	transition-property: transform;
+	tranform-origin: center center;
+}
+.play-button a:hover {
+	transform: scale(1.2, 1.2);
 }
 aside {
 	font-style: italic;
