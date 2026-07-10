@@ -1,0 +1,20 @@
+{
+  "name": "common-ground",
+  "version": "1.0.0",
+  "description": "A Multibenefit Land Repurposing Video Game.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "cp -r src-web/* exports"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ucsusa/common-ground.git"
+  },
+  "author": "The Union of Concerned Scientists",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ucsusa/common-ground/issues"
+  },
+  "homepage": "https://github.com/ucsusa/common-ground#readme"
+}
